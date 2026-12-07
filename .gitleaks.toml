@@ -22,4 +22,6 @@ regexes = [
 	'''a-test-secret-that-is-long-enough-32''',
 	'''a-dedicated-ai-secret-long-enough-32c''',
 	'''mUZhAmCNOOl1L92Bf0OLMTTevUda3u''',
+	'''kq7Zt0pW3nR8vB1xL6mY9cF2''',
+	'''vercel_blob_rw_Q9x7LmN2pR_8fK3s''',
 ]

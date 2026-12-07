@@ -49,6 +49,9 @@ jobs:
       - name: Secrets (gitleaks, pinned, checksum)
         run: npm run check:secrets
 
+      - name: Leak scan (addresses, tokens, secrets)
+        run: npm run check:leaks
+
       - name: Translations
         run: npm run check:messages
 
@@ -120,6 +123,9 @@ jobs:
           SECRET_COOKIE_PASSWORD: ci-placeholder-secret-at-least-32-characters
           NEXT_PUBLIC_SITE_URL: https://example.com
         run: npm run build
+
+      - name: Leak scan of the build
+        run: npm run check:leaks:build
 
       # The pages at an iPhone's size, with touch, as a visitor, a member and
       # the admin: nothing wider than the screen, nothing too small to tap,

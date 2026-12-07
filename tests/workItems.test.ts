@@ -6,7 +6,7 @@ export default function workItemTests() {
     const people = ['Moritz Schumacher', 'Moritz', 'Schumacher', 'Ann', 'Jo'];
 
     suite('work list: people are taken out');
-    equal('an address', anonymize('Schreib an moritz.j.schumacher@gmail.com bitte', people), 'Schreib an [E-Mail] bitte');
+    equal('an address', anonymize('Schreib an anna.probe@example.test bitte', people), 'Schreib an [E-Mail] bitte');
     equal('a database address with its password', anonymize('at postgresql://owner:secret@ep-x.neon.tech/db', people), 'at [connection]/db');
     equal('the database host', anonymize("Can't reach database server at ep-cool-1.eu-central-1.aws.neon.tech:5432", people), "Can't reach database server at [Host]");
     equal('an address on the private network', anonymize('connect ECONNREFUSED 10.0.3.4:6379', people), 'connect ECONNREFUSED [internal]');
@@ -21,7 +21,7 @@ export default function workItemTests() {
     equal('nothing is nothing', anonymize(null, people), '');
 
     suite('work list: snapshots');
-    const ticket = ticketSnapshot({ kind: 'bug', body: 'Hallo, hier Ann (ann@x.de): Suche geht nicht', path: '/de', createdAt: new Date('2026-09-23T10:00:00Z') }, people);
+    const ticket = ticketSnapshot({ kind: 'bug', body: 'Hallo, hier Ann (ann@example.test): Suche geht nicht', path: '/de', createdAt: new Date('2026-09-23T10:00:00Z') }, people);
     equal('a ticket without its author', ticket.body, 'Hallo, hier [Person] ([E-Mail]): Suche geht nicht');
     check('and no user field at all', !('user' in ticket) && !('userId' in ticket), ticket);
 

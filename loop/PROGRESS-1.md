@@ -6,7 +6,8 @@
 | Spec | ZIEL + PRÜFSIGNAL von Moritz (2026-12-07); Wortlaut ZIEL und Frage 5 mit Voreinstellung | `LOOP-1.md` |
 | A1 M6 Logs | **erfüllt** | `src/lib/log.ts`, `tests/log.test.ts`, `eslint.config.mjs` (no-console) |
 | A2 M4 Secrets | **erfüllt** (CI-Lauf ausstehend) | `scripts/install-gitleaks.sh`, `.gitleaks.toml`, `.githooks/pre-commit`, `check:secrets` |
-| A3–A12, B1–B5, C1–C6, D2–D7 | offen | |
+| A3 M5 Leck-Scan | **erfüllt** (Build-Gegenprobe s. It.3) | `scripts/check-leaks.mjs`, `check:leaks`, `check:leaks:build`, `vercel-build` |
+| A4–A12, B1–B5, C1–C6, D2–D7 | offen | |
 | D1 | Entwurf fertig, **wartet auf Moritz' Bestätigung** | `mos-homebase/standard/frontend.md` |
 
 ## Iterationen
@@ -56,8 +57,32 @@
   7 Empfehlungen), 14 Blocker / 22 hoch / 9 mittel. Nicht ausgeführt, nur gelesen; Finances hat selbst keinen Lader
   und nur DE. Liegt als Entwurf in der Homebase, gemessen wird erst nach Moritz' Bestätigung.
 
+### It. 3 – A3 Leck-Scan (M5)
+- `scripts/check-leaks.mjs`: Repo-Dateien (`git ls-files`) und mit `--build` auch `.next/`. Regeln: E-Mail außerhalb
+  der Beispiel-Domains und der öffentlichen Kontaktadresse (auch groß geschrieben, `%40`), Blob-Token, DB-URL mit
+  Passwort außer localhost/Beispiel-Host, Session-Secret; im Build zusätzlich die Werte der Secret-Variablen in
+  abgeleiteter Form (klein, base64, URL-kodiert). Fakes einzeln benannt. Meldet Datei, Zeile, Regel – nie den Wert.
+- **Eingebauter Selbsttest** bei jedem Lauf (6 Lecks müssen gefunden, 4 Fakes durchgelassen werden).
+- **Fund:** `tests/workItems.test.ts` enthielt Moritz' **echte private E-Mail-Adresse** (dazu zwei echte Domains in
+  Testdaten) ⇒ durch `@example.test` ersetzt, Tests grün. Die Adresse steht weiter in der **Git-Historie** (Frage 7).
+- Gegenproben: echte Adresse in eine Testdatei ⇒ rot (Datei:Zeile); Domain-Regel ausgeschaltet ⇒ Selbsttest rot (3).
+- Build-Modus (`next build` mit CI-Platzhaltern): erster Lauf **60 Fehlalarme** – Autoren-Adressen in Bibliotheken
+  (`.next/node_modules`, Source-Maps). Wäre das ungeprüft in `vercel-build` gegangen, hätte es jedes Deployment
+  gestoppt. Adress-Regel dort aus, Secret-Regel bleibt überall; Selbsttest um 3 Fälle erweitert. Gegenproben im Build:
+  Secret-Wert (base64, klein) in einen Client-Chunk ⇒ rot; Adresse in eine App-HTML ⇒ rot; sauber ⇒ grün.
+- In `verify` und CI (vor und nach dem Build) eingehängt.
+- `vercel-build` ruft `--only-build` nach `next build` (auf Vercel gibt es kein git): ein Leck stoppt das
+  Deployment, statt ausgeliefert zu werden. Auslegung, bitte prüfen – ein Fehlalarm würde ein Deployment anhalten.
+- Eigener Fehler: Der Pre-Commit-Hook blockierte zweimal meinen Commit (Fake-Werte im Selbsttest – richtig erkannt), die
+  Kette lief mit `;` weiter. Nichts verloren (Datei war gestagt), Regel bestätigt: Gegenprobe nur nach geglücktem
+  Commit, Kette mit `&&`.
+
 ## Fragen an Moritz (mit Voreinstellung)
-Siehe `LOOP-1.md`, „Offene Fragen“.
+Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
+- **7** Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
+  Klone/PRs betroffen, Force-Push auf `main`) oder so lassen? *Voreinstellung: so lassen, nur der aktuelle Stand ist
+  sauber*. **Das Repo ist öffentlich** (GitHub-API `private: false`) – die Adresse ist damit für jeden lesbar.
+- **8** Frontend-Checkliste `mos-homebase/standard/frontend.md` (45 Regeln) bestätigen? *Ohne Bestätigung keine Messung (D2).*
 
 ## Neue Abhängigkeiten
 - (noch keine)
