@@ -46,7 +46,10 @@
     "offlineKept": "{count, plural, one {# Rezept lässt} other {# Rezepte lassen}} sich jetzt ohne Netz öffnen.",
     "favoritesChip": "Favoriten",
     "toFirstPage": "Zur ersten Seite",
-    "sortRelevance": "Beste Treffer"
+    "sortRelevance": "Beste Treffer",
+    "noResultsHint": "Versuch es mit weniger Filtern oder einem anderen Wort.",
+    "resetAll": "Suche und Filter zurücksetzen",
+    "noRecipesHint": "Hier stehen die Rezepte, sobald das erste angelegt ist."
   },
   "Categories": {
     "Breakfast": "Frühstück",
@@ -145,7 +148,8 @@
     "timerDoneSaid": "Timer für {label} ist abgelaufen.",
     "cookView": "Ansicht",
     "edit": "Bearbeiten",
-    "translationStillCurrent": "Ist aktuell"
+    "translationStillCurrent": "Ist aktuell",
+    "backToList": "Rezepte"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Noch nicht bewertet} one {# Person bewertete dies mit {average}} other {# Personen bewerteten dies mit {average}}}",
@@ -281,7 +285,8 @@
     "backupCounts": "{recipes, plural, one {# Rezept} other {# Rezepte}}, {posts, plural, one {# Beitrag} other {# Beiträge}}, {cooks, plural, one {einmal gekocht} other {#-mal gekocht}}",
     "backupFailedWith": "fehlgeschlagen: {detail}",
     "openCount": "{count, plural, one {# offen} other {# offen}}",
-    "ingredients": "Zutaten"
+    "ingredients": "Zutaten",
+    "noUsersHint": "Neue Menschen kommen über eine Einladung dazu."
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -540,7 +545,8 @@
     "firstTaken": "„{name}“ gibt es schon ({holders}). Nimm einen anderen Vornamen oder gib einen Nachnamen dazu.",
     "fullTaken": "„{name}“ gibt es schon. Bitte einen anderen Namen.",
     "nameFixed": "Der Name wird bei der Registrierung vorausgefüllt und kann dort nicht geändert werden.",
-    "firstTakenPlain": "„{name}“ gibt es schon. Nimm einen anderen Vornamen oder gib einen Nachnamen dazu."
+    "firstTakenPlain": "„{name}“ gibt es schon. Nimm einen anderen Vornamen oder gib einen Nachnamen dazu.",
+    "noneHint": "Oben einen Namen eintragen: Du bekommst einen Link, den du weitergibst."
   },
   "Backup": {
     "title": "Sicherung",
@@ -860,7 +866,8 @@
     "slugHint": "Der letzte Teil des Links zum Beitrag. Er entsteht aus dem Titel; ändere ihn nur, wenn du einen anderen Link willst, und nicht mehr, wenn der Beitrag schon geteilt wurde.",
     "readMore": "Weiterlesen",
     "unpublish": "Zurückziehen",
-    "unpublishQuestion": "Offline nehmen? Der Beitrag wird wieder ein Entwurf, sein geteilter Link hört auf zu funktionieren."
+    "unpublishQuestion": "Offline nehmen? Der Beitrag wird wieder ein Entwurf, sein geteilter Link hört auf zu funktionieren.",
+    "emptyHint": "Hier erscheinen Beiträge, sobald Mo etwas schreibt."
   },
   "Cooked": {
     "add": "Foto hinzufügen",
@@ -939,7 +946,10 @@
     "adminEmpty": "Noch keine Sammlungen.",
     "isPublic": "Öffentlich",
     "isPrivate": "Nur Mitglieder",
-    "view": "Ansehen"
+    "view": "Ansehen",
+    "noneHint": "Sammlungen stellt Mo zusammen, zum Beispiel für einen Anlass. Bis dahin: Merk dir Rezepte mit ♥, sie stehen dann unter Favoriten.",
+    "noneHintAdmin": "Fass Rezepte zu einer Sammlung zusammen, zum Beispiel für einen Anlass oder eine Küche.",
+    "emptyHint": "Sobald ein Rezept in diese Sammlung kommt, steht es hier."
   },
   "Legal": {
     "imprintTitle": "Impressum",
@@ -1101,7 +1111,8 @@
     "passwordSignInNeedsPasskey": "Leg zuerst einen Passkey an – sonst könnte niemand das Konto öffnen.",
     "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein.",
     "deletePasswordMissing": "Gib dein Passwort ein, um das Konto zu löschen.",
-    "passkeyPasswordMissing": "Gib dein Passwort ein, um einen Passkey anzulegen."
+    "passkeyPasswordMissing": "Gib dein Passwort ein, um einen Passkey anzulegen.",
+    "noName": "Noch kein Name eingetragen."
   },
   "Ai": {
     "nav": "KI",
@@ -1504,7 +1515,9 @@
     "confirmDelete": "Dieses Menü löschen?",
     "shareFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
     "deleteFailed": "Das Menü konnte nicht gelöscht werden.",
-    "dragCourse": "Gang verschieben (ziehen oder Pfeiltasten)"
+    "dragCourse": "Gang verschieben (ziehen oder Pfeiltasten)",
+    "emptyHint": "Menüs stellt Mo für einen Anlass zusammen, mit Gängen und Gästen.",
+    "emptyHintAdmin": "Stell Gänge für einen Anlass zusammen und teil das Menü per Link."
   },
   "Work": {
     "tab": "Aufgaben",

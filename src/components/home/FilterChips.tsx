@@ -8,6 +8,7 @@ import { useRouter, usePathname } from '@/i18n/routing';
 import { useSearchParams } from 'next/navigation';
 import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
 import { chipCount } from '@/lib/ui';
+import { LIST_KEY } from '@/lib/listMemory';
 import ScrollRail from '@/components/ui/ScrollRail';
 
 export interface FacetValue {
@@ -87,6 +88,15 @@ export default function FilterChips({
         activeCategory || activeCuisine || favoritesOnly || activeTag || quickOnly || spicyOnly || searchParams.get('search') ||
         searchParams.get('have')
     );
+
+    // Where the list is, filters included, for "← Rezepte" on a recipe (lib/listMemory).
+    useEffect(() => {
+        try {
+            sessionStorage.setItem(LIST_KEY, window.location.pathname + window.location.search);
+        } catch {
+            // Storage refused: the link goes to the plain list.
+        }
+    }, [searchParams]);
 
     useEffect(() => {
         const timer = setTimeout(() => {

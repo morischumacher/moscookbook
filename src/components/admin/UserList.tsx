@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/formatDate';
 import Avatar from '@/components/Avatar';
 import Loading from '@/components/ui/Loading';
 import { useLoaderHold } from '@/components/ui/useLoader';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface User {
     id: number;
@@ -135,7 +136,7 @@ export default function UserList() {
             {holdLoading ? (
                 <Loading label={t('loadingUsers')} className="justify-center py-20" />
             ) : users.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('noUsers')}</p>
+                <EmptyState text={t('noUsers')} hint={t('noUsersHint')} />
             ) : (
                 <ul className="divide-y divide-line">
                     {users.map((user) => (

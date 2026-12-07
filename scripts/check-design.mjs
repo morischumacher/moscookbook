@@ -119,6 +119,14 @@ for (const file of walk('src')) {
         if (/new Intl\.DateTimeFormat\(/.test(line) && !lines.slice(index, index + 8).some((next) => /timeZone:/.test(next))) {
             problems.push(`${where}  an Intl.DateTimeFormat with no timeZone\n    Add timeZone: 'Europe/Berlin', or use src/lib/formatDate.ts: the server writes UTC, the browser German time.`);
         }
+        // An empty state is <EmptyState> with its next step (D2 B11): a lone centred sentence was a dead end. One
+        // that already carries its way out (a link or button in it) may stay as it is.
+        if (/<p className="[^"]*\bpy-(?:1[2-9]|2\d)\b[^"]*\btext-center\b/.test(line)) {
+            const block = lines.slice(index, index + 12).join('\n');
+            const body = block.slice(0, block.indexOf('</p>') === -1 ? undefined : block.indexOf('</p>'));
+            if (!/<Link\b|<button\b/.test(body))
+                problems.push(`${where}  an empty state without a next step\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
+        }
         if (/fixed inset-0\b[^"'`]*\b(?:items-end|bottom-0)/.test(line)) {
             problems.push(`${where}  a dialog anchored to the bottom of fixed inset-0\n    Use fixed inset-x-0 top-0 h-[100dvh]: on an iPhone the bottom of inset-0 is under Safari's toolbar.`);
         }

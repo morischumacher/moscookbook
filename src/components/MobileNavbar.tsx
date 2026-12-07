@@ -171,15 +171,13 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         </>
                     )}
 
-                    {/* Signed out, the language still needs somewhere to live:
-                        there is no profile menu to put it in. */}
-                    {!user && (
-                        // The same page in the other language, not the home page: from a
-                        // recipe, "In English lesen" means this recipe.
-                        <LanguageLink locale={otherLocale} className="text-sm font-medium text-muted transition-colors hover:text-ink">
-                            {otherLocale.toUpperCase()}
-                        </LanguageLink>
-                    )}
+                    {/* For everybody, signed in too: in the profile menu alone it was a
+                        thing nobody found (D2 B13). The same page in the other
+                        language, not the home page: from a recipe, "In English
+                        lesen" means this recipe. */}
+                    <LanguageLink locale={otherLocale} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition-colors hover:text-ink">
+                        {otherLocale.toUpperCase()}
+                    </LanguageLink>
                 </div>
 
                 <button

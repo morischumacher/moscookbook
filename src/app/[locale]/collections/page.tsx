@@ -3,10 +3,11 @@ import { excerptOf } from '@/lib/postSchema';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
-import { pageContainer, pageTop, pageHeading, buttonPrimarySmall } from '@/lib/ui';
+import { pageContainer, pageTop, pageHeading, buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import { getCurrentUser } from '@/lib/auth';
 import { otherLanguageExamples } from '@/lib/examples';
 import { titled } from '@/lib/metaTitle';
+import EmptyState from '@/components/ui/EmptyState';
 
 export const generateMetadata = titled('Collections', 'title');
 
@@ -19,6 +20,7 @@ export const generateMetadata = titled('Collections', 'title');
  */
 export default async function CollectionsPage() {
     const t = await getTranslations('Collections');
+    const tHome = await getTranslations('Home');
     const locale = await getLocale();
     const user = await getCurrentUser();
 
@@ -73,7 +75,21 @@ export default async function CollectionsPage() {
             <p className="mt-6 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
 
             {collections.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('none')}</p>
+                <EmptyState
+                    text={t('none')}
+                    hint={user?.admin ? t('noneHintAdmin') : t('noneHint')}
+                    action={
+                        user?.admin ? (
+                            <Link href="/admin/collections/new" className={buttonPrimarySmall}>
+                                {t('createNew')}
+                            </Link>
+                        ) : (
+                            <Link href="/?favorites=true" className={buttonSecondary}>
+                                {tHome('favoritesChip')}
+                            </Link>
+                        )
+                    }
+                />
             ) : (
                 <ul className="mt-8 divide-y divide-line">
                     {collections.map((collection) => (

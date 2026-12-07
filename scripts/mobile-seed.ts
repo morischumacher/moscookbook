@@ -11,6 +11,7 @@ import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 import { newRecipeData } from '../src/lib/recipeRepo';
 import { toStructuredIngredients } from '../src/lib/ingredientParts';
+import { postSearchFields } from '../src/lib/searchText';
 
 const prisma = new PrismaClient();
 const PASSWORD = process.env.MOBILE_PASSWORD ?? 'mobile-check-123';
@@ -109,11 +110,14 @@ async function main() {
     }
     // A published blog entry, so the blog is seen with something in it (D2 B3).
     if (!(await prisma.post.findUnique({ where: { slug: 'ein-abend-mit-laab-gai' } }))) {
+        const title = 'Ein Abend mit Laab Gai';
+        const body = 'Viel Minze, viel Limette, und der geröstete Reis kommt erst ganz zum Schluss dazu.\n\nDazu passt Klebreis.';
         await prisma.post.create({
             data: {
-                title: 'Ein Abend mit Laab Gai',
+                title,
                 slug: 'ein-abend-mit-laab-gai',
-                body: 'Viel Minze, viel Limette, und der geröstete Reis kommt erst ganz zum Schluss dazu.\n\nDazu passt Klebreis.',
+                body,
+                ...postSearchFields({ title, body }),
                 publishedAt: new Date('2026-06-21T18:00:00Z'),
                 ...(recipe ? { recipes: { create: [{ recipeId: recipe.id, position: 0 }] } } : {}),
             },

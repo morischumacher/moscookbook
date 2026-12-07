@@ -19,8 +19,9 @@ import { collectionFacets } from '@/lib/collectionFacets';
 import { getCurrentUser } from '@/lib/auth';
 import { buildTsQuery } from '@/lib/searchText';
 import { parseIngredientQuery, variantsOf } from '@/lib/ingredientSearch';
-import { pageContainer } from '@/lib/ui';
+import { buttonSecondary, pageContainer } from '@/lib/ui';
 import { DIET_TAGS, KNOWN_TAGS, QUICK_MINUTES, TAG_ICONS, chillies } from '@/lib/tags';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface RecipeListRow {
     id: number;
@@ -206,6 +207,8 @@ export default async function HomePage({
     const quick = quickParam === 'true';
     const spicy = spicyParam === 'true';
     const showFavorites = favorites === 'true';
+    // Anything narrowing the list: then an empty result is the search's, not the cookbook's.
+    const filtered = Boolean(search || have || tag || category || nationality || quick || spicy || showFavorites);
 
     /*
      * Everything that does not depend on anything else, at once.
@@ -642,16 +645,24 @@ export default async function HomePage({
                     )}
                 </>
             ) : (
-                <div className="border-t border-line py-20 text-center">
-                    <p className="text-muted">{t('noResults')}</p>
-                    {/* Past the end of a list that has recipes — an old link, or
-                        a filter narrowed on page five: the way back, not a dead end. */}
-                    {page > 1 && total > 0 && (
-                        <Link href={pageHref(1)} className="mt-3 inline-block text-sm underline underline-offset-4">
-                            {t('toFirstPage')}
-                        </Link>
-                    )}
-                </div>
+                <EmptyState
+                    className="border-t border-line"
+                    text={t('noResults')}
+                    hint={total > 0 || filtered ? t('noResultsHint') : t('noRecipesHint')}
+                    action={
+                        // Past the end of a list that has recipes – an old link, or a filter narrowed on page five –
+                        // the way back to its start; otherwise the way out of the search (D2 B2).
+                        page > 1 && total > 0 ? (
+                            <Link href={pageHref(1)} className={buttonSecondary}>
+                                {t('toFirstPage')}
+                            </Link>
+                        ) : filtered ? (
+                            <Link href="/" className={buttonSecondary}>
+                                {t('resetAll')}
+                            </Link>
+                        ) : null
+                    }
+                />
             )}
         </main>
     );

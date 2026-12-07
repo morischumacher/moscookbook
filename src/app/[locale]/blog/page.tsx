@@ -9,6 +9,8 @@ import { excerptOf } from '@/lib/postSchema';
 import { buildTsQuery } from '@/lib/searchText';
 import { formatDate } from '@/lib/formatDate';
 import { otherLanguageExamples } from '@/lib/examples';
+import EmptyState from '@/components/ui/EmptyState';
+import { buttonSecondary } from '@/lib/ui';
 
 export const metadata: Metadata = {
     robots: { index: false, follow: false },
@@ -50,6 +52,7 @@ export default async function BlogIndex({
     const raw = (await searchParams).search;
     const search = typeof raw === 'string' ? raw.replace(/\u0000/g, '').trim().slice(0, 200) : '';
     const t = await getTranslations('Blog');
+    const tHome = await getTranslations('Home');
     const user = await getCurrentUser();
     const isAdmin = Boolean(user?.admin);
 
@@ -151,9 +154,17 @@ export default async function BlogIndex({
             </header>
 
             {posts.length === 0 ? (
-                <p className="py-20 text-center text-muted">
-                    {search ? t('noResults', { search }) : t('empty')}
-                </p>
+                <EmptyState
+                    text={search ? t('noResults', { search }) : t('empty')}
+                    hint={search ? tHome('noResultsHint') : t('emptyHint')}
+                    action={
+                        search && (
+                            <Link href="/blog" className={buttonSecondary}>
+                                {tHome('resetAll')}
+                            </Link>
+                        )
+                    }
+                />
             ) : (
                 <ul className="divide-y divide-line">
                     {posts.map((post) => (

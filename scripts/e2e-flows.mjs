@@ -377,6 +377,33 @@ await flow('Handy: Platzhalter ganz, Leisten mit Pfeil (F25/F26)', member.page, 
     await page.close();
 });
 
+/*
+ * F21, F34/K9, F11 (D2 B12, B13, B15): the account shows the name it has, the other language is one visible tap away
+ * when signed in too, and a recipe leads back to the list as it was left.
+ */
+await flow('Wege und Werte (Name im Konto, Sprache, zurück zur Liste)', member.page, async () => {
+    const { page } = member;
+    await page.goto(`${BASE}/de/account`, { waitUntil: 'networkidle' });
+    const name = page.getByRole('heading', { name: 'Dein Name' }).locator('xpath=../following-sibling::p[1]');
+    expect(/Mia|Noch kein Name/.test((await name.textContent()) ?? ''), 'the name section shows no value');
+    // Visible in the bar, not only inside the profile menu.
+    const english = page.locator('header a[lang=en]:visible, nav a[lang=en]:visible');
+    expect(await visible(english), 'no visible way to the English page while signed in');
+    await english.first().click();
+    await page.waitForURL(/\/en\/account$/);
+
+    await page.goto(`${BASE}/de?search=laab`, { waitUntil: 'networkidle' });
+    await page
+        .getByRole('link', { name: /Laab Gai/ })
+        .first()
+        .click();
+    await page.waitForURL(/\/de\/recipe\/laab-gai$/);
+    const back = page.getByRole('link', { name: /Rezepte/ }).and(page.locator('main a'));
+    expect(await visible(back), 'a recipe has no visible way back to the list');
+    await back.first().click();
+    await page.waitForURL(/\/de\?search=laab$/);
+});
+
 await browser.close();
 
 if (problems.length) {

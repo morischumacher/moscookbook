@@ -6,6 +6,7 @@ import { menuStyle } from '@/lib/menu';
 import { buttonPrimarySmall, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 import { titled } from '@/lib/metaTitle';
 import MenuActions from '@/components/menu/MenuActions';
+import EmptyState from '@/components/ui/EmptyState';
 
 export const generateMetadata = titled('Menus', 'title');
 
@@ -56,7 +57,17 @@ export default async function MenusPage({ params }: { params: Promise<{ locale: 
             </div>
 
             {menus.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('empty')}</p>
+                <EmptyState
+                    text={t('empty')}
+                    hint={user?.admin ? t('emptyHintAdmin') : t('emptyHint')}
+                    action={
+                        user?.admin && (
+                            <Link href="/admin/menus/new" className={buttonPrimarySmall}>
+                                {t('newMenu')}
+                            </Link>
+                        )
+                    }
+                />
             ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
                     {menus.map((menu) => (

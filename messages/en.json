@@ -46,7 +46,10 @@
     "offlineKept": "{count, plural, one {# recipe} other {# recipes}} can now be opened without signal.",
     "favoritesChip": "Favourites",
     "toFirstPage": "Back to the first page",
-    "sortRelevance": "Best match"
+    "sortRelevance": "Best match",
+    "noResultsHint": "Try fewer filters or another word.",
+    "resetAll": "Clear search and filters",
+    "noRecipesHint": "Recipes appear here as soon as the first one is added."
   },
   "Categories": {
     "Breakfast": "Breakfast",
@@ -145,7 +148,8 @@
     "timerDoneSaid": "Timer for {label} is done.",
     "cookView": "View",
     "edit": "Edit",
-    "translationStillCurrent": "Still current"
+    "translationStillCurrent": "Still current",
+    "backToList": "Recipes"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Not rated yet} one {# person rated this {average}} other {# people rated this {average}}}",
@@ -281,7 +285,8 @@
     "backupCounts": "{recipes, plural, one {# recipe} other {# recipes}}, {posts, plural, one {# post} other {# posts}}, {cooks, plural, one {cooked once} other {cooked # times}}",
     "backupFailedWith": "failed: {detail}",
     "openCount": "{count} open",
-    "ingredients": "Ingredients"
+    "ingredients": "Ingredients",
+    "noUsersHint": "New people join through an invitation."
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -540,7 +545,8 @@
     "firstTaken": "“{name}” already exists ({holders}). Pick another first name or add a last name.",
     "fullTaken": "“{name}” already exists. Please pick another name.",
     "nameFixed": "The name is filled into the registration form and cannot be changed there.",
-    "firstTakenPlain": "“{name}” already exists. Pick another first name or add a last name."
+    "firstTakenPlain": "“{name}” already exists. Pick another first name or add a last name.",
+    "noneHint": "Enter a name above: you get a link to pass on."
   },
   "Backup": {
     "title": "Backup",
@@ -860,7 +866,8 @@
     "slugHint": "The last part of the post's link. It is made from the title; change it only if you want a different link, and not once the post has been shared.",
     "readMore": "Read on",
     "unpublish": "Unpublish",
-    "unpublishQuestion": "Take it offline? The post becomes a draft again and its shared link stops working."
+    "unpublishQuestion": "Take it offline? The post becomes a draft again and its shared link stops working.",
+    "emptyHint": "Posts appear here as soon as Mo writes something."
   },
   "Cooked": {
     "add": "Add a photo",
@@ -939,7 +946,10 @@
     "adminEmpty": "No collections yet.",
     "isPublic": "Public",
     "isPrivate": "Members only",
-    "view": "View"
+    "view": "View",
+    "noneHint": "Collections are put together by Mo, for an occasion for example. Until then: keep recipes with ♥, they show under Favourites.",
+    "noneHintAdmin": "Group recipes into a collection, for an occasion or a cuisine for example.",
+    "emptyHint": "As soon as a recipe joins this collection, it shows here."
   },
   "Legal": {
     "imprintTitle": "Imprint",
@@ -1101,7 +1111,8 @@
     "passwordSignInNeedsPasskey": "Add a passkey first – otherwise nobody could open the account.",
     "passkeyLastOne": "This is your last passkey. Switch password sign-in back on first.",
     "deletePasswordMissing": "Enter your password to delete the account.",
-    "passkeyPasswordMissing": "Enter your password to add a passkey."
+    "passkeyPasswordMissing": "Enter your password to add a passkey.",
+    "noName": "No name yet."
   },
   "Ai": {
     "nav": "AI",
@@ -1504,7 +1515,9 @@
     "confirmDelete": "Delete this menu?",
     "shareFailed": "That did not work. Please try again.",
     "deleteFailed": "The menu could not be deleted.",
-    "dragCourse": "Move course (drag, or the arrow keys)"
+    "dragCourse": "Move course (drag, or the arrow keys)",
+    "emptyHint": "Menus are put together by Mo for an occasion, with courses and guests.",
+    "emptyHintAdmin": "Put courses together for an occasion and share the menu by link."
   },
   "Work": {
     "tab": "Tasks",

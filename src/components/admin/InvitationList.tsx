@@ -9,6 +9,7 @@ import Loading from '@/components/ui/Loading';
 import type { NameCheck } from '@/lib/inviteName';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useLoaderHold } from '@/components/ui/useLoader';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface Invite {
     id: number;
@@ -206,7 +207,7 @@ export default function InvitationList() {
             {holdLoading ? (
                 <Loading label={t('loading')} className="py-20" />
             ) : invites.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('none')}</p>
+                <EmptyState text={t('none')} hint={t('noneHint')} />
             ) : (
                 <ul className="divide-y divide-line">
                     {invites.map((invite) => (

@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { photoBadge } from '@/lib/ui';
+import EmptyState from '@/components/ui/EmptyState';
 
 export interface CollectionEntry {
     id: number;
@@ -33,7 +34,7 @@ export default async function CollectionGrid({
     const t = await getTranslations('Collections');
 
     if (recipes.length === 0) {
-        return <p className="py-16 text-center text-muted">{t('empty')}</p>;
+        return <EmptyState text={t('empty')} hint={t('emptyHint')} />;
     }
 
     return (

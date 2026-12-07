@@ -31,6 +31,7 @@ import channels from './channels.test';
 import post from './post.test';
 import uploadImage from './uploadImage.test';
 import fieldCheck from './fieldCheck.test';
+import listMemory from './listMemory.test';
 import ingredientSearch from './ingredientSearch.test';
 import blobCleanup from './blobCleanup.test';
 import imageCompression from './imageCompression.test';
@@ -151,6 +152,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['post', post],
     ['uploadImage', uploadImage],
     ['fieldCheck', fieldCheck],
+    ['listMemory', listMemory],
     ['ingredientSearch', ingredientSearch],
     ['blobCleanup', blobCleanup],
     ['imageCompression', imageCompression],

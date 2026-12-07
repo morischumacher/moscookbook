@@ -13,6 +13,7 @@ import { splitSteps } from '@/lib/steps';
 import { withCelsius } from '@/lib/units';
 import { KNOWN_TAGS, TAG_ICONS, chillies } from '@/lib/tags';
 import Gallery from '@/components/recipe/Gallery';
+import BackToList from '@/components/recipe/BackToList';
 import RecipeNotes, { type RecipeNote } from '@/components/recipe/RecipeNotes';
 import Cooked, { type CookedEntry } from '@/components/recipe/Cooked';
 import SimilarRecipes from '@/components/recipe/SimilarRecipes';
@@ -271,7 +272,10 @@ export default async function RecipeArticle({
                     to go with it — a printed recipe came out unbranded. This is
                     the same mark, shown only on paper. */}
 
-                <p className="text-xs font-semibold uppercase tracking-widest text-faint">
+                {/* A link holder has no list to go back to. */}
+                {mode === 'private' && <BackToList />}
+
+                <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-faint">
                     {/* Every one: a "+1" that could not be opened hid what it counted (work #44). */}
                     {labels.join(' · ') || formatDate(recipe.createdAt, locale, 'short')}
                 </p>

@@ -293,6 +293,9 @@ export default function AccountSettings({
                     </button>
                 </div>
 
+                {/* What is saved, like the address below: the heading alone read as an empty field (D2 B12). */}
+                <p className="mt-2 text-sm text-muted">{`${firstName} ${lastName}`.trim() || t('noName')}</p>
+
                 {open === 'name' && (
                     <form
                         onSubmit={(event) => {
