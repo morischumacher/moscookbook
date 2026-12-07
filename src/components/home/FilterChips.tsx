@@ -7,6 +7,7 @@ import PendingPill from '@/components/ui/PendingPill';
 import { useRouter, usePathname } from '@/i18n/routing';
 import { useSearchParams } from 'next/navigation';
 import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
+import { chipCount } from '@/lib/ui';
 
 export interface FacetValue {
     value: string;
@@ -198,7 +199,7 @@ export default function FilterChips({
                     )}
                     <button type="button" onClick={() => setParam('category', '')} aria-pressed={!activeCategory} className={chipClass(!activeCategory)}>
                         {t('allCategories')}
-                        <span className="tabular-nums text-xs opacity-60">{total}</span>
+                        <span className={chipCount}>{total}</span>
                     </button>
                     {categories.map((facet) => (
                         <button
@@ -209,7 +210,7 @@ export default function FilterChips({
                             className={chipClass(activeCategory === facet.value)}
                         >
                             {label(tCategory, facet.value)}
-                            <span className="tabular-nums text-xs opacity-60">{facet.count}</span>
+                            <span className={chipCount}>{facet.count}</span>
                         </button>
                     ))}
                 </div>
@@ -235,7 +236,7 @@ export default function FilterChips({
                             className={chipClass(activeCuisine === facet.value)}
                         >
                             {label(tCuisine, facet.value)}
-                            <span className="tabular-nums text-xs opacity-60">{facet.count}</span>
+                            <span className={chipCount}>{facet.count}</span>
                         </button>
                     ))}
                 </div>
@@ -256,7 +257,7 @@ export default function FilterChips({
                             className={chipClass(quickOnly)}
                         >
                             {tTags('quick')}
-                            <span className="tabular-nums text-xs opacity-60">{quickCount}</span>
+                            <span className={chipCount}>{quickCount}</span>
                         </button>
                     )}
                     {spicyCount > 0 && (
@@ -267,7 +268,7 @@ export default function FilterChips({
                             className={chipClass(spicyOnly)}
                         >
                             <span aria-hidden="true">🌶️</span> {tTags('spicy')}
-                            <span className="tabular-nums text-xs opacity-60">{spicyCount}</span>
+                            <span className={chipCount}>{spicyCount}</span>
                         </button>
                     )}
                     {[...tags]
@@ -288,7 +289,7 @@ export default function FilterChips({
                                 ) : (
                                     `#${facet.value}`
                                 )}
-                                <span className="tabular-nums text-xs opacity-60">{facet.count}</span>
+                                <span className={chipCount}>{facet.count}</span>
                             </button>
                         ))}
                 </div>

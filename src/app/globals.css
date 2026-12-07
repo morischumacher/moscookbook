@@ -141,6 +141,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Placeholders carry instructions ("(Enter)", "Zum Beispiel: …"), so they are text and get a text colour (D2 B4):
+   --color-faint, 5.2:1. Tailwind's own was gray-400 at 2.4:1. Same selectors as Tailwind's base layer, so this one,
+   coming later, wins; npm run check:contrast reads it. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-faint);
+  opacity: 1;
+}
+
 /* Typography Scale */
 h1,
 h2,

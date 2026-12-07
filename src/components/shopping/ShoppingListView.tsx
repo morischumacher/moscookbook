@@ -9,7 +9,7 @@ import type { ShoppingItemRow } from '@/lib/shoppingDb';
 import { partsOf } from '@/lib/shoppingParts';
 import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chipCount } from '@/lib/ui';
 import Sheet, { sheetItem } from '@/components/ui/Sheet';
 import ShareIcon from '@/components/ui/ShareIcon';
 import Avatar from '@/components/Avatar';
@@ -617,12 +617,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         <button key={person.id} type="button" aria-pressed={who === person.id} onClick={() => setWho(person.id)} className={`${filterChip(who === person.id)} pl-1`}>
                             <Avatar name={person.name} url={person.avatarUrl ?? null} size={26} />
                             {mode.kind === 'account' && person.id === mode.me ? t('me') : person.name}
-                            <span className="text-xs opacity-70">{countFor((item) => item.buyerId === person.id)}</span>
+                            <span className={chipCount}>{countFor((item) => item.buyerId === person.id)}</span>
                         </button>
                     ))}
                     <button type="button" aria-pressed={who === 'nobody'} onClick={() => setWho('nobody')} className={filterChip(who === 'nobody')}>
                         {t('filterNobody')}
-                        <span className="text-xs opacity-70">{countFor((item) => item.buyerId === null)}</span>
+                        <span className={chipCount}>{countFor((item) => item.buyerId === null)}</span>
                     </button>
                 </div>
             )}

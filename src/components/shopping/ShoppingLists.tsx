@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/routing';
 import { BusyLabel } from '@/components/ui/Busy';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonPrimarySmall, chipCount } from '@/lib/ui';
 import type { ListSummary } from '@/lib/shoppingDb';
 import { listLabel } from './listLabel';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
@@ -57,7 +57,7 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                         className={chip(list.id === current)}
                     >
                         {listLabel(list, t)}
-                        {list.count > 0 && <span className="text-xs opacity-70">{list.count}</span>}
+                        {list.count > 0 && <span className={chipCount}>{list.count}</span>}
                     </Link>
                 ))}
                 {!creating && lists.filter((l) => l.owner).length < 3 && (

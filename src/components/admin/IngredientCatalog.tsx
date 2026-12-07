@@ -8,7 +8,7 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import Sheet from '@/components/ui/Sheet';
 import { Link } from '@/i18n/routing';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chipCount } from '@/lib/ui';
 import { CHOOSABLE_AISLES } from '@/lib/shopping';
 import { unitLabel, type UnitUse } from '@/lib/ingredientUnits';
 import { UNIT_CHOICES } from '@/lib/unitChoice';
@@ -363,7 +363,7 @@ export default function IngredientCatalog() {
                                 }`}
                             >
                                 {t(`view_${entry.id}`)}
-                                {entry.count !== null && <span className={`text-xs ${entry.count > 0 && entry.attention ? 'font-semibold' : 'opacity-70'}`}>{entry.count}</span>}
+                                {entry.count !== null && <span className={entry.count > 0 && entry.attention ? 'tabular-nums text-xs font-semibold' : chipCount}>{entry.count}</span>}
                             </button>
                         ))}
                     </div>

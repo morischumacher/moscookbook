@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { INBOX_SORTS, INBOX_STATES, type InboxQuery } from '@/lib/inboxFilter';
+import { chipCount } from '@/lib/ui';
 
 const chip = (active: boolean) =>
     `flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
@@ -68,7 +69,7 @@ export default function InboxFilters({
                 <div className={rail} role="group" aria-label={t('filterSource')}>
                     <button type="button" onClick={() => set({ source: '' })} aria-pressed={!query.source} className={chip(!query.source)}>
                         {t('filterAll')}
-                        <span className="tabular-nums text-xs opacity-60">{total}</span>
+                        <span className={chipCount}>{total}</span>
                     </button>
                     {sources.map((source) => (
                         <button
@@ -79,7 +80,7 @@ export default function InboxFilters({
                             className={chip(query.source === source.value)}
                         >
                             {t.has(`source.${source.value}`) ? t(`source.${source.value}`) : source.value}
-                            <span className="tabular-nums text-xs opacity-60">{source.count}</span>
+                            <span className={chipCount}>{source.count}</span>
                         </button>
                     ))}
                 </div>
@@ -96,7 +97,7 @@ export default function InboxFilters({
                             className={chip(query.state === state)}
                         >
                             {t(`status.${state}`)}
-                            <span className="tabular-nums text-xs opacity-60">{stateCount(state)}</span>
+                            <span className={chipCount}>{stateCount(state)}</span>
                         </button>
                     ))}
                 </div>

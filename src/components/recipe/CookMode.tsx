@@ -202,7 +202,7 @@ export default function CookMode({
                                 >
                                     <span aria-hidden="true">⏱</span>
                                     {timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}
-                                    <span className="font-sans text-xs opacity-70">{t('stepShort', { number: timer.step + 1 })}</span>
+                                    <span className="font-sans text-xs opacity-80">{t('stepShort', { number: timer.step + 1 })}</span>
                                 </button>
                             </li>
                         ))}
@@ -226,7 +226,7 @@ export default function CookMode({
                                 that the step had changed. */}
                             <div
                                 aria-live="polite"
-                                className={`markdown-step mt-4 text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'opacity-50' : ''}`}
+                                className={`markdown-step mt-4 text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
                             >
                                 {steps[current]}
                             </div>

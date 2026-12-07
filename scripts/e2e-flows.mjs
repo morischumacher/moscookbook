@@ -283,6 +283,44 @@ await flow('Ticket ohne Text (Knopf aktiv, Fehler am Feld)', member.page, async 
 });
 await visitor.close();
 
+/*
+ * F2 (D2 B4): a placeholder carries an instruction ("(Enter)", "Zum Beispiel: …"), so it is text and needs 4.5:1 –
+ * measured as the browser draws it, in both schemes, against the page behind the field.
+ */
+await flow('Platzhalter lesbar (F2, hell und dunkel)', member.page, async () => {
+    for (const colorScheme of ['light', 'dark']) {
+        const page = await member.context.newPage();
+        await page.emulateMedia({ colorScheme });
+        for (const path of ['/de', '/de/tickets', '/de/shopping']) {
+            await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+            const worst = await page.evaluate(() => {
+                const rgb = (value) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+                const lum = ([r, g, b]) =>
+                    [r, g, b]
+                        .map((v) => v / 255)
+                        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+                        .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+                const ground = (element) => {
+                    for (let at = element; at; at = at.parentElement) {
+                        const fill = getComputedStyle(at).backgroundColor;
+                        if (!/rgba\(.*,\s*0\)|transparent/.test(fill)) return rgb(fill);
+                    }
+                    return [255, 255, 255];
+                };
+                let low = { ratio: Infinity, text: '' };
+                for (const field of document.querySelectorAll('input[placeholder], textarea[placeholder]')) {
+                    const [a, b] = [lum(rgb(getComputedStyle(field, '::placeholder').color)), lum(ground(field))];
+                    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                    if (ratio < low.ratio) low = { ratio, text: field.placeholder };
+                }
+                return low;
+            });
+            expect(worst.ratio >= 4.5, `${colorScheme} ${path}: "${worst.text}" at ${worst.ratio.toFixed(2)}:1`);
+        }
+        await page.close();
+    }
+});
+
 await browser.close();
 
 if (problems.length) {

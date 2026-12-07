@@ -119,6 +119,16 @@ export const photoControl =
  * button uses, because "this is the one" should look the same wherever it is
  * said.
  */
+/**
+ * The count beside a chip's or a tab's label ("Salat 1"): set back from the label, still text (D2 B4).
+ *
+ * Opacity rather than a colour, because the chip inverts when selected and the count has to follow it. 80 %, not
+ * the 60 % it was: a 12px figure loses some of its contrast to antialiasing, and at 60 % it measured 2.9:1 on
+ * screen. `npm run check:contrast` works this value out in both themes, selected and not, and refuses any lower
+ * opacity on text.
+ */
+export const chipCount = 'tabular-nums text-xs opacity-80';
+
 export function chip(selected: boolean): string {
     return (
         'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium press ' +
