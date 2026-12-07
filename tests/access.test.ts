@@ -1,5 +1,5 @@
 import { suite, equal, check } from './harness';
-import { pathAccess, proxyStepsAside, apiAccess, isCrossSiteWrite } from '../src/lib/accessRules';
+import { pathAccess, proxyStepsAside, apiAccess, isCrossSiteWrite, allowedOrigins } from '../src/lib/accessRules';
 import { destinationFrom } from '../src/lib/loginDestination';
 import { generateShareToken, shareUrl } from '../src/lib/shareToken';
 import { sharePayload } from '../src/lib/sharePayload';
@@ -226,46 +226,86 @@ export default function accessTests() {
 
     /* --------------------------------------------------------- cross-site */
 
-    suite('isCrossSiteWrite');
+    suite('isCrossSiteWrite (PLAN §3 L-5: Origin exactly against the configured address)');
 
     const headers = (map: Record<string, string>) => ({
         get: (name: string) => map[name.toLowerCase()] ?? null,
     });
+    // What the configuration allows: the site and its www form, never what a request says.
+    const allowed = ['https://cookbook.example', 'https://www.cookbook.example'];
+    const cookie = { cookie: '__Host-cookbook_session=sealed' };
+    const write = (map: Record<string, string>, method = 'POST') => isCrossSiteWrite(method, headers(map), allowed);
 
+    check('a same-origin POST is allowed', !write({ origin: 'https://cookbook.example', ...cookie }));
+    check('the www form is the same site', !write({ origin: 'https://www.cookbook.example', ...cookie }));
+    check('case of the host does not matter', !write({ origin: 'https://Cookbook.Example', ...cookie }, 'DELETE'));
+    check('a cross-origin POST is refused', write({ origin: 'https://evil.example', ...cookie }));
+    check('the browser saying cross-site is enough on its own', write({ 'sec-fetch-site': 'cross-site', ...cookie }));
+
+    // A sibling under the same domain is same-site: SameSite=Lax lets its forms carry the cookie.
     check(
-        'a same-origin POST is allowed',
-        !isCrossSiteWrite('POST', headers({ origin: 'https://cookbook.example', host: 'cookbook.example' }))
+        'another subdomain is refused (same-site is not same-origin)',
+        write({ origin: 'https://plantcare.cookbook.example', 'sec-fetch-site': 'same-site', ...cookie })
+    );
+    check('so is a same-site request that names no origin', write({ 'sec-fetch-site': 'same-site', ...cookie }));
+
+    // The Host header is the request's word. A forged one must not make a foreign Origin match.
+    check(
+        'a forged Host does not make a foreign Origin acceptable',
+        write({ origin: 'https://evil.example', host: 'evil.example', ...cookie })
     );
     check(
-        'a cross-origin POST is refused',
-        isCrossSiteWrite('POST', headers({ origin: 'https://evil.example', host: 'cookbook.example' }))
+        'nor does a forged x-forwarded-host',
+        write({ origin: 'https://evil.example', 'x-forwarded-host': 'evil.example', ...cookie })
     );
+    check('a different scheme is a different origin', write({ origin: 'http://cookbook.example', ...cookie }));
+    check('a different port is a different origin', write({ origin: 'https://cookbook.example:8443', ...cookie }));
+
+    // A write that carries the session cookie must say where it came from.
+    check('a cookie write without Origin is refused', write({ ...cookie }));
     check(
-        'the browser saying cross-site is enough on its own',
-        isCrossSiteWrite('POST', headers({ 'sec-fetch-site': 'cross-site', host: 'cookbook.example' }))
+        'unless the browser says same-origin',
+        !write({ 'sec-fetch-site': 'same-origin', ...cookie })
     );
+    check('a cookie write typed into nowhere (none) without Origin is refused', write({ 'sec-fetch-site': 'none', ...cookie }));
     check(
-        'the public host behind the platform proxy is the one compared',
-        !isCrossSiteWrite('POST', headers({
-            origin: 'https://www.cookbook.example',
-            'x-forwarded-host': 'www.cookbook.example',
-            host: 'internal-1234.platform.invalid',
-        }))
-    );
-    check(
-        'case of the host does not matter',
-        !isCrossSiteWrite('DELETE', headers({ origin: 'https://Cookbook.Example', host: 'cookbook.example' }))
+        'the old cookie name counts as a session too',
+        write({ cookie: 'mos_cookbook_session=sealed' })
     );
 
-    // Non-browser clients — the iPhone shortcut, curl, the scheduler — send
-    // no Origin and have no cookie jar to be tricked out of.
-    check('no Origin at all is allowed', !isCrossSiteWrite('POST', headers({ host: 'cookbook.example' })));
-    check('sec-fetch-site: none is allowed', !isCrossSiteWrite('POST', headers({ 'sec-fetch-site': 'none', host: 'cookbook.example' })));
+    // Non-browser clients — the iPhone shortcut (capture token), curl, the scheduler — send no Origin
+    // and no session cookie; there is no cookie jar to be tricked out of.
+    check('no Origin and no session cookie is allowed', !write({}));
+    check('nor with an unrelated cookie', !write({ cookie: 'theme=dark' }));
 
     // Reads are not the concern.
-    check('a cross-origin GET is not refused here', !isCrossSiteWrite('GET', headers({ origin: 'https://evil.example', host: 'cookbook.example' })));
-    check('nor a HEAD', !isCrossSiteWrite('HEAD', headers({ origin: 'https://evil.example', host: 'cookbook.example' })));
+    check('a cross-origin GET is not refused here', !write({ origin: 'https://evil.example', ...cookie }, 'GET'));
+    check('nor a HEAD', !write({ origin: 'https://evil.example', ...cookie }, 'HEAD'));
 
-    check('an Origin that is not a URL is refused', isCrossSiteWrite('POST', headers({ origin: 'null', host: 'cookbook.example' })));
-    check('a request with no Host header is refused', isCrossSiteWrite('POST', headers({ origin: 'https://cookbook.example' })));
+    check('an Origin that is not a URL is refused', write({ origin: 'null', ...cookie }));
+
+    suite('allowedOrigins: from the configuration');
+    equal(
+        'the configured site and its www form',
+        allowedOrigins('https://moscookbook.com', undefined),
+        ['https://moscookbook.com', 'https://www.moscookbook.com']
+    );
+    equal(
+        'a configured www address allows the bare one too',
+        allowedOrigins('https://www.moscookbook.com', undefined),
+        ['https://moscookbook.com', 'https://www.moscookbook.com']
+    );
+    equal(
+        'plus this deployment, as the platform names it (a preview)',
+        allowedOrigins('https://moscookbook.com', 'cooking-abc123.vercel.app'),
+        ['https://moscookbook.com', 'https://www.moscookbook.com', 'https://cooking-abc123.vercel.app']
+    );
+    equal(
+        'the redirecting address is not one of them',
+        allowedOrigins('https://moscookbook.com', undefined).includes('https://cookbook.momacher.com'),
+        false
+    );
+    equal('local development: the configured origin', allowedOrigins('http://localhost:3100', undefined), [
+        'http://localhost:3100',
+    ]);
 }
