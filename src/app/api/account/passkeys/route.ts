@@ -2,7 +2,7 @@ import { after, NextRequest, NextResponse } from 'next/server';
 import { verifyRegistrationResponse, type RegistrationResponseJSON } from '@simplewebauthn/server';
 import prisma from '@/lib/prisma';
 import { getSession, requireUser } from '@/lib/auth';
-import { deviceName, freshChallenge, relyingParty } from '@/lib/passkeys';
+import { deviceName, spendChallenge, relyingParty } from '@/lib/passkeys';
 import { failed } from '@/lib/reportServerError';
 import { sendMail } from '@/lib/mailer';
 import { passkeyAddedMail } from '@/lib/authMail';
@@ -30,14 +30,15 @@ export async function POST(req: NextRequest) {
     if ('response' in auth) return auth.response;
 
     const session = await getSession();
-    const challenge = freshChallenge(session.passkey, 'register');
+    const response = (await req.json().catch(() => null)) as RegistrationResponseJSON | null;
+    const { challenge, rest } = spendChallenge(session.passkeys, 'register', response?.response?.clientDataJSON);
+    session.passkeys = rest;
     session.passkey = undefined;
     await session.save();
     if (!challenge) {
-        return NextResponse.json({ message: 'That took too long. Please try again.' }, { status: 400 });
+        return NextResponse.json({ message: 'That took too long. Please try again.', reason: 'stale' }, { status: 400 });
     }
 
-    const response = (await req.json().catch(() => null)) as RegistrationResponseJSON | null;
     if (!response) return NextResponse.json({ message: 'Nothing was sent.' }, { status: 400 });
 
     const { rpID, origins } = relyingParty(req.headers.get('origin'));

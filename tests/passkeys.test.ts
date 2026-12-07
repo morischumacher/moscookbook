@@ -1,6 +1,6 @@
 /** Passkeys: the relying party, the device name, the challenge */
 import { suite, equal } from './harness';
-import { deviceName, freshChallenge, relyingParty, CHALLENGE_MS } from '../src/lib/passkeys';
+import { deviceName, keepChallenge, spendChallenge, relyingParty, CHALLENGE_MS, OPEN_CHALLENGES } from '../src/lib/passkeys';
 import { apiAccess } from '../src/lib/accessRules';
 
 export default function passkeyTests() {
@@ -25,10 +25,30 @@ export default function passkeyTests() {
 
     suite('passkeys: a challenge is spent once and soon');
     const now = 1_000_000;
-    equal('fresh and for this purpose', freshChallenge({ challenge: 'c', purpose: 'login', at: now }, 'login', now + 1000), 'c');
-    equal('for the other purpose', freshChallenge({ challenge: 'c', purpose: 'register', at: now }, 'login', now), null);
-    equal('too old', freshChallenge({ challenge: 'c', purpose: 'login', at: now }, 'login', now + CHALLENGE_MS + 1), null);
-    equal('none at all', freshChallenge(undefined, 'login', now), null);
+    // What the browser sends back: the challenge inside clientDataJSON, base64url.
+    const client = (challenge: string) => Buffer.from(JSON.stringify({ type: 'webauthn.get', challenge })).toString('base64url');
+    const one = keepChallenge(undefined, 'login', 'c1', now);
+    equal('fresh and for this purpose', spendChallenge(one, 'login', client('c1'), now + 1000).challenge, 'c1');
+    equal('spent once: it is gone afterwards', spendChallenge(one, 'login', client('c1'), now).rest.length, 0);
+    equal('for the other purpose', spendChallenge(one, 'register', client('c1'), now).challenge, null);
+    equal('too old', spendChallenge(one, 'login', client('c1'), now + CHALLENGE_MS + 1).challenge, null);
+    equal('none at all', spendChallenge(undefined, 'login', client('c1'), now).challenge, null);
+    equal('an answer to a challenge never given', spendChallenge(one, 'login', client('other'), now).challenge, null);
+    equal('no client data', spendChallenge(one, 'login', undefined, now).challenge, null);
+
+    suite('passkeys: a second tab does not spoil the first');
+    // The login page's autofill holds one challenge, the button or another tab asks for the next (D3).
+    const two = keepChallenge(one, 'login', 'c2', now + 10);
+    equal('the first still answers', spendChallenge(two, 'login', client('c1'), now + 20).challenge, 'c1');
+    equal('and the second', spendChallenge(two, 'login', client('c2'), now + 20).challenge, 'c2');
+    equal('spending one keeps the other', spendChallenge(two, 'login', client('c1'), now + 20).rest.map((c) => c.challenge), ['c2']);
+    const withRegister = keepChallenge(two, 'register', 'r1', now + 30);
+    equal('adding a passkey does not drop a sign-in', spendChallenge(withRegister, 'login', client('c1'), now + 40).challenge, 'c1');
+    let many = keepChallenge(undefined, 'login', 'x0', now);
+    for (let i = 1; i < 10; i++) many = keepChallenge(many, 'login', `x${i}`, now + i);
+    equal('only the newest few are kept (a small cookie)', many.length, OPEN_CHALLENGES);
+    equal('the oldest go first', spendChallenge(many, 'login', client('x0'), now + 20).challenge, null);
+    equal('expired ones are dropped when one is added', keepChallenge(one, 'login', 'late', now + CHALLENGE_MS + 1).map((c) => c.challenge), ['late']);
 
     suite('passkeys: who may call what');
     equal('signing in needs no session', apiAccess('/api/auth/passkey-login'), 'open');

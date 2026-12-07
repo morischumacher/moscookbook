@@ -12,16 +12,33 @@ import { BusyLabel } from '@/components/ui/Busy';
  * browser supports it, tapping the e-mail field already offers the passkey
  * (autofill), so most of the time the button is not even needed.
  */
+/** Under the five minutes a challenge lasts (lib/passkeys CHALLENGE_MS). */
+const AUTOFILL_REFRESH_MS = 4 * 60 * 1000;
+const AUTOFILL_RETRY_MS = 3000;
+
 export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (admin: boolean) => void; onError: (message: string) => void }) {
     const t = useTranslations('Auth');
     const [supported, setSupported] = useState(false);
     const [busy, setBusy] = useState(false);
-    const autofillStarted = useRef(false);
+    // Which ceremony is current. The autofill waits with its own challenge; the button, a refresh or the page going
+    // away start a new generation, and an answer that arrives for an old one is dropped instead of starting a
+    // ceremony that would cancel the current one (D3).
+    const generation = useRef(0);
+    const autofillAvailable = useRef(false);
+    const mounted = useRef(true);
+    const buttonRunning = useRef(false);
 
-    const signIn = async (autofill: boolean) => {
+    const quiet = (error: unknown) => {
+        const name = error instanceof Error ? error.name : '';
+        return name === 'NotAllowedError' || name === 'AbortError';
+    };
+
+    const signIn = async (autofill: boolean, mine: number) => {
         const optionsRes = await fetch('/api/auth/passkey-options', { method: 'POST' });
         if (!optionsRes.ok) throw new Error(await messageFrom(optionsRes, t('failed')));
-        const answer = await startAuthentication({ optionsJSON: await optionsRes.json(), useBrowserAutofill: autofill });
+        const optionsJSON = await optionsRes.json();
+        if (mine !== generation.current) return 'superseded';
+        const answer = await startAuthentication({ optionsJSON, useBrowserAutofill: autofill });
         const res = await fetch('/api/auth/passkey-login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -30,19 +47,45 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(sayable(data?.message, t('failed')));
         onSignedIn(Boolean(data.admin));
+        return 'signed-in';
+    };
+
+    /** Waits quietly for the person to pick a passkey from the e-mail field's suggestions – again after every end. */
+    const startAutofill = () => {
+        if (!autofillAvailable.current || !mounted.current) return;
+        const mine = ++generation.current;
+        signIn(true, mine).catch((error) => {
+            if (mine !== generation.current) return;
+            // Shown, not swallowed: an autofill that failed used to leave the page doing nothing at all.
+            if (!quiet(error)) onError(error instanceof Error && error.message ? error.message : t('failed'));
+            // After a pause, so a server that keeps refusing (429) is not asked in a loop.
+            window.setTimeout(() => {
+                if (mine === generation.current) startAutofill();
+            }, AUTOFILL_RETRY_MS);
+        });
     };
 
     useEffect(() => {
+        mounted.current = true;
         if (!browserSupportsWebAuthn()) return;
         setSupported(true);
-        if (autofillStarted.current) return;
-        autofillStarted.current = true;
-        // Waits quietly for the person to pick a passkey from the e-mail
-        // field's suggestions; the button below cancels it and asks directly.
         void browserSupportsWebAuthnAutofill().then((yes) => {
-            if (yes) signIn(true).catch(() => undefined);
+            autofillAvailable.current = yes;
+            startAutofill();
         });
-        return () => WebAuthnAbortService.cancelCeremony();
+        // A challenge lasts five minutes (CHALLENGE_MS); a page left open longer gets a fresh one before that.
+        // Not while the button's own ceremony runs.
+        const refresh = window.setInterval(() => {
+            if (buttonRunning.current) return;
+            WebAuthnAbortService.cancelCeremony();
+            startAutofill();
+        }, AUTOFILL_REFRESH_MS);
+        return () => {
+            mounted.current = false;
+            generation.current += 1;
+            window.clearInterval(refresh);
+            WebAuthnAbortService.cancelCeremony();
+        };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -53,17 +96,20 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
             type="button"
             disabled={busy}
             onClick={async () => {
+                // The button asks directly: the waiting autofill makes way, and comes back afterwards.
+                const mine = ++generation.current;
+                WebAuthnAbortService.cancelCeremony();
+                buttonRunning.current = true;
                 setBusy(true);
                 try {
-                    await signIn(false);
+                    if ((await signIn(false, mine)) === 'signed-in') return;
                 } catch (error) {
-                    const name = error instanceof Error ? error.name : '';
-                    if (name !== 'NotAllowedError' && name !== 'AbortError') {
-                        onError(error instanceof Error && error.message ? error.message : t('failed'));
-                    }
+                    if (!quiet(error)) onError(error instanceof Error && error.message ? error.message : t('failed'));
                 } finally {
+                    buttonRunning.current = false;
                     setBusy(false);
                 }
+                if (mine === generation.current) startAutofill();
             }}
             className={`${buttonSecondary} w-full`}
         >

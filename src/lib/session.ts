@@ -93,11 +93,13 @@ export interface SessionData {
      */
     checkedAt?: number;
     /**
-     * The challenge of a passkey ceremony in progress: made by the options
-     * route, spent by the matching verify route, and only good for a few
-     * minutes. Kept in the sealed cookie, so there is no table of them.
+     * The challenges of passkey ceremonies in progress: made by the options routes, each spent by the verify route
+     * it was answered to, and only good for a few minutes (lib/passkeys: keepChallenge, spendChallenge). Kept in the
+     * sealed cookie, so there is no table of them.
      */
-    passkey?: { challenge: string; purpose: 'register' | 'login'; at: number };
+    passkeys?: { challenge: string; purpose: 'register' | 'login'; at: number }[];
+    /** The single challenge of before: no longer written, cleared wherever the list is. */
+    passkey?: unknown;
 }
 
 /** The fields a session is made from, as they are read from a `User` row. */

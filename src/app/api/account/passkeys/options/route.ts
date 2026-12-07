@@ -5,7 +5,7 @@ import prisma from '@/lib/prisma';
 import { getSession, requireUser } from '@/lib/auth';
 import { passwordMatches } from '@/lib/accountGuard';
 import { rateLimitShared } from '@/lib/rateLimitShared';
-import { RP_NAME, relyingParty } from '@/lib/passkeys';
+import { RP_NAME, relyingParty, keepChallenge } from '@/lib/passkeys';
 
 const schema = z.object({ password: z.string().min(1).max(200) });
 
@@ -51,7 +51,8 @@ export async function POST(req: NextRequest) {
     });
 
     const session = await getSession();
-    session.passkey = { challenge: options.challenge, purpose: 'register', at: Date.now() };
+    session.passkeys = keepChallenge(session.passkeys, 'register', options.challenge);
+    session.passkey = undefined;
     await session.save();
 
     return NextResponse.json(options);

@@ -86,7 +86,7 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
       Liste – danach ändert sie nur er.
 - [x] D2 **Erste Messung (ehrliche Zahl):** frischer UI-Prüfer bekommt Screenshots aller Hauptabläufe (390×844 +
       1280×800, hell + dunkel, Fake-Daten) und die Checkliste, kein Code ⇒ Befundliste mit Schwere in PROGRESS.
-- [ ] D3 **Bestand prüfen:** frischer Code-Prüfer über den **bestehenden** Code (nicht nur den Diff) – Backend
+- [x] D3 **Bestand prüfen:** frischer Code-Prüfer über den **bestehenden** Code (nicht nur den Diff) – Backend
       (API, Datenzugriff, Fehlerwege) und Frontend (Zustände, Rückmeldung); kritische und hohe Befunde behoben, je
       ein Regressionstest, der ohne Fix rot ist.
 - [x] D4 **Abläufe:** E2E gegen den Build je Hauptablauf – Anmelden, Rezept finden, Rezept anlegen/importieren,

@@ -286,6 +286,29 @@
   Nicht-gefunden-Seite und `noindex`, weil die Seite streamt (`loading.tsx`); geprüft wird der Inhalt.
 - `npm run check` grün.
 
+### It. 14 – D3 Bestand geprüft, hoher Befund und L-7-Lücken behoben
+- **Prüfer:** frischer Subagent über den ganzen Code (nicht den Diff): 0 kritisch, 1 hoch, 5 mittel, 6 niedrig –
+  Liste mit Stand in `docs/homebase/d3-befunde.md`.
+- **HOCH behoben – Passkey-Challenge:** bisher eine Challenge im Cookie; Autofill, Knopf, zweiter Tab und „Passkey
+  hinzufügen“ überschrieben sich, Autofill-Fehler verschwanden still, das Ergebnis lief als Serverfehler auf die
+  Arbeitsliste. Jetzt bis zu 4 offene Challenges (`keepChallenge`), die beantwortete wird über `clientDataJSON`
+  gefunden und verbraucht (`spendChallenge`), unpassend/abgelaufen ⇒ 400 `stale` ohne `failed()`. Client: Generationen
+  statt sich gegenseitig abbrechender Zeremonien, Autofill-Fehler werden gezeigt, das Autofill startet nach jedem Ende
+  (mit Pause, kein Abfrage-Kreisel bei 429) und alle 4 min mit frischer Challenge neu. Das ist auch die Ursache der
+  e2e-auth-Wackelei aus It. 7.
+- **MITTEL behoben (eigene Lücken aus A8/L-7):** Passwort aus ⇒ alle anderen Sitzungen enden (`sessionVersion`),
+  dieses Gerät bleibt; Kontozeile `FOR UPDATE` beim Entfernen eines Passkeys und beim Abschalten.
+- **Tests, je einmal rot gesehen:** Unit `passkeys` (neue API fehlte ⇒ rot); E2E „zweiter Tab holt eine Challenge,
+  während der erste anmeldet“ – alter Code 401; „zweite Sitzung nach dem Abschalten“ – alter Code 200; „Entfernen
+  wartet auf die gesperrte Kontozeile“ (der Test hält die Sperre selbst) – alter Code wartet nicht. `e2e-auth` prüft
+  jetzt auch die Anmeldung über das Autofill (der virtuelle Authenticator beantwortet es von selbst).
+- **Stolperstein dokumentiert:** Ein Bau ohne `NEXT_PUBLIC_SITE_URL=http://localhost:3100` (setzt sonst
+  `check-build.sh`) lässt jede Anmeldung an der Herkunftsprüfung scheitern – für Gegenproben mit `npm run build`
+  immer mitgeben.
+- **Offen (niedrig, für D6):** Blob-Namen ohne Zufallsteil, Mail bei Adresswechsel ohne `after()`, stille Fehler der
+  Einkaufsliste, Passkey-Liste ohne Fehlerzustand. Zwei Datenschutz-Fragen an Moritz (10, 11).
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -295,6 +318,13 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 
 - **9** *Beantwortet (2026-12-07, E16): Name erlaubt, unverändert kopieren.* Was aus `vendor/` der Homebase ins öffentliche Cookbook-Repo kopiert wird – Frage und Voreinstellung im
   Homebase-Repo (`loop/PROGRESS-3.md`, Frage 1).
+- **10** Push an **ntfy.sh**: Ist `NTFY_TOPIC` gesetzt, gehen Name, Rezepttitel und Notiz-/Ticket-Text an ntfy.sh –
+  ein Dritter, der weder in L1 noch auf der Datenschutzseite steht (öffentliche Topics liest jeder, der den Namen
+  kennt). *Voreinstellung: nur Zahl und Link senden („2 neue Einträge“), ohne Namen und Text – dann bleibt L1 wahr.*
+  Oder ntfy als Empfänger in L1 und Datenschutz aufnehmen?
+- **11** **Foto-Metadaten (EXIF/GPS):** Kleine Fotos (unter 1 MB) werden unverändert gespeichert, samt Ort, falls das
+  Handy ihn einträgt. *Voreinstellung: der Server entfernt Metadaten bei jedem Upload* (ohne neue Abhängigkeit,
+  durch Streichen der APP1/XMP-Segmente bei JPEG bzw. der Metadaten-Chunks bei PNG/WebP).
 
 ## Neue Abhängigkeiten
 - (noch keine)

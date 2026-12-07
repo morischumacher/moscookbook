@@ -15,6 +15,7 @@
  *   5. recovery: the admin switches password sign-in back on
  */
 import { chromium } from 'playwright';
+import { PrismaClient } from '@prisma/client';
 import { readFileSync, existsSync } from 'node:fs';
 
 const BASE = process.env.BASE ?? 'http://localhost:3100';
@@ -111,6 +112,14 @@ for (let i = 0; i < 25 && !earlyToken; i++) {
 }
 expect(Boolean(earlyToken), 'no reset link while password sign-in was still on');
 
+// A second device, signed in with the password before it goes off: switching off is the answer to "someone may
+// know my password", so that session ends with it (D3). This page stays signed in.
+const other = await login('keys@mobile.test', PASSWORD);
+const otherCookie = (other.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ');
+const otherSees = () =>
+    fetch(`${BASE}/api/account/passkeys`, { headers: { cookie: otherCookie } }).then((r) => r.status);
+expect((await otherSees()) === 200, 'the second session could not read the account before the switch');
+
 // Switch password sign-in off, in the account settings.
 const toggle = page.getByRole('switch', { name: /Mit Passwort anmelden/ });
 if (await toggle.count()) {
@@ -126,6 +135,12 @@ if (await toggle.count()) {
     expect((await toggle.getAttribute('aria-checked')) === 'false', 'password sign-in switch did not turn off');
 } else problems.push('no switch "Mit Passwort anmelden" on the account page');
 
+expect((await otherSees()) === 401, `the other session still reads the account after password sign-in went off`);
+expect(
+    (await page.request.get(`${BASE}/api/account/passkeys`)).status() === 200,
+    'switching password sign-in off signed out the device that did it'
+);
+
 // The last passkey cannot go while the password is off.
 const keys = await (await page.request.get(`${BASE}/api/account/passkeys`)).json();
 const lastKey = keys.passkeys?.[0]?.id;
@@ -134,6 +149,26 @@ expect(
     removeLast.status() === 409,
     `removing the last passkey with the password off answered ${removeLast.status()}, not 409`
 );
+
+// …and checks it with the account row locked (D3): while another transaction holds the row, a removal waits instead
+// of counting next to it. The test holds the lock itself and sees the request wait, then answer 409.
+const prisma = new PrismaClient();
+const waited = await prisma.$transaction(
+    async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "User" WHERE email = 'keys@mobile.test' FOR UPDATE`;
+        const removal = page.request.delete(`${BASE}/api/account/passkeys/${lastKey}`, { headers: { origin: BASE } });
+        const first = await Promise.race([
+            removal.then(() => 'answered'),
+            new Promise((r) => setTimeout(() => r('waits'), 1500)),
+        ]);
+        return { first, removal };
+    },
+    { timeout: 10000 }
+);
+const unlocked = await waited.removal;
+await prisma.$disconnect();
+expect(waited.first === 'waits', 'removing a passkey did not wait for the locked account row');
+expect(unlocked.status() === 409, `after the lock the removal answered ${unlocked.status()}, not 409`);
 
 await page.request.post(`${BASE}/api/auth/logout`, { headers: { origin: BASE } });
 await context.clearCookies();
@@ -164,16 +199,39 @@ const late = await fetch(`${BASE}/api/auth/reset`, {
 });
 expect(late.status === 400, `an earlier reset link answered ${late.status} with password sign-in off, not 400`);
 
-// The passkey still signs in – by the button. The login page also starts the autofill ceremony on load,
-// and the virtual authenticator answers that one by itself, racing the button for the one challenge in
-// the cookie; a person never picks from the autofill list by accident. So autofill is off for this page.
+// The passkey still signs in – first through the autofill, which the virtual authenticator answers by itself as
+// soon as the login page asks.
+await page.goto(`${BASE}/de/login`);
+await page.waitForURL((url) => !url.pathname.endsWith('/login'), { timeout: 15000 }).catch(() => null);
+expect(!page.url().endsWith('/login'), 'the passkey did not sign in through the autofill with the password off');
+await page.request.post(`${BASE}/api/auth/logout`, { headers: { origin: BASE } });
+
+// Then by the button. A person never picks from the autofill list by accident, so the autofill is off for the
+// rest – else the authenticator would answer it before the button is pressed.
 await context.addInitScript(() => {
     PublicKeyCredential.isConditionalMediationAvailable = async () => false;
 });
-await page.goto(`${BASE}/de/login`);
+await page.goto(`${BASE}/de/login`, { waitUntil: 'networkidle' });
 await page.getByRole('button', { name: 'Mit Passkey anmelden' }).click();
 await page.waitForURL((url) => !url.pathname.endsWith('/login'), { timeout: 15000 }).catch(() => null);
 expect(!page.url().endsWith('/login'), 'the passkey did not sign in with the password switched off');
+
+// A second tab asks for a challenge while the first is signing in: the first one's answer still counts, and
+// nothing is reported as a server error. Done by sending the answer with the cookie the second tab left behind.
+await page.request.post(`${BASE}/api/auth/logout`, { headers: { origin: BASE } });
+await page.goto(`${BASE}/de/login`, { waitUntil: 'networkidle' });
+let loginAnswer = null;
+await page.route('**/api/auth/passkey-login', async (route) => {
+    await context.request.post(`${BASE}/api/auth/passkey-options`, { headers: { origin: BASE } });
+    const cookie = (await context.cookies(BASE)).map((c) => `${c.name}=${c.value}`).join('; ');
+    const answer = await route.fetch({ headers: { ...route.request().headers(), cookie } });
+    loginAnswer = answer.status();
+    await route.fulfill({ response: answer });
+});
+await page.getByRole('button', { name: 'Mit Passkey anmelden' }).click();
+await page.waitForURL((url) => !url.pathname.endsWith('/login'), { timeout: 15000 }).catch(() => null);
+expect(loginAnswer === 200, `with a second tab's challenge in the cookie the sign-in answered ${loginAnswer}, not 200`);
+await page.unroute('**/api/auth/passkey-login');
 await context.close();
 
 // 4. Off without a passkey -----------------------------------------------------------------------

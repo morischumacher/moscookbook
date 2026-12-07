@@ -64,13 +64,55 @@ export function deviceName(userAgent: string | null): string {
     return [device, browser].filter(Boolean).join(' · ') || 'Passkey';
 }
 
-/** Whether a challenge from the cookie may still be answered. */
-export function freshChallenge(
-    stored: { challenge: string; purpose: 'register' | 'login'; at: number } | undefined,
-    purpose: 'register' | 'login',
+export type PasskeyPurpose = 'register' | 'login';
+export interface OpenChallenge {
+    challenge: string;
+    purpose: PasskeyPurpose;
+    at: number;
+}
+
+/**
+ * How many challenges the cookie holds at once, across both purposes. More than one, because the login page asks
+ * for one on load (the autofill waits with it), the button asks for the next, and a second tab or the account page
+ * asks again – with only one, whichever came last spoiled the others: a "Passkey sign-in failed" that was nobody's
+ * fault (D3). Few, because they live in the sealed cookie.
+ */
+export const OPEN_CHALLENGES = 4;
+
+/** The cookie's challenges with a new one added: expired ones dropped, only the newest few kept. */
+export function keepChallenge(
+    stored: OpenChallenge[] | undefined,
+    purpose: PasskeyPurpose,
+    challenge: string,
     now = Date.now()
-): string | null {
-    if (!stored || stored.purpose !== purpose) return null;
-    if (now - stored.at > CHALLENGE_MS) return null;
-    return stored.challenge;
+): OpenChallenge[] {
+    const live = (stored ?? []).filter((c) => now - c.at <= CHALLENGE_MS);
+    return [...live, { challenge, purpose, at: now }].slice(-OPEN_CHALLENGES);
+}
+
+/** The challenge the browser answered (inside clientDataJSON, base64url), or nothing. */
+function answeredChallenge(clientDataJSON: string | undefined): string | null {
+    if (!clientDataJSON) return null;
+    try {
+        const data = JSON.parse(Buffer.from(clientDataJSON, 'base64url').toString('utf8')) as { challenge?: unknown };
+        return typeof data.challenge === 'string' ? data.challenge : null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * The challenge this answer is for, if the cookie still holds it fresh and for this purpose – spent: it is not in
+ * `rest`, which goes back into the cookie. The signature check still compares it exactly.
+ */
+export function spendChallenge(
+    stored: OpenChallenge[] | undefined,
+    purpose: PasskeyPurpose,
+    clientDataJSON: string | undefined,
+    now = Date.now()
+): { challenge: string | null; rest: OpenChallenge[] } {
+    const live = (stored ?? []).filter((c) => now - c.at <= CHALLENGE_MS);
+    const answered = answeredChallenge(clientDataJSON);
+    const match = live.find((c) => c.purpose === purpose && c.challenge === answered);
+    return { challenge: match?.challenge ?? null, rest: live.filter((c) => c !== match) };
 }
