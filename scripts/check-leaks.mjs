@@ -39,7 +39,8 @@ const FAKES = new Set([
 const EMAIL = /[A-Za-z0-9._%+-]+(?:@|%40)[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const BLOB = /vercel_blob_rw_[A-Za-z0-9_]{6,}/g;
 const DB_URL = /postgres(?:ql)?:\/\/[^\s:/'"`@]+:[^\s@'"`]+@[^\s/'"`]+[^\s'"`]*/g;
-const SESSION = /SECRET_COOKIE_PASSWORD\s*[=:]\s*['"]?([^\s'"]{16,})/g;
+// The value after `=`, or the default in a shell `${SECRET_COOKIE_PASSWORD:-…}`.
+const SESSION = /SECRET_COOKIE_PASSWORD(?:\s*(?:=|:(?!-))\s*['"]?(?!\$\{)|:-)([^\s'"}]{16,})/g;
 
 const SECRET_ENV = [
     'SECRET_COOKIE_PASSWORD',
@@ -92,11 +93,13 @@ export function scanText(text, secrets = [], { library = false } = {}) {
         const at = i + 1;
         // The user:password@host of a database URL is judged by the URL rule, not as an address.
         if (!library)
-            for (const m of line.replace(DB_URL, ' ').matchAll(EMAIL)) if (!emailOk(m[0])) findings.push({ line: at, rule: 'e-mail address' });
+            for (const m of line.replace(DB_URL, ' ').matchAll(EMAIL))
+                if (!emailOk(m[0])) findings.push({ line: at, rule: 'e-mail address' });
         for (const m of line.matchAll(BLOB)) if (!FAKES.has(m[0])) findings.push({ line: at, rule: 'blob token' });
         for (const m of line.matchAll(DB_URL))
             if (!FAKES.has(m[0]) && !dbHostOk(m[0])) findings.push({ line: at, rule: 'database URL with password' });
-        for (const m of line.matchAll(SESSION)) if (!FAKES.has(m[1])) findings.push({ line: at, rule: 'session secret' });
+        for (const m of line.matchAll(SESSION))
+            if (!FAKES.has(m[1])) findings.push({ line: at, rule: 'session secret' });
         for (const { name, forms } of secrets)
             if (forms.some((f) => line.includes(f))) findings.push({ line: at, rule: `value of ${name}` });
     });
@@ -111,6 +114,7 @@ function selfTest() {
         ['blob token', 'vercel_blob_rw_Q9x7LmN2pR_8fK3s'],
         ['db url', 'postgresql://neondb_owner:Zx81aa@ep-real-1.eu-central-1.aws.neon.tech/neondb'],
         ['session secret', "SECRET_COOKIE_PASSWORD='kq7Zt0pW3nR8vB1xL6mY9cF2'"],
+        ['session secret as shell default', 'X="${SECRET_COOKIE_PASSWORD:-kq7Zt0pW3nR8vB1xL6mY9cF2}"'],
     ];
     const mustPass = [
         ['example address', 'anna.probe@example.test'],
@@ -124,10 +128,17 @@ function selfTest() {
     for (const [name, text] of mustPass) if (scanText(text).length > 0) bad.push(`self-test: flags ${name}`);
     const b64 = Buffer.from('Very-Real-Secret-Value-1234567890').toString('base64').replace(/=+$/, '');
     for (const form of ['Very-Real-Secret-Value-1234567890', 'very-real-secret-value-1234567890', b64])
-        if (scanText(`x${form}x`, [secret]).length === 0) bad.push('self-test: does not find a derived form of an env secret');
-    if (scanText('author anna.real@gmail.com', [], { library: true }).length > 0) bad.push('self-test: flags a library author');
-    if (scanText(`x${b64}x`, [secret], { library: true }).length === 0) bad.push('self-test: misses an env secret in library code');
-    if (!libraryFile('.next/node_modules/x/index.js') || !libraryFile('.next/server/a.js.map') || libraryFile('.next/server/app/de.html'))
+        if (scanText(`x${form}x`, [secret]).length === 0)
+            bad.push('self-test: does not find a derived form of an env secret');
+    if (scanText('author anna.real@gmail.com', [], { library: true }).length > 0)
+        bad.push('self-test: flags a library author');
+    if (scanText(`x${b64}x`, [secret], { library: true }).length === 0)
+        bad.push('self-test: misses an env secret in library code');
+    if (
+        !libraryFile('.next/node_modules/x/index.js') ||
+        !libraryFile('.next/server/a.js.map') ||
+        libraryFile('.next/server/app/de.html')
+    )
         bad.push('self-test: library files mis-sorted');
     return bad;
 }
@@ -155,8 +166,14 @@ function main() {
     const files = onlyBuild
         ? []
         : execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
-        .split('\0')
-        .filter((f) => f && !SKIP_FILES.has(f) && existsSync(f) && !/\.(png|jpe?g|gif|webp|ico|heic|woff2?|pdf|zip|mp4|mov|webm)$/i.test(f));
+              .split('\0')
+              .filter(
+                  (f) =>
+                      f &&
+                      !SKIP_FILES.has(f) &&
+                      existsSync(f) &&
+                      !/\.(png|jpe?g|gif|webp|ico|heic|woff2?|pdf|zip|mp4|mov|webm)$/i.test(f)
+              );
 
     const secrets = [];
     if (build) {
@@ -179,14 +196,17 @@ function main() {
         } catch {
             continue;
         }
-        for (const f of scanText(text, secrets, { library: libraryFile(file) })) found.push(`${file}:${f.line} – ${f.rule}`);
+        for (const f of scanText(text, secrets, { library: libraryFile(file) }))
+            found.push(`${file}:${f.line} – ${f.rule}`);
     }
 
     if (found.length) {
         console.error(`Leak scan: ${found.length} finding(s)\n` + found.join('\n'));
         process.exit(1);
     }
-    console.log(`Leak scan: ${files.length} files clean${build ? ` (incl. build, ${secrets.length} env secrets checked)` : ''}.`);
+    console.log(
+        `Leak scan: ${files.length} files clean${build ? ` (incl. build, ${secrets.length} env secrets checked)` : ''}.`
+    );
 }
 
 main();

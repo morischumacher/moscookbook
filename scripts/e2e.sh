@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Mo's Standard M2/M7: E2E gegen den gebauten Server, mit Fake-Daten in einer lokalen Wegwerf-Datenbank.
+#
+#   E2E_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/cookbook_e2e  (Voreinstellung)
+#
+# Setzt die Datenbank zurück – deshalb nur localhost und nur ein Name mit "e2e"; alles andere bricht ab.
+# Braucht einen Build (`npm run build`) und einen laufenden Postgres.
+set -euo pipefail
+
+DB="${E2E_DATABASE_URL:-postgresql://postgres:postgres@localhost:5432/cookbook_e2e}"
+HOST="$(node -e 'const u=new URL(process.argv[1]);console.log(u.hostname)' "$DB")"
+NAME="$(node -e 'const u=new URL(process.argv[1]);console.log(u.pathname.slice(1))' "$DB")"
+if [[ "$HOST" != "localhost" && "$HOST" != "127.0.0.1" ]] || [[ "$NAME" != *e2e* ]]; then
+	echo "e2e: verweigert – nur eine lokale Datenbank mit 'e2e' im Namen wird zurückgesetzt." >&2
+	exit 1
+fi
+[[ -d .next ]] || { echo "e2e: kein Build (.next) – erst npm run build." >&2; exit 1; }
+
+export POSTGRES_PRISMA_URL="$DB" POSTGRES_URL_NON_POOLING="$DB"
+export SECRET_COOKIE_PASSWORD="${E2E_SESSION_SECRET:-ci-placeholder-secret-at-least-32-characters}"
+PORT="${E2E_PORT:-3100}"
+export BASE="http://localhost:$PORT"
+
+npx prisma migrate reset --force --skip-seed --skip-generate >/dev/null
+VERIFY_SEARCH_URL="$DB" npm run --silent verify:search
+npx ts-node --transpile-only --project tests/tsconfig.json scripts/mobile-seed.ts
+
+# Ein Server, der schon auf dem Port läuft, wäre ein alter Stand – dann prüft das hier den falschen Build.
+if curl -s -o /dev/null "$BASE/"; then
+	echo "e2e: Port $PORT ist schon belegt – alten Server beenden." >&2
+	exit 1
+fi
+
+LOG="$(mktemp)"
+# Direkt, nicht über npx: sonst beendet das Aufräumen nur den Wrapper, und der Server läuft weiter.
+node node_modules/next/dist/bin/next start -p "$PORT" >"$LOG" 2>&1 &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null || true; rm -f "$LOG"' EXIT
+for _ in $(seq 1 60); do
+	curl -s -o /dev/null "$BASE/de/login" && break
+	sleep 1
+done
+curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
+
+node scripts/mobile-check.mjs || { tail -40 "$LOG"; exit 1; }

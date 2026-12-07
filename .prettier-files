@@ -1,0 +1,6 @@
+# Mo's Standard M2, Format-Stufe: Prettier prüft die Dateien dieser Liste.
+# Der Bestand wird nicht auf einen Schlag umformatiert (Diff-Rauschen); neue und
+# grundlegend überarbeitete Dateien kommen hierher. Nie `prettier --write .`.
+src/lib/log.ts
+tests/log.test.ts
+scripts/check-leaks.mjs

@@ -7,7 +7,9 @@
 | A1 M6 Logs | **erfüllt** | `src/lib/log.ts`, `tests/log.test.ts`, `eslint.config.mjs` (no-console) |
 | A2 M4 Secrets | **erfüllt** (CI-Lauf ausstehend) | `scripts/install-gitleaks.sh`, `.gitleaks.toml`, `.githooks/pre-commit`, `check:secrets` |
 | A3 M5 Leck-Scan | **erfüllt** (Build-Gegenprobe s. It.3) | `scripts/check-leaks.mjs`, `check:leaks`, `check:leaks:build`, `vercel-build` |
-| A4–A12, B1–B5, C1–C6, D2–D7 | offen | |
+| A4 M2 Prüfbefehl | **erfüllt** | `npm run check`, `scripts/e2e.sh`, `scripts/check-build.sh` |
+| A5 M3/M13 CI + Audit | lokal erfüllt, CI-Lauf ausstehend; Branch-Schutz = Checkliste Moritz | `.github/workflows/ci.yml` |
+| A6–A12, B1–B5, C1–C6, D2–D7 | offen | |
 | D1 | Entwurf fertig, **wartet auf Moritz' Bestätigung** | `mos-homebase/standard/frontend.md` |
 
 ## Iterationen
@@ -76,6 +78,30 @@
 - Eigener Fehler: Der Pre-Commit-Hook blockierte zweimal meinen Commit (Fake-Werte im Selbsttest – richtig erkannt), die
   Kette lief mit `;` weiter. Nichts verloren (Datei war gestagt), Regel bestätigt: Gegenprobe nur nach geglücktem
   Commit, Kette mit `&&`.
+
+### It. 4 – A4 Prüfbefehl (M2) + A5 CI/Audit (M3, M13)
+- `npm run check` = Format → Lint → Typen → Testregister → Unit → Eigenprüfungen (11) → Leck-Scan → gitleaks →
+  `npm audit` → Build → Leck-Scan Build → E2E, hart verkettet. `verify` bleibt als schneller Teil (AGENTS.md).
+  Auslegung: billige Stufen zuerst statt der Reihenfolge in M2 – alle Stufen vorhanden.
+- **Format (Auslegung A1 entschieden):** Prettier 3.8.1 gepinnt, prüft nur Dateien aus `.prettier-files` (neue und
+  überarbeitete). Grund: der Bestand würde sonst fast vollständig umformatiert.
+- **E2E (`scripts/e2e.sh`):** lokale Wegwerf-DB (Postgres 16 im Container vorhanden), `prisma migrate reset`,
+  deutsche Suche, Fake-Seed, gebauter Server, Handy-Prüfung. Setzt nur `localhost` + Name mit `e2e` zurück, sonst
+  Abbruch (Gegenprobe: fremder Host und Name ohne e2e ⇒ verweigert).
+- **CI:** ein Schritt `npm run check` (+ Browser-Installation, Screenshots), `permissions: contents: read`; die
+  bisherigen Einzelschritte (Migrationen, Suche, Build, Handy) stecken im Prüfbefehl.
+- **Audit:** 15 Schwachstellen, davon 1 kritisch in Next.js (Produktion), 4 hoch ⇒ `npm audit fix` ohne Major-Sprung
+  (Next 16.3.5 → 16.5.1, zod 4.6.7, nodemailer 10.6.4, sharp, undici …), danach 0 und alle Prüfungen grün.
+- Neue/geänderte Abhängigkeiten: `prettier` 3.8.1 (Format-Stufe M2); `playwright` 1.56 → 1.63.0 gepinnt (gleich wie
+  Homebase und der vorinstallierte Browser; für axe in A9 nötig).
+- **Eigener Fehler, gefunden:** Nach dem Update fiel die Handy-Prüfung mit 89 Befunden durch – sie hatte einen
+  **übriggebliebenen Server** des ersten Laufs geprüft (alte Next-Version, CSS des neuen Builds fehlte). Das Aufräumen
+  beendete nur den `npx`-Wrapper. Fix: Server direkt starten, Abbruch, wenn der Port belegt ist.
+- Leck-Scan schlug zweimal auf eigene Skripte an (Platzhalter als Shell-Vorgabe `${…:-…}`) ⇒ Regel für Shell-Vorgaben
+  geschärft (Wert nach `:-` wird geprüft, Verweis `${…}` nicht), Selbsttest +1.
+- Gegenproben: Format (Einrückung) ⇒ rot; Typfehler ⇒ rot; Port belegt ⇒ verweigert; Element 900 px breit auf der
+  Login-Seite ⇒ Handy-Prüfung rot; Audit war vor dem Fix rot; Leck/gitleaks/Lint/Unit siehe It.1–3. Build allein nicht
+  gesondert rot gemacht (Typfehler fängt die Typ-Stufe davor).
 
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:

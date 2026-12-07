@@ -29,7 +29,11 @@ export default function logTests() {
     const errno = Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:5432 user=anna'), { code: 'ECONNREFUSED' });
     const errnoLine = formatLog('error', 'Could not send mail', errno);
     check('an errno code survives', errnoLine.includes('ECONNREFUSED'), errnoLine);
-    check('the address in the message does not', !errnoLine.includes('10.0.0.1') && !errnoLine.includes('anna'), errnoLine);
+    check(
+        'the address in the message does not',
+        !errnoLine.includes('10.0.0.1') && !errnoLine.includes('anna'),
+        errnoLine
+    );
 
     suite('log: codes and kinds that are not codes are dropped');
 
@@ -44,7 +48,11 @@ export default function logTests() {
         !formatLog('warn', 'mail for anna@example.test failed').includes('anna')
     );
     check('a label with digits is replaced', !formatLog('warn', 'mail for user 42').includes('42'));
-    equal('a constant label stays', JSON.parse(formatLog('warn', '[auth] Mail not sent')).label, '[auth] Mail not sent');
+    equal(
+        'a constant label stays',
+        JSON.parse(formatLog('warn', '[auth] Mail not sent')).label,
+        '[auth] Mail not sent'
+    );
 
     const fields = JSON.parse(
         formatLog('info', 'Swept rate limits', undefined, {
