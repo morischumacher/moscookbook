@@ -6,6 +6,7 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import Avatar from '@/components/Avatar';
 import ShareIcon from '@/components/ui/ShareIcon';
+import SearchField from '@/components/ui/SearchField';
 
 interface Person {
     id: number;
@@ -187,14 +188,13 @@ export default function ShoppingSharing({
                 <label htmlFor="invite-search" className="sr-only">
                     {t('inviteSearch')}
                 </label>
-                <input
+                <SearchField
                     id="invite-search"
-                    type="search"
+                    className="mt-3"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={t('inviteSearch')}
                     autoComplete="off"
-                    className="mt-3 w-full rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
                 />
                 {matches && (
                     <ul className="mt-1 divide-y divide-line" aria-live="polite">

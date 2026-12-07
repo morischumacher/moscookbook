@@ -377,7 +377,7 @@ export default async function RecipeArticle({
                         initialUserRating={userRatingValue}
                         isLoggedIn={mode === 'private' && isLoggedIn}
                         views={views}
-                        infoClassName="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted"
+                        infoClassName="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted"
                     />
 
                     {mode === 'private' && (

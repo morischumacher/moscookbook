@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import { INBOX_SORTS, INBOX_STATES, type InboxQuery } from '@/lib/inboxFilter';
 import { chipCount } from '@/lib/ui';
 import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
+import SortSelect from '@/components/ui/SortSelect';
 
 const chip = (active: boolean) =>
     `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
@@ -36,32 +38,19 @@ export default function InboxFilters({
     return (
         <div className="mb-4 flex flex-col gap-3">
             <div className="flex items-center gap-3">
-                <label className="flex min-w-0 flex-1 items-center gap-3 border-b border-line pb-2">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m20 20-3.5-3.5" />
-                    </svg>
-                    <input
-                        type="search"
-                        value={query.search}
-                        onChange={(event) => set({ search: event.target.value })}
-                        placeholder={t('searchPlaceholder')}
-                        aria-label={t('searchPlaceholder')}
-                        className="w-full bg-transparent py-1 text-base outline-none placeholder:text-faint"
-                    />
-                </label>
-                <select
+                <SearchField
+                    className="flex-1"
+                    value={query.search}
+                    onChange={(event) => set({ search: event.target.value })}
+                    placeholder={t('searchPlaceholder')}
+                    aria-label={t('searchPlaceholder')}
+                />
+                <SortSelect
+                    label={t('sortLabel')}
                     value={query.sort}
-                    onChange={(event) => set({ sort: event.target.value as InboxQuery['sort'] })}
-                    aria-label={t('sortLabel')}
-                    className="shrink-0 rounded-full border border-control bg-transparent px-3 py-1.5 text-sm text-muted outline-none focus:border-ink"
-                >
-                    {INBOX_SORTS.map((sort) => (
-                        <option key={sort} value={sort}>
-                            {t(`sort.${sort}`)}
-                        </option>
-                    ))}
-                </select>
+                    onChange={(sort) => set({ sort: sort as InboxQuery['sort'] })}
+                    options={INBOX_SORTS.map((sort) => ({ value: sort, label: t(`sort.${sort}`) }))}
+                />
             </div>
 
             {sources.length > 1 && (

@@ -16,6 +16,7 @@ import type { AiDecision, CardUnits } from '@/lib/ingredientDecideDb';
 import Loading from '@/components/ui/Loading';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
 
 /** A further unit on a card, with its conversion to the main one ("7 Stück = 1 Bund"). */
 interface CardUnit {
@@ -331,16 +332,15 @@ export default function IngredientCatalog() {
                     {t('search')}
                 </label>
                 <div className="flex gap-2">
-                    <input
+                    <SearchField
                         id="ingredient-search"
-                        type="search"
+                        className="flex-1"
                         value={query}
                         onChange={(event) => {
                             setQuery(event.target.value);
                             setShown(60);
                         }}
                         placeholder={t('searchAll', { count: items.length })}
-                        className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
                     />
                     <button type="button" disabled={busy !== null} onClick={() => void create(query)} className={`shrink-0 ${buttonSecondary}`}>
                         {t('newIngredient')}

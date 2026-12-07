@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { sayable } from '@/lib/apiMessage';
 import { useTranslations } from 'next-intl';
-import { buttonSecondary } from '@/lib/ui';
+import { buttonSecondary, chip } from '@/lib/ui';
 import { useConfirm } from '@/components/ui/useConfirm';
 import IngredientEditor from './IngredientEditor';
 import { fieldClass, labelClass } from './formStyles';
@@ -103,11 +103,8 @@ export default function TranslationPanel({
                                 if (option !== language && current && !(await ask({ title: t('languageSwitchQuestion'), confirmLabel: t('languageSwitch'), destructive: true }))) return;
                                 onLanguage(option);
                             }}
-                            className={
-                                language === option
-                                    ? 'rounded-full border border-ink px-3 py-1 font-bold'
-                                    : 'rounded-full border border-control px-3 py-1 text-muted'
-                            }
+                            // Chosen looks chosen as everywhere else: filled (D2 B21).
+                            className={chip(language === option)}
                         >
                             {t(`language.${option}`)}
                         </button>

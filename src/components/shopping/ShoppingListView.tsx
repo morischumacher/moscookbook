@@ -18,6 +18,7 @@ import ListSettings from './ListSettings';
 import AddRecipeSearch from './AddRecipeSearch';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
 
 /**
  * The list, in the shop.
@@ -585,13 +586,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         <label htmlFor="shopping-search" className="sr-only">
                             {t('searchLabel')}
                         </label>
-                        <input
+                        <SearchField
                             id="shopping-search"
-                            type="search"
+                            className="flex-1"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder={t('searchPlaceholder')}
-                            className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 text-sm outline-none placeholder:text-faint focus:border-ink"
                         />
                     </>
                 )}

@@ -290,7 +290,8 @@
     "ingredients": "Ingredients",
     "noUsersHint": "New people join through an invitation.",
     "noBackupYetDetail": "It is set up with the CRON_SECRET secret in the Vercel settings.",
-    "technicalDetails": "Technical details"
+    "technicalDetails": "Technical details",
+    "listSortLabel": "Sort"
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -628,7 +629,7 @@
     "pasteAdd": "Add",
     "pasteFailed": "That could not be added. Is it a link or some text?",
     "searchPlaceholder": "Search",
-    "sortLabel": "Order",
+    "sortLabel": "Sort",
     "sort": {
       "newest": "Newest first",
       "oldest": "Oldest first",

@@ -10,6 +10,8 @@ import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
 import { chipCount } from '@/lib/ui';
 import { LIST_KEY } from '@/lib/listMemory';
 import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
+import SortSelect from '@/components/ui/SortSelect';
 
 export interface FacetValue {
     value: string;
@@ -160,32 +162,13 @@ export default function FilterChips({
             {/* Fixed rather than in the flow, so nothing below shifts on every keystroke. */}
             <PendingPill active={isPending} label={tLoading('searching')} />
 
-            <label
-                className={`flex items-center gap-3 border-b border-line pb-2 transition-opacity ${
-                    isPending ? 'opacity-60' : ''
-                }`}
-            >
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-faint"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m20 20-3.5-3.5" />
-                </svg>
-                <input
-                    type="search"
-                    value={searchTerm}
-                    onChange={(event) => setSearchTerm(event.target.value)}
-                    placeholder={t('searchPlaceholder')}
-                    aria-label={t('searchPlaceholder')}
-                    className="w-full bg-transparent py-1 text-base outline-none placeholder:text-faint"
-                />
-            </label>
+            <SearchField
+                className={`transition-opacity ${isPending ? 'opacity-60' : ''}`}
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder={t('searchPlaceholder')}
+                aria-label={t('searchPlaceholder')}
+            />
 
             {/* What the one field is doing: a list with commas asks for the recipes with all of it. */}
             {listMode && <p className="-mt-1 text-xs text-muted">{t('haveMode')}</p>}
@@ -312,22 +295,19 @@ export default function FilterChips({
             <div className="flex flex-col gap-3 border-t border-line pt-3 text-sm sm:flex-row sm:items-center sm:justify-between">
                 <span />
 
-                <label className="flex items-center gap-2">
-                    <span className="text-muted">{t('sortBy')}</span>
-                    <select
-                        value={activeSort}
-                        onChange={(event) => setParam('sort', event.target.value)}
-                        className="cursor-pointer rounded border border-control bg-transparent px-2 py-1 text-ink outline-none focus-visible:border-ink"
-                    >
-                        {searching && <option value="">{t('sortRelevance')}</option>}
-                        <option value="recent">{t('sortRecent')}</option>
-                        <option value="views">{t('sortViews')}</option>
-                        <option value="rating">{t('sortRating')}</option>
-                        {/* The question a cookbook is for once it has more
-                            recipes than anybody can hold in their head. */}
-                        <option value="forgotten">{t('sortForgotten')}</option>
-                    </select>
-                </label>
+                {/* "Forgotten": the question a cookbook is for once it has more recipes than anybody can hold in their head. */}
+                <SortSelect
+                    label={t('sortBy')}
+                    value={activeSort}
+                    onChange={(sort) => setParam('sort', sort)}
+                    options={[
+                        ...(searching ? [{ value: '', label: t('sortRelevance') }] : []),
+                        { value: 'recent', label: t('sortRecent') },
+                        { value: 'views', label: t('sortViews') },
+                        { value: 'rating', label: t('sortRating') },
+                        { value: 'forgotten', label: t('sortForgotten') },
+                    ]}
+                />
             </div>
 
             {hasFilters && (

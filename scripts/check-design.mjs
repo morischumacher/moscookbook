@@ -149,6 +149,10 @@ for (const file of walk('src')) {
             if (next && !/\blead\b/.test(next) && !own && !file.includes(`${join('src', 'lib')}`))
                 problems.push(`${where}  the sentence under the h1 is not set as a lead\n    Use lead from src/lib/ui.ts (or PageHeader's intro).`);
         }
+        // One search field (D2 B21): a line with a magnifier, from src/components/ui/SearchField.tsx.
+        if (/type="search"/.test(line) && !file.endsWith(join('ui', 'SearchField.tsx'))) {
+            problems.push(`${where}  a search field of its own\n    Use <SearchField> from src/components/ui/SearchField.tsx.`);
+        }
         // Help under a field is one size: hint (text-sm), never text-xs.
         if (/<p className="[^"]*\btext-xs\b[^"]*\btext-muted\b[^"]*">\{t\('\w*Hint'\)\}/.test(line)) {
             problems.push(`${where}  a field's help in text-xs\n    Use hint from src/lib/ui.ts.`);

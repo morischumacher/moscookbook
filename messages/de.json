@@ -290,7 +290,8 @@
     "ingredients": "Zutaten",
     "noUsersHint": "Neue Menschen kommen über eine Einladung dazu.",
     "noBackupYetDetail": "Eingerichtet wird sie mit dem Geheimnis CRON_SECRET in den Vercel-Einstellungen.",
-    "technicalDetails": "Technische Einzelheiten"
+    "technicalDetails": "Technische Einzelheiten",
+    "listSortLabel": "Sortieren"
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -628,7 +629,7 @@
     "pasteAdd": "Hinzufügen",
     "pasteFailed": "Das konnte nicht hinzugefügt werden. Ist es ein Link oder Text?",
     "searchPlaceholder": "Suchen",
-    "sortLabel": "Reihenfolge",
+    "sortLabel": "Sortieren",
     "sort": {
       "newest": "Neueste zuerst",
       "oldest": "Älteste zuerst",

@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { moved, useDragReorder } from './useDragReorder';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import SearchField from '@/components/ui/SearchField';
 
 export interface PickOption {
     id: number;
@@ -112,14 +113,7 @@ export default function PickList({
                 </ol>
             )}
 
-            <input
-                id={searchId}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('searchToAdd')}
-                className="w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
-            />
+            <SearchField id={searchId} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('searchToAdd')} />
 
             {matches.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2">
