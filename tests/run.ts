@@ -40,6 +40,7 @@ import activityPush from './activityPush.test';
 import oysterMark from './oysterMark.test';
 import log from './log.test';
 import passwordFallback from './passwordFallback.test';
+import loader from './loader.test';
 import cookProgress from './cookProgress.test';
 import motion from './motion.test';
 import safeFetch, { readCappedTests } from './safeFetch.test';
@@ -156,6 +157,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['activityPush', activityPush],
     ['oysterMark', oysterMark],
     ['passwordFallback', passwordFallback],
+    ['loader', loader],
     ['log', log],
     ['cookProgress', cookProgress],
     ['motion', motion],

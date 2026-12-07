@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { BusyLabel } from '@/components/ui/Busy';
 
 /** The one interactive part of the banner, kept small so the rest stays server-rendered. */
 export default function ResendVerification() {
@@ -37,7 +38,9 @@ export default function ResendVerification() {
                     disabled={state === 'sending'}
                     className="underline underline-offset-4 disabled:opacity-50"
                 >
-                    {t('verifyResend')}
+                    <BusyLabel busy={state === 'sending'} busyText={t('verifySending')}>
+                        {t('verifyResend')}
+                    </BusyLabel>
                 </button>
             )}
             <span role="status">

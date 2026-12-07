@@ -8,6 +8,7 @@ import type { Ingredient } from '@/lib/recipe';
 import Disclosure from '@/components/ui/Disclosure';
 import { buttonPrimarySmall } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import Loading from '@/components/ui/Loading';
 
 export interface ImportedDraft {
     title: string;
@@ -23,7 +24,6 @@ export interface ImportedDraft {
 }
 
 type Mode = 'paste' | 'link' | 'photo';
-
 
 function fileToBase64(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -144,8 +144,8 @@ export default function QuickImport({
                 data.readBy === 'profile'
                     ? t('importedWithProfile')
                     : data.usedAi
-                    ? t('importedWithAi')
-                    : data.partial
+                      ? t('importedWithAi')
+                      : data.partial
                         ? t('partial')
                         : t('imported')
             );
@@ -251,9 +251,7 @@ export default function QuickImport({
 
     return (
         <section className="mb-10 rounded-xl border border-line bg-surface p-4 sm:p-6">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-muted">
-                {t('heading')}
-            </h2>
+            <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('heading')}</h2>
 
             {/*
                 What this box is for, in one line, because it was not obvious
@@ -293,10 +291,9 @@ export default function QuickImport({
                             setMode(entry.id);
                             reset();
                         }}
-                        className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${mode === entry.id
-                            ? 'bg-ink text-page'
-                            : 'border border-line hover:border-ink'
-                            }`}
+                        className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${
+                            mode === entry.id ? 'bg-ink text-page' : 'border border-line hover:border-ink'
+                        }`}
                     >
                         {entry.label}
                     </button>
@@ -334,13 +331,10 @@ export default function QuickImport({
                     </Disclosure>
 
                     <div className="flex flex-wrap items-center gap-3">
-                        <button
-                            type="button"
-                            onClick={handlePaste}
-                            disabled={busy}
-                            className={buttonPrimarySmall}
-                        >
-                            <BusyLabel busy={busy} busyText={t('reading')}>{t('apply')}</BusyLabel>
+                        <button type="button" onClick={handlePaste} disabled={busy} className={buttonPrimarySmall}>
+                            <BusyLabel busy={busy} busyText={t('reading')}>
+                                {t('apply')}
+                            </BusyLabel>
                         </button>
                         {aiEnabled && (
                             <label className="flex items-center gap-2 text-sm text-muted">
@@ -379,7 +373,9 @@ export default function QuickImport({
                         disabled={busy}
                         className={buttonPrimarySmall}
                     >
-                        <BusyLabel busy={busy} busyText={t('loading')}>{t('import')}</BusyLabel>
+                        <BusyLabel busy={busy} busyText={t('loading')}>
+                            {t('import')}
+                        </BusyLabel>
                     </button>
                 </div>
             )}
@@ -398,14 +394,8 @@ export default function QuickImport({
                         disabled={busy || !aiEnabled}
                         className="text-sm"
                     />
-                    <p className="text-sm text-muted">
-                        {aiEnabled ? t('photoHint') : tAi('polishOff')}
-                        {busy && (
-                            <span className="ml-2 inline-flex align-middle">
-                                <BusyLabel busy>{t('reading')}</BusyLabel>
-                            </span>
-                        )}
-                    </p>
+                    <p className="text-sm text-muted">{aiEnabled ? t('photoHint') : tAi('polishOff')}</p>
+                    {busy && <Loading label={t('reading')} size={22} />}
                 </div>
             )}
 
@@ -418,12 +408,18 @@ export default function QuickImport({
                     disabled={busy || !aiEnabled}
                     className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                 >
-                    <BusyLabel busy={busy} busyText={t('reading')}>{tAi('rebuildWithAi')}</BusyLabel>
+                    <BusyLabel busy={busy} busyText={t('reading')}>
+                        {tAi('rebuildWithAi')}
+                    </BusyLabel>
                 </button>
                 {!aiEnabled && <p className="mt-1 text-sm text-faint">{tAi('polishOff')}</p>}
             </div>
 
-            {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
+            {error && (
+                <p role="alert" className="mt-3 text-sm text-danger">
+                    {error}
+                </p>
+            )}
             {note && !error && <p className="mt-3 text-sm text-success">{note}</p>}
         </section>
     );

@@ -139,9 +139,7 @@ export default function PickList({
                     ))}
                 </ul>
             )}
-            {query.trim() !== '' && matches.length === 0 && (
-                <p className="mt-2 text-sm text-faint">{t('noMatch')}</p>
-            )}
+            {query.trim() !== '' && matches.length === 0 && <p className="mt-2 text-sm text-faint">{t('noMatch')}</p>}
 
             {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}
         </div>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { buttonPrimary } from '@/lib/ui';
+import { BusyLabel } from '@/components/ui/Busy';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -48,9 +49,7 @@ export default function ForgotPage() {
 
             {sent ? (
                 <div className="flex flex-col gap-6">
-                    <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
-                        {t('forgotSent')}
-                    </p>
+                    <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">{t('forgotSent')}</p>
                     <Link href="/login" className="text-center text-sm underline underline-offset-4">
                         {t('backToLogin')}
                     </Link>
@@ -60,13 +59,18 @@ export default function ForgotPage() {
                     <p className="text-sm leading-relaxed text-muted">{t('forgotIntro')}</p>
 
                     {error && (
-                        <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                        <p
+                            role="alert"
+                            className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
+                        >
                             {error}
                         </p>
                     )}
 
                     <div>
-                        <label htmlFor="email" className={labelClass}>{t('email')}</label>
+                        <label htmlFor="email" className={labelClass}>
+                            {t('email')}
+                        </label>
                         <input
                             type="email"
                             id="email"
@@ -78,12 +82,10 @@ export default function ForgotPage() {
                         />
                     </div>
 
-                    <button
-                        type="submit"
-                        disabled={isLoading}
-                        className={buttonPrimary}
-                    >
-                        {t('forgotSubmit')}
+                    <button type="submit" disabled={isLoading} className={buttonPrimary}>
+                        <BusyLabel busy={isLoading} busyText={t('forgotSending')}>
+                            {t('forgotSubmit')}
+                        </BusyLabel>
                     </button>
 
                     <Link href="/login" className="text-center text-sm underline underline-offset-4">

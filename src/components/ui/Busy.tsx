@@ -1,29 +1,20 @@
-import Oyster from '@/components/brand/Oyster';
-import styles from './Loading.module.css';
+'use client';
 
-/**
- * The loading mark at the size of a word, for inside a button.
- *
- * The same shell as the page-sized `Loading`, with the same rings arriving —
- * one waiting sign across the whole site rather than a spinner here, a
- * greyed-out label there and nothing at all somewhere else. Decorative: the
- * button it sits in says what is happening in words.
- */
+import LoaderMark from './LoaderMark';
+import { useLoader } from './useLoader';
+
+/** The loading mark at the size of a word, for inside a button. */
 export function BusyMark({ size = 16 }: { size?: number }) {
-    return (
-        <span className={`${styles.loader} inline-flex shrink-0`} aria-hidden="true">
-            <Oyster size={size} />
-        </span>
-    );
+    return <LoaderMark size={size} tone="inherit" />;
 }
 
 /**
- * A button's label, with the mark in front of it while the button waits.
+ * A button's label, and the same button while it works (checklist E1): after 300 ms the L2 mark and the verb in
+ * progress ("Speichert …" for "Speichern"), at least 600 ms, and the button keeps its width – both labels sit in
+ * the same grid cell and the wider one sets it, so nothing beside the button jumps. A screen reader hears the verb
+ * once through the status inside (the drawn copy is hidden from it, so it is not said twice).
  *
- * `busyText` replaces the label while waiting ("Saving…" for "Save"), which is
- * what a screen reader then announces through the button's own name. The
- * width is left to change: a label that grows by a word is less confusing
- * than one reserved for text that is not there.
+ * The caller still disables the button the moment it is pressed; this only says so.
  */
 export function BusyLabel({
     busy,
@@ -34,10 +25,20 @@ export function BusyLabel({
     busyText?: string;
     children: React.ReactNode;
 }) {
+    const shown = useLoader(busy);
     return (
-        <span className="inline-flex items-center justify-center gap-2">
-            {busy && <BusyMark />}
-            <span>{busy && busyText ? busyText : children}</span>
+        <span className="inline-grid items-center justify-items-center" data-busy={shown ? '' : undefined}>
+            <span className={`col-start-1 row-start-1 ${shown ? 'invisible' : ''}`}>{children}</span>
+            <span
+                aria-hidden="true"
+                className={`col-start-1 row-start-1 inline-flex items-center gap-2 ${shown ? '' : 'invisible'}`}
+            >
+                <BusyMark />
+                <span>{busyText ?? children}</span>
+            </span>
+            <span role="status" className="sr-only">
+                {shown ? (busyText ?? children) : null}
+            </span>
         </span>
     );
 }

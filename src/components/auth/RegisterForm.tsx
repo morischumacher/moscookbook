@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { goAfterAuth } from '@/lib/afterAuth';
 import { Link } from '@/i18n/routing';
 import { buttonPrimary } from '@/lib/ui';
+import { BusyLabel } from '@/components/ui/Busy';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -68,7 +69,9 @@ export default function RegisterForm({
                 res.status === 403
                     ? t('inviteUsed')
                     : res.status === 409
-                      ? data.reason === 'name-taken' ? t('nameTaken') : t('accountExists')
+                      ? data.reason === 'name-taken'
+                          ? t('nameTaken')
+                          : t('accountExists')
                       : res.status === 429
                         ? t('tooMany')
                         : res.status === 400
@@ -83,105 +86,118 @@ export default function RegisterForm({
     };
 
     return (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                {error && (
-                    <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
-                        {error}
-                    </p>
-                )}
-
-                {/* Side by side once there is room; stacked on a phone, where
-                    two half-width fields are two half-width mistakes. */}
-                <div className="flex flex-col gap-6 sm:flex-row sm:gap-4">
-                    <div className="flex-1">
-                        <label htmlFor="firstName" className={labelClass}>{t('firstName')}</label>
-                        <input
-                            type="text"
-                            id="firstName"
-                            autoComplete="given-name"
-                            value={firstName}
-                            onChange={(event) => setFirstName(event.target.value)}
-                            readOnly={Boolean(promisedFirst)}
-                            aria-describedby={promisedFirst ? 'name-fixed' : undefined}
-                            required
-                            className={promisedFirst ? `${fieldClass} bg-surface text-muted` : fieldClass}
-                        />
-                    </div>
-
-                    <div className="flex-1">
-                        <label htmlFor="lastName" className={labelClass}>{t('lastName')}</label>
-                        <input
-                            type="text"
-                            id="lastName"
-                            autoComplete="family-name"
-                            value={lastName}
-                            onChange={(event) => setLastName(event.target.value)}
-                            readOnly={Boolean(promisedLast)}
-                            required
-                            className={promisedLast ? `${fieldClass} bg-surface text-muted` : fieldClass}
-                        />
-                    </div>
-                </div>
-                {promisedFirst && (
-                    <p id="name-fixed" className="-mt-3 text-sm text-muted">{t('nameFromInvite')}</p>
-                )}
-
-                <div>
-                    <label htmlFor="email" className={labelClass}>{t('email')}</label>
-                    <input
-                        type="email"
-                        id="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        required
-                        className={fieldClass}
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="password" className={labelClass}>{t('password')}</label>
-                    <input
-                        type="password"
-                        id="password"
-                        autoComplete="new-password"
-                        minLength={8}
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        required
-                        className={fieldClass}
-                    />
-                    <p className="mt-2 text-sm text-muted">{t('passwordHint')}</p>
-                </div>
-
-                <div>
-                    <label htmlFor="confirmation" className={labelClass}>{t('repeatPassword')}</label>
-                    <input
-                        type="password"
-                        id="confirmation"
-                        autoComplete="new-password"
-                        minLength={8}
-                        value={confirmation}
-                        onChange={(event) => setConfirmation(event.target.value)}
-                        required
-                        className={fieldClass}
-                    />
-                </div>
-
-                <button
-                    type="submit"
-                    disabled={isLoading}
-                    className={buttonPrimary}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            {error && (
+                <p
+                    role="alert"
+                    className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
                 >
-                    {isLoading ? t('creatingAccount') : t('submitRegister')}
-                </button>
-
-                <p className="text-center text-sm text-muted">
-                    {t('haveAccount')}{' '}
-                    <Link href="/login" className="underline underline-offset-4">
-                        {t('loginLink')}
-                    </Link>
+                    {error}
                 </p>
-            </form>
+            )}
+
+            {/* Side by side once there is room; stacked on a phone, where
+                    two half-width fields are two half-width mistakes. */}
+            <div className="flex flex-col gap-6 sm:flex-row sm:gap-4">
+                <div className="flex-1">
+                    <label htmlFor="firstName" className={labelClass}>
+                        {t('firstName')}
+                    </label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        autoComplete="given-name"
+                        value={firstName}
+                        onChange={(event) => setFirstName(event.target.value)}
+                        readOnly={Boolean(promisedFirst)}
+                        aria-describedby={promisedFirst ? 'name-fixed' : undefined}
+                        required
+                        className={promisedFirst ? `${fieldClass} bg-surface text-muted` : fieldClass}
+                    />
+                </div>
+
+                <div className="flex-1">
+                    <label htmlFor="lastName" className={labelClass}>
+                        {t('lastName')}
+                    </label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        autoComplete="family-name"
+                        value={lastName}
+                        onChange={(event) => setLastName(event.target.value)}
+                        readOnly={Boolean(promisedLast)}
+                        required
+                        className={promisedLast ? `${fieldClass} bg-surface text-muted` : fieldClass}
+                    />
+                </div>
+            </div>
+            {promisedFirst && (
+                <p id="name-fixed" className="-mt-3 text-sm text-muted">
+                    {t('nameFromInvite')}
+                </p>
+            )}
+
+            <div>
+                <label htmlFor="email" className={labelClass}>
+                    {t('email')}
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                    className={fieldClass}
+                />
+            </div>
+
+            <div>
+                <label htmlFor="password" className={labelClass}>
+                    {t('password')}
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                    className={fieldClass}
+                />
+                <p className="mt-2 text-sm text-muted">{t('passwordHint')}</p>
+            </div>
+
+            <div>
+                <label htmlFor="confirmation" className={labelClass}>
+                    {t('repeatPassword')}
+                </label>
+                <input
+                    type="password"
+                    id="confirmation"
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={confirmation}
+                    onChange={(event) => setConfirmation(event.target.value)}
+                    required
+                    className={fieldClass}
+                />
+            </div>
+
+            <button type="submit" disabled={isLoading} className={buttonPrimary}>
+                <BusyLabel busy={isLoading} busyText={t('creatingAccount')}>
+                    {t('submitRegister')}
+                </BusyLabel>
+            </button>
+
+            <p className="text-center text-sm text-muted">
+                {t('haveAccount')}{' '}
+                <Link href="/login" className="underline underline-offset-4">
+                    {t('loginLink')}
+                </Link>
+            </p>
+        </form>
     );
 }

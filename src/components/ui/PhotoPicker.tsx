@@ -33,7 +33,10 @@ export default function PhotoPicker({
         for (const file of [...files].slice(0, max - photos.length)) {
             const result = await uploadPicture(file, '/api/report-photos');
             if (result.ok) next.push(result.url);
-            else setFailed(result.reason === 'too-large' ? t('photoTooLarge') : sayable(result.message, t('photoFailed')));
+            else
+                setFailed(
+                    result.reason === 'too-large' ? t('photoTooLarge') : sayable(result.message, t('photoFailed'))
+                );
         }
         onChange(next);
         setBusy(false);
@@ -61,12 +64,24 @@ export default function PhotoPicker({
                 ))}
                 {photos.length < max && (
                     <label className="flex h-20 min-w-20 cursor-pointer items-center justify-center rounded-lg border border-dashed border-control px-3 text-center text-sm text-muted hover:border-ink hover:text-ink">
-                        <input ref={input} type="file" accept="image/*" multiple className="sr-only" onChange={(event) => void add(event.target.files)} disabled={busy} />
+                        <input
+                            ref={input}
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            className="sr-only"
+                            onChange={(event) => void add(event.target.files)}
+                            disabled={busy}
+                        />
                         <BusyLabel busy={busy}>{t('photoAdd')}</BusyLabel>
                     </label>
                 )}
             </div>
-            {failed && <p role="alert" className="mt-2 text-sm text-danger">{failed}</p>}
+            {failed && (
+                <p role="alert" className="mt-2 text-sm text-danger">
+                    {failed}
+                </p>
+            )}
         </div>
     );
 }

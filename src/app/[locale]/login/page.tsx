@@ -9,6 +9,7 @@ import { goAfterAuth } from '@/lib/afterAuth';
 import { buttonPrimary } from '@/lib/ui';
 import PasskeyLogin from '@/components/auth/PasskeyLogin';
 import { forgetOfflineCopies } from '@/lib/offlineCopies';
+import { BusyLabel } from '@/components/ui/Busy';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -58,13 +59,18 @@ function LoginForm() {
         <>
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 {error && (
-                    <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                    <p
+                        role="alert"
+                        className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
+                    >
                         {error}
                     </p>
                 )}
 
                 <div>
-                    <label htmlFor="email" className={labelClass}>{t('email')}</label>
+                    <label htmlFor="email" className={labelClass}>
+                        {t('email')}
+                    </label>
                     <input
                         type="email"
                         id="email"
@@ -79,7 +85,9 @@ function LoginForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="password" className={labelClass}>{t('password')}</label>
+                    <label htmlFor="password" className={labelClass}>
+                        {t('password')}
+                    </label>
                     <input
                         type="password"
                         id="password"
@@ -91,12 +99,10 @@ function LoginForm() {
                     />
                 </div>
 
-                <button
-                    type="submit"
-                    disabled={isLoading}
-                    className={buttonPrimary}
-                >
-                    {t('submitLogin')}
+                <button type="submit" disabled={isLoading} className={buttonPrimary}>
+                    <BusyLabel busy={isLoading} busyText={t('loggingIn')}>
+                        {t('submitLogin')}
+                    </BusyLabel>
                 </button>
 
                 <PasskeyLogin
@@ -120,9 +126,7 @@ function LoginForm() {
                     Saying it here means the answer arrives before the detour
                     instead of after it.
                 */}
-                <p className="text-center text-sm text-muted">
-                    {t('inviteRequired')}
-                </p>
+                <p className="text-center text-sm text-muted">{t('inviteRequired')}</p>
             </form>
         </>
     );

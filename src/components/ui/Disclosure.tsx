@@ -31,10 +31,7 @@ export default function Disclosure({
     defaultOpen?: boolean;
 }) {
     return (
-        <details
-            open={defaultOpen}
-            className="group border-b border-line last:border-b-0"
-        >
+        <details open={defaultOpen} className="group border-b border-line last:border-b-0">
             <summary className="flex cursor-pointer list-none items-baseline gap-3 py-4 [&::-webkit-details-marker]:hidden">
                 <span
                     aria-hidden="true"
@@ -44,9 +41,7 @@ export default function Disclosure({
                 </span>
                 <span className="min-w-0">
                     <span className="block font-bold leading-tight">{title}</span>
-                    {subtitle && (
-                        <span className="mt-0.5 block text-sm text-muted">{subtitle}</span>
-                    )}
+                    {subtitle && <span className="mt-0.5 block text-sm text-muted">{subtitle}</span>}
                 </span>
             </summary>
 

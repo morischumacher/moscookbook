@@ -56,8 +56,6 @@ export interface RecipeFormValues {
 const listOf = (list: string[] | undefined, single: string | undefined) =>
     list && list.length > 0 ? list : single ? [single] : [];
 
-
-
 /** A row with an ingredient in it — a heading counts; preparation, notes or "optional" alone do not. */
 const named = (row: Ingredient) => partsOf(row.item).base.trim() !== '';
 
@@ -104,9 +102,7 @@ export default function RecipeForm({
     const [instructions, setInstructions] = useState(initial?.instructions ?? '');
     const [tips, setTips] = useState(initial?.tips ?? '');
     const [ingredients, setIngredients] = useState<Ingredient[]>(initialIngredients);
-    const [servings, setServings] = useState<string>(
-        initial?.servings != null ? String(initial.servings) : ''
-    );
+    const [servings, setServings] = useState<string>(initial?.servings != null ? String(initial.servings) : '');
     const [prepMinutes, setPrepMinutes] = useState<string>(
         initial?.prepMinutes != null ? String(initial.prepMinutes) : ''
     );
@@ -123,7 +119,9 @@ export default function RecipeForm({
         guessLanguage([title, description, instructions, ...ingredients.map((row) => row.item)].join(' '));
 
     const [preview, setPreview] = useState(false);
-    const [saving, setSaving] = useState(false);
+    // Which of the three save buttons is working: each says so itself (D5), and all three wait.
+    const [savingAs, setSavingAs] = useState<'save' | 'draft' | 'inbox' | null>(null);
+    const saving = savingAs !== null;
     const [error, setError] = useState('');
 
     /**
@@ -168,14 +166,41 @@ export default function RecipeForm({
 
     const values = useMemo(
         () => ({
-            title, slug, description, categories, cuisines, spiciness, imageUrls, instructions, tips,
-            ingredients, servings, prepMinutes, cookMinutes, tags,
+            title,
+            slug,
+            description,
+            categories,
+            cuisines,
+            spiciness,
+            imageUrls,
+            instructions,
+            tips,
+            ingredients,
+            servings,
+            prepMinutes,
+            cookMinutes,
+            tags,
             // The translation too: it was a paid call and possibly corrected by hand.
-            language: chosenLanguage, translation,
+            language: chosenLanguage,
+            translation,
         }),
         [
-            title, slug, description, categories, cuisines, spiciness, imageUrls, instructions, tips,
-            ingredients, servings, prepMinutes, cookMinutes, tags, chosenLanguage, translation,
+            title,
+            slug,
+            description,
+            categories,
+            cuisines,
+            spiciness,
+            imageUrls,
+            instructions,
+            tips,
+            ingredients,
+            servings,
+            prepMinutes,
+            cookMinutes,
+            tags,
+            chosenLanguage,
+            translation,
         ]
     );
 
@@ -231,9 +256,7 @@ export default function RecipeForm({
             setInstructions(draft.instructions ?? '');
             // A draft kept before recipes had tips says nothing about them.
             setTips(draft.tips ?? initial?.tips ?? '');
-            setIngredients(
-                draft.ingredients && draft.ingredients.length > 0 ? draft.ingredients : [{ ...EMPTY_ROW }]
-            );
+            setIngredients(draft.ingredients && draft.ingredients.length > 0 ? draft.ingredients : [{ ...EMPTY_ROW }]);
             setServings(draft.servings != null ? String(draft.servings) : '');
             setPrepMinutes(draft.prepMinutes != null ? String(draft.prepMinutes) : '');
             setCookMinutes(draft.cookMinutes != null ? String(draft.cookMinutes) : '');
@@ -250,8 +273,14 @@ export default function RecipeForm({
         // never wipes something already typed.
         if (draft.title) setTitle(draft.title);
         if (draft.description) setDescription(draft.description);
-        if (draft.category) setCategories((current) => (current.includes(draft.category) ? current : [draft.category, ...current].slice(0, 5)));
-        if (draft.nationality) setCuisines((current) => (current.includes(draft.nationality) ? current : [draft.nationality, ...current].slice(0, 5)));
+        if (draft.category)
+            setCategories((current) =>
+                current.includes(draft.category) ? current : [draft.category, ...current].slice(0, 5)
+            );
+        if (draft.nationality)
+            setCuisines((current) =>
+                current.includes(draft.nationality) ? current : [draft.nationality, ...current].slice(0, 5)
+            );
         if (draft.instructions) setInstructions(draft.instructions);
         // Appended rather than replacing: a second import — pasting text after
         // importing a link, say — must not throw away pictures already there.
@@ -260,7 +289,13 @@ export default function RecipeForm({
             setImageUrls((current) => (current.includes(imported) ? current : [...current, imported]));
         }
         // The cookbook's way at once, as every way in (lib/formRows): the rules put right what the reader got wrong.
-        if (draft.ingredients.length > 0) setIngredients(formReadyRows(draft.ingredients, guessLanguage([draft.title, ...draft.ingredients.map((row) => row.item)].join(' '))));
+        if (draft.ingredients.length > 0)
+            setIngredients(
+                formReadyRows(
+                    draft.ingredients,
+                    guessLanguage([draft.title, ...draft.ingredients.map((row) => row.item)].join(' '))
+                )
+            );
         if (draft.servings != null) setServings(String(draft.servings));
         if (draft.prepMinutes != null) setPrepMinutes(String(draft.prepMinutes));
         if (draft.cookMinutes != null) setCookMinutes(String(draft.cookMinutes));
@@ -297,7 +332,9 @@ export default function RecipeForm({
 
         // A row with no ingredient is no row, whatever its other fields hold ("(optional)" ticked on the empty last row).
         // An "oder" left empty is no alternative: gone before saving (lib/ingredientShape).
-        const cleanedIngredients = ingredients.filter(named).map((row) => ({ ...row, item: withoutEmptyAlternatives(row.item, language) }));
+        const cleanedIngredients = ingredients
+            .filter(named)
+            .map((row) => ({ ...row, item: withoutEmptyAlternatives(row.item, language) }));
 
         if (!title.trim() || !instructions.trim()) {
             failWith(t('requiredFields'));
@@ -312,7 +349,7 @@ export default function RecipeForm({
             return;
         }
 
-        setSaving(true);
+        setSavingAs(isDraft ? 'draft' : 'save');
         let saved = false;
         try {
             const endpoint = mode === 'create' ? '/api/recipes' : `/api/recipes/${initial?.id}`;
@@ -340,7 +377,13 @@ export default function RecipeForm({
                     language: language ?? undefined,
                     translation:
                         translation && translation.locale !== language
-                            ? { ...translation, ingredients: translation.ingredients.map((row) => ({ ...row, item: withoutEmptyAlternatives(row.item, translation.locale) })) }
+                            ? {
+                                  ...translation,
+                                  ingredients: translation.ingredients.map((row) => ({
+                                      ...row,
+                                      item: withoutEmptyAlternatives(row.item, translation.locale),
+                                  })),
+                              }
                             : null,
                     ...(mode === 'create' && captureId ? { captureId } : {}),
                     ...(mode === 'edit' && version ? { baseVersion: version } : {}),
@@ -356,12 +399,12 @@ export default function RecipeForm({
                     res.status === 409 && data.conflict
                         ? t('saveConflict')
                         : res.status === 409
-                        ? t('slugTaken')
-                        : res.status === 400
-                          ? reason
-                              ? `${t('saveInvalid')} (${reason})`
-                              : t('saveInvalid')
-                          : t('saveFailed')
+                          ? t('slugTaken')
+                          : res.status === 400
+                            ? reason
+                                ? `${t('saveInvalid')} (${reason})`
+                                : t('saveInvalid')
+                            : t('saveFailed')
                 );
                 return;
             }
@@ -375,7 +418,7 @@ export default function RecipeForm({
         } catch {
             failWith(t('saveFailed'));
         } finally {
-            if (!saved) setSaving(false);
+            if (!saved) setSavingAs(null);
         }
     };
 
@@ -383,7 +426,7 @@ export default function RecipeForm({
     const saveToInbox = async () => {
         if (!captureId) return;
         setError('');
-        setSaving(true);
+        setSavingAs('inbox');
         let saved = false;
         try {
             const res = await fetch(`/api/capture/${captureId}`, {
@@ -399,7 +442,11 @@ export default function RecipeForm({
                         servings: toOptionalNumber(servings),
                         prepMinutes: toOptionalNumber(prepMinutes),
                         cookMinutes: toOptionalNumber(cookMinutes),
-                        ingredients: ingredients.filter(named).map((row) => ({ amount: row.amount, item: row.item, linkedRecipeId: row.linkedRecipeId ?? null })),
+                        ingredients: ingredients.filter(named).map((row) => ({
+                            amount: row.amount,
+                            item: row.item,
+                            linkedRecipeId: row.linkedRecipeId ?? null,
+                        })),
                     },
                 }),
             });
@@ -414,7 +461,7 @@ export default function RecipeForm({
         } catch {
             failWith(t('saveFailed'));
         } finally {
-            if (!saved) setSaving(false);
+            if (!saved) setSavingAs(null);
         }
     };
 
@@ -454,7 +501,9 @@ export default function RecipeForm({
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
                 <div>
-                    <label htmlFor="title" className={labelClass}>{t('title')}</label>
+                    <label htmlFor="title" className={labelClass}>
+                        {t('title')}
+                    </label>
                     <input
                         id="title"
                         type="text"
@@ -466,7 +515,9 @@ export default function RecipeForm({
                 </div>
 
                 <div>
-                    <label htmlFor="slug" className={labelClass}>{t('slug')}</label>
+                    <label htmlFor="slug" className={labelClass}>
+                        {t('slug')}
+                    </label>
                     <div className="flex items-center gap-2">
                         <span className="shrink-0 text-sm text-muted">/recipe/</span>
                         <input
@@ -495,7 +546,9 @@ export default function RecipeForm({
                 </div>
 
                 <div>
-                    <label htmlFor="description" className={labelClass}>{t('description')}</label>
+                    <label htmlFor="description" className={labelClass}>
+                        {t('description')}
+                    </label>
                     <textarea
                         id="description"
                         value={description}
@@ -515,7 +568,14 @@ export default function RecipeForm({
                     known={knownCategories}
                 />
 
-                <LabelPicker id="cuisines" label={t('nationality')} presets={CUISINE_PRESETS} namespace="Cuisines" value={cuisines} onChange={setCuisines} />
+                <LabelPicker
+                    id="cuisines"
+                    label={t('nationality')}
+                    presets={CUISINE_PRESETS}
+                    namespace="Cuisines"
+                    value={cuisines}
+                    onChange={setCuisines}
+                />
 
                 <DietPicker
                     tags={tags}
@@ -533,7 +593,9 @@ export default function RecipeForm({
 
                 <div className="grid gap-6 sm:grid-cols-3">
                     <div>
-                        <label htmlFor="servings" className={labelClass}>{t('servings')}</label>
+                        <label htmlFor="servings" className={labelClass}>
+                            {t('servings')}
+                        </label>
                         <input
                             id="servings"
                             type="number"
@@ -548,7 +610,9 @@ export default function RecipeForm({
                         <p className="mt-1 text-xs text-muted">{t('servingsHint')}</p>
                     </div>
                     <div>
-                        <label htmlFor="prepMinutes" className={labelClass}>{t('prepMinutes')}</label>
+                        <label htmlFor="prepMinutes" className={labelClass}>
+                            {t('prepMinutes')}
+                        </label>
                         <input
                             id="prepMinutes"
                             type="number"
@@ -561,7 +625,9 @@ export default function RecipeForm({
                         />
                     </div>
                     <div>
-                        <label htmlFor="cookMinutes" className={labelClass}>{t('cookMinutes')}</label>
+                        <label htmlFor="cookMinutes" className={labelClass}>
+                            {t('cookMinutes')}
+                        </label>
                         <input
                             id="cookMinutes"
                             type="number"
@@ -582,7 +648,16 @@ export default function RecipeForm({
                     imageUrls={imageUrls}
                     title={title}
                     onChange={setImageUrls}
-                    ai={aiEnabled ? { title, ingredients: ingredients.map((row) => `${row.amount} ${row.item}`.trim()).filter(Boolean) } : undefined}
+                    ai={
+                        aiEnabled
+                            ? {
+                                  title,
+                                  ingredients: ingredients
+                                      .map((row) => `${row.amount} ${row.item}`.trim())
+                                      .filter(Boolean),
+                              }
+                            : undefined
+                    }
                     onError={(message) => (message ? failWith(message) : setError(''))}
                 />
 
@@ -594,11 +669,34 @@ export default function RecipeForm({
                         setIngredients(next);
                         // The amounts are the same in both languages, row for row: the translation's follow at once,
                         // and a row moved, added or removed here is there too (lib/ingredientMatch followedRows).
-                        setTranslation((current) => (current ? { ...current, ingredients: followedRows(before, next, current.ingredients, current.locale) ?? current.ingredients } : current));
+                        setTranslation((current) =>
+                            current
+                                ? {
+                                      ...current,
+                                      ingredients:
+                                          followedRows(before, next, current.ingredients, current.locale) ??
+                                          current.ingredients,
+                                  }
+                                : current
+                        );
                     }}
                     language={language}
                     // A row matched to the list: its translation's row takes the list's name in that language.
-                    onKnown={(index, names) => setTranslation((current) => (current ? { ...current, ingredients: syncedRows(current.ingredients, ingredients, index, names[current.locale]) } : current))}
+                    onKnown={(index, names) =>
+                        setTranslation((current) =>
+                            current
+                                ? {
+                                      ...current,
+                                      ingredients: syncedRows(
+                                          current.ingredients,
+                                          ingredients,
+                                          index,
+                                          names[current.locale]
+                                      ),
+                                  }
+                                : current
+                        )
+                    }
                 />
 
                 <div>
@@ -617,7 +715,9 @@ export default function RecipeForm({
 
                     {preview ? (
                         <div className="prose min-h-[12rem] max-w-none rounded-lg border border-line p-4">
-                            <ReactMarkdown components={{ img: StorePicture }}>{instructions || t('previewEmpty')}</ReactMarkdown>
+                            <ReactMarkdown components={{ img: StorePicture }}>
+                                {instructions || t('previewEmpty')}
+                            </ReactMarkdown>
                         </div>
                     ) : (
                         <textarea
@@ -639,7 +739,14 @@ export default function RecipeForm({
                         one button writes it from the ingredients (work #30) —
                         never over a method somebody already wrote. */}
                     <PolishPanel
-                        text={instructions.trim() ? instructions : ingredients.map((i) => `${i.amount} ${i.item}`.trim()).filter(Boolean).join('\n')}
+                        text={
+                            instructions.trim()
+                                ? instructions
+                                : ingredients
+                                      .map((i) => `${i.amount} ${i.item}`.trim())
+                                      .filter(Boolean)
+                                      .join('\n')
+                        }
                         title={title}
                         onApply={setInstructions}
                         modes={instructions.trim() ? ['spelling', 'steps'] : ['generate-method']}
@@ -649,7 +756,9 @@ export default function RecipeForm({
                 </div>
 
                 <div>
-                    <label htmlFor="tips" className={labelClass}>{t('tips')}</label>
+                    <label htmlFor="tips" className={labelClass}>
+                        {t('tips')}
+                    </label>
                     {preview ? (
                         tips.trim() && (
                             <div className="prose max-w-none rounded-lg border border-line p-4">
@@ -682,25 +791,38 @@ export default function RecipeForm({
                         // An amount changed in the translation's rows is changed in the original's too — only when the
                         // rows were what changed, and row for row (lib/ingredientMatch followedRows).
                         // A translation made again (no row the same) is new words, not new amounts.
-                        if (next && before && next.ingredients !== before && next.ingredients.some((row) => before.includes(row))) setIngredients((current) => followedRows(before, next.ingredients, current, language) ?? current);
+                        if (
+                            next &&
+                            before &&
+                            next.ingredients !== before &&
+                            next.ingredients.some((row) => before.includes(row))
+                        )
+                            setIngredients(
+                                (current) => followedRows(before, next.ingredients, current, language) ?? current
+                            );
                     }}
                     available={aiEnabled}
-                    onKnown={(index, names, rows) => setIngredients((current) => syncedRows(current, rows, index, names[language]))}
+                    onKnown={(index, names, rows) =>
+                        setIngredients((current) => syncedRows(current, rows, index, names[language]))
+                    }
                 />
 
                 <div className="flex flex-wrap items-center gap-4">
-                    <button
-                        type="submit"
-                        disabled={saving}
-                        className={buttonPrimary}
-                    >
-                        <BusyLabel busy={saving} busyText={t('saving')}>
+                    <button type="submit" disabled={saving} className={buttonPrimary}>
+                        <BusyLabel busy={savingAs === 'save'} busyText={t('saving')}>
                             {mode === 'create' ? t('create') : t('save')}
                         </BusyLabel>
                     </button>
                     {captureId && (
-                        <button type="button" disabled={saving} onClick={() => void saveToInbox()} className={buttonSecondary}>
-                            {t('saveToInbox')}
+                        <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() => void saveToInbox()}
+                            className={buttonSecondary}
+                        >
+                            <BusyLabel busy={savingAs === 'inbox'} busyText={t('saving')}>
+                                {t('saveToInbox')}
+                            </BusyLabel>
                         </button>
                     )}
                     <button
@@ -709,7 +831,9 @@ export default function RecipeForm({
                         onClick={(event) => void handleSubmit(event, true)}
                         className={buttonSecondary}
                     >
-                        {t('saveAsDraft')}
+                        <BusyLabel busy={savingAs === 'draft'} busyText={t('saving')}>
+                            {t('saveAsDraft')}
+                        </BusyLabel>
                     </button>
                     <button
                         type="button"

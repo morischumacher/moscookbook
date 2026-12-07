@@ -1,41 +1,36 @@
 /*
- * The oyster's growth rings, arriving one after another.
+ * The one waiting sign (L2, components/brand/OysterGrow), and its two rules.
  *
- * Nothing is drawn here. The mark is brand/Oyster — the same shell as the
- * wordmark and the rating, because a second drawing of it would be a second
- * mark — and this only animates the paths it already renders: inside the
- * tilted group, the first path is the shell and every one after it is a ring,
- * drawn outermost first.
+ * Timing (lib/loaderTiming, the homebase's --mos-loader-delay): nothing for the first 300 ms – a flash is worse
+ * than a pause. Pages' loading.tsx are rendered by the server, so the delay is CSS and needs no script; the minimum
+ * time on screen comes from hooks/useLoader where the client decides when work ends.
  *
- * Running them inward is the motion a shell actually has, which is the whole
- * reason this is not a spinning arc: a spinner says "something is happening
- * somewhere", and a shell filling in says "this is mo'scookbook, working".
+ * Reduced motion: the SMIL drawing does not hear the media query, so the still oyster sits beside it and one of the
+ * two is shown. The words next to it carry the meaning either way.
  */
-.loader svg g path:nth-child(n + 2) {
-    opacity: 0.15;
-    animation: ring 1.6s ease-in-out infinite;
+.appear {
+    animation: appear 0ms linear 300ms both;
 }
 
-.loader svg g path:nth-child(2) { animation-delay: 0ms; }
-.loader svg g path:nth-child(3) { animation-delay: 160ms; }
-.loader svg g path:nth-child(4) { animation-delay: 320ms; }
-.loader svg g path:nth-child(5) { animation-delay: 480ms; }
-.loader svg g path:nth-child(6) { animation-delay: 640ms; }
-
-@keyframes ring {
-    0%, 70%, 100% { opacity: 0.15; }
-    35% { opacity: 1; }
+@keyframes appear {
+    from {
+        visibility: hidden;
+    }
+    to {
+        visibility: visible;
+    }
 }
 
-/*
- * Movement is the thing most likely to make somebody feel ill, and a loading
- * indicator is on screen precisely when they cannot look away from it. The
- * shell is drawn whole and still instead, which says the same thing: the
- * label beside it is what carries the meaning either way.
- */
+.still {
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .loader svg g path:nth-child(n + 2) {
-        opacity: 1;
-        animation: none;
+    .anim {
+        display: none;
+    }
+
+    .still {
+        display: inline-flex;
     }
 }

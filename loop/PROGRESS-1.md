@@ -236,6 +236,38 @@
   Schleife 5 (Frage 5); den Lader aus den Tokens (300/600 ms) nutzt D5.
 - `npm run check` grün.
 
+### It. 12 – D5 Lader L2 überall
+- **Ein Lader:** `components/brand/OysterGrow` zeichnet L2 „Wachsen“ wie der Homebase-Prototyp (SMIL, 2,4 s, Umriss
+  zeichnet sich, Ringe wachsen aus dem Anker), aus derselben Geometrie wie `<Oyster>` (Unit-Test: gleich
+  `MARKS.cookbook` in `vendor/mos-design/marks.js`). Bei reduzierter Bewegung steht die stille Auster daneben
+  (`LoaderMark`), weil SMIL die Media-Query nicht hört.
+- **Eine Zeitregel:** `lib/loaderTiming.ts` (300/600 ms, gleich `--mos-loader-delay/-min`, Unit-Test) und
+  `useLoader`. `<Loading>` erscheint per CSS nach 300 ms (geht auch in `loading.tsx` ohne Skript); `BusyLabel` zeigt
+  nach 300 ms Auster und Verb („Meldet an …“), mindestens 600 ms, **ohne Breitenänderung** (beide Beschriftungen in
+  einer Grid-Zelle), Ansage über `role="status"`; die Auster nimmt im Knopf dessen Schriftfarbe (Orange auf dem
+  grauen, gesperrten Knopf war kaum zu sehen – im Bild gefunden).
+- **Umgestellt:** die Linie oben beim Seitenwechsel (120 ms, eigene Art) und der pulsierende Strich der Suche → eine
+  `PendingPill` mit demselben Lader; vier reine Wartetexte und zwei Upload-Texte → `<Loading>`; zehn Knöpfe → `BusyLabel`
+  (Anmelden, Passwort vergessen/zurücksetzen, Registrieren, Mail erneut senden, Einladung, Gerät, Rezept speichern/
+  Entwurf/Eingang – das Rezeptformular weiß jetzt, welcher der drei Knöpfe arbeitet). Neue Texte DE/EN:
+  `Loading.searching`, `Auth.loggingIn/forgotSending/resetSaving/verifySending`.
+- **Nebenfund:** Der Namespace `Loading` ging nie an den Browser (galt als nur Server) – die neuen Client-Lader hätten
+  den Schlüssel statt des Texts gezeigt. Beim Gegencheck im Server-Log gefunden, korrigiert; `tests/clientMessages`
+  schützt das weiter.
+- **Prüfung `check:loader`** (in `check:self`): kein anderer Lader (`animate-spin/pulse`, `<progress>`, Spinner);
+  jedes `loading.tsx` nutzt `<Loading>`; Wartetexte nur als `label=`/`busyText=`; Absende-Knöpfe und Knöpfe mit
+  eigenem Arbeitszustand mit `BusyLabel`. Ausnahmen mit Grund markiert (`loader-ok:`): der Puls der abgelaufenen
+  Koch-Uhr (Alarm, kein Warten), das Zeilenformular im Zutatenkatalog (schließt beim Absenden). Gegenprobe: ein
+  `animate-spin` ⇒ rot.
+- **E2E `e2e-loader`** (Anmelde-Knopf, Antwort im Test zurückgehalten): 150 ms ⇒ nie sichtbar; 400 ms ⇒ ab ~300 ms,
+  mindestens 600 ms, Breite gleich; reduzierte Bewegung ⇒ stille Auster. Gegenprobe gegen den alten Stand: rot
+  („never showed“). Erster Lauf fand eine Breitenänderung, die nur der Druck-Effekt war (`transform`) – gemessen wird
+  jetzt die Layout-Breite.
+- **Auslegungen:** Die Mindestzeit gilt dort, wo der Client das Ende bestimmt (Knöpfe, Pille, `useLoaderHold`); bei
+  `loading.tsx` tauscht Next die Seite, sobald sie da ist – dort gilt nur die Verzögerung. `Suspense`-Fallbacks sind
+  keine Wartezeichen (Platzhalter ohne Inhalt bzw. `useSearchParams`-Hüllen) und bleiben.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle

@@ -9,6 +9,7 @@ import { uploadPicture } from '@/lib/uploadClient';
 import { labelClass } from './formStyles';
 import { buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import Loading from '@/components/ui/Loading';
 
 /** As many as a recipe may have: see `imageUrls` in lib/recipeSchema. */
 const MAX_PICTURES = 12;
@@ -119,7 +120,10 @@ export default function GalleryField({
             const res = await fetch('/api/ai/picture', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ title: ai.title.trim().slice(0, 200), ingredients: ai.ingredients.slice(0, 100) }),
+                body: JSON.stringify({
+                    title: ai.title.trim().slice(0, 200),
+                    ingredients: ai.ingredients.slice(0, 100),
+                }),
             });
             const data: { url?: string; message?: string } = await res.json().catch(() => ({}));
             if (!res.ok || !data.url) return onError(sayable(data.message, t('uploadFailed')));
@@ -220,12 +224,15 @@ export default function GalleryField({
                     setDragging(false);
                     upload(Array.from(event.dataTransfer.files ?? []));
                 }}
-                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${dragging ? 'border-ink bg-surface' : 'border-control'
-                    }`}
+                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${
+                    dragging ? 'border-ink bg-surface' : 'border-control'
+                }`}
             >
-                <p className="py-6 text-sm text-muted">
-                    {uploading > 0 ? t('imageUploading') : t('imageDropHint')}
-                </p>
+                {uploading > 0 ? (
+                    <Loading label={t('imageUploading')} className="justify-center py-5" />
+                ) : (
+                    <p className="py-6 text-sm text-muted">{t('imageDropHint')}</p>
+                )}
 
                 <input
                     ref={inputRef}
@@ -255,7 +262,6 @@ export default function GalleryField({
                         }}
                     />
                 </label>
-                {uploading > 0 && <span className="text-muted">{t('imageUploading')}</span>}
             </div>
 
             {ai && (

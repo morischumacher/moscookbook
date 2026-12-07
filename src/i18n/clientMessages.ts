@@ -34,8 +34,9 @@ export const ADMIN_ONLY_NAMESPACES = [
     'Tokens',
 ] as const;
 
-/** Read only by server components through getTranslations, never sent. */
-export const SERVER_ONLY_NAMESPACES = ['Legal', 'Site', 'NotFound', 'Loading'] as const;
+/** Read only by server components through getTranslations, never sent. (Loading is sent: the page and search
+ * waits are shown by the client – components/ui/PendingPill.) */
+export const SERVER_ONLY_NAMESPACES = ['Legal', 'Site', 'NotFound'] as const;
 
 const WITHHELD = new Set<string>([...ADMIN_ONLY_NAMESPACES, ...SERVER_ONLY_NAMESPACES]);
 

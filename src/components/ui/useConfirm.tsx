@@ -203,8 +203,7 @@ export function useConfirm(): [(request: ConfirmRequest) => Promise<boolean>, Re
                             request.destructive ? 'bg-danger' : 'bg-ink'
                         }`}
                     >
-                        {request.confirmLabel ??
-                            (request.kind === 'alert' ? t('ok') : t('confirm'))}
+                        {request.confirmLabel ?? (request.kind === 'alert' ? t('ok') : t('confirm'))}
                     </button>
                 </div>
             </div>

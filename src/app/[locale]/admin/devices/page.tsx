@@ -8,6 +8,9 @@ import Disclosure from '@/components/ui/Disclosure';
 import { formatDate } from '@/lib/formatDate';
 import { buttonPrimarySmall, pageContainer } from '@/lib/ui';
 import PageHeader from '@/components/admin/PageHeader';
+import Loading from '@/components/ui/Loading';
+import { BusyLabel } from '@/components/ui/Busy';
+import { useLoaderHold } from '@/components/ui/useLoader';
 
 interface CaptureTokenRow {
     id: number;
@@ -36,6 +39,8 @@ export default function AdminDevicesPage() {
 
     const [tokens, setTokens] = useState<CaptureTokenRow[]>([]);
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [label, setLabel] = useState('');
     const [creating, setCreating] = useState(false);
     const [secret, setSecret] = useState('');
@@ -123,13 +128,10 @@ export default function AdminDevicesPage() {
                     aria-label={t('labelPlaceholder')}
                     className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
                 />
-                <button
-                    type="button"
-                    onClick={create}
-                    disabled={creating}
-                    className={buttonPrimarySmall}
-                >
-                    {creating ? t('creating') : t('create')}
+                <button type="button" onClick={create} disabled={creating} className={buttonPrimarySmall}>
+                    <BusyLabel busy={creating} busyText={t('creating')}>
+                        {t('create')}
+                    </BusyLabel>
                 </button>
             </div>
 
@@ -156,8 +158,8 @@ export default function AdminDevicesPage() {
 
             <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted">{t('devicesHeading')}</h2>
 
-            {loading ? (
-                <p className="text-muted">{t('loading')}</p>
+            {holdLoading ? (
+                <Loading label={t('loading')} />
             ) : tokens.length === 0 ? (
                 <p className="py-8 text-muted">{t('noDevices')}</p>
             ) : (
@@ -171,8 +173,8 @@ export default function AdminDevicesPage() {
                                 <p className="text-sm text-faint">
                                     {token.lastUsedAt
                                         ? t('lastUsed', {
-                                            date: formatDate(token.lastUsedAt, locale, 'short'),
-                                        })
+                                              date: formatDate(token.lastUsedAt, locale, 'short'),
+                                          })
                                         : t('neverUsed')}
                                 </p>
                             </div>
@@ -242,7 +244,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc1Shots6')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-{`{ "url": <Shortcut Input>, "images": <Combined Text> }`}
+                                    {`{ "url": <Shortcut Input>, "images": <Combined Text> }`}
                                 </pre>
                             </li>
                             <li>{t('sc1Shots7')}</li>
@@ -258,7 +260,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc2Step4')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-{`{ "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
+                                    {`{ "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
                                 </pre>
                             </li>
                             <li>{t('sc2Step5')}</li>
@@ -272,7 +274,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc2Link3')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-{`{ "url": <Clipboard>, "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
+                                    {`{ "url": <Clipboard>, "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
                                 </pre>
                             </li>
                         </ol>
@@ -302,7 +304,6 @@ export default function AdminDevicesPage() {
                     </Disclosure>
                 </div>
             </section>
-
         </main>
     );
 }

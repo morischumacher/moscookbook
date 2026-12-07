@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import {
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    type PointerEvent as ReactPointerEvent,
+    type MouseEvent as ReactMouseEvent,
+} from 'react';
 import { flushSync } from 'react-dom';
 import { project, releaseVelocity, rubberband, SPRING_SETTLE, SPRING_THROWN } from '@/lib/motion';
 import { capturePointer, prefersReducedMotion, springValue, type SpringValue } from './springValue';

@@ -71,7 +71,13 @@ export default function CookMode({
     const allDone = steps.length > 0 && steps.every((_, index) => checkedSteps.has(index));
 
     const forStep = useMemo(
-        () => stepTexts.map((text) => ingredientsInStep(text, ingredients.map((row) => row.name))),
+        () =>
+            stepTexts.map((text) =>
+                ingredientsInStep(
+                    text,
+                    ingredients.map((row) => row.name)
+                )
+            ),
         [stepTexts, ingredients]
     );
     const timersForStep = useMemo(() => stepTexts.map((text) => timersIn(text)), [stepTexts]);
@@ -167,7 +173,11 @@ export default function CookMode({
                             <span
                                 key={index}
                                 className={`h-1.5 flex-1 rounded-full ${
-                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-surface'
+                                    checkedSteps.has(index)
+                                        ? 'bg-ink'
+                                        : index === current && view === 'step'
+                                          ? 'bg-accent'
+                                          : 'bg-surface'
                                 }`}
                             />
                         ))}
@@ -195,13 +205,22 @@ export default function CookMode({
                                     type="button"
                                     onClick={() => onDismissTimer(timer.id)}
                                     className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-lg tabular-nums ${
-                                        timer.done ? 'animate-pulse bg-accent text-page motion-reduce:animate-none' : 'border border-line bg-page'
+                                        // loader-ok: the pulse is an alarm (a timer is done), not a wait.
+                                        timer.done
+                                            ? 'animate-pulse bg-accent text-page motion-reduce:animate-none'
+                                            : 'border border-line bg-page'
                                     }`}
-                                    aria-label={timer.done ? t('timerDoneDismiss', { label: timer.label }) : t('timerStop', { label: timer.label })}
+                                    aria-label={
+                                        timer.done
+                                            ? t('timerDoneDismiss', { label: timer.label })
+                                            : t('timerStop', { label: timer.label })
+                                    }
                                 >
                                     <span aria-hidden="true">⏱</span>
                                     {timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}
-                                    <span className="font-sans text-xs opacity-70">{t('stepShort', { number: timer.step + 1 })}</span>
+                                    <span className="font-sans text-xs opacity-70">
+                                        {t('stepShort', { number: timer.step + 1 })}
+                                    </span>
                                 </button>
                             </li>
                         ))}
@@ -247,11 +266,19 @@ export default function CookMode({
 
                             {forStep[current].length > 0 && (
                                 <section className="mt-8 rounded-2xl bg-surface p-4">
-                                    <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{t('needForStep')}</h2>
+                                    <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
+                                        {t('needForStep')}
+                                    </h2>
                                     <ul className="mt-2 flex flex-col gap-1 text-lg">
                                         {forStep[current].map((index) => (
-                                            <li key={index} className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
-                                                <span className="font-bold">{ingredients[index].amount}</span> {ingredients[index].item}
+                                            <li
+                                                key={index}
+                                                className={
+                                                    checkedIngredients.has(index) ? 'text-faint line-through' : ''
+                                                }
+                                            >
+                                                <span className="font-bold">{ingredients[index].amount}</span>{' '}
+                                                {ingredients[index].item}
                                             </li>
                                         ))}
                                     </ul>
@@ -266,12 +293,16 @@ export default function CookMode({
                         <>
                             {ingredients.length > 0 && (
                                 <section>
-                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('ingredients')}</h2>
+                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">
+                                        {t('ingredients')}
+                                    </h2>
                                     <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
                                                 {row.section && row.section !== ingredients[index - 1]?.section && (
-                                                    <h3 className="pb-1 pt-5 text-sm font-bold uppercase tracking-widest text-muted">{row.section}</h3>
+                                                    <h3 className="pb-1 pt-5 text-sm font-bold uppercase tracking-widest text-muted">
+                                                        {row.section}
+                                                    </h3>
                                                 )}
                                                 <label className="flex min-h-14 cursor-pointer items-center gap-4 py-2">
                                                     <input
@@ -280,7 +311,13 @@ export default function CookMode({
                                                         onChange={() => onToggleIngredient(index)}
                                                         className="h-7 w-7 shrink-0 accent-black"
                                                     />
-                                                    <span className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
+                                                    <span
+                                                        className={
+                                                            checkedIngredients.has(index)
+                                                                ? 'text-faint line-through'
+                                                                : ''
+                                                        }
+                                                    >
                                                         <span className="font-bold">{row.amount}</span> {row.item}
                                                     </span>
                                                 </label>
@@ -292,12 +329,17 @@ export default function CookMode({
 
                             {steps.length > 0 && (
                                 <section className="mt-10">
-                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('instructions')}</h2>
+                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">
+                                        {t('instructions')}
+                                    </h2>
                                     <ol className="mt-3 flex flex-col gap-3">
                                         {steps.map((step, index) => {
                                             const done = checkedSteps.has(index);
                                             return (
-                                                <li key={index} className={`rounded-2xl border p-4 ${done ? 'border-transparent bg-surface' : 'border-line'}`}>
+                                                <li
+                                                    key={index}
+                                                    className={`rounded-2xl border p-4 ${done ? 'border-transparent bg-surface' : 'border-line'}`}
+                                                >
                                                     <div className="flex items-start gap-4">
                                                         <button
                                                             type="button"
@@ -323,7 +365,9 @@ export default function CookMode({
                                                                 <button
                                                                     key={timerIndex}
                                                                     type="button"
-                                                                    onClick={() => onStartTimer(timer.label, timer.seconds, index)}
+                                                                    onClick={() =>
+                                                                        onStartTimer(timer.label, timer.seconds, index)
+                                                                    }
                                                                     className="inline-flex min-h-11 items-center rounded-full border border-ink px-4 text-base font-semibold"
                                                                 >
                                                                     {t('startTimer', { label: timer.label })}
@@ -342,10 +386,18 @@ export default function CookMode({
 
                             {/* The end of a cooking: ticks cleared for next time. */}
                             <div className="mt-10 flex flex-col items-center gap-3 pb-6">
-                                <button type="button" onClick={onFinish} className={`${buttonPrimaryLarge} w-full sm:w-auto sm:px-12`}>
+                                <button
+                                    type="button"
+                                    onClick={onFinish}
+                                    className={`${buttonPrimaryLarge} w-full sm:w-auto sm:px-12`}
+                                >
                                     {t('cookFinish')}
                                 </button>
-                                <button type="button" onClick={onStartOver} className="text-sm text-muted underline underline-offset-4">
+                                <button
+                                    type="button"
+                                    onClick={onStartOver}
+                                    className="text-sm text-muted underline underline-offset-4"
+                                >
                                     {t('startOver')}
                                 </button>
                             </div>
@@ -375,11 +427,7 @@ export default function CookMode({
                                 {current < steps.length - 1 ? `${t('nextStep')} →` : t('finishCooking')}
                             </button>
                         ) : (
-                            <button
-                                type="button"
-                                onClick={doneAndNext}
-                                className={`${buttonPrimaryLarge} flex-[2]`}
-                            >
+                            <button type="button" onClick={doneAndNext} className={`${buttonPrimaryLarge} flex-[2]`}>
                                 ✓ {current < steps.length - 1 ? t('doneNext') : t('doneLast')}
                             </button>
                         )}

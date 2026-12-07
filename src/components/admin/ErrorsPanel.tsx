@@ -9,7 +9,19 @@ import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import { useCopy } from '@/components/ui/useCopy';
 import { useConfirm } from '@/components/ui/useConfirm';
 import Loading from '@/components/ui/Loading';
-import { CardActions, DoneFold, ItemCard, KindBadge, NextStep, SectionHeading, SelectionBar, SelectToggle, useSelection, WithAiNote } from './ReportSections';
+import {
+    CardActions,
+    DoneFold,
+    ItemCard,
+    KindBadge,
+    NextStep,
+    SectionHeading,
+    SelectionBar,
+    SelectToggle,
+    useSelection,
+    WithAiNote,
+} from './ReportSections';
+import { useLoaderHold } from '@/components/ui/useLoader';
 
 interface ErrorRow {
     photos: ReportPhoto[];
@@ -45,7 +57,13 @@ interface Lists {
  * shows as a failure — "nothing is failing" must never be said when the
  * truth is "could not ask".
  */
-export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () => void; /** How many need you, whenever that changes (the tab's badge). */ onCount?: (count: number) => void }) {
+export default function ErrorsPanel({
+    onShowWork,
+    onCount,
+}: {
+    onShowWork?: () => void;
+    /** How many need you, whenever that changes (the tab's badge). */ onCount?: (count: number) => void;
+}) {
     const t = useTranslations('Errors');
     const tList = useTranslations('ReportList');
     // The site's language, not the browser's.
@@ -53,6 +71,8 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
 
     const [lists, setLists] = useState<Lists>({ todo: [], done: [], withAi: 0 });
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [error, setError] = useState('');
     const [expanded, setExpanded] = useState<number | null>(null);
     const [doneOpen, setDoneOpen] = useState(false);
@@ -91,7 +111,11 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
     const send = async (method: 'PATCH' | 'DELETE', body: object) => {
         setBusy(true);
         try {
-            const res = await fetch('/api/errors', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const res = await fetch('/api/errors', {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
             if (!res.ok) setError(tList('failed'));
             return res.ok;
         } catch {
@@ -137,19 +161,24 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
             <KindBadge strong={!row.resolvedAt}>{t(`source.${row.source}`)}</KindBadge>
             <span>
-                {t('seen', { count: row.count })} · <time dateTime={row.lastSeenAt}>{formatDateTime(row.lastSeenAt, locale)}</time>
+                {t('seen', { count: row.count })} ·{' '}
+                <time dateTime={row.lastSeenAt}>{formatDateTime(row.lastSeenAt, locale)}</time>
             </span>
         </div>
     );
 
     const stack = (row: ErrorRow) =>
         row.stack && (
-            <button type="button" onClick={() => setExpanded(expanded === row.id ? null : row.id)} className="min-h-11 text-sm text-muted underline underline-offset-4 sm:px-2">
+            <button
+                type="button"
+                onClick={() => setExpanded(expanded === row.id ? null : row.id)}
+                className="min-h-11 text-sm text-muted underline underline-offset-4 sm:px-2"
+            >
                 {expanded === row.id ? t('hideStack') : t('showStack')}
             </button>
         );
 
-    if (loading) return <Loading label={t('loading')} />;
+    if (holdLoading) return <Loading label={t('loading')} />;
 
     return (
         <div>
@@ -159,9 +188,16 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
             <WithAiNote count={lists.withAi} onShow={onShowWork} />
 
             {error && (
-                <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-surface p-3">
+                <div
+                    role="alert"
+                    className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-surface p-3"
+                >
                     <p className="text-sm text-danger">{error}</p>
-                    <button type="button" onClick={() => void load()} className="min-h-11 text-sm font-medium text-danger underline underline-offset-4">
+                    <button
+                        type="button"
+                        onClick={() => void load()}
+                        className="min-h-11 text-sm font-medium text-danger underline underline-offset-4"
+                    >
                         {t('retry')}
                     </button>
                 </div>
@@ -173,10 +209,20 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
             )}
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <SectionHeading title={tList('todoHeading')} count={lists.todo.length} hint={t('todoHint')} open={todoOpen} onToggle={setTodoOpen} />
+                <SectionHeading
+                    title={tList('todoHeading')}
+                    count={lists.todo.length}
+                    hint={t('todoHint')}
+                    open={todoOpen}
+                    onToggle={setTodoOpen}
+                />
                 <div className="flex flex-wrap gap-2">
                     {lists.todo.length > 0 && (
-                        <button type="button" onClick={() => void copy(asMarkdown(), 'all')} className={buttonSecondary}>
+                        <button
+                            type="button"
+                            onClick={() => void copy(asMarkdown(), 'all')}
+                            className={buttonSecondary}
+                        >
                             {copied === 'all' ? t('copied') : t('exportMarkdown')}
                         </button>
                     )}
@@ -187,41 +233,56 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
 
             {todoOpen && (
                 <>
-{error ? null : lists.todo.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{t('allQuiet')}</p>
-            ) : (
-                <ul className="flex flex-col gap-3">
-                    {lists.todo.map((row) => (
-                        <ItemCard key={row.id} selecting={selection.selecting} selected={selection.picked.includes(row.id)} onToggle={() => selection.toggle(row.id)} label={row.message}>
-                            {head(row)}
-                            <p className="mt-2 break-words font-mono text-sm leading-snug">{row.message}</p>
-                            {row.path && <p className="mt-1 break-all text-sm text-muted">{row.path}</p>}
-                            <ReportPhotos photos={row.photos} attachTo={row.id} />
-                            <NextStep>{t('nextError')}</NextStep>
-                            {!selection.selecting && (
-                                <CardActions>
-                                    <ShareToWorkList
-                                        kind="error"
-                                        id={row.id}
-                                        work={row.work}
-                                        photoCount={row.photos.length}
-                                        key={`w-${row.id}-${row.work?.id ?? 0}`}
-                                        buttonClassName={buttonPrimarySmall}
-                                        onChange={() => void load()}
-                                    />
-                                    <button type="button" disabled={busy} onClick={() => void setResolved([row.id], true)} className={buttonSecondary}>
-                                        {t('resolve')}
-                                    </button>
-                                    {stack(row)}
-                                </CardActions>
-                            )}
-                            {expanded === row.id && row.stack && (
-                                <pre className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface p-3 text-xs leading-relaxed">{row.stack}</pre>
-                            )}
-                        </ItemCard>
-                    ))}
-                </ul>
-            )}
+                    {error ? null : lists.todo.length === 0 ? (
+                        <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">
+                            {t('allQuiet')}
+                        </p>
+                    ) : (
+                        <ul className="flex flex-col gap-3">
+                            {lists.todo.map((row) => (
+                                <ItemCard
+                                    key={row.id}
+                                    selecting={selection.selecting}
+                                    selected={selection.picked.includes(row.id)}
+                                    onToggle={() => selection.toggle(row.id)}
+                                    label={row.message}
+                                >
+                                    {head(row)}
+                                    <p className="mt-2 break-words font-mono text-sm leading-snug">{row.message}</p>
+                                    {row.path && <p className="mt-1 break-all text-sm text-muted">{row.path}</p>}
+                                    <ReportPhotos photos={row.photos} attachTo={row.id} />
+                                    <NextStep>{t('nextError')}</NextStep>
+                                    {!selection.selecting && (
+                                        <CardActions>
+                                            <ShareToWorkList
+                                                kind="error"
+                                                id={row.id}
+                                                work={row.work}
+                                                photoCount={row.photos.length}
+                                                key={`w-${row.id}-${row.work?.id ?? 0}`}
+                                                buttonClassName={buttonPrimarySmall}
+                                                onChange={() => void load()}
+                                            />
+                                            <button
+                                                type="button"
+                                                disabled={busy}
+                                                onClick={() => void setResolved([row.id], true)}
+                                                className={buttonSecondary}
+                                            >
+                                                {t('resolve')}
+                                            </button>
+                                            {stack(row)}
+                                        </CardActions>
+                                    )}
+                                    {expanded === row.id && row.stack && (
+                                        <pre className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface p-3 text-xs leading-relaxed">
+                                            {row.stack}
+                                        </pre>
+                                    )}
+                                </ItemCard>
+                            ))}
+                        </ul>
+                    )}
                 </>
             )}
 
@@ -234,19 +295,35 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
                     </div>
                     <ul className="flex flex-col gap-2">
                         {lists.done.map((row) => (
-                            <ItemCard key={row.id} tone="quiet" selecting={selection.selecting} selected={selection.picked.includes(row.id)} onToggle={() => selection.toggle(row.id)} label={row.message}>
+                            <ItemCard
+                                key={row.id}
+                                tone="quiet"
+                                selecting={selection.selecting}
+                                selected={selection.picked.includes(row.id)}
+                                onToggle={() => selection.toggle(row.id)}
+                                label={row.message}
+                            >
                                 {head(row)}
-                                <p className="mt-2 line-clamp-3 break-words font-mono text-sm leading-snug">{row.message}</p>
+                                <p className="mt-2 line-clamp-3 break-words font-mono text-sm leading-snug">
+                                    {row.message}
+                                </p>
                                 {!selection.selecting && (
                                     <CardActions>
-                                        <button type="button" disabled={busy} onClick={() => void remove([row.id])} className={buttonSecondary}>
+                                        <button
+                                            type="button"
+                                            disabled={busy}
+                                            onClick={() => void remove([row.id])}
+                                            className={buttonSecondary}
+                                        >
                                             {t('delete')}
                                         </button>
                                         {stack(row)}
                                     </CardActions>
                                 )}
                                 {expanded === row.id && row.stack && (
-                                    <pre className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface p-3 text-xs leading-relaxed">{row.stack}</pre>
+                                    <pre className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface p-3 text-xs leading-relaxed">
+                                        {row.stack}
+                                    </pre>
                                 )}
                             </ItemCard>
                         ))}
@@ -262,7 +339,12 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
                 extra={(ids) => {
                     const open = ids.filter((id) => lists.todo.some((row) => row.id === id));
                     return open.length > 0 ? (
-                        <button type="button" disabled={busy} onClick={() => void setResolved(open, true).then((ok) => ok && selection.stop())} className={buttonSecondary}>
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void setResolved(open, true).then((ok) => ok && selection.stop())}
+                            className={buttonSecondary}
+                        >
                             {tList('markDoneCount', { count: open.length })}
                         </button>
                     ) : null;

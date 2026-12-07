@@ -8,6 +8,7 @@ import { messageFrom, sayable } from '@/lib/apiMessage';
 import { buttonPrimarySmall, chip } from '@/lib/ui';
 import Loading from '@/components/ui/Loading';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useLoaderHold } from '@/components/ui/useLoader';
 
 /**
  * Where the AI keys are set.
@@ -72,6 +73,8 @@ export default function AiKeys() {
     const [proxy, setProxy] = useState<boolean | null>(null);
     const [smallFirst, setSmallFirst] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [error, setError] = useState('');
 
     /** Which provider the card is showing. */
@@ -135,11 +138,7 @@ export default function AiKeys() {
         await save(provider, { primary: true }, '');
     };
 
-    const save = async (
-        provider: Provider,
-        extra: Record<string, unknown> = {},
-        apiKey = keyDraft
-    ) => {
+    const save = async (provider: Provider, extra: Record<string, unknown> = {}, apiKey = keyDraft) => {
         setBusy(true);
         setError('');
 
@@ -251,7 +250,7 @@ export default function AiKeys() {
         }
     };
 
-    if (loading) return <Loading label={t('loading')} />;
+    if (holdLoading) return <Loading label={t('loading')} />;
 
     // "Configured" for the menu, "usable" for the sentence about what runs:
     // an untested key is set up and is not being used, and saying otherwise
@@ -279,9 +278,7 @@ export default function AiKeys() {
                 costing me money", and somebody arriving worried about that
                 should not have to read a provider card to find it. */}
             <section className="mb-10">
-                <h2 className="mb-1 text-xs font-bold uppercase tracking-widest text-muted">
-                    {t('modeHeading')}
-                </h2>
+                <h2 className="mb-1 text-xs font-bold uppercase tracking-widest text-muted">{t('modeHeading')}</h2>
                 <p className="mb-4 text-sm text-muted">{t('modeIntro')}</p>
 
                 <div className="flex flex-wrap gap-2">
@@ -305,9 +302,7 @@ export default function AiKeys() {
                 )}
             </section>
 
-            <h2 className="mb-1 text-xs font-bold uppercase tracking-widest text-muted">
-                {t('providersHeading')}
-            </h2>
+            <h2 className="mb-1 text-xs font-bold uppercase tracking-widest text-muted">{t('providersHeading')}</h2>
             <p className="mb-4 text-sm text-muted">{t('providersIntro')}</p>
 
             <label className="mb-4 block">
@@ -324,8 +319,8 @@ export default function AiKeys() {
                             {entry.origin === 'row' && entry.hint
                                 ? ` — •••• ${entry.hint}`
                                 : entry.origin === 'env'
-                                    ? ` — ${t('fromEnvironment')}`
-                                    : ''}
+                                  ? ` — ${t('fromEnvironment')}`
+                                  : ''}
                         </option>
                     ))}
                 </select>
@@ -343,9 +338,7 @@ export default function AiKeys() {
                         no key existed at all.
                     */}
                     {current.origin === 'row' && !current.verified && (
-                        <p className="mb-3 rounded border border-line bg-surface p-2 text-sm">
-                            {t('notVerified')}
-                        </p>
+                        <p className="mb-3 rounded border border-line bg-surface p-2 text-sm">{t('notVerified')}</p>
                     )}
 
                     {current.unreadable && (
@@ -393,8 +386,8 @@ export default function AiKeys() {
                     <p className="mb-4 text-sm text-muted">
                         {current.autoModelAt
                             ? t('modelAuto', {
-                                date: formatDate(current.autoModelAt, locale, 'short'),
-                            })
+                                  date: formatDate(current.autoModelAt, locale, 'short'),
+                              })
                             : t('modelHint')}
                     </p>
 
@@ -405,7 +398,9 @@ export default function AiKeys() {
                             disabled={busy || (!keyDraft.trim() && modelDraft === null)}
                             className={buttonPrimarySmall}
                         >
-                            <BusyLabel busy={busy} busyText={t('saving')}>{t('save')}</BusyLabel>
+                            <BusyLabel busy={busy} busyText={t('saving')}>
+                                {t('save')}
+                            </BusyLabel>
                         </button>
 
                         <button
@@ -430,9 +425,7 @@ export default function AiKeys() {
 
                     {/* A test just pressed says more than one stored last week. */}
                     {test?.message ? (
-                        <p className={`mt-3 text-sm ${test.ok ? 'text-muted' : 'text-danger'}`}>
-                            {test.message}
-                        </p>
+                        <p className={`mt-3 text-sm ${test.ok ? 'text-muted' : 'text-danger'}`}>{test.message}</p>
                     ) : test?.ok ? (
                         <p className="mt-3 text-sm text-muted">
                             {t('testOk', {
@@ -442,17 +435,15 @@ export default function AiKeys() {
                             {test.model ? ` ${t('testModel', { model: test.model })}` : ''}
                         </p>
                     ) : current.checkedAt ? (
-                        <p
-                            className={`mt-3 text-sm ${current.checkError ? 'text-danger' : 'text-faint'}`}
-                        >
+                        <p className={`mt-3 text-sm ${current.checkError ? 'text-danger' : 'text-faint'}`}>
                             {current.checkError
                                 ? t('lastCheckFailed', {
-                                    date: formatDate(current.checkedAt, locale, 'short'),
-                                    message: current.checkError,
-                                })
+                                      date: formatDate(current.checkedAt, locale, 'short'),
+                                      message: current.checkError,
+                                  })
                                 : t('lastCheckOk', {
-                                    date: formatDate(current.checkedAt, locale, 'short'),
-                                })}
+                                      date: formatDate(current.checkedAt, locale, 'short'),
+                                  })}
                         </p>
                     ) : null}
                 </div>
@@ -460,27 +451,32 @@ export default function AiKeys() {
 
             {/* What is actually in effect, in a sentence. The menu above says
                 what you are looking at; this says what runs. */}
-            {!inUse && configured.length > 0 && (
-                <p className="mt-4 text-sm text-muted">{t('noneUsable')}</p>
-            )}
+            {!inUse && configured.length > 0 && <p className="mt-4 text-sm text-muted">{t('noneUsable')}</p>}
 
             {inUse && (
                 <p className="mt-4 text-sm text-muted">
                     {fallbacks.length > 0
                         ? t('inUseWithFallback', {
-                            provider: t(`provider_${inUse.provider}`),
-                            fallback: fallbacks
-                                .map((entry) => t(`provider_${entry.provider}`))
-                                .join(', '),
-                        })
+                              provider: t(`provider_${inUse.provider}`),
+                              fallback: fallbacks.map((entry) => t(`provider_${entry.provider}`)).join(', '),
+                          })
                         : t('inUse', { provider: t(`provider_${inUse.provider}`) })}
                 </p>
             )}
 
             <WritingStyle initial={style} />
 
-            {smallFirst !== null && <Switch initial={smallFirst} field="smallFirst" title={t('smallFirstTitle')} explain={t('smallFirstExplain')} />}
-            {proxy !== null && <Switch initial={proxy} field="readerProxy" title={t('proxyTitle')} explain={t('proxyExplain')} />}
+            {smallFirst !== null && (
+                <Switch
+                    initial={smallFirst}
+                    field="smallFirst"
+                    title={t('smallFirstTitle')}
+                    explain={t('smallFirstExplain')}
+                />
+            )}
+            {proxy !== null && (
+                <Switch initial={proxy} field="readerProxy" title={t('proxyTitle')} explain={t('proxyExplain')} />
+            )}
 
             <p className="mt-8 text-sm text-muted">{t('privacyNote')}</p>
         </>
@@ -530,7 +526,12 @@ function WritingStyle({ initial }: { initial: string }) {
                 className="mt-3 w-full rounded-lg border border-control bg-transparent p-3 outline-none focus:border-ink"
             />
             <div className="mt-2 flex items-center gap-4">
-                <button type="button" disabled={busy || value === saved} onClick={() => void save()} className={buttonPrimarySmall}>
+                <button
+                    type="button"
+                    disabled={busy || value === saved}
+                    onClick={() => void save()}
+                    className={buttonPrimarySmall}
+                >
                     <BusyLabel busy={busy}>{t('styleSave')}</BusyLabel>
                 </button>
                 <p role="status" className="text-sm text-muted">
@@ -546,7 +547,17 @@ function WritingStyle({ initial }: { initial: string }) {
  * the cookbook once more through a reading service (lib/readerProxy), and
  * reading a recipe from text with the small model first (work #46).
  */
-function Switch({ initial, field, title, explain }: { initial: boolean; field: 'readerProxy' | 'smallFirst'; title: string; explain: string }) {
+function Switch({
+    initial,
+    field,
+    title,
+    explain,
+}: {
+    initial: boolean;
+    field: 'readerProxy' | 'smallFirst';
+    title: string;
+    explain: string;
+}) {
     const t = useTranslations('Ai');
     const [on, setOn] = useState(initial);
     const [busy, setBusy] = useState(false);

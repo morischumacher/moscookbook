@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { canonicalCategory, canonicalCuisine } from '@/lib/recipeLabels';
 import { useTranslations } from 'next-intl';
+import PendingPill from '@/components/ui/PendingPill';
 import { useRouter, usePathname } from '@/i18n/routing';
 import { useSearchParams } from 'next/navigation';
 import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
@@ -49,6 +50,7 @@ export default function FilterChips({
     total: number;
 }) {
     const t = useTranslations('Home');
+    const tLoading = useTranslations('Loading');
     const tCategory = useTranslations('Categories');
     const tCuisine = useTranslations('Cuisines');
     const tTags = useTranslations('Tags');
@@ -80,7 +82,13 @@ export default function FilterChips({
     const spicyOnly = searchParams.get('spicy') === 'true';
 
     const hasFilters = Boolean(
-        activeCategory || activeCuisine || favoritesOnly || activeTag || quickOnly || spicyOnly || searchParams.get('search') ||
+        activeCategory ||
+        activeCuisine ||
+        favoritesOnly ||
+        activeTag ||
+        quickOnly ||
+        spicyOnly ||
+        searchParams.get('search') ||
         searchParams.get('have')
     );
 
@@ -124,39 +132,26 @@ export default function FilterChips({
      * thing, so they look the same.
      */
     const chipClass = (active: boolean) =>
-        `flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${active
-            ? 'bg-ink text-page'
-            : 'border border-control text-muted hover:border-ink hover:text-ink'
+        `flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${
+            active ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
         }`;
 
     /** A row of chips that scrolls sideways rather than wrapping on a phone. */
     const railClass =
         '-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden';
 
-    const label = (
-        translate: ReturnType<typeof useTranslations>,
-        value: string
-    ) => (translate.has(value) ? translate(value) : value);
+    const label = (translate: ReturnType<typeof useTranslations>, value: string) =>
+        translate.has(value) ? translate(value) : value;
 
     return (
         <div
             className="flex flex-col gap-4"
             // Announced as well as drawn, because the person who most needs to
-            // know the page is working cannot see a hairline move.
+            // know the page is working cannot see the pill.
             aria-busy={isPending}
         >
-            {/*
-                A hairline under the navigation while the server is answering.
-                Fixed rather than in the flow, so nothing below it shifts when
-                it appears — a layout that jumps on every keystroke is worse
-                than no indicator at all. It sits just under the sticky bar.
-            */}
-            <span
-                aria-hidden="true"
-                className={`fixed inset-x-0 top-[77px] z-[90] h-0.5 origin-left bg-accent transition-opacity duration-150 ${
-                    isPending ? 'animate-pulse opacity-100' : 'opacity-0'
-                }`}
-            />
+            {/* Fixed rather than in the flow, so nothing below shifts on every keystroke. */}
+            <PendingPill active={isPending} label={tLoading('searching')} />
 
             <label
                 className={`flex items-center gap-3 border-b border-line pb-2 transition-opacity ${
@@ -204,7 +199,12 @@ export default function FilterChips({
                             <span aria-hidden="true">♥</span> {t('favoritesChip')}
                         </button>
                     )}
-                    <button type="button" onClick={() => setParam('category', '')} aria-pressed={!activeCategory} className={chipClass(!activeCategory)}>
+                    <button
+                        type="button"
+                        onClick={() => setParam('category', '')}
+                        aria-pressed={!activeCategory}
+                        className={chipClass(!activeCategory)}
+                    >
                         {t('allCategories')}
                         <span className="tabular-nums text-xs opacity-60">{total}</span>
                     </button>
@@ -236,9 +236,7 @@ export default function FilterChips({
                         <button
                             key={facet.value}
                             type="button"
-                            onClick={() =>
-                                setParam('nationality', activeCuisine === facet.value ? '' : facet.value)
-                            }
+                            onClick={() => setParam('nationality', activeCuisine === facet.value ? '' : facet.value)}
                             aria-pressed={activeCuisine === facet.value}
                             className={chipClass(activeCuisine === facet.value)}
                         >
@@ -291,7 +289,8 @@ export default function FilterChips({
                             >
                                 {isDiet(facet.value) ? (
                                     <>
-                                        <span aria-hidden="true">{TAG_ICONS[facet.value]}</span> {tTags(facet.value as 'vegan')}
+                                        <span aria-hidden="true">{TAG_ICONS[facet.value]}</span>{' '}
+                                        {tTags(facet.value as 'vegan')}
                                     </>
                                 ) : (
                                     `#${facet.value}`
