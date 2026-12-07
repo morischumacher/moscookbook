@@ -190,12 +190,15 @@ export function SelectionBar({
                 <p className="text-sm font-semibold" aria-live="polite">
                     {t('selectedCount', { count: ids.length })}
                 </p>
-                <button type="button" onClick={() => selection.setPicked(all ? [] : visible)} disabled={visible.length === 0} className="min-h-11 text-sm underline underline-offset-4 disabled:text-faint">
-                    {all ? t('selectNone') : t('selectAll', { count: visible.length })}
-                </button>
+                {visible.length > 0 && (
+                    <button type="button" onClick={() => selection.setPicked(all ? [] : visible)} className="min-h-11 text-sm underline underline-offset-4">
+                        {all ? t('selectNone') : t('selectAll', { count: visible.length })}
+                    </button>
+                )}
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {extra?.(ids)}
+                {/* disabled-ok: the count above says nothing is picked */}
                 <button type="button" disabled={busy || ids.length === 0} onClick={() => onDelete(ids)} className={buttonDanger}>
                     <BusyLabel busy={busy}>{t('deleteCount', { count: ids.length })}</BusyLabel>
                 </button>

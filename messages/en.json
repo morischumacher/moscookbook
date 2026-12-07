@@ -491,7 +491,8 @@
     "unitCustomPlaceholder": "e.g. can, bunch",
     "unitCustomLabel": "Own unit for ingredient {number}",
     "rowDrag": "Move row {number} (drag, or the arrow keys)",
-    "rowDragHint": "Drag to move"
+    "rowDragHint": "Drag to move",
+    "translateEmpty": "Add a title and ingredients first, then translate."
   },
   "QuickImport": {
     "heading": "Fill in quickly",
@@ -548,7 +549,8 @@
     "fullTaken": "“{name}” already exists. Please pick another name.",
     "nameFixed": "The name is filled into the registration form and cannot be changed there.",
     "firstTakenPlain": "“{name}” already exists. Pick another first name or add a last name.",
-    "noneHint": "Enter a name above: you get a link to pass on."
+    "noneHint": "Enter a name above: you get a link to pass on.",
+    "firstNameMissing": "Enter a first name."
   },
   "Backup": {
     "title": "Backup",
@@ -1198,7 +1200,10 @@
     "proxyTitle": "Fetch blocked pages through a reading service",
     "proxyExplain": "Some recipe sites (e.g. maangchi.com) refuse every server. The cookbook then asks once more through the reading service r.jina.ai, which sees that page's address. Switched off, such a page lands in the inbox as “could not be read”.",
     "smallFirstTitle": "Read recipes from text with the small model first",
-    "smallFirstExplain": "A small model (e.g. Claude Haiku) costs a fraction per token and is enough for most recipes. When its answer is incomplete – ingredients with no method, a title and nothing else – the configured model reads the same again. Photos are always read by the configured model. “Usage” shows which model was needed how often."
+    "smallFirstExplain": "A small model (e.g. Claude Haiku) costs a fraction per token and is enough for most recipes. When its answer is incomplete – ingredients with no method, a title and nothing else – the configured model reads the same again. Photos are always read by the configured model. “Usage” shows which model was needed how often.",
+    "nothingToSave": "Nothing changed yet.",
+    "testNeedsKey": "Save a key first, then test it.",
+    "polishEmpty": "Type some text first, then the AI can rework it."
   },
   "SiteProfiles": {
     "title": "Learned sites",
@@ -1465,7 +1470,8 @@
     "result": "{created, plural, one {# recipe} other {# recipes}} imported{skipped, plural, =0 {} other {, # already here}}.",
     "toDrafts": "Open Drafts",
     "chooseFile": "Choose a file",
-    "noFile": "No file chosen yet."
+    "noFile": "No file chosen yet.",
+    "chooseSome": "Pick at least one recipe."
   },
   "Menus": {
     "title": "Menus",
@@ -1918,7 +1924,8 @@
     "englishMissing": "English missing",
     "usesShort": "{count, plural, =0 {unused} one {# recipe line} other {# recipe lines}}",
     "aisle": "Aisle on the shopping list",
-    "aisleAuto": "Automatic ({aisle})"
+    "aisleAuto": "Automatic ({aisle})",
+    "nameNeeded": "Enter at least one name, German or English."
   },
   "Field": {
     "missing": "Please fill this in.",

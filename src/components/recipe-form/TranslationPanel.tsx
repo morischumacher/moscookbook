@@ -121,12 +121,13 @@ export default function TranslationPanel({
                         type="button"
                         onClick={run}
                         disabled={!available || busy || empty}
+                        // disabled-ok: the line under it says what is missing
                         className={buttonSecondary}
                     >
                         {busy ? t('translating') : t(`translateTo.${target}`)}
                     </button>
                     <p className="mt-2 text-sm text-faint">
-                        {available ? t('translateHint') : tAi('polishOff')}
+                        {!available ? tAi('polishOff') : empty ? t('translateEmpty') : t('translateHint')}
                     </p>
                 </div>
             ) : (
@@ -139,6 +140,7 @@ export default function TranslationPanel({
                             <button
                                 type="button"
                                 onClick={run}
+                                // disabled-ok: polishOff is said where the translation was first offered
                                 disabled={!available || busy}
                                 className="underline underline-offset-4 disabled:text-faint"
                             >
@@ -213,6 +215,7 @@ export default function TranslationPanel({
                             <button
                                 type="button"
                                 onClick={run}
+                                // disabled-ok: polishOff is said where the translation was first offered
                                 disabled={!available || busy}
                                 className="underline underline-offset-4 disabled:text-faint"
                             >

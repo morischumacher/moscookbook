@@ -405,6 +405,7 @@ export default function IngredientCatalog() {
                                 <button
                                     type="button"
                                     disabled={busy !== null || !aiAvailable}
+                                    // disabled-ok: noAiShort stands under the row
                                     title={aiAvailable ? undefined : t('noAiShort')}
                                     onClick={() => void aiResolve({}, 'ai-all')}
                                     className={buttonPrimarySmall}
@@ -615,11 +616,13 @@ function describe(decision: AiDecision, t: ReturnType<typeof useTranslations>, l
     }
 }
 
-/** "Let the AI decide", on every question; greyed out without an AI. */
+/** "Let the AI decide", on every question; not there without an AI. */
 function AiButton({ busy, id, available, onClick }: { busy: string | null; id: string; available: boolean; onClick: (key: string) => void }) {
     const t = useTranslations('Ingredients');
+    // Without an AI it is not offered at all: the panel says once that the AI is off (D2 B7).
+    if (!available) return null;
     return (
-        <button type="button" disabled={busy !== null || !available} title={available ? undefined : t('noAiShort')} onClick={() => onClick(id)} className={buttonSecondary}>
+        <button type="button" disabled={busy !== null} onClick={() => onClick(id)} className={buttonSecondary}>
             <BusyLabel busy={busy === id}>{t('aiDecide')}</BusyLabel>
         </button>
     );
@@ -772,17 +775,21 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                 {!ready && <span className="text-xs text-faint">{t('convMissing')}</span>}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
+                {/* disabled-ok: convMissing stands next to the fields */}
                 {question.keepable && (
                     <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'keep', number(a), number(b))} className={chip}>
                         {t('qKeep', { unit })}
                     </button>
                 )}
+                {/* disabled-ok: convMissing stands next to the fields */}
                 <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'convert', number(a), number(b))} className={chip}>
                     {t('qRemove', { unit, main })}
                 </button>
-                <button type="button" disabled={busy !== null || !aiAvailable} title={aiAvailable ? undefined : t('noAiShort')} onClick={() => handlers.onAi(question, key)} className={chip}>
-                    <BusyLabel busy={busy === key}>{t('aiDecide')}</BusyLabel>
-                </button>
+                {aiAvailable && (
+                    <button type="button" disabled={busy !== null} onClick={() => handlers.onAi(question, key)} className={chip}>
+                        <BusyLabel busy={busy === key}>{t('aiDecide')}</BusyLabel>
+                    </button>
+                )}
             </div>
             {!question.keepable && <p className="mt-2 text-xs text-faint">{t('qNotEuropean', { unit })}</p>}
         </li>
@@ -938,6 +945,7 @@ function ItemRow({
                     <button
                         type="button"
                         disabled={saving || (!de.trim() && !en.trim())}
+                        // disabled-ok: nameNeeded stands under it
                         onClick={async () => {
                             setSaving(true);
                             setProblem(null);
@@ -951,6 +959,7 @@ function ItemRow({
                         <BusyLabel busy={saving}>{t('save')}</BusyLabel>
                     </button>
                 )}
+                {dirty && !de.trim() && !en.trim() && <p className="text-xs text-faint">{t('nameNeeded')}</p>}
                 {/* Why it did not save, at the button: another card has the name — merge into it — or what went wrong. */}
                 {problem && (
                     <div role="alert" className="rounded-xl border border-line bg-surface p-3 text-sm">
@@ -1127,6 +1136,7 @@ function CardUnits({
                         <button
                             type="button"
                             disabled={busy || !valid}
+                            // disabled-ok: convMissing stands next to it when a field is empty
                             onClick={() =>
                                 onUnits(
                                     main,

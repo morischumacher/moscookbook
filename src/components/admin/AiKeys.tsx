@@ -406,6 +406,7 @@ export default function AiKeys() {
                             type="button"
                             onClick={() => save(chosen)}
                             disabled={busy || (!keyDraft.trim() && modelDraft === null)}
+                            // disabled-ok: nothingToSave stands beside it
                             className={buttonPrimarySmall}
                         >
                             <BusyLabel busy={busy} busyText={t('saving')}>{t('save')}</BusyLabel>
@@ -415,10 +416,13 @@ export default function AiKeys() {
                             type="button"
                             onClick={runTest}
                             disabled={busy || current.origin === 'none'}
+                            // disabled-ok: testNeedsKey stands beside it
                             className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                         >
                             {t('test')}
                         </button>
+                        {!busy && !keyDraft.trim() && modelDraft === null && <span className="text-sm text-faint">{t('nothingToSave')}</span>}
+                        {current.origin === 'none' && <span className="text-sm text-faint">{t('testNeedsKey')}</span>}
 
                         {current.origin === 'row' && (
                             <InlineConfirm
@@ -533,7 +537,7 @@ function WritingStyle({ initial }: { initial: string }) {
                 className="mt-3 w-full rounded-lg border border-control bg-transparent p-3 outline-none focus:border-ink"
             />
             <div className="mt-2 flex items-center gap-4">
-                <button type="button" disabled={busy || value === saved} onClick={() => void save()} className={buttonPrimarySmall}>
+                <button type="button" disabled={busy} onClick={() => void save()} className={buttonPrimarySmall}>
                     <BusyLabel busy={busy}>{t('styleSave')}</BusyLabel>
                 </button>
                 <p role="status" className="text-sm text-muted">

@@ -735,6 +735,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onAskAi)}
                             disabled={busy || !aiAvailable || stage === 'helped' || stage === 'alone'}
+                            // disabled-ok: the second line of the button says why
                             className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:text-faint"
                         >
                             <span className="block">{stage === 'failed' ? t('step.askAiAgain') : tAi('askAi')}</span>
@@ -760,6 +761,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onAiOnly)}
                             disabled={busy || !aiAvailable || stage === 'alone'}
+                            // disabled-ok: the second line of the button says why
                             className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:text-faint"
                         >
                             <span className="block">{tAi('aiOnly')}</span>

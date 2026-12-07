@@ -64,6 +64,7 @@ export default function LabelPicker({
                             aria-pressed={on}
                             onClick={() => toggle(entry)}
                             disabled={!on && full}
+                            // disabled-ok: the field below says the labels are full
                             className={`min-h-11 rounded-full px-3 text-sm transition-colors disabled:text-faint ${
                                 on ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
                             }`}

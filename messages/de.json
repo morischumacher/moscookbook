@@ -491,7 +491,8 @@
     "unitCustomPlaceholder": "z. B. Dose, Bund",
     "unitCustomLabel": "Eigene Einheit für Zutat {number}",
     "rowDrag": "Zeile {number} verschieben (ziehen oder Pfeiltasten)",
-    "rowDragHint": "Ziehen zum Verschieben"
+    "rowDragHint": "Ziehen zum Verschieben",
+    "translateEmpty": "Erst Titel und Zutaten eintragen, dann übersetzen."
   },
   "QuickImport": {
     "heading": "Schnell befüllen",
@@ -548,7 +549,8 @@
     "fullTaken": "„{name}“ gibt es schon. Bitte einen anderen Namen.",
     "nameFixed": "Der Name wird bei der Registrierung vorausgefüllt und kann dort nicht geändert werden.",
     "firstTakenPlain": "„{name}“ gibt es schon. Nimm einen anderen Vornamen oder gib einen Nachnamen dazu.",
-    "noneHint": "Oben einen Namen eintragen: Du bekommst einen Link, den du weitergibst."
+    "noneHint": "Oben einen Namen eintragen: Du bekommst einen Link, den du weitergibst.",
+    "firstNameMissing": "Gib einen Vornamen ein."
   },
   "Backup": {
     "title": "Sicherung",
@@ -1198,7 +1200,10 @@
     "proxyTitle": "Gesperrte Seiten über einen Lesedienst holen",
     "proxyExplain": "Manche Rezeptseiten (z. B. maangchi.com) lehnen jeden Server ab. Dann fragt das Kochbuch noch einmal über den Lesedienst r.jina.ai. Dabei geht die Adresse dieser Seite an diesen Dienst. Ausgeschaltet landet so eine Seite als „konnte nicht gelesen werden“ im Eingang.",
     "smallFirstTitle": "Rezepte aus Text zuerst mit dem kleinen Modell lesen",
-    "smallFirstExplain": "Ein kleines Modell (z. B. Claude Haiku) kostet pro Token einen Bruchteil und reicht für die meisten Rezepte. Ist seine Antwort unvollständig – Zutaten ohne Zubereitung, ein Titel ohne Rest –, liest das eingestellte Modell dasselbe noch einmal. Fotos liest immer das eingestellte Modell. Unter „Verbrauch“ siehst du, welches Modell wie oft gebraucht wurde."
+    "smallFirstExplain": "Ein kleines Modell (z. B. Claude Haiku) kostet pro Token einen Bruchteil und reicht für die meisten Rezepte. Ist seine Antwort unvollständig – Zutaten ohne Zubereitung, ein Titel ohne Rest –, liest das eingestellte Modell dasselbe noch einmal. Fotos liest immer das eingestellte Modell. Unter „Verbrauch“ siehst du, welches Modell wie oft gebraucht wurde.",
+    "nothingToSave": "Noch nichts geändert.",
+    "testNeedsKey": "Zum Testen erst einen Schlüssel speichern.",
+    "polishEmpty": "Erst Text eingeben, dann kann die KI ihn überarbeiten."
   },
   "SiteProfiles": {
     "title": "Gelernte Seiten",
@@ -1465,7 +1470,8 @@
     "result": "{created, plural, one {# Rezept} other {# Rezepte}} importiert{skipped, plural, =0 {} other {, # schon vorhanden}}.",
     "toDrafts": "Entwürfe öffnen",
     "chooseFile": "Datei wählen",
-    "noFile": "Noch keine Datei gewählt."
+    "noFile": "Noch keine Datei gewählt.",
+    "chooseSome": "Wähl mindestens ein Rezept aus."
   },
   "Menus": {
     "title": "Menüs",
@@ -1918,7 +1924,8 @@
     "englishMissing": "Englisch fehlt",
     "usesShort": "{count, plural, =0 {ungenutzt} one {# Rezeptzeile} other {# Rezeptzeilen}}",
     "aisle": "Abteilung in der Einkaufsliste",
-    "aisleAuto": "Automatisch ({aisle})"
+    "aisleAuto": "Automatisch ({aisle})",
+    "nameNeeded": "Gib mindestens einen Namen ein, deutsch oder englisch."
   },
   "Field": {
     "missing": "Bitte ausfüllen.",

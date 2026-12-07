@@ -111,11 +111,13 @@ export default function IngredientHint({
         setAsking(false);
         if (answer) apply(answer);
     };
-    const aiButton = (question: object, apply: (answer: RowAnswer) => void) => (
-        <button type="button" disabled={!aiAvailable || asking} title={aiAvailable ? undefined : t('hintNoAi')} onClick={() => void ai(question, apply)} className={chip}>
-            {asking ? t('hintAsking') : t('hintAi')}
-        </button>
-    );
+    // Without an AI it is not offered: a greyed chip said nothing on a phone, where a title never shows (D2 B7).
+    const aiButton = (question: object, apply: (answer: RowAnswer) => void) =>
+        aiAvailable ? (
+            <button type="button" disabled={asking} onClick={() => void ai(question, apply)} className={chip}>
+                {asking ? t('hintAsking') : t('hintAi')}
+            </button>
+        ) : null;
 
     // Cards with no name in this language yet: a new name here may be one of them, in this language.
     const otherLanguage = language === 'de' ? 'en' : 'de';
@@ -261,6 +263,7 @@ export default function IngredientHint({
             </div>
             <div className={group}>
                 <span className={groupLabel}>{t('hintThisRow')}</span>
+                {/* disabled-ok: hintConvMissing stands next to the fields */}
                 <button type="button" disabled={!ready} onClick={() => convert(number(a), number(b))} className={chip}>
                     {t('hintConvertTo', { unit: mainLabel })}
                 </button>
@@ -271,6 +274,7 @@ export default function IngredientHint({
             {isEuropean(rowUnit) && (
                 <div className={group}>
                     <span className={groupLabel}>{t('hintTheCard')}</span>
+                    {/* disabled-ok: hintConvMissing stands next to the fields */}
                     <button type="button" disabled={!ready} onClick={() => onKeepUnit(known.id, rowUnit, number(a), number(b))} className={chip}>
                         {t('hintKeepUnit', { unit: rowLabel })}
                     </button>

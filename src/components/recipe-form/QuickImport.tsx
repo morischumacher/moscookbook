@@ -407,6 +407,7 @@ export default function QuickImport({
                                     if (file) handlePhoto(file);
                                 }}
                                 disabled={busy || !aiEnabled}
+                                // disabled-ok: polishOff stands under it
                                 className="sr-only"
                             />
                         </label>
@@ -426,6 +427,7 @@ export default function QuickImport({
                     type="button"
                     onClick={handleAi}
                     disabled={busy || !aiEnabled}
+                    // disabled-ok: polishOff stands under it
                     className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                 >
                     <BusyLabel busy={busy} busyText={t('reading')}>{tAi('rebuildWithAi')}</BusyLabel>

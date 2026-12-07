@@ -155,11 +155,13 @@ export default function ForeignImport() {
                             </li>
                         ))}
                     </ul>
+                    {/* disabled-ok: chooseSome stands under it */}
                     <button type="button" onClick={() => void importChosen()} disabled={state.busy || chosen.size === 0} className={`${buttonPrimarySmall} mt-4`}>
                         <BusyLabel busy={state.busy} busyText={t('importing', { done: state.done, total: chosen.size })}>
                             {t('import', { count: chosen.size })}
                         </BusyLabel>
                     </button>
+                    {chosen.size === 0 && <p className="mt-2 text-sm text-faint">{t('chooseSome')}</p>}
                 </div>
             )}
 
