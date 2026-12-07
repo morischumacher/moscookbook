@@ -81,7 +81,8 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 **D – Frontend und Bestand auf Finances-Niveau** (Moritz, E15, M16)
 - [ ] D1 **Referenz-Checkliste:** ein frischer Subagent liest nur `my_finances` (nicht das Cookbook) und schreibt
       `mos-homebase/standard/frontend.md`: prüfbare Regeln zu Usability, Interaktion, Rückmeldung, Optik, mit den
-      Tests, die Finances dafür hat (Grundlage K1–K9). Commit **vor** der ersten Messung. **Moritz bestätigt** die
+      Tests, die Finances dafür hat (Grundlage K1–K9). Regeln **aussehensneutral** (Frage 5): Qualität, nicht
+      Finances' Look – „eine Typo-Skala, konsequent“ ja, „iOS-Blau“ nein; Prüfer-Frage: gilt die Regel für jede App? Commit **vor** der ersten Messung. **Moritz bestätigt** die
       Liste – danach ändert sie nur er.
 - [ ] D2 **Erste Messung (ehrliche Zahl):** frischer UI-Prüfer bekommt Screenshots aller Hauptabläufe (390×844 +
       1280×800, hell + dunkel, Fake-Daten) und die Checkliste, kein Code ⇒ Befundliste mit Schwere in PROGRESS.
@@ -123,7 +124,7 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 | 2 | Impressum auf momacher.com: selbst eintragen oder Cookbook-Text kopieren? | **Moritz:** wie vorgeschlagen – er trägt selbst ein |
 | 3 | Datenschutz mit Abschnitt je öffentlicher App? | **Moritz:** ja |
 | 4 | Mail an Nutzer zum Passkey-Umzug? | **entfällt:** Passkeys bleiben gültig (B1) |
-| 5 | „Optik gleichauf mit Finances“: reicht es, die Mängel nach der Checkliste zu beheben, oder soll das Cookbook schon jetzt ganz auf die gemeinsamen Farben/Schriften umgestellt werden? | Mängel beheben; Umstellung bleibt eigene Schleife (PLAN §7 Nr. 5) |
+| 5 | „Optik gleichauf mit Finances“ – gleich aussehen oder gleiche Qualität? | **Moritz:** gleiche Qualität, nicht gleiches Aussehen – gleicher Maßstab für Optik und Usability, Mängel genauso beheben. Umstellung auf die gemeinsamen Farben bleibt eigene Schleife (PLAN §7 Nr. 5) |
 | 6 | Zielsatz so richtig verdichtet? | gilt, bis Moritz ändert |
 
 ## Auslegungen (Agent, begründet)
