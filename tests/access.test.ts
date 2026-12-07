@@ -248,6 +248,8 @@ export default function accessTests() {
         write({ origin: 'https://plantcare.cookbook.example', 'sec-fetch-site': 'same-site', ...cookie })
     );
     check('so is a same-site request that names no origin', write({ 'sec-fetch-site': 'same-site', ...cookie }));
+    // The one case only the same-site rule catches: no Origin and no session cookie (yet).
+    check('same-site is refused even without Origin and cookie', write({ 'sec-fetch-site': 'same-site' }));
 
     // The Host header is the request's word. A forged one must not make a foreign Origin match.
     check(

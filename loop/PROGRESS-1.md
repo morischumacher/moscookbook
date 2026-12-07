@@ -10,7 +10,8 @@
 | A4 M2 Prüfbefehl | **erfüllt** | `npm run check`, `scripts/e2e.sh`, `scripts/check-build.sh` |
 | A5 M3/M13 CI + Audit | **erfüllt** (CI grün auf 4c25d3b); Branch-Schutz = Checkliste Moritz | `.github/workflows/ci.yml` |
 | A6 M10 L-3 Cookie | **erfüllt** | `src/lib/session.ts`, `scripts/e2e-cookie.mjs` |
-| A7–A12, B1–B5, C1–C6, D2–D7 | offen | |
+| A7 M10 L-5 Origin | **erfüllt** | `src/lib/accessRules.ts` (`allowedOrigins`, `isCrossSiteWrite`), `tests/access.test.ts`, `scripts/e2e-cookie.mjs` |
+| A8–A12, B1–B5, C1–C6, D2–D7 | offen | |
 | D1 | Entwurf fertig, **wartet auf Moritz' Bestätigung** | `mos-homebase/standard/frontend.md` |
 
 ## Iterationen
@@ -110,6 +111,25 @@
 - Umsetzung: Produktion `__Host-cookbook_session`, Entwicklung (http) `cookbook_session` – ein Secure-Cookie hält
   sich auf http nicht. Folge: **alle melden sich einmal neu an** (Passkeys bleiben gültig).
 - Gegenprobe: HttpOnly aus ⇒ „not HttpOnly“ rot. `npm run check` grün.
+
+### It. 6 – A7 Herkunftsprüfung (L-5)
+- Vorher: Origin gegen den **Host-Header der Anfrage** verglichen; Schreiben ohne Origin immer erlaubt; `same-site`
+  (andere Subdomain unter derselben Domain) durchgelassen.
+- Jetzt: Origin exakt gegen `allowedOrigins()` aus der Konfiguration (Seite + www + die eigene Vercel-Deployment-
+  Adresse für Vorschauen; `cookbook.momacher.com` bewusst nicht – leitet nur weiter). `same-site` und `cross-site`
+  abgewiesen. Ohne Origin: abgewiesen, wenn das Sitzungscookie mitkommt (außer `Sec-Fetch-Site: same-origin`); ohne
+  Cookie erlaubt – die iPhone-Kurzbefehle melden sich mit eigenem Token an, nicht mit dem Cookie (geprüft:
+  `api/capture`, `capture-tokens`).
+- Bestehende Tests geändert (keine Wahrheit von Moritz – sie beschrieben das alte Verhalten, das die Spec A7 ändert):
+  „no Origin at all is allowed“ und „no Host header is refused“ ersetzt; 13 → 27 Fälle.
+- Test zuerst: 4 rot. E2E am gebauten Server: Schreiben mit Cookie von Schwester-Subdomain, mit fremder Origin +
+  gefälschtem Host, ohne Origin ⇒ 403; eigene Origin ⇒ durch.
+- Gegenproben: alter Host-Vergleich ⇒ 2 Unit-Tests rot. `same-site`-Regel aus ⇒ **E2E blieb grün (zahnlos für diese
+  Regel** – die Origin-Regel fängt den Fall schon); Unit-Fall „same-site ohne Origin und Cookie“ ergänzt ⇒ rot. Ungeplant:
+  Build mit falscher Adresse ⇒ eigene Anmeldung 403 (Prüfung folgt wirklich der Konfiguration).
+- Prüf-Build nutzt jetzt `http://localhost:3100` als Adresse (E2E-Server ist seine eigene Origin).
+- **Risiko für Moritz:** stimmt `NEXT_PUBLIC_SITE_URL` auf Vercel nicht mit der echten Adresse überein, wird jedes
+  Schreiben mit 403 abgewiesen (scheitert sicher, aber sichtbar). Vor dem Deployment prüfen: Wert = `https://moscookbook.com`.
 
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:

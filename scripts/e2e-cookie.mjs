@@ -37,8 +37,29 @@ else {
         problems.push(`SameSite is ${attr('SameSite') ?? 'missing'}, not Lax`);
 }
 
+/*
+ * PLAN §3 L-5 at the built server: a write that carries the session cookie is refused unless its
+ * Origin is the configured one. Logout is used because it changes nothing but the session.
+ */
+if (session) {
+    const jar = session.split(';')[0];
+    const attempt = (extra) =>
+        fetch(`${BASE}/api/auth/logout`, { method: 'POST', headers: { cookie: jar, ...extra }, redirect: 'manual' });
+    const sibling = await attempt({ origin: 'https://plantcare.momacher.com', 'sec-fetch-site': 'same-site' });
+    if (sibling.status !== 403) problems.push(`a write from a sibling subdomain answered ${sibling.status}, not 403`);
+    const foreign = await attempt({ origin: 'https://evil.example', host: 'evil.example' });
+    if (foreign.status !== 403)
+        problems.push(`a write with a foreign Origin and forged Host answered ${foreign.status}, not 403`);
+    const bare = await attempt({});
+    if (bare.status !== 403) problems.push(`a cookie write without Origin answered ${bare.status}, not 403`);
+    const own = await attempt({ origin: BASE, 'sec-fetch-site': 'same-origin' });
+    if (own.status === 403) problems.push('a write from the own origin was refused');
+}
+
 if (problems.length) {
     console.error(`Session cookie — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
     process.exit(1);
 }
-console.log('Session cookie — __Host-, Secure, HttpOnly, Path=/, no Domain, SameSite=Lax.');
+console.log(
+    'Session cookie — __Host-, Secure, HttpOnly, Path=/, no Domain, SameSite=Lax; foreign, sibling and Origin-less cookie writes refused.'
+);
