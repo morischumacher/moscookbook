@@ -29,7 +29,7 @@ export default async function SharedShoppingPage({ params }: { params: Promise<{
     return (
         <main className={`${pageContainer} pb-32`}>
             <h1 className={`${pageTop} ${pageHeading} mb-2`}>{list.name ?? t('title')}</h1>
-            <p className="mb-6 text-sm text-muted">{t('sharedBy', { name: list.user.firstName || list.user.name })}</p>
+            <p className="mb-6 text-sm text-muted">{/* lead-ok: a byline, who shared it */}{t('sharedBy', { name: list.user.firstName || list.user.name })}</p>
             <ShoppingListView initial={items} mode={{ kind: 'shared', token, canAdd: list.shareCanAdd && Boolean(user), signedIn: Boolean(user) }} />
         </main>
     );

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
+import { lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 import { APP_NAME } from '@/lib/brand';
 
 /**
@@ -50,7 +50,7 @@ export default async function PrivacyPage() {
         <main className={`${pageContainer} ${pageTop} pb-32`}>
             <h1 className={pageHeading}>{t('privacyTitle')}</h1>
 
-            <p className="mt-8 font-serif text-lg leading-relaxed text-muted">{t('privacyIntro')}</p>
+            <p className={`mt-8 ${lead}`}>{t('privacyIntro')}</p>
 
             <div className="mt-10 flex flex-col gap-8">
                 {SECTIONS.map((section) => (

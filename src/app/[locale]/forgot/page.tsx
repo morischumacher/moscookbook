@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { buttonPrimary } from '@/lib/ui';
+import { buttonPrimary, lead } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
@@ -61,7 +61,7 @@ export default function ForgotPage() {
                 </div>
             ) : (
                 <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
-                    <p className="text-sm leading-relaxed text-muted">{t('forgotIntro')}</p>
+                    <p className={lead}>{t('forgotIntro')}</p>
 
                     {error && (
                         <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">

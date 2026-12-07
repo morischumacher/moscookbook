@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import WelcomePicture from '@/components/account/WelcomePicture';
-import { pageContainer, pageHeading, pageTop } from '@/lib/ui';
+import { lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 import { APP_NAME } from '@/lib/brand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -42,7 +42,7 @@ export default async function WelcomePage({
     return (
         <main className={`${pageContainer} max-w-xl pb-32`}>
             <h1 className={`${pageTop} ${pageHeading} mb-3`}>{t('title')}</h1>
-            <p className="mb-8 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
+            <p className={`mb-8 ${lead}`}>{t('intro')}</p>
             <WelcomePicture name={me?.firstName || me?.name || user.name} initialUrl={me?.avatarUrl ?? null} next={safeNext(query.next, locale)} />
         </main>
     );

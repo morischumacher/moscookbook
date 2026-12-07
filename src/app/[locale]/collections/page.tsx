@@ -3,7 +3,7 @@ import { excerptOf } from '@/lib/postSchema';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
-import { pageContainer, pageTop, pageHeading, buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 import { getCurrentUser } from '@/lib/auth';
 import { otherLanguageExamples } from '@/lib/examples';
 import { titled } from '@/lib/metaTitle';
@@ -72,7 +72,7 @@ export default async function CollectionsPage() {
                 )}
             </header>
 
-            <p className="mt-6 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
+            <p className={`mt-6 ${lead}`}>{t('intro')}</p>
 
             {collections.length === 0 ? (
                 <EmptyState

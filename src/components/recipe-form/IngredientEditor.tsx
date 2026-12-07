@@ -14,6 +14,7 @@ import ItemInput, { type Described, type LinkableRecipe } from './ItemInput';
 import { moved, useDragReorder } from '@/components/ui/useDragReorder';
 import { formatAmount, sectionHeading, splitAmount } from '@/lib/ingredientParts';
 import { toUS } from '@/lib/units';
+import { hint } from '@/lib/ui';
 
 export const EMPTY_ROW: Ingredient = { amount: '', item: '' };
 
@@ -267,7 +268,7 @@ export default function IngredientEditor({
 
             {showBulk && (
                 <div className="mb-4 flex flex-col gap-2">
-                    <textarea value={bulk} onChange={(event) => setBulk(event.target.value)} rows={6} placeholder={t('bulkPlaceholder')} className={fieldClass + ' font-mono text-sm'} />
+                    <textarea value={bulk} onChange={(event) => setBulk(event.target.value)} rows={6} placeholder={t('bulkPlaceholder')} className={fieldClass + ' text-sm'} />
                     <button type="button" onClick={applyBulk} className="self-start rounded-full border border-line px-4 py-1.5 text-sm hover:border-ink">
                         {t('appendIngredients')}
                     </button>
@@ -583,7 +584,7 @@ export default function IngredientEditor({
                     {t('addSection')}
                 </button>
             </div>
-            <p className="mt-2 text-xs text-muted">{t('enterHint')}</p>
+            <p className={`mt-2 ${hint}`}>{t('enterHint')}</p>
         </div>
     );
 }

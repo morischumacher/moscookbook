@@ -17,7 +17,7 @@ import TagField from './TagField';
 import IngredientEditor, { EMPTY_ROW } from './IngredientEditor';
 import { fieldClass, labelClass } from './formStyles';
 import QuickImport, { type ImportedDraft } from './QuickImport';
-import { buttonPrimary, buttonSecondary } from '@/lib/ui';
+import { buttonPrimary, buttonSecondary, hint } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import LabelPicker from './LabelPicker';
 import DietPicker from './DietPicker';
@@ -555,7 +555,7 @@ export default function RecipeForm({
                             placeholder="4"
                             className={fieldClass}
                         />
-                        <p className="mt-1 text-xs text-muted">{t('servingsHint')}</p>
+                        <p className={`mt-1 ${hint}`}>{t('servingsHint')}</p>
                     </div>
                     <div>
                         <label htmlFor="prepMinutes" className={labelClass}>{t('prepMinutes')}</label>
@@ -681,7 +681,7 @@ export default function RecipeForm({
                             className={fieldClass + ' text-sm'}
                         />
                     )}
-                    <p className="mt-1 text-xs text-muted">{t('tipsHint')}</p>
+                    <p className={`mt-1 ${hint}`}>{t('tipsHint')}</p>
                 </div>
 
                 <TranslationPanel

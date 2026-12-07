@@ -11,7 +11,7 @@ import BackupPanel from '@/components/admin/BackupPanel';
 import ForeignImport from '@/components/admin/ForeignImport';
 import { backupStatus } from '@/lib/backupStatus';
 import { formatDate } from '@/lib/formatDate';
-import { buttonPrimarySmall, pageContainer } from '@/lib/ui';
+import { buttonPrimarySmall, countLine, pageContainer } from '@/lib/ui';
 import PageHeader from '@/components/admin/PageHeader';
 import { searchableText } from '@/lib/searchText';
 import {
@@ -167,7 +167,7 @@ export default async function AdminDashboard({
                         </div>
                     </div>
 
-                    <p className="flex flex-wrap justify-between gap-2 text-xs text-muted">
+                    <p className={`flex flex-wrap items-center justify-between gap-2 ${countLine}`}>
                         <span>
                             {query.q || query.show !== 'all'
                                 ? t('listCountFiltered', { count: total, all })

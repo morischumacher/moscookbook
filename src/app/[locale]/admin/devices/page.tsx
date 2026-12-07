@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import Disclosure from '@/components/ui/Disclosure';
 import { formatDate } from '@/lib/formatDate';
-import { buttonPrimarySmall, pageContainer } from '@/lib/ui';
+import { buttonPrimarySmall, lead, pageContainer } from '@/lib/ui';
 import PageHeader from '@/components/admin/PageHeader';
 import Loading from '@/components/ui/Loading';
 import { BusyLabel } from '@/components/ui/Busy';
@@ -199,7 +199,7 @@ export default function AdminDevicesPage() {
 
             <section className="border-t border-line pt-8">
                 <h2 className="mb-2 text-xl font-bold">{t('setupHeading')}</h2>
-                <p className="mb-6 font-serif text-muted">{t('setupIntro')}</p>
+                <p className={`mb-6 ${lead}`}>{t('setupIntro')}</p>
 
                 {/*
                     Folded away, because this page has two jobs with very

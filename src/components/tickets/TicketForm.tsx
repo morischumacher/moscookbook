@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { buttonPrimary, chip, pageContainer, pageHeading, pageTop } from '@/lib/ui';
+import { buttonPrimary, chip, lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 import { safeTicketPath } from '@/lib/ticketPath';
 import { BusyLabel } from '@/components/ui/Busy';
 import PhotoPicker from '@/components/ui/PhotoPicker';
@@ -113,8 +113,8 @@ function TicketForm({ admin }: { admin: boolean }) {
         return (
             <main className={`${pageContainer} ${pageTop} pb-32`}>
                 <h1 className={pageHeading}>{t('thanksTitle')}</h1>
-                <p className="mt-8 font-serif text-lg leading-relaxed text-muted">{t('thanksBody')}</p>
-                {onTaskList && <p className="mt-3 font-serif text-lg leading-relaxed text-muted">{t('thanksTask')}</p>}
+                <p className={`mt-8 ${lead}`}>{t('thanksBody')}</p>
+                {onTaskList && <p className={`mt-3 ${lead}`}>{t('thanksTask')}</p>}
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                     <button
                         type="button"
@@ -138,7 +138,7 @@ function TicketForm({ admin }: { admin: boolean }) {
     return (
         <main className={`${pageContainer} ${pageTop} pb-32`}>
             <h1 className={pageHeading}>{t('title')}</h1>
-            <p className="mt-6 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
+            <p className={`mt-6 ${lead}`}>{t('intro')}</p>
 
             <form {...fields.formProps} onSubmit={send} className="mt-8 flex flex-col gap-6">
                 {error && (

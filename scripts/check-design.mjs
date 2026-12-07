@@ -138,6 +138,21 @@ for (const file of walk('src')) {
         if (/\bunderline\b/.test(line) && /\bhover:text-danger\b/.test(line)) {
             problems.push(`${where}  a removing action that is red only on hover\n    Give it text-danger: on a phone there is no hover.`);
         }
+        // One role, one look (D2 B10): the paragraph right under a page's h1 is its lead. It was serif on five pages
+        // and sans on two. A notice (role=alert/status) there is not a lead.
+        if (/<h1\b/.test(line)) {
+            const after = lines.slice(index + 1, index + 5);
+            const close = after.findIndex((l) => /<\/h1>/.test(l));
+            const next = after.slice(close + 1).find((l) => /<p\b/.test(l));
+            // Not leads: a notice, a meta line (uppercase), a boxed message, a design of its own (mail, print, menu card).
+            const own = /role=|\buppercase\b|\bborder\b|style=|styles\.|print-|lead-ok:/.test(next ?? '');
+            if (next && !/\blead\b/.test(next) && !own && !file.includes(`${join('src', 'lib')}`))
+                problems.push(`${where}  the sentence under the h1 is not set as a lead\n    Use lead from src/lib/ui.ts (or PageHeader's intro).`);
+        }
+        // Help under a field is one size: hint (text-sm), never text-xs.
+        if (/<p className="[^"]*\btext-xs\b[^"]*\btext-muted\b[^"]*">\{t\('\w*Hint'\)\}/.test(line)) {
+            problems.push(`${where}  a field's help in text-xs\n    Use hint from src/lib/ui.ts.`);
+        }
         if (/fixed inset-0\b[^"'`]*\b(?:items-end|bottom-0)/.test(line)) {
             problems.push(`${where}  a dialog anchored to the bottom of fixed inset-0\n    Use fixed inset-x-0 top-0 h-[100dvh]: on an iPhone the bottom of inset-0 is under Safari's toolbar.`);
         }

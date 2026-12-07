@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import Oyster from '@/components/brand/Oyster';
-import { buttonPrimary } from '@/lib/ui';
+import { buttonPrimary, lead } from '@/lib/ui';
 
 /**
  * A page that is not there.
@@ -32,7 +32,7 @@ export default async function NotFound() {
                 {t('title')}
             </h1>
 
-            <p className="mb-10 font-serif text-lg leading-relaxed text-muted">
+            <p className={`mb-10 ${lead}`}>
                 {t('explanation')}
             </p>
 

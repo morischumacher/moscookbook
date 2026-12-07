@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { pageHeading, pageTop } from '@/lib/ui';
+import { lead, pageHeading, pageTop } from '@/lib/ui';
 
 /**
  * The top of an admin page, once.
@@ -46,7 +46,7 @@ export default function PageHeader({
 
             {/* Its own size and weight: inside the header it inherited the
                 heading's, and a sentence of help became four lines of display type. */}
-            {intro && <p className="mt-3 font-serif text-base font-normal leading-relaxed tracking-normal text-muted sm:text-lg">{intro}</p>}
+            {intro && <p className={`mt-3 font-normal tracking-normal ${lead}`}>{intro}</p>}
         </header>
     );
 }

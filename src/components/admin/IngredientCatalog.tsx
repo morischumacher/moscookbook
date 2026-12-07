@@ -8,7 +8,7 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import Sheet from '@/components/ui/Sheet';
 import { Link } from '@/i18n/routing';
-import { buttonPrimarySmall, buttonSecondary, chipCount } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chipCount, lead } from '@/lib/ui';
 import { CHOOSABLE_AISLES } from '@/lib/shopping';
 import { unitLabel, type UnitUse } from '@/lib/ingredientUnits';
 import { UNIT_CHOICES } from '@/lib/unitChoice';
@@ -314,7 +314,7 @@ export default function IngredientCatalog() {
     return (
         <div>
             {dialog}
-            <p className="font-serif text-muted">{t('introCard')}</p>
+            <p className={lead}>{t('introCard')}</p>
 
             <p role="status" className={note ? 'mt-4 rounded-lg bg-surface px-3 py-2 text-sm' : 'sr-only'}>
                 {note}

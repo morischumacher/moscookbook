@@ -135,3 +135,18 @@ export function chip(selected: boolean): string {
         (selected ? 'border-ink bg-ink text-page' : 'border-control hover:border-ink')
     );
 }
+
+/*
+ * Type roles (D2 B10): the same role reads the same everywhere. The introduction under a page's h1 was serif on
+ * five pages and sans on two; help under a field was 11 px in one place and 14 px in the next; a count was
+ * "1 REZEPT" on the start page and "1 Rezept" in the admin's list.
+ */
+
+/** The sentence under a page's h1 that says what the page is for. Serif, like a recipe's own description. */
+export const lead = 'font-serif text-lg leading-relaxed text-muted';
+
+/** Help under a field or a control: what it does, or how to fill it in. */
+export const hint = 'text-sm text-muted';
+
+/** How many there are, over or under a list. */
+export const countLine = 'text-xs uppercase tracking-widest text-faint';

@@ -11,7 +11,7 @@ import { compressImage, UPLOAD_LIMIT_BYTES } from '@/lib/imageCompression';
 import { formatDate } from '@/lib/formatDate';
 import { sinceCooked } from '@/lib/sinceCooked';
 import Avatar from '@/components/Avatar';
-import { photoControl } from '@/lib/ui';
+import { hint, photoControl } from '@/lib/ui';
 
 export interface CookedEntry {
     id: number;
@@ -227,7 +227,7 @@ export default function Cooked({
                         type="button"
                         onClick={log}
                         disabled={busy}
-                        className="text-sm underline underline-offset-4 disabled:text-faint"
+                        className="font-sans text-sm underline underline-offset-4 disabled:text-faint"
                     >
                         {logging ? t('logging') : t('logIt')}
                     </button>
@@ -258,7 +258,7 @@ export default function Cooked({
                 was for, and somebody had to ask. Once there is an entry the
                 entries explain themselves and this would be clutter. */}
             {entries.length === 0 && canLog && (
-                <p className="mb-4 text-sm leading-snug text-muted">{t('explain')}</p>
+                <p className={`mb-4 ${hint}`}>{t('explain')}</p>
             )}
 
             <input

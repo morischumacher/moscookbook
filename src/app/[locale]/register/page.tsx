@@ -3,6 +3,7 @@ import { Link } from '@/i18n/routing';
 import RegisterForm from '@/components/auth/RegisterForm';
 import { inviteLinkState, inviteName } from '@/lib/linkState';
 import { titled } from '@/lib/metaTitle';
+import { lead } from '@/lib/ui';
 
 export const generateMetadata = titled('Auth', 'registerTitle', false);
 
@@ -43,7 +44,7 @@ export default async function RegisterPage({
             <h1 className="mb-3 text-3xl font-extrabold tracking-tight">
                 {state === 'valid' ? t('registerTitle') : t('inviteNeededTitle')}
             </h1>
-            {state === 'valid' && <p className="mb-8 font-serif text-muted">{t('registerIntro')}</p>}
+            {state === 'valid' && <p className={`mb-8 ${lead}`}>{t('registerIntro')}</p>}
 
             {state === 'valid' ? (
                 <RegisterForm invite={invite as string} firstName={promised.firstName} lastName={promised.lastName} />

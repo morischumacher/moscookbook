@@ -42,33 +42,33 @@ export default async function ImprintPage() {
         <main className={`${pageContainer} ${pageTop} pb-32`}>
             <h1 className={pageHeading}>{t('imprintTitle')}</h1>
 
-            <dl className="mt-8 flex flex-col gap-6 font-serif">
+            <dl className="mt-8 flex flex-col gap-6">
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('operator')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('operatorName')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('operatorName')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('residence')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('residenceValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('residenceValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('contact')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('contactValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('contactValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('purpose')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('purposeValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('purposeValue')}</dd>
                 </div>
             </dl>
 

@@ -19,7 +19,7 @@ import { collectionFacets } from '@/lib/collectionFacets';
 import { getCurrentUser } from '@/lib/auth';
 import { buildTsQuery } from '@/lib/searchText';
 import { parseIngredientQuery, variantsOf } from '@/lib/ingredientSearch';
-import { buttonSecondary, pageContainer } from '@/lib/ui';
+import { buttonSecondary, countLine, pageContainer } from '@/lib/ui';
 import { DIET_TAGS, KNOWN_TAGS, QUICK_MINUTES, TAG_ICONS, chillies } from '@/lib/tags';
 import EmptyState from '@/components/ui/EmptyState';
 
@@ -584,7 +584,7 @@ export default async function HomePage({
 
             {formattedRecipes.length > 0 ? (
                 <>
-                    <p aria-hidden className="border-t border-line pt-4 text-xs uppercase tracking-widest text-faint">
+                    <p aria-hidden className={`border-t border-line pt-4 ${countLine}`}>
                         {t('resultCount', { count: total })}
                     </p>
 

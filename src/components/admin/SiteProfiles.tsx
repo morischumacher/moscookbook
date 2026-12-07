@@ -6,7 +6,7 @@ import InlineConfirm from '@/components/ui/InlineConfirm';
 import Disclosure from '@/components/ui/Disclosure';
 import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
-import { buttonSecondary } from '@/lib/ui';
+import { buttonSecondary, lead } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
@@ -164,7 +164,7 @@ export default function SiteProfiles() {
     return (
         <section className="mt-14">
             <h2 className="mb-2 text-xl font-bold tracking-tight">{t('title')}</h2>
-            <p className="mb-6 font-serif text-muted">{t('intro')}</p>
+            <p className={`mb-6 ${lead}`}>{t('intro')}</p>
 
             <form {...fields.formProps}
                 className="mb-6 flex flex-wrap items-end gap-2"
