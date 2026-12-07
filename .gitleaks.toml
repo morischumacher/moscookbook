@@ -1,0 +1,25 @@
+title = "cookbook"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generierte Verzeichnisse und Werkzeuge"
+paths = [
+	'''(^|/)node_modules/''',
+	'''(^|/)\.next/''',
+	'''(^|/)mobile-shots/''',
+	'''(^|/)build/''',
+	'''(^|/)\.tools/''',
+	'''(^|/)test-results/''',
+	'''(^|/)playwright-report/''',
+	'''(^|/)\.git/''',
+]
+# Erfundene Testwerte, einzeln benannt (nie ganze Dateien freigeben).
+regexes = [
+	'''ci-placeholder-secret-at-least-32-characters''',
+	'''vercel_blob_rw_AbC123_secret''',
+	'''a-test-secret-that-is-long-enough-32''',
+	'''a-dedicated-ai-secret-long-enough-32c''',
+	'''mUZhAmCNOOl1L92Bf0OLMTTevUda3u''',
+]

@@ -46,6 +46,9 @@ jobs:
       - run: npm ci
 
       # Cheapest checks first, so an obvious mistake fails in seconds.
+      - name: Secrets (gitleaks, pinned, checksum)
+        run: npm run check:secrets
+
       - name: Translations
         run: npm run check:messages
 
@@ -68,7 +71,7 @@ jobs:
         run: npm run check:blobs
 
       - name: The AI keys are read in one place
-        run: npm run check:secrets
+        run: npm run check:ai-keys
 
       - name: Backup coverage
         run: npm run check:backup

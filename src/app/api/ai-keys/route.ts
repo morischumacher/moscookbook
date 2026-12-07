@@ -23,7 +23,7 @@ import {
  * **Nothing here ever returns a key.** Not masked, not partially, not "just
  * for the edit form" — the screen never needs one, because a key is written
  * and then only ever replaced. `listAiCredentials` is the only reader and it
- * returns a view type with no secret in it; `scripts/check-secrets.mjs` fails
+ * returns a view type with no secret in it; `scripts/check-ai-keys.mjs` fails
  * the build if a second reader appears.
  *
  * That is worth being strict about. A masked key in a JSON response is still a

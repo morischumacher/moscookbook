@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Mo's Standard M4: gitleaks über die gestagten Dateien, bevor ein Commit entsteht.
+set -euo pipefail
+bash scripts/install-gitleaks.sh
+.tools/gitleaks git --staged --no-banner --redact --config .gitleaks.toml

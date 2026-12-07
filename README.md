@@ -66,7 +66,7 @@ every cheaper check there is; asking it to read four lines of recipe does not.
 
 Keys are stored sealed (AES-256-GCM under a key derived from the session
 secret), never returned to the browser, and read in exactly one module —
-`src/lib/aiConfig.ts`, which `npm run check:secrets` enforces. The environment
+`src/lib/aiConfig.ts`, which `npm run check:ai-keys` enforces. The environment
 variables above still work for a provider with no row, and the screen says so on
 that provider's card, so there is never a question about which key is in use.
 

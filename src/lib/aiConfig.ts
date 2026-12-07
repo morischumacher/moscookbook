@@ -18,7 +18,7 @@ import {
  * Where the AI keys actually come from.
  *
  * **This is the only file in the application that reads the `secret` column**,
- * and `scripts/check-secrets.mjs` fails the build if that stops being true. The
+ * and `scripts/check-ai-keys.mjs` fails the build if that stops being true. The
  * rule is not a style preference: a sealed key is only as private as the
  * narrowest place it can be opened, and one careless `select` in a route
  * handler puts three API keys into a JSON response.

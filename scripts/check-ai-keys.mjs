@@ -21,7 +21,7 @@
  *   B. `AiCredentialView` — the type that leaves the server — carries no key.
  *   C. `seal` and `open` are imported only by `aiConfig.ts` itself.
  *
- * Run with: npm run check:secrets
+ * Run with: npm run check:ai-keys
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';

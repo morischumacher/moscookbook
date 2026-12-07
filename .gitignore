@@ -54,3 +54,6 @@ dev.db
 cookies.txt
 .preview-mark.html
 mobile-shots/
+
+# Gepinnte Werkzeuge (gitleaks), lokal installiert
+/.tools/
