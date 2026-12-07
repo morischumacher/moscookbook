@@ -36,7 +36,6 @@ import imageCompression from './imageCompression.test';
 import navigation from './navigation.test';
 import ownership from './ownership.test';
 import ticketPath from './ticketPath.test';
-import activityPush from './activityPush.test';
 import oysterMark from './oysterMark.test';
 import log from './log.test';
 import passwordFallback from './passwordFallback.test';
@@ -108,6 +107,8 @@ import unitChoice from './unitChoice.test';
 import classNames from './classNames.test';
 import ingredientNames from './ingredientNames.test';
 import ingredientDoubles from './ingredientDoubles.test';
+import dataPath from './dataPath.test';
+import imageMetadata from './imageMetadata.test';
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so
 // they are run in order rather than fired off together.
@@ -154,7 +155,6 @@ const suites: [string, () => void | Promise<void>][] = [
     ['navigation', navigation],
     ['ownership', ownership],
     ['ticketPath', ticketPath],
-    ['activityPush', activityPush],
     ['oysterMark', oysterMark],
     ['passwordFallback', passwordFallback],
     ['loader', loader],
@@ -232,6 +232,8 @@ const suites: [string, () => void | Promise<void>][] = [
     ['fixtures', fixtures],
     ['pageTitle', pageTitle],
     ['transcripts', transcripts],
+    ['dataPath', dataPath],
+    ['imageMetadata', imageMetadata],
 ];
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so

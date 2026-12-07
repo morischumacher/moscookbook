@@ -309,6 +309,20 @@
   Einkaufsliste, Passkey-Liste ohne Fehlerzustand. Zwei Datenschutz-Fragen an Moritz (10, 11).
 - `npm run check` grün.
 
+### It. 15 – ntfy entfernt, Ortsdaten aus Fotos (Antworten 10, 11)
+- **ntfy weg:** `activityPush*`, Aufrufe in Bewertung, Gekocht, Fotos, Tickets, die Wartezeit `maxDuration = 60` (nur
+  dafür da), Einträge in `.env.example`. Neuer Test `dataPath`: kein Push-Dienst im Code oder in `.env.example`
+  (Gegenprobe: ein „ntfy“ ⇒ rot). L1 stimmt damit wieder. Die Tabelle bleibt ungenutzt (Frage 13).
+- **Ortsdaten:** `src/lib/imageMetadata.ts` schneidet Metadaten aus JPEG (APP1 EXIF/XMP, APP3–13 inkl. IPTC, APP15,
+  Kommentare), PNG (`tEXt`, `zTXt`, `iTXt`, `eXIf`, `tIME`) und WebP (`EXIF`, `XMP `, Flags und RIFF-Größe
+  angepasst) – ohne Neukodierung, ohne neue Abhängigkeit. Drehung bleibt (neu geschrieben, sonst stünde ein
+  Handyfoto quer), Farbprofil bleibt; Unlesbares bleibt unverändert. Eingehängt in `normaliseUpload` (alle Uploads,
+  auch umgewandeltes HEIC) und `storeCaptureImage`.
+- **Tests:** Unit `imageMetadata` (rot ohne Modul) mit gebauten Dateien je Format; `uploadImage` prüft die
+  Verdrahtung (Gegenprobe: ohne Aufruf rot). Zusätzlich mit echten, von Pillow geschriebenen Dateien mit GPS: alle drei
+  lesbar, Drehung 6 erhalten, kein GPS; Chromium zeigt das JPEG gedreht.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -318,13 +332,18 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 
 - **9** *Beantwortet (2026-12-07, E16): Name erlaubt, unverändert kopieren.* Was aus `vendor/` der Homebase ins öffentliche Cookbook-Repo kopiert wird – Frage und Voreinstellung im
   Homebase-Repo (`loop/PROGRESS-3.md`, Frage 1).
-- **10** Push an **ntfy.sh**: Ist `NTFY_TOPIC` gesetzt, gehen Name, Rezepttitel und Notiz-/Ticket-Text an ntfy.sh –
+- **10** *Beantwortet (2026-12-07): „nutze ich nicht – weghauen“.* Push an **ntfy.sh**: Ist `NTFY_TOPIC` gesetzt, gehen Name, Rezepttitel und Notiz-/Ticket-Text an ntfy.sh –
   ein Dritter, der weder in L1 noch auf der Datenschutzseite steht (öffentliche Topics liest jeder, der den Namen
   kennt). *Voreinstellung: nur Zahl und Link senden („2 neue Einträge“), ohne Namen und Text – dann bleibt L1 wahr.*
   Oder ntfy als Empfänger in L1 und Datenschutz aufnehmen?
-- **11** **Foto-Metadaten (EXIF/GPS):** Kleine Fotos (unter 1 MB) werden unverändert gespeichert, samt Ort, falls das
+- **11** *Beantwortet (2026-12-07): „Ortsdaten löschen“.* **Foto-Metadaten (EXIF/GPS):** Kleine Fotos (unter 1 MB) werden unverändert gespeichert, samt Ort, falls das
   Handy ihn einträgt. *Voreinstellung: der Server entfernt Metadaten bei jedem Upload* (ohne neue Abhängigkeit,
   durch Streichen der APP1/XMP-Segmente bei JPEG bzw. der Metadaten-Chunks bei PNG/WebP).
+- **12** Geteilte **HEIC**-Fotos vom iPhone (Kurzbefehl „Teilen“) werden für die KI unverändert gespeichert, samt Ort.
+  Metadaten aus HEIC lassen sich ohne neue Abhängigkeit nicht sicher entfernen. *Voreinstellung: beim Speichern in
+  JPEG umwandeln (wie beim normalen Upload) – die KI liest dann JPEG statt HEIC.* Bis zur Antwort unverändert.
+- **13** Die ungenutzte Tabelle `ActivityEvent` (frühere ntfy-Warteschlange) löschen? Eine Migration, die Daten löscht
+  – nur mit dir (L4). *Voreinstellung: stehen lassen bis zur nächsten Schema-Aufräumrunde.*
 
 ## Neue Abhängigkeiten
 - (noch keine)
