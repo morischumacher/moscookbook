@@ -502,7 +502,6 @@ export default function AiKeys() {
 function WritingStyle({ initial }: { initial: string }) {
     const t = useTranslations('Ai');
     const [value, setValue] = useState(initial);
-    const [saved, setSaved] = useState(initial);
     const [busy, setBusy] = useState(false);
     const [note, setNote] = useState('');
 
@@ -516,7 +515,6 @@ function WritingStyle({ initial }: { initial: string }) {
         }).catch(() => null);
         setBusy(false);
         if (res?.ok) {
-            setSaved(value);
             setNote(t('styleSaved'));
         } else setNote(res ? await messageFrom(res, t('styleFailed')) : t('styleFailed'));
     };
