@@ -57,3 +57,6 @@ mobile-shots/
 
 # Gepinnte Werkzeuge (gitleaks), lokal installiert
 /.tools/
+
+# Screenshot-Matrix für den UI-Prüfer (scripts/shots.mjs)
+ui-shots/

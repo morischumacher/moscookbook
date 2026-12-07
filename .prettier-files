@@ -5,3 +5,4 @@ src/lib/log.ts
 tests/log.test.ts
 scripts/check-leaks.mjs
 scripts/e2e-cookie.mjs
+scripts/shots.mjs
