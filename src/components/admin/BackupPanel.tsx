@@ -114,7 +114,7 @@ export default function BackupPanel() {
                     {t('download')}
                 </a>
 
-                <label className="flex min-h-11 cursor-pointer items-center rounded-full border border-line px-4 hover:border-ink">
+                <label className="flex min-h-11 cursor-pointer items-center rounded-full border border-control px-4 hover:border-ink">
                     {busy ? t('restoring') : t('restore')}
                     {/* sr-only rather than hidden: `display: none` cannot take
                         focus, so the file picker was unreachable by keyboard. */}

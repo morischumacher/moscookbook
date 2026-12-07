@@ -19,7 +19,11 @@ import { needsYouCount } from '@/lib/workItemsDb';
  * to zero rather than failing the page — a number that could not be fetched
  * is not a reason to withhold the lists.
  */
-export default async function AdminReportsPage() {
+const SIDES = ['errors', 'tickets', 'work'] as const;
+
+export default async function AdminReportsPage({ searchParams }: { searchParams: Promise<{ side?: string }> }) {
+    const { side } = await searchParams;
+    const open = SIDES.find((value) => value === side);
     const [openErrors, openTickets, toConfirm]: [number, number, number] = await Promise.all([
         // What needs you: open, and not with the AI (that is the task list's).
         needsYouCount('error'),
@@ -28,5 +32,5 @@ export default async function AdminReportsPage() {
         prisma.workItem.count({ where: { doneAt: { not: null }, closedAt: null, dismissedAt: null } }).catch(() => 0),
     ]);
 
-    return <Reports openErrors={openErrors} openTickets={openTickets} toConfirm={toConfirm} />;
+    return <Reports openErrors={openErrors} openTickets={openTickets} toConfirm={toConfirm} open={open} />;
 }

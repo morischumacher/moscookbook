@@ -324,6 +324,14 @@ function over(colour, alpha, backdrop) {
         });
     }
 
+    // The empty rating shells are the outline of a control (D6 R1-5): the control token, not faded.
+    const rating = readFileSync('src/components/Rating.module.css', 'utf8');
+    const empty = /\n\.empty\s*\{([^}]*)\}/.exec(rating)?.[1] ?? '';
+    if (!/color:\s*var\(--color-control\)/.test(empty) || /opacity/.test(empty)) {
+        console.error('src/components/Rating.module.css: .empty is not --color-control at full strength – the shells to tap fall under 3:1.');
+        failures += 1;
+    } else console.log('  ok   rating shells         --color-control');
+
     // What a locked filled button shows: --color-muted on the surface tint over the page, in both themes.
     const filled = /export const buttonPrimary =\s*'[^']*'/.exec(ui)?.[0] ?? '';
     if (!/\bdisabled:bg-surface\b/.test(filled) || !/\bdisabled:text-muted\b/.test(filled)) {

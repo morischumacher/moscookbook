@@ -304,7 +304,7 @@ export default function AiKeys() {
                 <p className="mt-3 text-sm text-muted">{t(`modeHelp_${mode}`)}</p>
 
                 {mode !== 'off' && configured.length === 0 && (
-                    <p className="mt-3 text-sm text-faint">{t('noKeysYet')}</p>
+                    <p /* empty-ok: the form to add one is right below */ className="mt-3 text-sm text-faint">{t('noKeysYet')}</p>
                 )}
             </section>
 

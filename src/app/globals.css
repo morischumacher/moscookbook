@@ -955,3 +955,12 @@ input:-webkit-autofill:focus {
   caret-color: var(--color-fg);
   transition: background-color 9999s ease-out 0s;
 }
+
+/* A field the form's check found wanting is marked at the field, not only by the sentence under it (D6 R1-20).
+   Every form goes through useFieldCheck, which sets aria-invalid; this draws it, in focus too. */
+/* Two attribute selectors: above the specificity of `focus:border-ink`, so the mark stays while typing in it. */
+input[aria-invalid='true'][aria-invalid],
+textarea[aria-invalid='true'][aria-invalid],
+select[aria-invalid='true'][aria-invalid] {
+  border-color: var(--color-danger);
+}

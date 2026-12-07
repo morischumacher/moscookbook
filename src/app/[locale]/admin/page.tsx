@@ -261,7 +261,7 @@ export default async function AdminDashboard({
                                 >
                                     {t('edit')}
                                 </Link>
-                                <DeleteRecipeButton recipeId={recipe.id} />
+                                <DeleteRecipeButton recipeId={recipe.id} title={recipe.title} />
                             </div>
                         </li>
                     ))}

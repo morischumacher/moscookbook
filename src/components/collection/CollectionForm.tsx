@@ -157,7 +157,7 @@ export default function CollectionForm({
             <div>
                 <label htmlFor="collection-slug" className={labelClass}>{t('fieldSlug')}</label>
                 <div className="flex items-center gap-1">
-                    <span className="shrink-0 text-sm text-muted">/collections/</span>
+                    <span className="shrink-0 text-sm text-muted">…/</span>
                     <input
                         id="collection-slug"
                         type="text"

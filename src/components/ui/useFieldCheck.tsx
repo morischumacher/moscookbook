@@ -2,7 +2,7 @@
 
 import { useCallback, useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { problemOf } from '@/lib/fieldCheck';
+import { fieldLabelName, problemOf } from '@/lib/fieldCheck';
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 /** Words for one field that say more than the general ones, e.g. "Gib deine E-Mail-Adresse ein." */
@@ -26,6 +26,15 @@ function isControl(element: Element): element is Control {
  * away again. The submit button stays pressable – a greyed-out button says nothing about what is missing, this
  * does. `scripts/check-forms.mjs` holds every form with a `required` field to it.
  */
+function labelName(element: Control): string {
+    const label = element.labels?.[0];
+    if (!label) return '';
+    // Only what is seen: a hidden counter or a screen-reader note inside the label is not part of its name.
+    const copy = label.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll('.sr-only, [aria-hidden="true"], input, select, textarea').forEach((node) => node.remove());
+    return fieldLabelName(copy.textContent);
+}
+
 export function useFieldCheck() {
     const t = useTranslations('Field');
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -50,9 +59,12 @@ export function useFieldCheck() {
             const own = element.dataset;
             const minLength = 'minLength' in element ? element.minLength : 0;
             const maxLength = 'maxLength' in element ? element.maxLength : 0;
+            // Without words of its own, a missing field is named by its visible label: "Bitte ausfüllen." under one
+            // of several fields said less than the sentences of the forms that had their own (D6 R1-13).
+            const name = problem === 'missing' ? labelName(element) : '';
             found[element.id] =
                 (problem === 'missing' ? own.fieldMissing : problem === 'email' ? own.fieldEmail : undefined) ??
-                t(problem, { min: minLength, max: maxLength });
+                (name ? t('missingNamed', { label: name }) : t(problem, { min: minLength, max: maxLength }));
             first ??= element;
         }
         setErrors(found);

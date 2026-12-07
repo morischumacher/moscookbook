@@ -69,8 +69,8 @@
 
 .empty {
     display: block;
-    color: var(--color-faint);
-    opacity: 0.55;
+    /* The outline of a control, so it is held at 3:1 like every other one (D6 R1-5): faint at 55 % measured 2.2:1. */
+    color: var(--color-control);
 }
 
 /* Over a photograph. --color-faint is a colour chosen against the page, and on

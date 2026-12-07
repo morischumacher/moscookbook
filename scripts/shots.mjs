@@ -90,7 +90,9 @@ const SCHEMES = ['light', 'dark'];
 
 const slug = (path) => path.replace(/^\//, '').replace(/[/?=&]/g, '_') || 'root';
 
-const browser = await chromium.launch();
+// The native date field takes its format from the device's language, not the page's: on a German phone it reads
+// TT.MM.JJJJ. The pictures are of German pages, so the browser speaks German too (D6 R1-3).
+const browser = await chromium.launch({ env: { ...process.env, LANG: 'de_DE.UTF-8', LANGUAGE: 'de' } });
 let count = 0;
 const missing = [];
 
@@ -136,6 +138,12 @@ async function state(page, tag, who, name, bringAbout, options) {
     try {
         const ok = await bringAbout();
         if (!ok) throw new Error('not on the page');
+        // A button's busy label stays at least 600 ms (BusyLabel); an answer that came sooner is already on the page.
+        // The picture waits for the label to settle, unless the state is the busy one itself (D6 R1-2).
+        if (!name.startsWith('busy'))
+            await page
+                .waitForFunction(() => !document.querySelector('[data-busy]'), null, { timeout: 3000 })
+                .catch(() => {});
         await shot(page, `${tag}__${who}__state_${name}`, options);
     } catch (error) {
         missing.push(`${tag} ${who} ${name}: ${String(error?.message ?? error).split('\n')[0]}`);

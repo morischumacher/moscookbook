@@ -352,7 +352,7 @@ export default async function RecipeArticle({
                                 <Link
                                     key={tag}
                                     href={`/?tag=${encodeURIComponent(tag)}`}
-                                    className="rounded-full border border-line px-3 py-1 text-muted hover:border-ink hover:text-ink"
+                                    className="rounded-full border border-control px-3 py-1 text-muted hover:border-ink hover:text-ink"
                                 >
                                     {tagLabel(tag)}
                                 </Link>

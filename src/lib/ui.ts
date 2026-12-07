@@ -48,7 +48,7 @@ export const buttonFloating =
 
 /** The alternative to a primary button: outlined, same size. */
 export const buttonSecondary =
-    'inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium press enabled:hover:border-ink disabled:text-faint';
+    'inline-flex min-h-11 items-center justify-center rounded-full border border-control px-4 text-sm font-medium press enabled:hover:border-ink disabled:text-faint';
 
 /** A destructive primary button. Only where something is being removed. */
 export const buttonDanger =

@@ -132,6 +132,16 @@ for (const file of walk('src')) {
             if (!/<Link\b|<button\b/.test(body))
                 problems.push(`${where}  an empty state without a next step\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
         }
+        // The same, written as a bare sentence: "Noch keine Geräte." at the top left, without what comes next
+        // (D6 R1-17). A paragraph holding nothing but a "none"/"no…"/"empty…" text is an empty state too.
+        // One followed by its way out (a button, a link, a component) is fine; a passing remark inside a section
+        // ("no match", "no keys yet" over the form that adds one) says why with `empty-ok:` in the tag.
+        if (
+            /<p\b[^>]*>\s*\{t\('(?:none|no[A-Z]\w*|empty\w*)'\)\}\s*<\/p>/.test(line) &&
+            !/empty-ok:/.test(line) &&
+            !/<(?:[A-Z]|button\b|Link\b)/.test(lines.slice(index + 1, index + 7).join('\n'))
+        )
+            problems.push(`${where}  an empty state as a bare sentence\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
         // Something that removes is red before the pointer reaches it (D2 B18): "Delete" in the recipe list looked
         // like "Edit" until hovered, while "Empty list" was red. Applies to worded actions (underlined); a row's ×
         // in an editor stays quiet.
@@ -153,6 +163,16 @@ for (const file of walk('src')) {
         // response, and the mail or write with it. after() from next/server waits for it.
         if (file.includes(join('src', 'app', 'api')) && /^\s*void [a-zA-Z_]\w*(\.\w+)*\(/.test(line)) {
             problems.push(`${where}  work left running after the answer\n    Wrap it in after(() => …) from next/server.`);
+        }
+        // The edge of something to press is a control's edge (D6 R1-1, WCAG 1.4.11): --color-line is decoration and
+        // measured 1.1:1, --color-control is held at 3:1 by check:contrast. A card that is a link may keep the quiet
+        // line; its text says what it is.
+        if (/\bborder-line\b/.test(line) && !/\bborder-[tblrxy]\b|divide-line/.test(line)) {
+            let k = index;
+            while (k >= 0 && !/<\w/.test(lines[k])) k -= 1;
+            const tag = k >= 0 ? /<(\w+)/.exec(lines[k])[1] : '';
+            if (['button', 'label', 'summary', 'select', 'a'].includes(tag) || (/hover:border-ink/.test(line) && tag !== 'li' && tag !== 'Link'))
+                problems.push(`${where}  a control drawn with --color-line\n    Use border-control: a pressable edge needs 3:1.`);
         }
         // One search field (D2 B21): a line with a magnifier, from src/components/ui/SearchField.tsx.
         if (/type="search"/.test(line) && !file.endsWith(join('ui', 'SearchField.tsx'))) {

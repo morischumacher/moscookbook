@@ -5,7 +5,7 @@ import ReportPhotos, { type ReportPhoto } from '@/components/admin/ReportPhotos'
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatDateTime } from '@/lib/formatDate';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonSecondary } from '@/lib/ui';
 import { useCopy } from '@/components/ui/useCopy';
 import { useConfirm } from '@/components/ui/useConfirm';
 import Loading from '@/components/ui/Loading';
@@ -209,7 +209,7 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
                                         work={row.work}
                                         photoCount={row.photos.length}
                                         key={`w-${row.id}-${row.work?.id ?? 0}`}
-                                        buttonClassName={buttonPrimarySmall}
+                                        buttonClassName={buttonSecondary} // outlined: one per card, so never the page's one filled action (D6 R1-11)
                                         onChange={() => void load()}
                                     />
                                     <button type="button" disabled={busy} onClick={() => void setResolved([row.id], true)} className={buttonSecondary}>

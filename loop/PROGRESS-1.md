@@ -350,6 +350,18 @@
 - Stand je Befund: `docs/homebase/d2-befunde.md` („Stand nach D6“), `d3-befunde.md`. Jede neue Prüfung einmal rot
   gegen den alten Code gesehen. Neue Abhängigkeiten: keine.
 
+### It. 18 – D6 Nachmessung, Runde 1: Befunde behoben
+- Frischer UI-Prüfer (nur Bilder, 64 angesehen): **28 Befunde, 1 Blocker** (`docs/homebase/d6-runde1.md`).
+- **Blocker R1-1:** Ränder von Bedienelementen `border-control` (≥ 3:1) statt `border-line` (≈ 1,1:1), 20 Stellen;
+  `check:ui-rules` hält das für jedes Bedienelement.
+- **Hoch:** R1-4 Rückwege, R1-5 Bewertung, R1-6 Dunkelmodus-Karte, R1-7 sichtbare Feldnamen (neu in `e2e-targets`:
+  jedes sichtbare Feld auf 18 Seiten), R1-8 größere Rückfrage. R1-2 und R1-3 waren Aufnahmefehler (Lader-Mindestzeit,
+  Browsersprache) – die Matrix wartet jetzt bzw. spricht Deutsch.
+- **Mittel/niedrig:** R1-12, R1-13, R1-14, R1-17, R1-19, R1-20, R1-24, R1-26, R1-28 behoben; R1-10, R1-11, R1-16,
+  R1-25 teilweise; R1-9, R1-15, R1-18, R1-21–R1-23, R1-27 offen (Anordnung). Neue Prüfungen: Feldnamen (E2E),
+  Ellipse (`check:messages`), nackter Leer-Satz und Rand von Bedienelementen (`check:ui-rules`), Unit
+  `fieldLabelName`. Neue Abhängigkeiten: keine.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -380,6 +392,7 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 | Runde | Befunde | davon KRITISCH | Frage |
 |---|---|---|---|
 | D2 UI (Ausgangsmessung, frischer Subagent, 100 Bilder) | 25 | 4 Blocker | Ehrliche Basis; B2/B3 sind Lücken der Matrix selbst (Suche ohne JS nicht ausgelöst, Ansichten fehlen) – vor D6 erweitern |
+| D6 Runde 1 (frischer Subagent, 64 Bilder) | 28 | 1 Blocker | Strenger als D2 (andere Augen); Blocker Kontrast der Ränder – systemisch behoben |
 
 ## Restrisiko
 - Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).

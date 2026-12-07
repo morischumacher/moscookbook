@@ -376,7 +376,7 @@ export default function RecipeBody({
                                 // wet hands, and 44 is the size Apple's own
                                 // guidance gives for a target you have to hit
                                 // without looking properly.
-                                className="h-11 w-11 rounded-full border border-line text-lg leading-none hover:border-ink"
+                                className="h-11 w-11 rounded-full border border-control text-lg leading-none hover:border-ink"
                             >
                                 −
                             </button>
@@ -389,7 +389,7 @@ export default function RecipeBody({
                                 type="button"
                                 onClick={() => setServings((value) => Math.min(100, value + 1))}
                                 aria-label={t('oneMore')}
-                                className="h-11 w-11 rounded-full border border-line text-lg leading-none hover:border-ink"
+                                className="h-11 w-11 rounded-full border border-control text-lg leading-none hover:border-ink"
                             >
                                 +
                             </button>
@@ -515,7 +515,7 @@ export default function RecipeBody({
                 </h2>
 
                 {ingredients.length === 0 ? (
-                    <p className="text-muted">{t('noIngredients')}</p>
+                    <p /* empty-ok: one section of a recipe, the editor is the way out */ className="text-muted">{t('noIngredients')}</p>
                 ) : (
                     <ul className={`flex flex-col gap-4 ${textSize} leading-relaxed text-ink`}>
                         {ingredients.map((row, index) => {

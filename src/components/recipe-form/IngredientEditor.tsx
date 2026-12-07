@@ -260,7 +260,7 @@ export default function IngredientEditor({
     return (
         <div>
             <div className="mb-2 flex items-baseline justify-between gap-4">
-                <label className={labelClass + ' mb-0'}>{t('ingredients')}</label>
+                <p className={labelClass + ' mb-0'}>{t('ingredients')}</p>
                 <button type="button" onClick={() => setShowBulk((open) => !open)} className="text-sm text-muted underline underline-offset-4">
                     {showBulk ? t('closeList') : t('pasteList')}
                 </button>
@@ -269,13 +269,18 @@ export default function IngredientEditor({
             {showBulk && (
                 <div className="mb-4 flex flex-col gap-2">
                     <textarea value={bulk} onChange={(event) => setBulk(event.target.value)} rows={6} placeholder={t('bulkPlaceholder')} className={fieldClass + ' text-sm'} />
-                    <button type="button" onClick={applyBulk} className="self-start rounded-full border border-line px-4 py-1.5 text-sm hover:border-ink">
+                    <button type="button" onClick={applyBulk} className="self-start rounded-full border border-control px-4 py-1.5 text-sm hover:border-ink">
                         {t('appendIngredients')}
                     </button>
                 </div>
             )}
 
-            <div ref={list} className="flex flex-col gap-2">
+            {/* The rows' fields are named once, like a table's head (D6 R1-7): a label over every field of every row
+                would double the form's length on a phone, and a placeholder alone goes when typing starts. */}
+            <p id={`ingredients-legend-${lang}`} className={`mb-2 ${hint}`}>
+                {t('rowsLegend')}
+            </p>
+            <div ref={list} data-legend={`ingredients-legend-${lang}`} className="flex flex-col gap-2">
                 {ingredients.map((row, index) =>
                     isHeadingRow(row) ? (
                         // A heading: one wide field, drawn as a heading, with
@@ -564,7 +569,7 @@ export default function IngredientEditor({
             </div>
 
             <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" onClick={() => addRow()} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-ink">
+                <button type="button" onClick={() => addRow()} className="rounded-full border border-control px-4 py-1.5 text-sm hover:border-ink">
                     {t('addIngredient')}
                 </button>
                 {/* "For the dough", "For the sauce": everything below a
@@ -579,7 +584,7 @@ export default function IngredientEditor({
                         onChange([...kept, { amount: '', item: '## ' }, { ...EMPTY_ROW }]);
                         requestAnimationFrame(() => itemRefs.current[kept.length]?.focus());
                     }}
-                    className="rounded-full border border-line px-4 py-1.5 text-sm text-muted hover:border-ink hover:text-ink"
+                    className="rounded-full border border-control px-4 py-1.5 text-sm text-muted hover:border-ink hover:text-ink"
                 >
                     {t('addSection')}
                 </button>

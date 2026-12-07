@@ -1,5 +1,5 @@
 import { suite, equal } from './harness';
-import { problemOf } from '../src/lib/fieldCheck';
+import { fieldLabelName, problemOf } from '../src/lib/fieldCheck';
 
 const valid = {
     valueMissing: false,
@@ -54,4 +54,13 @@ export default function fieldCheckTests() {
         problemOf(field({ value: 'x', validity: { patternMismatch: true, valid: false } })),
         'format'
     );
+
+    suite('fieldLabelName: the missing-field sentence names the field (D6 R1-13)');
+    equal('a plain label', fieldLabelName('Titel'), 'Titel');
+    equal('spaces folded', fieldLabelName('  Name \n des   Gangs  '), 'Name des Gangs');
+    equal('a required star dropped', fieldLabelName('E-Mail *'), 'E-Mail');
+    equal('a trailing colon dropped', fieldLabelName('Titel:'), 'Titel');
+    equal('no label: the plain sentence', fieldLabelName(''), '');
+    equal('no label element', fieldLabelName(null), '');
+    equal('too long to quote', fieldLabelName('x'.repeat(41)), '');
 }

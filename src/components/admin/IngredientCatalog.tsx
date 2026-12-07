@@ -414,7 +414,7 @@ export default function IngredientCatalog() {
                                 </button>
                             )}
                         </div>
-                        {!aiAvailable && questionCount > 0 && <p className="mt-1 text-xs text-faint">{t('noAiShort')}</p>}
+                        {!aiAvailable && questionCount > 0 && <p /* empty-ok: not a list: a note that the AI is off */ className="mt-1 text-xs text-faint">{t('noAiShort')}</p>}
 
                         <ul className="mt-3 flex flex-col gap-3">
                             {doubles.slice(0, shown).map((pair) => {
@@ -576,7 +576,7 @@ export default function IngredientCatalog() {
                                                 mergeSheet.filter((id) => id !== item.id),
                                             )
                                         }
-                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line px-3 text-left hover:border-ink disabled:text-faint"
+                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-control px-3 text-left hover:border-ink disabled:text-faint"
                                     >
                                         <span>
                                             {item.de || '—'} · {item.en || '—'}

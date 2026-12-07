@@ -6,6 +6,7 @@ import Logo from '@/components/brand/Logo';
 import ShareButton from '@/components/share/ShareButton';
 import { formatDate } from '@/lib/formatDate';
 import InlinePicture from '@/components/ui/InlinePicture';
+import BackLink from '@/components/ui/BackLink';
 
 export interface PostRow {
     id: number;
@@ -147,6 +148,11 @@ export default async function PostArticle({
     return (
         <article className="min-h-screen w-full bg-page pb-32">
             <header className="container mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-16">
+                {mode === 'private' && (
+                    <div className="mb-4">
+                        <BackLink href="/blog" label={t('title')} />
+                    </div>
+                )}
                 <div className="hidden print:mb-6 print:block">
                     <Logo height={32} />
                 </div>

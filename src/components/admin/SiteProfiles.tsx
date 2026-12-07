@@ -9,6 +9,7 @@ import { messageFrom, sayable } from '@/lib/apiMessage';
 import { buttonSecondary, lead } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import EmptyState from '@/components/ui/EmptyState';
 
 /**
  * The sites the cookbook has worked out how to read.
@@ -202,7 +203,7 @@ export default function SiteProfiles() {
             )}
 
             {profiles === null ? null : profiles.length === 0 ? (
-                <p className="font-serif text-muted">{t('none')}</p>
+                <EmptyState text={t('none')} hint={t('noneHint')} />
             ) : (
                 <ul className="flex flex-col gap-4">
                     {profiles.map((entry) => (

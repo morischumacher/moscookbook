@@ -11,6 +11,7 @@ import PageHeader from '@/components/admin/PageHeader';
 import Loading from '@/components/ui/Loading';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useLoaderHold } from '@/components/ui/useLoader';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface CaptureTokenRow {
     id: number;
@@ -117,17 +118,18 @@ export default function AdminDevicesPage() {
                 </p>
             )}
 
-            <div className="mb-10 flex flex-wrap gap-3">
+            <div className="mb-10 flex flex-wrap items-end gap-3">
+                <label htmlFor="device-label" className="flex min-w-0 flex-1 basis-full flex-col gap-1 sm:basis-0">
+                <span className="text-sm font-medium">{t('labelName')}</span>
                 <input
+                    id="device-label"
                     type="text"
                     value={label}
                     onChange={(event) => setLabel(event.target.value)}
                     placeholder={t('labelPlaceholder')}
-                    // A placeholder is not a label: it vanishes the moment
-                    // somebody types, taking the only explanation with it.
-                    aria-label={t('labelPlaceholder')}
-                    className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
+                    className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
                 />
+                </label>
                 <button
                     type="button"
                     onClick={create}
@@ -164,7 +166,7 @@ export default function AdminDevicesPage() {
             {holdLoading ? (
                 <Loading label={t('loading')} />
             ) : tokens.length === 0 ? (
-                <p className="py-8 text-muted">{t('noDevices')}</p>
+                <EmptyState text={t('noDevices')} hint={t('noDevicesHint')} />
             ) : (
                 <ul className="mb-12 flex flex-col divide-y divide-line">
                     {tokens.map((token) => (

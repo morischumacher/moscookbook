@@ -125,7 +125,7 @@ export default function PickList({
                                     onChange([...value, option.id]);
                                     setQuery('');
                                 }}
-                                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-3 text-sm transition-colors hover:border-ink"
+                                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-control px-3 text-sm transition-colors hover:border-ink"
                             >
                                 <span aria-hidden="true">+</span> {option.title}
                             </button>
@@ -134,7 +134,7 @@ export default function PickList({
                 </ul>
             )}
             {query.trim() !== '' && matches.length === 0 && (
-                <p className="mt-2 text-sm text-faint">{t('noMatch')}</p>
+                <p /* empty-ok: the search field above is the way out */ className="mt-2 text-sm text-faint">{t('noMatch')}</p>
             )}
 
             {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}

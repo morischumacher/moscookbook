@@ -158,6 +158,8 @@ export default function InvitationList() {
 
             <div className="flex flex-col gap-3 border-b border-line py-6">
                 <div className="flex flex-col gap-3 sm:flex-row">
+                    <label className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-sm font-medium">{t('firstNamePlaceholder')}</span>
                     <input
                         type="text"
                         value={firstName}
@@ -166,26 +168,26 @@ export default function InvitationList() {
                             setNameMissing(false);
                             if (event.target.value.trim() === '') setCheck({ state: 'free' });
                         }}
-                        placeholder={t('firstNamePlaceholder')}
-                        // A placeholder is not a label: it vanishes the moment
-                        // somebody types, taking the only explanation with it.
-                        aria-label={t('firstNamePlaceholder')}
+                        // Named by the visible label around it: a placeholder
+                        // vanishes the moment somebody types (D6 R1-7).
                         id="invite-first-name"
                         aria-invalid={clash || nameMissing}
                         aria-describedby={nameMissing ? 'invite-first-name-error' : undefined}
                         autoComplete="off"
-                        className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
+                        className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
                     />
+                    </label>
                     {needsLastName && (
+                        <label className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="text-sm font-medium">{t('lastNamePlaceholder')}</span>
                         <input
                             type="text"
                             value={lastName}
                             onChange={(event) => setLastName(event.target.value)}
-                            placeholder={t('lastNamePlaceholder')}
-                            aria-label={t('lastNamePlaceholder')}
                             autoComplete="off"
-                            className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
+                            className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
                         />
+                        </label>
                     )}
                 </div>
 

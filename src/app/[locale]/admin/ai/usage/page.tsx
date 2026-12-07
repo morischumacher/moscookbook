@@ -101,7 +101,7 @@ export default async function TokenUsagePage() {
             <section className="mt-10">
                 <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('adviceTitle')}</h2>
                 {data.total.calls === 0 ? (
-                    <p className="py-6 text-muted">{t('empty')}</p>
+                    <p /* empty-ok: a remark inside the advice section */ className="py-6 text-muted">{t('empty')}</p>
                 ) : (
                     <ul className="divide-y divide-line">
                         {data.recommendations.map((advice) => (

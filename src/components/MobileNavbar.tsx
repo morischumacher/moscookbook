@@ -55,7 +55,8 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
     // Kept on the page while it slides back up under the bar.
     const menu = usePresence(isOpen, 320);
 
-    const current = sectionFor(usePathname());
+    const pathname = usePathname();
+    const current = sectionFor(pathname);
 
     // Escape closes it and the focus goes back to the button that opened it,
     // or a keyboard user is left standing in a menu that is no longer there.
@@ -269,6 +270,16 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                                         </Link>
                                     ))}
 
+                                    {/* The account as a row of its own, as on the desktop's avatar menu; signing out set
+                                        apart below it (D6 R1-28). */}
+                                    <Link
+                                        href="/account"
+                                        onClick={close}
+                                        aria-current={pathname.endsWith('/account') ? 'page' : undefined}
+                                        className={`${row} mt-3 w-full border-t border-line pt-3 text-ink`}
+                                    >
+                                        {t('account')}
+                                    </Link>
                                     <LogoutButton className={`${row} text-muted`} />
                                 </>
                             )}

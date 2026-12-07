@@ -48,7 +48,7 @@ export default function RecipeSource({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex max-w-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-muted transition-colors hover:text-ink ${className ?? ''}`}
+            className={`inline-flex max-w-full items-center gap-1.5 rounded-full border border-control px-2.5 py-1 text-xs text-muted transition-colors hover:text-ink ${className ?? ''}`}
         >
             {/* A link leaving the site, drawn rather than written: an arrow out
                 of a box is the one icon everybody already reads, and the label

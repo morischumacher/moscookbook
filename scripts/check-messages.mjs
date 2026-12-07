@@ -106,6 +106,10 @@ for (const [locale, entries] of flat) {
         if (typeof value !== 'string' || value.trim() === '') {
             problems.push(`${locale}.json has an empty value for "${key}"`);
         }
+        // One ellipsis, written one way (D6 R1-24): the character "…", straight after the word ("Speichert…").
+        else if (value.includes('...') || / …$/.test(value)) {
+            problems.push(`${locale}.json "${key}" writes its ellipsis as "..." or " …" – use "…" after the word`);
+        }
     }
 }
 

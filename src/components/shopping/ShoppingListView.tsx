@@ -469,7 +469,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                                     // A native picker: on a phone it opens the system's own list.
                                     <label
                                         className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full py-0.5 ${
-                                            buyerPerson ? 'bg-surface pl-0.5 pr-2.5 font-semibold text-ink' : 'border border-line px-2.5 text-muted hover:border-ink hover:text-ink'
+                                            buyerPerson ? 'bg-surface pl-0.5 pr-2.5 font-semibold text-ink' : 'border border-control px-2.5 text-muted hover:border-ink hover:text-ink'
                                         }`}
                                     >
                                         {buyerPerson && <Avatar name={buyerPerson.name} url={buyerPerson.avatarUrl ?? null} size={22} />}

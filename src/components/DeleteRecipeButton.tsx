@@ -7,7 +7,7 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { logError } from '@/lib/log';
 
-export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
+export default function DeleteRecipeButton({ recipeId, title }: { recipeId: number; title: string }) {
     const t = useTranslations('Admin');
     const router = useRouter();
     const [isDeleting, setIsDeleting] = useState(false);
@@ -35,6 +35,8 @@ export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
         <>
             <InlineConfirm
                 label={isDeleting ? t('deleting') : t('delete')}
+                // The question names the recipe: in a list of rows, "Sure?" did not say which (D6 R1-12).
+                question={t('deleteNamed', { title })}
                 confirmLabel={t('delete')}
                 destructive
                 disabled={isDeleting}

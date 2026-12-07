@@ -36,6 +36,8 @@ const PAGES = {
         '/de/admin/reports',
         '/de/admin/devices',
         '/de/admin/ai',
+        '/de/admin/menus/new',
+        '/de/admin/collections/new',
     ],
 };
 
@@ -108,10 +110,40 @@ for (const [who, paths] of Object.entries(PAGES)) {
                         `${Math.round(r.width)}×${Math.round(r.height)} ${target.tagName.toLowerCase()} "${(target.getAttribute('aria-label') ?? target.textContent ?? '').trim().slice(0, 40)}"`
                     );
             }
-            return { out, count, filled };
+            // F22 (D6 R1-7): every field to type into has a label you can see – a placeholder goes when typing
+            // starts. Its own <label>, or aria-labelledby to text on screen. A search field carries its magnifier.
+            const unlabelled = [];
+            const seen = (el) => {
+                if (!el) return false;
+                const r = el.getBoundingClientRect();
+                return (
+                    r.width > 1 && r.height > 1 && !el.closest('.sr-only') && (el.textContent ?? '').trim().length > 0
+                );
+            };
+            for (const field of document.querySelectorAll(
+                'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=search]), textarea, select'
+            )) {
+                const box = field.getBoundingClientRect();
+                if (box.width === 0 || box.height === 0 || field.closest('[aria-hidden=true], .sr-only, [inert]'))
+                    continue;
+                if (field.matches('select') && field.closest('label')) continue;
+                const byLabel = [...(field.labels ?? [])].some((label) => seen(label));
+                const byRef = (field.getAttribute('aria-labelledby') ?? '')
+                    .split(/\s+/)
+                    .some((id) => seen(document.getElementById(id)));
+                // Rows of the same fields, named once above them like a table's head (data-legend → its id).
+                const legend = field.closest('[data-legend]');
+                const byLegend = legend ? seen(document.getElementById(legend.getAttribute('data-legend'))) : false;
+                if (!byLabel && !byRef && !byLegend)
+                    unlabelled.push(
+                        `field without a visible label (${field.getAttribute('placeholder') ?? field.getAttribute('aria-label') ?? field.name ?? field.id})`
+                    );
+            }
+            return { out, count, filled, unlabelled };
         }, MIN);
         measured += small.count;
         for (const s of small.out) problems.push(`${who} ${path}: ${s}`);
+        for (const s of small.unlabelled) problems.push(`${who} ${path}: ${s}`);
         if (small.filled.length > 1)
             problems.push(
                 `${who} ${path}: ${small.filled.length} filled buttons (${small.filled.join(' | ')}) – one is the action, the rest outlined`

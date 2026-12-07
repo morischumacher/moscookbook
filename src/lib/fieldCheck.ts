@@ -37,3 +37,12 @@ export function problemOf({ required, minLength = -1, value, validity }: FieldSt
     if (!validity.valid) return 'format';
     return null;
 }
+
+/** The words of a field's visible label, short enough to quote – or '' (then the plain sentence is used). */
+export function fieldLabelName(text: string | null | undefined): string {
+    const name = (text ?? '')
+        .replace(/\s+/g, ' ')
+        .replace(/[\s*:]+$/, '')
+        .trim();
+    return name.length > 0 && name.length <= 40 ? name : '';
+}

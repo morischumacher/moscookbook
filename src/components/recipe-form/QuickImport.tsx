@@ -298,7 +298,7 @@ export default function QuickImport({
                         }}
                         className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${mode === entry.id
                             ? 'bg-ink text-page'
-                            : 'border border-line hover:border-ink'
+                            : 'border border-control hover:border-ink'
                             }`}
                     >
                         {entry.label}
@@ -308,12 +308,13 @@ export default function QuickImport({
 
             {mode === 'paste' && (
                 <div className="flex flex-col gap-3">
+                    <label htmlFor="quick-import-text" className="-mb-2 text-sm font-medium">{t('pasteLabel')}</label>
                     <textarea
+                        id="quick-import-text"
                         value={text}
                         onChange={(event) => setText(event.target.value)}
                         rows={8}
                         placeholder={t('pastePlaceholder')}
-                        aria-label={t('pastePlaceholder')}
                         className="w-full rounded-lg border border-control bg-transparent p-3 font-mono text-sm outline-none focus:border-ink"
                     />
                     {/*
