@@ -56,6 +56,8 @@ nie auslaufen – Auto-Verlängerung und Registrar-Sperre wie bei der Homebase-D
 
 - `src/app/[locale]/` – Seiten (DE/EN), `src/app/api/` – Routen; `src/components/`, `src/lib/` (Logik, `*Db.ts`
   mit Datenbankzugriff)
+- `vendor/mos-design/` – geteiltes Design der Homebase (Tokens, Zeichen), **unveränderte Kopie** mit Lock;
+  nie hier bearbeiten – ein Update ist eine neue Kopie samt Lock (`check:mos-design`)
 - `prisma/` – Schema und Migrationen; `messages/` – Texte DE/EN
 - `scripts/` – Prüfungen (`check-*.mjs`), E2E (`e2e*.mjs`, `mobile-check.mjs`, `shots.mjs`), Seed
 - `tests/` – Unit-Tests mit eigenem Harness; **jede Datei in `tests/run.ts` eintragen** (`check:tests` prüft das)

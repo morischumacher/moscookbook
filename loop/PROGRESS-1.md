@@ -13,7 +13,7 @@
 | A7 M10 L-5 Origin | **erfüllt** | `src/lib/accessRules.ts` (`allowedOrigins`, `isCrossSiteWrite`), `tests/access.test.ts`, `scripts/e2e-cookie.mjs` |
 | A8 M10 L-7 Passwort-Rückfall | **erfüllt** | `prisma/migrations/0071_password_sign_in`, `api/account/password-sign-in`, `api/users/[id]` (PATCH), `components/account/Passkeys.tsx`, `scripts/e2e-auth.mjs`, `tests/passwordFallback.test.ts` |
 | A9 M7 axe + Überlauf | **erfüllt** | `scripts/e2e-axe.mjs` (in `scripts/e2e.sh`), Seed Sammlung + Menü in `scripts/mobile-seed.ts` |
-| A10 M8 Design-Kopie | **wartet auf Moritz (Frage 9)** | – |
+| A10 M8 Design-Kopie | **erfüllt** | `vendor/mos-design/` (Kopie `mos-homebase@d0eed84`), `scripts/check-mos-design.mjs`; alter `check:design` ⇒ `check:ui-rules` |
 | A11 M1/M11/M12 Agenten-Doku | **erfüllt** | `CLAUDE.md`, `AGENTS.md`, `scripts/check-agent-docs.mjs` |
 | A12 Name „Cookbook“ | **erfüllt** (Wortmarke im Bild: D-Block) | `src/lib/brand.ts`, `scripts/check-name.mjs` |
 | B1 kanonische Adresse fest | **erfüllt** | `CANONICAL_SITE_URL` in `src/lib/siteUrl.ts`, `tests/siteUrl.test.ts` |
@@ -223,6 +223,19 @@
 - **B4 zurückgestellt bis C1:** Die Startseite ist noch nicht online; Links auf ihr Impressum gingen ins Leere.
 - `npm run check` grün.
 
+### It. 11 – A10 Design-Kopie (nach Frage 9)
+- **Frage 9 beantwortet (Moritz, 2026-12-07, Homebase E16):** Das Wort „Finances“ in Kachel und Design-Dateien ist
+  erlaubt – es gibt keinen Link und keine Adresse. R9 gilt für Rechnernamen, Adressen, Links, Weiterleitungen; der
+  Homebase-Leck-Scan sucht jetzt zusätzlich `finances.<host>` (mit Gegenprobe). Der Nebenfund aus It. 9 ist damit
+  kein Verstoß.
+- **A10:** `vendor/` der Homebase unverändert nach `vendor/mos-design/` (Tokens, Zeichen, Lock). `check:mos-design`:
+  Prüfsumme je Datei, keine Datei ohne Lock-Eintrag und umgekehrt, die Sicherheitsmuster der Homebase
+  (`tools/check-vendor.ts`). Gegenproben: eine Farbe um 1 geändert ⇒ rot; fremde Datei ⇒ rot; `@import url(https://…)`
+  ⇒ rot (drei Meldungen). Der alte `check:design` heißt `check:ui-rules` (er prüft die app-eigenen Oberflächenregeln).
+- Die Dateien sind kopiert, aber noch nicht eingebunden: Der Umbau der Oberfläche auf die Homebase-Tokens bleibt
+  Schleife 5 (Frage 5); den Lader aus den Tokens (300/600 ms) nutzt D5.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -230,7 +243,7 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
   sauber*. **Das Repo ist öffentlich** (GitHub-API `private: false`) – die Adresse ist damit für jeden lesbar.
 - **8** *Beantwortet (2026-12-07): bestätigt.* Frontend-Checkliste `mos-homebase/standard/frontend.md` (45 Regeln) bestätigen? *Ohne Bestätigung keine Messung (D2).*
 
-- **9** Was aus `vendor/` der Homebase ins öffentliche Cookbook-Repo kopiert wird – Frage und Voreinstellung im
+- **9** *Beantwortet (2026-12-07, E16): Name erlaubt, unverändert kopieren.* Was aus `vendor/` der Homebase ins öffentliche Cookbook-Repo kopiert wird – Frage und Voreinstellung im
   Homebase-Repo (`loop/PROGRESS-3.md`, Frage 1).
 
 ## Neue Abhängigkeiten

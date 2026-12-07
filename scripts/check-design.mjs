@@ -2,7 +2,7 @@
  * Refuses colours that bypass the design tokens, and buttons that bypass the
  * shapes.
  *
- *   npm run check:design
+ *   npm run check:ui-rules
  *
  * The site has one palette, defined once in globals.css and measured for
  * contrast by check:contrast. A literal like `text-blue-600` sidesteps both: it
@@ -229,7 +229,7 @@ if (problems.length > 0) {
 }
 
 console.log(
-    `check:design — ${scanned} files, no colours outside the tokens, ` +
+    `check:ui-rules — ${scanned} files, no colours outside the tokens, ` +
     'no primary buttons outside lib/ui, both link pages check before they ask, ' +
     'and the recipe page still guards itself.'
 );

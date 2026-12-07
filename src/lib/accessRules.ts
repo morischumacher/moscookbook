@@ -41,7 +41,7 @@ export type Access =
      * `/recipe/<slug>/edit` tomorrow falls back to needing an account, rather
      * than inheriting a door somebody opened for a different purpose.
      *
-     * Each of the three pages must enforce it, and check:design refuses to
+     * Each of the three pages must enforce it, and check:ui-rules refuses to
      * let the recipe one stop.
      */
     | 'decides';

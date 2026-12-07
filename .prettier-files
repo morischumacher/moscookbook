@@ -14,3 +14,4 @@ scripts/check-agent-docs.mjs
 scripts/check-name.mjs
 src/lib/brand.ts
 scripts/e2e-hosts.mjs
+scripts/check-mos-design.mjs

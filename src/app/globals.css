@@ -269,7 +269,7 @@ body {
  * Markdown in a written entry: the long-form counterpart to .markdown-step.
  * Written out rather than pulled in with a typography plugin, because the
  * whole vocabulary an entry uses is these seven rules, and a plugin would
- * bring a colour palette of its own that check:design exists to keep out.
+ * bring a colour palette of its own that check:ui-rules exists to keep out.
  */
 .post-body > :first-child {
   margin-top: 0;

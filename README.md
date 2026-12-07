@@ -624,7 +624,8 @@ code, security and test pass is written up in
 | `npm run check:messages` | Verify the translation catalogues |
 | `npm run check:search` | Verify every recipe writer maintains the search columns |
 | `npm run check:contrast` | Verify the colour tokens meet WCAG AA, in both themes |
-| `npm run check:design` | Refuse colours that bypass the design tokens |
+| `npm run check:ui-rules` | Refuse colours that bypass the design tokens (the app's own UI rules) |
+| `npm run check:mos-design` | `vendor/mos-design/` is an unchanged copy of the homebase design (SHA-256 lock) |
 | `npm run map` | Regenerate the interaction map — the Markdown and the page |
 | `npm run check:map` | Fail if either is stale (runs in CI) |
 | `npm run fixtures` | Collect real pages to test the import against |
@@ -853,7 +854,7 @@ toolbar, no blocks, no rich text: the thing being written is a few paragraphs
 about a cake, and every format beyond Markdown is a format that has to be
 migrated later. The prose styles are seven rules in `globals.css`, written out
 rather than pulled in with a typography plugin — a plugin would bring a colour
-palette of its own, which `check:design` exists to keep out.
+palette of its own, which `check:ui-rules` exists to keep out.
 
 Drafts and publishing are two buttons rather than a checkbox, so neither can
 happen by accident, and Enter in a field means "save what I have", never
