@@ -1,4 +1,4 @@
-# Cookbook – Inventar und Lücken gegen Mo’s Standard
+# Cookbook – Inventar und Lücken gegen Mo’s Standard (M1–M16)
 
 Stand 2026-12-07, Aufnahme nach `mos-homebase/skills/neue-app-aufnehmen/SKILL.md` (Schritte 2–6). Nur gelesen,
 keine Daten angesehen. Quelle der Regeln: `mos-homebase/docs/PLAN.md`, `mos-homebase/standard/README.md` (M1–M15).
@@ -50,16 +50,17 @@ Reihenfolge nach Risiko: Secrets/CI → Login → Domain → Design → Sprachen
 | 7 | M10 L-3 | ✗ | Cookie `__Host-cookbook_session` (Secure, Path=/, ohne Domain); alte Sitzungen enden einmal | k |
 | 8 | M10 L-5 | ~ | Origin exakt gegen den **konfigurierten** Host, nicht den Request-Host; fehlende Origin bei Schreibzugriff ⇒ ablehnen (außer `Sec-Fetch-Site: same-origin`) | k |
 | 9 | M10 L-7 | ~ | Rate-Limit ✓ (`rateLimit.ts`); Sperre nach Fehlversuchen ?; Mail bei neuem Passkey ✗; Passwort je Konto abschaltbar ✗; Wiederherstellung per Neu-Einladung ? | m |
-| 10 | M10 Umzug | ✗ | neue RP-ID (je nach E8-Frage), Hinweis im Login „Passkey neu anlegen“, Test mit virtuellem Authenticator | m |
-| 11 | M15 Domain | ✗ | `cookbook.momacher.com` + moscookbook.com, einer kanonisch, der andere 308 (E8); `NEXT_PUBLIC_SITE_URL`; Sitemap/Canonical/Teilen-Links | m |
+| 10 | M10 Umzug | – | entfällt: moscookbook.com bleibt kanonisch, RP-ID unverändert (E8); nur Test, dass sie fest bleibt | k |
+| 11 | M15 Domain | ✗ | moscookbook.com kanonisch, `cookbook.momacher.com` 308 dorthin (E8) – M15-Ausnahme mit Begründung in CLAUDE.md; Domain darf nie auslaufen | k |
 | 12 | M7 E2E | ~ | Handy-Check ✓ (Überlauf); fehlt: axe 0 Verstöße 390×844 + 1280×800, hell+dunkel, Ersatzschrift, gegen den Build | g |
 | 13 | M8 Design | ~ | `vendor/mos-design/` (Kopie + Lock + Prüfsumme); Name kollidiert mit bestehendem `check:design` ⇒ umbenennen; Lader L2 „Wachsen“ mit Auster | m |
 | 14 | M1/M11 | ~ | `CLAUDE.md` mit Daten-Leitplanken (Vorlage Homebase), `AGENTS.md` verweist darauf | k |
 | 15 | M12 | ✗ | diese Schleife | – |
 | 16 | Name | ✗ | „mo'scookbook“ → „Cookbook“ in Titeln, `RP_NAME`, Manifest (E13) | k |
 | 17 | Impressum | ~ | Fuß verlinkt `https://momacher.com/imprint` und `/privacy` (E14); alte Seiten 308 dorthin, sobald dort gefüllt | k |
-| 18 | M9 | ✓ | – | – |
-| 19 | M14 | ✓ | – | – |
+| 18 | M16 Bedienung | ? | Niveau Finances (E15): Checkliste aus Finances, erste Messung, Bestands-Prüfung, E2E je Ablauf, Lader überall | g |
+| 19 | M9 | ✓ | – | – |
+| 20 | M14 | ✓ | – | – |
 
 Gilt nicht: keine.
 

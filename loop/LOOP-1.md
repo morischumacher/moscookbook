@@ -4,23 +4,23 @@ Diese Datei steuert die Schleife. Jede Iteration beginnt damit, diese Datei und 
 nicht das Chat-Gedächtnis. Die Schleife arbeitet in **zwei Repos**: `moscookbook` (diese Spec) und `mos-homebase`
 (dort `loop/LOOP-3.md` als Verweis hierher). Inventar und Lücken: `docs/homebase/inventar-luecken.md`.
 
-**Status: Spec im Tandem – ZIEL und PRÜFSIGNAL formuliert Moritz.** Unten steht je ein *Vorschlag* des Agenten
-und jede Stelle, die nur Moritz füllen kann, als **⟨Moritz: …⟩**. Nicht still gefüllt. Ohne Antwort gilt der
-Vorschlag als Voreinstellung (Skill neue-app-aufnehmen Schritt 7) – aber die Schleife startet erst nach Moritz' Blick.
+**Status:** Spec im Tandem. ZIEL von Moritz (2026-12-07, vom Agenten zu einem Satz verdichtet, Moritz bestätigt
+noch den Wortlaut – Voreinstellung: gilt). PRÜFSIGNAL: „passt sonst alles“ + Frontend-Block D (Moritz) + Antworten
+zu Fragen 1–4 eingearbeitet.
 
 ## Schleifenart
 software – `references/arten/software.md` gelesen: ja (+ UI: zwei Prüfer).
 
 ## Ziel
 
-**⟨Moritz: dein Satz.⟩** Ein Satz, konkret: Was existiert danach, und woran sieht man es von außen?
+„Cookbook erreicht in Backend und Frontend die Qualität von Finances – im Frontend besonders Usability, Interaktion
+und Optik –, nutzt die Ladeanimation L2 überall einheitlich, ist nach Prüfung und Verbesserung des bestehenden Codes
+und Interaktionsdesigns auf Mo’s Standard (M1–M16) und läuft unter moscookbook.com, wohin `cookbook.momacher.com`
+weiterleitet, während momacher.com mit Impressum und Datenschutz online ist.“
 
-*Vorschlag:* „Cookbook erfüllt Mo’s Standard und ist unter `cookbook.momacher.com` **und** `moscookbook.com`
-erreichbar (einer kanonisch, der andere leitet per 308 weiter); `momacher.com` ist mit der Startseite online, und
-Cookbook verlinkt deren gemeinsames Impressum und den Datenschutz.“
-
-*Hilfe zum Formulieren:* Gute Ziele nennen etwas, das man im Browser nachsehen kann. „Ist online“ ist erst
-prüfbar, wenn klar ist, *welche* Adresse *was* antwortet – das ist der erste Platzhalter im Prüfsignal.
+*Moritz' Worte (Quelle):* Standard von Finances im Backend und Frontend; besonders Usability, Interaction, Visuals
+gleichgestellt mit Finances; Ladeanimation umgesetzt und überall kohärent; Checks, die den bisherigen Code und das
+Interaction Design prüfen und verbessern. Adresse: moscookbook.com bleibt die echte, die andere leitet dorthin.
 
 ## Eingabe
 - `mos-homebase/docs/PLAN.md` §0–§9, v. a. §1 (Domain, E8), §3 (L-1…L-7, Cookbook-Umzug), §4 (Startseite,
@@ -29,6 +29,8 @@ prüfbar, wenn klar ist, *welche* Adresse *was* antwortet – das ist der erste 
 - `docs/homebase/inventar-luecken.md` (dieses Repo) – Lücken 1–17.
 - Homebase Loop 2, Restrisiken (`mos-homebase/loop/PROGRESS-2.md`): kein frischer UI-/Code-Prüfer über die
   Startseite, Header auf Vercel ungeprüft, Impressum nur Platzhalter.
+- **Referenz Finances** (E15, M16): `morischumacher/my_finances` **nur lesen** (Code, UI-Regeln, Tests; mit
+  Fake-Daten starten) – nie Schreibrecht in dieser Sitzung (R8), nie echte Daten.
 - Umgebung: Cloud-Container, kein Docker-Daemon (Postgres nur in CI), Chromium + Playwright 1.63 vorinstalliert,
   `gh api` nur REST. Schreibrecht: `moscookbook`, `mos-homebase`, Branch `claude/trusting-fermat-hzoorz`. Kein
   Zugriff auf `my_finances` in dieser Sitzung (R8). Termin: online **spätestens Januar 2027** (E14),
@@ -36,9 +38,8 @@ prüfbar, wenn klar ist, *welche* Adresse *was* antwortet – das ist der erste 
 
 ## Definition of Done (Prüfsignal)
 
-**⟨Moritz: streichen, ergänzen, umformulieren – besonders die mit ⟨…⟩ markierten Punkte.⟩** Der Agent hat die
-Liste mechanisch aus der Lückenliste abgeleitet (PLAN §7-Regel: alle ✗/~/? der Cookbook-Spalte). Was „online“
-heißt (Block C), kann nur Moritz festlegen.
+Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleitet aus der Lückenliste (PLAN
+§7-Regel: alle ✗/~/? der Cookbook-Spalte).
 
 **A – Cookbook-Repo auf Standard** (in Risiko-Reihenfolge)
 - [ ] A1 M6: 24 `console.*` geprüft; Ergebnis (Logger mit Feld-Allowlist + Unit-Test + Lint-Regel, oder Befund „ok“ mit Beleg) in PROGRESS.
@@ -49,27 +50,53 @@ heißt (Block C), kann nur Moritz festlegen.
 - [ ] A6 M10 L-3: Cookie `__Host-…`; Test prüft Attribute (Secure, Path=/, kein Domain, HttpOnly, Lax).
 - [ ] A7 M10 L-5: Origin exakt gegen den konfigurierten Host; fehlende Origin bei Schreibzugriff abgelehnt; Test je Fall (fremde Subdomain, keine Origin, gleiche Origin).
 - [ ] A8 M10 L-7: Sperre nach Fehlversuchen, Mail bei neuem Passkey, Passwort je Konto abschaltbar, Wiederherstellung per Neu-Einladung – je ein Test.
-- [ ] A9 M7: E2E gegen den Build mit axe, 0 Verstöße, 390×844 + 1280×800, hell + dunkel, Überlauf mit Ersatzschrift – auf den öffentlichen Seiten und den wichtigsten privaten. **⟨Moritz: welche Seiten mindestens?⟩** Voreinstellung: Start, Rezept, Login, Sammlung, Menü, Konto.
-- [ ] A10 M8: `vendor/mos-design/` aus der Homebase kopiert, Lock + Prüfung (`check:mos-design`, alter `check:design` umbenannt); Lader L2 „Wachsen“ mit der Auster (300/600 ms, `role="status"`, steht bei reduzierter Bewegung still) – E2E.
+- [ ] A9 M7: E2E gegen den Build mit axe, 0 Verstöße, 390×844 + 1280×800, hell + dunkel, Überlauf mit Ersatzschrift – auf den öffentlichen Seiten und den wichtigsten privaten. Seiten: Start, Rezept, Login, Sammlung, Menü, Konto, Einkaufsliste (Voreinstellung bestätigt).
+- [ ] A10 M8: `vendor/mos-design/` aus der Homebase kopiert, Lock + Prüfung (`check:mos-design`, alter `check:design` umbenannt). Lader: siehe D5.
 - [ ] A11 M1/M11/M12: `CLAUDE.md` mit Daten-Leitplanken, `AGENTS.md` verweist darauf; Loop-Dateien.
 - [ ] A12 Name „Cookbook“ statt „mo'scookbook“ in Titel, Manifest, `RP_NAME`; Marke „momacher“ nicht übersetzt (E13).
 
-**B – Umzug und Login**
-- [ ] B1 Kanonische Adresse nach Moritz' Wahl (Frage 1) fest in der Konfiguration; RP-ID = deren voller Hostname (L-1, L-2); Test, dass ein Request-Host die RP-ID nicht ändert.
-- [ ] B2 Die andere Adresse leitet per 308 auf denselben Pfad der kanonischen (inkl. Query); Test.
-- [ ] B3 Passkey-Umzug: Hinweis im Login (EN/DE), Anmelden per Passwort, neuer Passkey – E2E mit virtuellem Authenticator.
-- [ ] B4 Fuß verlinkt `https://momacher.com/imprint` und `/privacy`; die alten Cookbook-Seiten leiten dorthin weiter, sobald die Startseite gefüllt ist (Frage 2).
-- [ ] B5 Moritz' Passkey-Checkliste (R5/E12): Vercel-, Neon-, Porkbun-, GitHub-Konto auf Passkey, zweiter Faktor in Apple Passwörter, nie 1Password – abgehakt von Moritz.
+**B – Adressen und Login** (E8: moscookbook.com bleibt kanonisch)
+- [ ] B1 Kanonisch `https://moscookbook.com` fest in der Konfiguration; RP-ID bleibt `moscookbook.com` (L-1, L-2) –
+      Test: ein Request mit Host `cookbook.momacher.com` oder einem fremden Host ändert die RP-ID nicht; bestehende
+      Passkeys gelten weiter, **kein Hinweis, keine Mail** (Frage 4 entfällt).
+- [ ] B2 `cookbook.momacher.com` leitet per 308 auf denselben Pfad + Query unter moscookbook.com; dort gibt es nie ein
+      Login, Cookie oder eine Antwort außer der Weiterleitung – Test.
+- [ ] B3 M15-Ausnahme mit Begründung in `CLAUDE.md` (E8); moscookbook.com: Auto-Verlängerung + Registrar-Sperre an
+      (Checkliste Moritz, RDAP-Beleg des neuen Ablaufdatums).
+- [ ] B4 Fuß verlinkt `https://momacher.com/imprint` und `/privacy`; die alten Cookbook-Seiten leiten dorthin weiter,
+      sobald die Startseite gefüllt ist (Frage 2).
+- [ ] B5 Moritz' Passkey-Checkliste (R5/E12): Vercel-, Neon-, Porkbun-, GitHub-Konto auf Passkey, zweiter Faktor in
+      Apple Passwörter, nie 1Password – abgehakt von Moritz.
 
 **C – Online (momacher.com + Cookbook)**
-- [ ] C1 **⟨Moritz: was muss von außen antworten?⟩** Vorschlag, je als Test von außen (curl/Playwright gegen die echten Adressen):
+- [ ] C1 Von außen geprüft (Vorschlag bestätigt), je als Test (curl/Playwright gegen die echten Adressen):
   `https://momacher.com/` und `/de` = Startseite 200; `/imprint`, `/privacy` gefüllt (keine Platzhalter); kanonische
-  Cookbook-Adresse 200; die andere 308; `http://` ⇒ `https://`; Kachel Cookbook verlinkt (`live: true`).
+  Cookbook `https://moscookbook.com` 200; `cookbook.momacher.com` 308 dorthin; `http://` ⇒ `https://`; Kachel Cookbook verlinkt (`live: true`).
 - [ ] C2 Header auf Vercel gemessen: Startseite CSP ohne `unsafe-*`, HSTS, keine Cookies, keine fremden Requests; Cookbook HSTS.
 - [ ] C3 R9: tägliche Prüfung (Homebase-CI), dass `finances.momacher.com` / `*.finances.momacher.com` keine A/AAAA/CNAME/HTTPS/SVCB haben; einmal rot gesehen (mit Testname). DNS bleibt bei Porkbun, kein Wildcard (R5).
-- [ ] C4 Frischer **UI-Prüfer** (nur Screenshots + Design-Vorgaben) und **Code-Prüfer** über Startseite und Cookbook-Änderungen; 0 Blocker offen.
+- [ ] C4 Frischer **UI-Prüfer** (nur Screenshots + Design-Vorgaben) und **Code-Prüfer** über die Startseite; 0 Blocker offen.
 - [ ] C5 `apps.json`: Cookbook `live: true` erst, nachdem C1 grün ist; Homebase `npm run check` + CI grün.
 - [ ] C6 DNS-/Vercel-/Registrar-Schritte als nummerierte Liste für Moritz' Gerät, von ihm ausgeführt; moscookbook.com verlängert (E8) – Ablaufdatum per RDAP belegt.
+
+**D – Frontend und Bestand auf Finances-Niveau** (Moritz, E15, M16)
+- [ ] D1 **Referenz-Checkliste:** ein frischer Subagent liest nur `my_finances` (nicht das Cookbook) und schreibt
+      `mos-homebase/standard/frontend.md`: prüfbare Regeln zu Usability, Interaktion, Rückmeldung, Optik, mit den
+      Tests, die Finances dafür hat (Grundlage K1–K9). Commit **vor** der ersten Messung. **Moritz bestätigt** die
+      Liste – danach ändert sie nur er.
+- [ ] D2 **Erste Messung (ehrliche Zahl):** frischer UI-Prüfer bekommt Screenshots aller Hauptabläufe (390×844 +
+      1280×800, hell + dunkel, Fake-Daten) und die Checkliste, kein Code ⇒ Befundliste mit Schwere in PROGRESS.
+- [ ] D3 **Bestand prüfen:** frischer Code-Prüfer über den **bestehenden** Code (nicht nur den Diff) – Backend
+      (API, Datenzugriff, Fehlerwege) und Frontend (Zustände, Rückmeldung); kritische und hohe Befunde behoben, je
+      ein Regressionstest, der ohne Fix rot ist.
+- [ ] D4 **Abläufe:** E2E gegen den Build je Hauptablauf – Anmelden, Rezept finden, Rezept anlegen/importieren,
+      Kochmodus, Einkaufsliste, Menü, Teilen – inkl. Rückmeldung K5 (Lädt-Zustand, kein Doppelauslösen), K6
+      (Erfolg leise, Fehler am Ort), K7 (Rückgängig/Bestätigung), K8 (leere Zustände).
+- [ ] D5 **Lader L2 überall:** eine Lader-Komponente mit der Auster (300 ms Verzögerung, 600 ms Mindestzeit,
+      `role="status"` mit Text, still bei reduzierter Bewegung); Prüfung im `check`: kein anderer Spinner/Lader,
+      jedes `loading.tsx`/Suspense/Lädt-Knopf nutzt sie – Gegenprobe mit einem fremden Spinner; E2E für die Zeiten.
+- [ ] D6 **Nachmessung:** neuer UI-Prüfer je Runde (max. 3), Befundzahl sinkt, 0 Blocker; Optik-Befunde aus der
+      Checkliste behoben (der Umbau auf die Homebase-Tokens bleibt Schleife 5, Frage 5).
+- [ ] D7 **Abnahme Moritz** am iPhone mit der Checkliste: „gleichauf mit Finances“ – nur er hakt ab.
 
 ## Grenzen
 - **G1 – nur Moritz klickt** (Agent liefert Anleitung): neues Vercel-Projekt für die Startseite; Domains
@@ -78,31 +105,37 @@ heißt (Block C), kann nur Moritz festlegen.
 - Keine echten Daten ansehen, migrieren oder löschen; keine Migration, die Daten ändert, ohne Moritz. Tests nur mit
   Fake-Daten (`@example.test`).
 - **Keine persönlichen Daten** ins Homebase-Impressum/-Datenschutz (Homebase CLAUDE.md) – Moritz trägt ein (Frage 2).
-- Kein Schreibrecht auf `my_finances`; keine Finances-Namen/-Links unter momacher.com (R9, Leck-Scan).
+- `my_finances` nur lesen, nie Schreibrecht, nie echte Daten (R8); keine Finances-Namen/-Links unter momacher.com (R9, Leck-Scan).
 - Neue Abhängigkeiten nur mit Begründung in PROGRESS.
 - Rangfolge: PLAN §0 + S1-Schutzregeln → Cookbook-Leitplanken (CLAUDE.md, dürfen nur verschärfen) → M1–M15.
 
 ## Abbruch
 - Fertig, wenn alle DoD-Punkte abgehakt sind.
 - Sofort fragen bei Kauf/DNS/Hosting (G1), Daten, Geschmack (Lader, Login-Hinweis-Text).
-- Max. 3 Prüfer-Runden je Prüfer-Art; max. 12 Iterationen; danach Rest als offene Punkte.
+- Max. 3 Prüfer-Runden je Prüfer-Art; max. 20 Iterationen; danach Rest als offene Punkte.
 - Termin-Bremse: Ist A+B bis **2027-01-15** nicht fertig, gehen C1–C3 und C6 trotzdem vor (Startseite + Weiterleitung
-  online, Impressum gefüllt), Rest in eine Folgeschleife.
+  online, Impressum gefüllt), Rest (v. a. Block D) läuft danach weiter.
 
-## Offene Fragen (Voreinstellung, falls keine Antwort)
-| # | Frage | Voreinstellung |
+## Offene Fragen
+| # | Frage | Antwort / Voreinstellung |
 |---|---|---|
-| 1 | Welche Adresse ist die „echte“ fürs Cookbook – `cookbook.momacher.com` oder weiter `moscookbook.com`? Die andere leitet weiter. Bei `cookbook.momacher.com` müssen alle einmal per Passwort rein und einen neuen Passkey anlegen. | `cookbook.momacher.com` (Schema für alle Apps, PLAN §1) |
-| 2 | Das Cookbook-Impressum hat schon Name, Wohnort und Kontakt-Adresse. Trägst du das selbst auf momacher.com ein, oder soll ich genau diesen Text dorthin kopieren? Und bleibt die Cookbook-Gmail-Adresse der Kontakt für alles? | Du trägst selbst ein; bis dahin bleiben die Cookbook-Seiten, wie sie sind |
-| 3 | Datenschutz auf momacher.com: ein Abschnitt je öffentlicher App (Startseite, Cookbook)? | ja |
-| 4 | Wer außer dir hat ein Cookbook-Konto, und dürfen sie per Mail über den Passkey-Umzug informiert werden? | Hinweis nur im Login, keine Mail |
+| 1 | Echte Adresse fürs Cookbook? | **Moritz:** moscookbook.com, `cookbook.momacher.com` leitet weiter |
+| 2 | Impressum auf momacher.com: selbst eintragen oder Cookbook-Text kopieren? | **Moritz:** wie vorgeschlagen – er trägt selbst ein |
+| 3 | Datenschutz mit Abschnitt je öffentlicher App? | **Moritz:** ja |
+| 4 | Mail an Nutzer zum Passkey-Umzug? | **entfällt:** Passkeys bleiben gültig (B1) |
+| 5 | „Optik gleichauf mit Finances“: reicht es, die Mängel nach der Checkliste zu beheben, oder soll das Cookbook schon jetzt ganz auf die gemeinsamen Farben/Schriften umgestellt werden? | Mängel beheben; Umstellung bleibt eigene Schleife (PLAN §7 Nr. 5) |
+| 6 | Zielsatz so richtig verdichtet? | gilt, bis Moritz ändert |
 
 ## Auslegungen (Agent, begründet)
 - A1 **Format-Stufe:** Prettier über das ganze Repo würde ~alle Dateien umformen (Diff-Rauschen). Vorschlag: Prettier
   nur mit `--check` auf Dateien dieser Schleife (Liste in `.prettierignore` invertiert) – oder M2-Format „gilt nicht“
   mit Begründung in CLAUDE.md (ESLint deckt Stil). Entscheidung in It. 1, notiert in PROGRESS.
 - A2 Die Homebase-Arbeit (C2–C5) wird im Homebase-Repo committet, Verweis in dessen `loop/LOOP-3.md`.
-- A3 Design-Übernahme der UI (Tokens statt eigener Farben) ist **vertagt** (PLAN §7 Schleife 5); hier nur Kopie + Lock + Lader.
+- A3 Design-Übernahme der UI (Tokens statt eigener Farben) ist **vertagt** (PLAN §7 Schleife 5, Frage 5); hier Kopie + Lock + Lader + Optik-Befunde.
+- A4 Kachel auf momacher.com verlinkt `cookbook.momacher.com` (Schema: `subdomain`) – ein Sprung über die 308. Kein
+  neues Schemafeld, solange Moritz nichts anderes will.
+- A5 Reihenfolge: A1–A5 (Risiko) → B → C (Termin Januar) → D; D1+D2 (Checkliste, erste Messung) früh, damit die
+  ehrliche Zahl vor allen UI-Änderungen steht.
 
 ## Ablauf je Iteration
 1. LOOP + PROGRESS lesen.
