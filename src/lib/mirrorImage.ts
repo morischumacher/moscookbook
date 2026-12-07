@@ -68,6 +68,8 @@ export async function mirrorImageToBlob(sourceUrl: string, title?: string): Prom
         const blob = await put(filename, buffer, {
             access: 'public',
             contentType,
+            // Not guessable, and no two uploads in one millisecond overwrite each other (D3 #6).
+            addRandomSuffix: true,
         });
 
         return blob.url;

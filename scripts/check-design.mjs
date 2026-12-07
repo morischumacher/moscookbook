@@ -149,6 +149,11 @@ for (const file of walk('src')) {
             if (next && !/\blead\b/.test(next) && !own && !file.includes(`${join('src', 'lib')}`))
                 problems.push(`${where}  the sentence under the h1 is not set as a lead\n    Use lead from src/lib/ui.ts (or PageHeader's intro).`);
         }
+        // A route handler that answers and leaves work running (D3 #7): on Vercel the function may stop with the
+        // response, and the mail or write with it. after() from next/server waits for it.
+        if (file.includes(join('src', 'app', 'api')) && /^\s*void [a-zA-Z_]\w*(\.\w+)*\(/.test(line)) {
+            problems.push(`${where}  work left running after the answer\n    Wrap it in after(() => …) from next/server.`);
+        }
         // One search field (D2 B21): a line with a magnifier, from src/components/ui/SearchField.tsx.
         if (/type="search"/.test(line) && !file.endsWith(join('ui', 'SearchField.tsx'))) {
             problems.push(`${where}  a search field of its own\n    Use <SearchField> from src/components/ui/SearchField.tsx.`);

@@ -306,6 +306,44 @@ await visitor.close();
  * F2 (D2 B4): a placeholder carries an instruction ("(Enter)", "Zum Beispiel: …"), so it is text and needs 4.5:1 –
  * measured as the browser draws it, in both schemes, against the page behind the field.
  */
+await flow('Einkaufsliste: Entfernen ohne Netz (nicht still, D3 #8)', admin.page, async () => {
+    const { page } = admin;
+    await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+    // The delete never reaches the server; everything else does.
+    const offline = (route) => (route.request().method() === 'DELETE' ? route.abort() : route.continue());
+    await page.route('**/api/shopping/*', offline);
+    try {
+        await page.getByRole('button', { name: 'Zucker entfernen' }).click();
+        expect(
+            await visible(page.getByText('Kein Netz – die Zeile ist noch auf der Liste.', { exact: false })),
+            'a failed removal says nothing'
+        );
+        expect(
+            await visible(page.getByRole('button', { name: 'Zucker entfernen' })),
+            'a line that was not removed is gone from the screen'
+        );
+    } finally {
+        await page.unroute('**/api/shopping/*', offline);
+    }
+});
+
+await flow('Passkeys: Liste nicht lesbar (Fehler mit Nochmal, D3 #10)', member.page, async () => {
+    const { page } = member;
+    const refuse = (route) => (route.request().method() === 'GET' ? route.abort() : route.continue());
+    await page.route('**/api/account/passkeys', refuse);
+    await page.goto(`${BASE}/de/account`, { waitUntil: 'networkidle' });
+    const alert = page.locator('main [role=alert]', { hasText: 'Die Passkeys ließen sich nicht laden.' });
+    expect(await visible(alert), 'an unreadable passkey list looks like an empty one');
+    await page.unroute('**/api/account/passkeys', refuse);
+    await alert.getByRole('button', { name: 'Nochmal versuchen' }).click();
+    const cleared = await alert
+        .first()
+        .waitFor({ state: 'hidden', timeout: 5000 })
+        .then(() => true)
+        .catch(() => false);
+    expect(cleared, 'trying again does not clear the message');
+});
+
 await flow('Platzhalter lesbar (F2, hell und dunkel)', member.page, async () => {
     for (const colorScheme of ['light', 'dark']) {
         const page = await member.context.newPage();

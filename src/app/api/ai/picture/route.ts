@@ -74,6 +74,8 @@ export async function POST(req: NextRequest) {
         const blob = await put(blobName('picture', `ai.${extension}`, parsed.data.title), buffer, {
             access: 'public',
             contentType: CONTENT_TYPE_OF[type],
+            // Not guessable, and no two uploads in one millisecond overwrite each other (D3 #6).
+            addRandomSuffix: true,
         });
         return NextResponse.json({ url: blob.url });
     } catch (error) {

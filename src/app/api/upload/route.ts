@@ -87,6 +87,8 @@ export async function POST(request: Request) {
         const blob = await put(cleanName, buffer, {
             access: 'public',
             contentType,
+            // Not guessable, and no two uploads in one millisecond overwrite each other (D3 #6).
+            addRandomSuffix: true,
         });
 
         return NextResponse.json({ success: true, url: blob.url });

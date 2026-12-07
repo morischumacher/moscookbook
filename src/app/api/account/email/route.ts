@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
 import prisma from '@/lib/prisma';
@@ -99,8 +99,12 @@ export async function POST(req: NextRequest) {
         prisma.user.update({ where: { id: me.id }, data: { pendingEmail: email } }),
     ]);
 
-    void issueToken({ ...me, email }, 'email', locale).catch((error) =>
-        failed('account/email: confirmation to the new address', error)
+    // After the answer, not as a promise left running (D3 #7): on Vercel the function may be frozen the moment the
+    // response is out, and the mail with it. after() keeps it alive until it is sent.
+    after(() =>
+        issueToken({ ...me, email }, 'email', locale).catch((error) =>
+            failed('account/email: confirmation to the new address', error)
+        )
     );
 
     return NextResponse.json({ ok: true, pending: email });

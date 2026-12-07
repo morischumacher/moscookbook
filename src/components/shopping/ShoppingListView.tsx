@@ -119,7 +119,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const personOf = useCallback((id: number | null) => people.find((person) => person.id === id) ?? null, [people]);
     const [who, setWho] = useState<'all' | 'nobody' | number>('all');
 
-    /** Sends one tick. Returns false when it could not be sent. */
+    /** Sends one tick: 'sent', 'refused' (a link that may not tick, D3 #8) or 'offline' (to be sent later). */
     const sendTick = useCallback(
         async (id: number, checked: boolean) => {
             try {
@@ -135,11 +135,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({ itemId: id, checked }),
                           });
-                // A 404 is an item somebody else removed, a 403 a link that may
-                // no longer tick: nothing left to send either way.
-                return res.ok || res.status === 404 || res.status === 403;
+                // A 404 is an item somebody else removed: nothing left to send. A 403 is a link that may no
+                // longer tick – nothing to send either, but the tick did not count, and that is said (D3 #8).
+                if (res.status === 403) return 'refused' as const;
+                return res.ok || res.status === 404 ? ('sent' as const) : ('offline' as const);
             } catch {
-                return false;
+                return 'offline' as const;
             }
         },
         [base, mode.kind],
@@ -149,7 +150,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const flush = useCallback(async () => {
         const pending = readPending(base);
         for (const [id, checked] of Object.entries(pending)) {
-            if (await sendTick(Number(id), checked)) delete pending[Number(id)];
+            if ((await sendTick(Number(id), checked)) !== 'offline') delete pending[Number(id)];
         }
         writePending(base, pending);
     }, [base, sendTick]);
@@ -212,7 +213,11 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const toggle = async (id: number, checked: boolean) => {
         setItems((current) => current.map((item) => (item.id === id ? { ...item, checked } : item)));
         const pending = readPending(base);
-        if (await sendTick(id, checked)) {
+        const sent = await sendTick(id, checked);
+        if (sent === 'refused') {
+            setItems((current) => current.map((item) => (item.id === id ? { ...item, checked: !checked } : item)));
+            setNote(t('linkViewOnly'));
+        } else if (sent === 'sent') {
             // A newer tick that got through replaces one still queued from
             // offline, which would otherwise be sent later and undo it.
             if (id in pending) {
@@ -267,8 +272,15 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
 
     const remove = async (id: number) => {
         keepFocusAfter(id);
+        const before = items;
         setItems((current) => current.filter((item) => item.id !== id));
-        await fetch(`/api/shopping/${id}`, { method: 'DELETE' }).catch(() => undefined);
+        const res = await fetch(`/api/shopping/${id}`, { method: 'DELETE' }).catch(() => null);
+        // Gone already (404) is what was wanted. Anything else: the line comes back and that is said, instead of a
+        // line that disappeared here and is still on the list everywhere else (D3 #8).
+        if (!res || (!res.ok && res.status !== 404)) {
+            setItems(before);
+            setNote(res?.status === 403 ? t('linkViewOnly') : res ? t('failed') : t('removeOffline'));
+        }
     };
 
     const clear = async (which: 'checked' | 'all') => {

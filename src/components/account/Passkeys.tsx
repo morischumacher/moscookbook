@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Loading from '@/components/ui/Loading';
 import { useLocale, useTranslations } from 'next-intl';
 import { browserSupportsWebAuthn, startRegistration } from '@simplewebauthn/browser';
 import { messageFrom } from '@/lib/apiMessage';
@@ -33,10 +34,17 @@ export default function Passkeys({ email }: { email: string }) {
     const [busy, setBusy] = useState(false);
     const [said, setSaid] = useState<{ good: boolean; text: string } | null>(null);
     const [passwordOn, setPasswordOn] = useState(true);
+    // The list could not be read (D3 #10): said, with a way to try again, rather than an empty list that looks
+    // like "no passkeys".
+    const [unread, setUnread] = useState(false);
 
     const load = useCallback(async () => {
         const res = await fetch('/api/account/passkeys').catch(() => null);
-        if (!res?.ok) return;
+        if (!res?.ok) {
+            setUnread(true);
+            return;
+        }
+        setUnread(false);
         const body = await res.json();
         setKeys(body.passkeys);
         setPasswordOn(body.passwordEnabled !== false);
@@ -132,6 +140,15 @@ export default function Passkeys({ email }: { email: string }) {
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">{supported ? t('passkeysExplain') : t('passkeysUnsupported')}</p>
 
+            {keys === null && !unread && <Loading label={t('passkeysLoading')} size={22} className="mt-3" />}
+            {unread && (
+                <p role="alert" className="mt-3 text-sm text-danger">
+                    {t('passkeysUnread')}{' '}
+                    <button type="button" onClick={() => void load()} className="min-h-11 font-medium underline underline-offset-4">
+                        {t('tryAgain')}
+                    </button>
+                </p>
+            )}
             {keys && keys.length > 0 && (
                 <ul className="mt-3 divide-y divide-line rounded-lg border border-line">
                     {keys.map((key) => (

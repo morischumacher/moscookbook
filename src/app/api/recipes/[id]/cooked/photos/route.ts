@@ -179,6 +179,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         const blob = await put(blobName('cooked', filename), buffer, {
             access: 'public',
             contentType,
+            // Not guessable, and no two uploads in one millisecond overwrite each other (D3 #6).
+            addRandomSuffix: true,
         });
 
         // The entry is made only now, after the upload has succeeded. Made

@@ -1124,7 +1124,10 @@
     "passkeyLastOne": "This is your last passkey. Switch password sign-in back on first.",
     "deletePasswordMissing": "Enter your password to delete the account.",
     "passkeyPasswordMissing": "Enter your password to add a passkey.",
-    "noName": "No name yet."
+    "noName": "No name yet.",
+    "passkeysLoading": "Loading passkeys …",
+    "passkeysUnread": "The passkeys could not be loaded.",
+    "tryAgain": "Try again"
   },
   "Ai": {
     "nav": "AI",
@@ -1438,7 +1441,8 @@
     "simplified": "{count, plural, =0 {Nothing to combine.} one {One line combined.} other {# lines combined.}}",
     "simplifyOpen": "Could not convert: {names}. An admin can set the conversion under Ingredients.",
     "addRecipeToList": "+ Add a recipe",
-    "listOptions": "Share, rename and more …"
+    "listOptions": "Share, rename and more …",
+    "removeOffline": "No signal – the line is still on the list. Try again once you are back online."
   },
   "Tags": {
     "vegetarian": "Vegetarian",

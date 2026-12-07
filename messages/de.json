@@ -1124,7 +1124,10 @@
     "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein.",
     "deletePasswordMissing": "Gib dein Passwort ein, um das Konto zu löschen.",
     "passkeyPasswordMissing": "Gib dein Passwort ein, um einen Passkey anzulegen.",
-    "noName": "Noch kein Name eingetragen."
+    "noName": "Noch kein Name eingetragen.",
+    "passkeysLoading": "Passkeys werden geladen …",
+    "passkeysUnread": "Die Passkeys ließen sich nicht laden.",
+    "tryAgain": "Nochmal versuchen"
   },
   "Ai": {
     "nav": "KI",
@@ -1438,7 +1441,8 @@
     "simplified": "{count, plural, =0 {Nichts zusammenzufassen.} one {Eine Zeile zusammengefasst.} other {# Zeilen zusammengefasst.}}",
     "simplifyOpen": "Nicht umrechenbar: {names}. Die Umrechnung kann ein Admin unter Zutaten festlegen.",
     "addRecipeToList": "+ Rezept hinzufügen",
-    "listOptions": "Teilen, umbenennen und mehr …"
+    "listOptions": "Teilen, umbenennen und mehr …",
+    "removeOffline": "Kein Netz – die Zeile ist noch auf der Liste. Versuch es wieder, sobald Netz da ist."
   },
   "Tags": {
     "vegetarian": "Vegetarisch",
