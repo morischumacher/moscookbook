@@ -47,7 +47,7 @@ nie auslaufen – Auto-Verlängerung und Registrar-Sperre wie bei der Homebase-D
 
 | Befehl | Zweck |
 |---|---|
-| `npm run check` | **Prüfsignal jeder Schleife**: Format, Lint, Typen, Unit, eigene Prüfungen (Sprachen, Kontrast, Design, Backup, Karte …), Leck-Scan, gitleaks, Audit, Build + Leck-Scan im Build, E2E (Cookie, Herkunft, Handy, Login-Rückfall, axe + Überlauf) |
+| `npm run check` | **Prüfsignal jeder Schleife**: Format, Lint, Typen, Unit, eigene Prüfungen (Sprachen, Kontrast, Design, Backup, Karte …), Leck-Scan, gitleaks, Audit, Build + Leck-Scan im Build, E2E (Cookie, Herkunft, Handy, Login-Rückfall, axe + Überlauf, Lader, Hauptabläufe) |
 | `npm run check:e2e` | nur die E2E (braucht Build + lokalen Postgres); `E2E_ONLY=e2e-axe` für einen Schritt, `E2E_SHOTS=1` für die Bildmatrix |
 | `npm run dev` | Entwicklungsserver |
 | `npm run verify` | die alte, kürzere Prüfung (ohne Build und E2E) |

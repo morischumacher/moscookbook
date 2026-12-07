@@ -84,12 +84,12 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
       Tests, die Finances dafür hat (Grundlage K1–K9). Regeln **aussehensneutral** (Frage 5): Qualität, nicht
       Finances' Look – „eine Typo-Skala, konsequent“ ja, „iOS-Blau“ nein; Prüfer-Frage: gilt die Regel für jede App? Commit **vor** der ersten Messung. **Moritz bestätigt** die
       Liste – danach ändert sie nur er.
-- [ ] D2 **Erste Messung (ehrliche Zahl):** frischer UI-Prüfer bekommt Screenshots aller Hauptabläufe (390×844 +
+- [x] D2 **Erste Messung (ehrliche Zahl):** frischer UI-Prüfer bekommt Screenshots aller Hauptabläufe (390×844 +
       1280×800, hell + dunkel, Fake-Daten) und die Checkliste, kein Code ⇒ Befundliste mit Schwere in PROGRESS.
 - [ ] D3 **Bestand prüfen:** frischer Code-Prüfer über den **bestehenden** Code (nicht nur den Diff) – Backend
       (API, Datenzugriff, Fehlerwege) und Frontend (Zustände, Rückmeldung); kritische und hohe Befunde behoben, je
       ein Regressionstest, der ohne Fix rot ist.
-- [ ] D4 **Abläufe:** E2E gegen den Build je Hauptablauf – Anmelden, Rezept finden, Rezept anlegen/importieren,
+- [x] D4 **Abläufe:** E2E gegen den Build je Hauptablauf – Anmelden, Rezept finden, Rezept anlegen/importieren,
       Kochmodus, Einkaufsliste, Menü, Teilen – inkl. Rückmeldung K5 (Lädt-Zustand, kein Doppelauslösen), K6
       (Erfolg leise, Fehler am Ort), K7 (Rückgängig/Bestätigung), K8 (leere Zustände).
 - [x] D5 **Lader L2 überall:** eine Lader-Komponente mit der Auster (300 ms Verzögerung, 600 ms Mindestzeit,

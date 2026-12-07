@@ -272,6 +272,20 @@
   Lader-Dateien stehen jetzt in `.prettier-files`. Künftig nur Dateien aus der Liste formatieren.
 - `npm run check` grün.
 
+### It. 13 – D4 Hauptabläufe als E2E
+- **`scripts/e2e-flows.mjs`** (in `scripts/e2e.sh`, also in `npm run check`), gegen den Build, Mitglied und Admin:
+  Rezept finden (Treffer, leerer Zustand K8) · Kochmodus (Schritt für Schritt, beenden) · Einkaufsliste (Doppelklick
+  fügt einmal hinzu K5, „Wieder entfernen“ K7, Liste leeren nur nach Rückfrage K7, leere Liste sagt es K8) · Rezept
+  anlegen (Serverfehler ⇒ Meldung am Formular, Eingaben bleiben K6; Doppelklick speichert einmal K5) · Rezept löschen
+  (erst nach Bestätigung am Ort K7) · Menü teilen (Gast sieht die Karte; zurückgezogen ⇒ „Hier ist nichts“).
+  Räumt auf, was es anlegt – zweimal hintereinander auf derselben Datenbank grün.
+- **Gegenprobe:** Sperre des Speichern-Knopfs entfernt ⇒ rot („a double click saved 2 times“), zurückgenommen.
+- **Auslegungen:** Anmelden prüfen schon `e2e-auth`/`e2e-cookie`; hier meldet sich jedes Konto über die API von einer
+  eigenen Dokumentationsadresse an (Login-Begrenzung je Adresse). Import per Link braucht eine Cloud-KI und fremde
+  Seiten – nicht im E2E (Unit-Tests decken das Lesen ab). Ein zurückgezogener Gast-Link antwortet 200 mit der
+  Nicht-gefunden-Seite und `noindex`, weil die Seite streamt (`loading.tsx`); geprüft wird der Inhalt.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle

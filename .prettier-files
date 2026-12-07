@@ -27,3 +27,4 @@ src/components/ui/Busy.tsx
 src/components/ui/useLoader.ts
 src/components/ui/PendingPill.tsx
 src/components/ui/NavigationProgress.tsx
+scripts/e2e-flows.mjs

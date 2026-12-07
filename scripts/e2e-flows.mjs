@@ -1,0 +1,221 @@
+/**
+ * D4: the main flows against the build, as a member and as the admin, with the feedback rules of the frontend
+ * checklist – K5 (a working state, no double trigger), K6 (success quiet, error at the place), K7 (undo or confirm),
+ * K8 (empty states).
+ *
+ *   BASE=http://localhost:3100 node scripts/e2e-flows.mjs     (run by scripts/e2e.sh, fake accounts and data)
+ *
+ * Sign-in has its own steps (e2e-auth, e2e-cookie); this signs in through the form and goes on from there.
+ * Everything it creates it removes again, so the step can run on the same database twice.
+ */
+import { chromium } from 'playwright';
+
+const BASE = process.env.BASE ?? 'http://localhost:3100';
+const PASSWORD = process.env.MOBILE_PASSWORD ?? 'mobile-check-123';
+const problems = [];
+const passed = [];
+const browser = await chromium.launch();
+/** The list's own menu ("…"). */
+const MENU = 'Mehr zu dieser Liste';
+
+// Each account from its own documentation address: the login is rate-limited per address, and other steps sign in too.
+const ADDRESS = { member: '198.51.100.211', admin: '198.51.100.212' };
+
+async function signedIn(who) {
+    const signIn = await browser.newContext();
+    const res = await signIn.request.post(`${BASE}/api/auth/login`, {
+        headers: { origin: BASE, 'x-forwarded-for': ADDRESS[who] },
+        data: { email: `${who}@mobile.test`, password: PASSWORD },
+    });
+    if (!res.ok()) throw new Error(`${who} could not sign in (${res.status()})`);
+    const storageState = await signIn.storageState();
+    await signIn.close();
+    const context = await browser.newContext({ storageState, locale: 'de-DE', viewport: { width: 1280, height: 900 } });
+    return { context, page: await context.newPage() };
+}
+
+/** One flow: its name, and what went wrong, if anything – a failing flow does not stop the others. */
+async function flow(name, page, body) {
+    try {
+        await body();
+        passed.push(name);
+    } catch (error) {
+        problems.push(`${name}: ${String(error?.message ?? error).split('\n')[0]}`);
+        // A picture of where it stopped, for whoever reads the failure.
+        if (process.env.E2E_FLOW_SHOTS)
+            await page
+                .screenshot({ path: `${process.env.E2E_FLOW_SHOTS}/${passed.length + problems.length}.png` })
+                .catch(() => {});
+    }
+}
+
+function expect(ok, message) {
+    if (!ok) throw new Error(message);
+}
+
+const visible = (locator, timeout = 5000) =>
+    locator
+        .first()
+        .waitFor({ state: 'visible', timeout })
+        .then(() => true)
+        .catch(() => false);
+
+const member = await signedIn('member');
+const admin = await signedIn('admin');
+
+await flow('Rezept finden (Suche, leerer Zustand K8)', member.page, async () => {
+    const { page } = member;
+    await page.goto(`${BASE}/de`, { waitUntil: 'networkidle' });
+    const search = page.getByRole('searchbox').first();
+    await search.fill('Schokoladentorte');
+    expect(await visible(page.getByText('Keine Rezepte gefunden.')), 'no empty state for a search without results');
+    await search.fill('Laab');
+    const hit = page.getByRole('link', { name: /Laab Gai/ });
+    expect(await visible(hit), 'Laab Gai not found by its name');
+    await hit.first().click();
+    await page.waitForURL(/\/de\/recipe\/laab-gai$/);
+    expect(await visible(page.getByRole('heading', { name: 'Laab Gai', level: 1 })), 'recipe page without its title');
+});
+
+await flow('Kochmodus (Schritt für Schritt, beenden)', member.page, async () => {
+    const { page } = member;
+    await page.goto(`${BASE}/de/recipe/laab-gai`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Kochmodus starten' }).click();
+    // It opens as a checklist; one step at a time is the other way of cooking.
+    await page.getByRole('button', { name: 'Schritt für Schritt' }).click();
+    expect(await visible(page.getByText(/Schritt 1 von 3/)), 'cook mode does not start at step 1 of 3');
+    await page.getByRole('button', { name: /Erledigt, weiter/ }).click();
+    expect(await visible(page.getByText(/Schritt 2 von 3/)), '"Erledigt, weiter" does not go to step 2');
+    await page.getByRole('button', { name: 'Kochmodus beenden' }).first().click();
+    expect(
+        await visible(page.getByRole('button', { name: /Kochmodus starten|Weiterkochen/ })),
+        'cook mode does not close'
+    );
+});
+
+await flow(
+    'Einkaufsliste (rückgängig K7, kein Doppelauslösen K5, leeren mit Rückfrage, leer K8)',
+    member.page,
+    async () => {
+        const { page } = member;
+        const clear = async () => {
+            await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+            if (!(await visible(page.getByText('Die Liste ist leer.'), 1500))) {
+                // In the list's own menu, out of reach of a stray tap.
+                await page.getByRole('button', { name: MENU }).first().click();
+                await page.getByRole('button', { name: 'Liste leeren' }).click();
+                // Asked first (K7): nothing is gone until it is confirmed.
+                const dialog = page.getByRole('alertdialog').or(page.getByRole('dialog'));
+                expect(await visible(dialog), 'clearing the list does not ask first');
+                await dialog.getByRole('button', { name: /leeren/i }).click();
+            }
+            expect(await visible(page.getByText('Die Liste ist leer.')), 'an empty list does not say so');
+        };
+        await clear();
+
+        await page.goto(`${BASE}/de/recipe/laab-gai`, { waitUntil: 'networkidle' });
+        const add = page.getByRole('button', { name: 'Auf die Einkaufsliste' });
+        let posts = 0;
+        page.on('request', (r) => {
+            if (r.method() === 'POST' && /\/api\/shopping/.test(r.url())) posts += 1;
+        });
+        await add.dblclick();
+        expect(await visible(page.getByText('Steht auf der Liste.')), 'adding says nothing');
+        expect(posts === 1, `a double click added ${posts} times`);
+        await page.getByRole('button', { name: 'Wieder entfernen' }).click();
+        expect(await visible(page.getByText('Wieder von der Liste genommen.')), 'undo says nothing');
+        await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+        expect(await visible(page.getByText('Die Liste ist leer.')), 'undo left items on the list');
+
+        await page.goto(`${BASE}/de/recipe/laab-gai`, { waitUntil: 'networkidle' });
+        await page.getByRole('button', { name: 'Auf die Einkaufsliste' }).click();
+        expect(await visible(page.getByText('Steht auf der Liste.')), 'adding again says nothing');
+        await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+        expect(await visible(page.getByText(/Koriander/)), 'the list does not show the recipe’s ingredients');
+        expect((await page.getByText(/Koriander/).count()) === 1, 'an ingredient is on the list twice');
+        await clear();
+    }
+);
+
+const TITLE = 'E2E Ablauf-Rezept';
+await flow('Rezept anlegen (Fehler am Ort K6, Eingaben bleiben, kein Doppelauslösen K5)', admin.page, async () => {
+    const { page } = admin;
+    await page.goto(`${BASE}/de/admin/create`, { waitUntil: 'networkidle' });
+    await page.getByLabel('Titel', { exact: true }).fill(TITLE);
+    await page.getByLabel('Menge 1', { exact: true }).fill('2');
+    await page.getByLabel('Zutat 1', { exact: true }).fill('Eier');
+    await page.getByLabel('Zubereitung', { exact: true }).fill('Die Eier kochen.');
+
+    // The server fails once: the error appears at the form, and nothing typed is lost.
+    await page.route('**/api/recipes', (route) =>
+        route.request().method() === 'POST' ? route.fulfill({ status: 500, body: '{}' }) : route.fallback()
+    );
+    await page.getByRole('button', { name: 'Rezept anlegen' }).click();
+    expect(await visible(page.getByText('Das Rezept konnte nicht gespeichert werden.')), 'a failed save says nothing');
+    expect((await page.getByLabel('Titel', { exact: true }).inputValue()) === TITLE, 'a failed save lost the title');
+    await page.unroute('**/api/recipes');
+
+    let posts = 0;
+    page.on('request', (r) => {
+        if (r.method() === 'POST' && new URL(r.url()).pathname === '/api/recipes') posts += 1;
+    });
+    await page.getByRole('button', { name: 'Rezept anlegen' }).dblclick();
+    // Saved, it goes back to the recipe list, where the new one is on top.
+    await page.waitForURL(/\/de\/admin$/, { timeout: 15000 });
+    expect(posts === 1, `a double click saved ${posts} times`);
+    expect(await visible(page.getByText(TITLE)), 'the new recipe is not in the list');
+});
+
+await flow('Rezept löschen (Rückfrage am Ort K7)', admin.page, async () => {
+    const { page } = admin;
+    await page.goto(`${BASE}/de/admin`, { waitUntil: 'networkidle' });
+    const rows = page.locator('li', { hasText: TITLE });
+    const before = await rows.count();
+    expect(before >= 1, 'the recipe from the flow before is not in the list');
+    const row = rows.first();
+    await row.getByRole('button', { name: 'Löschen' }).click();
+    expect((await rows.count()) === before, 'one press deleted without asking');
+    await row.getByRole('button', { name: 'Löschen' }).click();
+    await page.waitForFunction(
+        ([title, n]) => [...document.querySelectorAll('li')].filter((li) => li.textContent.includes(title)).length < n,
+        [TITLE, before],
+        { timeout: 10000 }
+    );
+});
+
+await flow('Menü teilen (Link für Gäste, zurückziehen)', admin.page, async () => {
+    const { page } = admin;
+    await page.goto(`${BASE}/de/menus/sommerabend`, { waitUntil: 'networkidle' });
+    // From an earlier, stopped run: start without a link.
+    const remove = page.getByRole('button', { name: 'Link zurückziehen' });
+    if (await visible(remove, 1000)) {
+        await remove.click();
+        await visible(page.getByRole('button', { name: 'Link erstellen' }));
+    }
+    await page.getByRole('button', { name: 'Link erstellen' }).click();
+    const link = page.getByText(/\/de\/m\/[A-Za-z0-9_-]+/);
+    expect(await visible(link), 'no link after creating one');
+    const url = (await link.first().textContent()).trim();
+    const guest = await browser.newContext({ locale: 'de-DE' });
+    const guestPage = await guest.newPage();
+    const open = await guestPage.goto(url.replace(/^https?:\/\/[^/]+/, BASE));
+    expect(open?.status() === 200, `a guest gets ${open?.status()} for the link`);
+    expect(await visible(guestPage.getByText('Sommerabend')), 'the guest does not see the menu');
+    await page.getByRole('button', { name: 'Link zurückziehen' }).click();
+    expect(await visible(page.getByRole('button', { name: 'Link erstellen' })), 'withdrawing says nothing');
+    // The page streams (loading.tsx), so a missing menu answers 200 with the not-found page and noindex – what counts
+    // is that the menu is gone from it.
+    await guestPage.goto(url.replace(/^https?:\/\/[^/]+/, BASE), { waitUntil: 'networkidle' });
+    expect(await visible(guestPage.getByText('Hier ist nichts')), 'a withdrawn link does not say it is gone');
+    expect(!(await visible(guestPage.getByText('Sommerabend'), 500)), 'a withdrawn link still shows the menu');
+    await guest.close();
+});
+
+await browser.close();
+
+if (problems.length) {
+    console.error(`e2e-flows — ${problems.length} of ${problems.length + passed.length} flows failed:`);
+    for (const p of problems) console.error(`  ${p}`);
+    process.exit(1);
+}
+console.log(`Main flows (D4) — ${passed.length} flows: ${passed.map((p) => p.split(' (')[0]).join(', ')}.`);
