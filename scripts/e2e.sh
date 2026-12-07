@@ -42,4 +42,5 @@ for _ in $(seq 1 60); do
 done
 curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
 
+node scripts/e2e-cookie.mjs || { tail -40 "$LOG"; exit 1; }
 node scripts/mobile-check.mjs || { tail -40 "$LOG"; exit 1; }

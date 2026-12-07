@@ -32,13 +32,23 @@ function resolveSessionPassword(): string {
     return DEV_FALLBACK_PASSWORD;
 }
 
+export function sessionCookieName(nodeEnv: string | undefined): string {
+    return nodeEnv === 'production' ? '__Host-cookbook_session' : 'cookbook_session';
+}
+
 export const sessionOptions: SessionOptions = {
     // Resolved per request rather than at module load, so that a build
     // without the secret still succeeds while a request without it fails loudly.
     get password() {
         return resolveSessionPassword();
     },
-    cookieName: 'mos_cookbook_session',
+    /*
+     * `__Host-` (PLAN §3 L-3): the browser takes the cookie only if it is Secure, Path=/ and has no
+     * Domain, so no other site under the same domain can set or overwrite it. Local development
+     * runs on plain http, where a Secure cookie is not kept, so there the prefix is left off.
+     * Renamed from `mos_cookbook_session` in December 2026: everybody signs in once more.
+     */
+    cookieName: sessionCookieName(process.env.NODE_ENV),
     /*
      * Fourteen days, which was already the case — it is iron-session's
      * default — but it was the case by omission, and a number that matters

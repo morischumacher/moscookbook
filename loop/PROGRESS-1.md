@@ -8,8 +8,9 @@
 | A2 M4 Secrets | **erfüllt** (CI-Lauf ausstehend) | `scripts/install-gitleaks.sh`, `.gitleaks.toml`, `.githooks/pre-commit`, `check:secrets` |
 | A3 M5 Leck-Scan | **erfüllt** (Build-Gegenprobe s. It.3) | `scripts/check-leaks.mjs`, `check:leaks`, `check:leaks:build`, `vercel-build` |
 | A4 M2 Prüfbefehl | **erfüllt** | `npm run check`, `scripts/e2e.sh`, `scripts/check-build.sh` |
-| A5 M3/M13 CI + Audit | lokal erfüllt, CI-Lauf ausstehend; Branch-Schutz = Checkliste Moritz | `.github/workflows/ci.yml` |
-| A6–A12, B1–B5, C1–C6, D2–D7 | offen | |
+| A5 M3/M13 CI + Audit | **erfüllt** (CI grün auf 4c25d3b); Branch-Schutz = Checkliste Moritz | `.github/workflows/ci.yml` |
+| A6 M10 L-3 Cookie | **erfüllt** | `src/lib/session.ts`, `scripts/e2e-cookie.mjs` |
+| A7–A12, B1–B5, C1–C6, D2–D7 | offen | |
 | D1 | Entwurf fertig, **wartet auf Moritz' Bestätigung** | `mos-homebase/standard/frontend.md` |
 
 ## Iterationen
@@ -102,6 +103,13 @@
 - Gegenproben: Format (Einrückung) ⇒ rot; Typfehler ⇒ rot; Port belegt ⇒ verweigert; Element 900 px breit auf der
   Login-Seite ⇒ Handy-Prüfung rot; Audit war vor dem Fix rot; Leck/gitleaks/Lint/Unit siehe It.1–3. Build allein nicht
   gesondert rot gemacht (Typfehler fängt die Typ-Stufe davor).
+
+### It. 5 – A6 Sitzungscookie (L-3)
+- Test zuerst: `scripts/e2e-cookie.mjs` meldet sich am **gebauten** Server mit dem Fake-Konto an und liest
+  `Set-Cookie`. Erst rot aus dem richtigen Grund (nur der Name ohne `__Host-`; Secure, HttpOnly, Path, Lax stimmten).
+- Umsetzung: Produktion `__Host-cookbook_session`, Entwicklung (http) `cookbook_session` – ein Secure-Cookie hält
+  sich auf http nicht. Folge: **alle melden sich einmal neu an** (Passkeys bleiben gültig).
+- Gegenprobe: HttpOnly aus ⇒ „not HttpOnly“ rot. `npm run check` grün.
 
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
