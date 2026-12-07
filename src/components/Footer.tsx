@@ -18,11 +18,11 @@ export default async function Footer() {
                     account — which is the only reason they exist. A disclosure
                     linked only from behind a sign-in form is not a
                     disclosure. */}
-                <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                    <Link href="/imprint" className="underline underline-offset-4 hover:opacity-70">
+                <p className="mt-2 flex flex-wrap gap-x-5">
+                    <Link href="/imprint" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:opacity-70">
                         {tLegal('imprintTitle')}
                     </Link>
-                    <Link href="/privacy" className="underline underline-offset-4 hover:opacity-70">
+                    <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:opacity-70">
                         {tLegal('privacyTitle')}
                     </Link>
                     {/* Only for people who are signed in — the page needs an
@@ -31,7 +31,7 @@ export default async function Footer() {
                         component on every page and a link that leads to a
                         sign-in form is a smaller cost than making this one
                         page's rendering depend on the session. */}
-                    <TicketLink className="underline underline-offset-4 hover:opacity-70" />
+                    <TicketLink className="inline-flex min-h-11 items-center underline underline-offset-4 hover:opacity-70" />
                 </p>
             </div>
         </footer>

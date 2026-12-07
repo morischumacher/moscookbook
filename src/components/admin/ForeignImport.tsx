@@ -6,7 +6,7 @@ import { Link } from '@/i18n/routing';
 import { readForeignFile, type ForeignRecipe } from '@/lib/foreignImport';
 import { uploadPicture } from '@/lib/uploadClient';
 import { BusyLabel } from '@/components/ui/Busy';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 
 /**
  * "Import from another app": choose an export, see what is in it, pick, and
@@ -16,6 +16,8 @@ import { buttonPrimarySmall } from '@/lib/ui';
 export default function ForeignImport() {
     const t = useTranslations('ForeignImport');
     const [found, setFound] = useState<ForeignRecipe[] | null>(null);
+    // The file's name, said beside the button: the browser's own "No file chosen" was English on a German page.
+    const [fileName, setFileName] = useState('');
     const [chosen, setChosen] = useState<Set<number>>(new Set());
     const [state, setState] = useState<{ busy: boolean; done: number; created: number; skipped: number; error: string }>({
         busy: false,
@@ -98,13 +100,24 @@ export default function ForeignImport() {
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{t('title')}</h2>
             <p className="mt-2 text-sm text-muted">{t('explain')}</p>
 
-            <input
-                type="file"
-                accept=".paprikarecipes,.paprikarecipe,.zip,.cook,.json"
-                onChange={(event) => void read(event.target.files?.[0])}
-                aria-label={t('title')}
-                className="mt-4 text-sm"
-            />
+            {/* Our own button over the browser's picker (D2 B14): its words were the browser's language, and it was
+                the one control on the site drawn in the browser's style. sr-only, not hidden, so it keeps the focus. */}
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+                <label className={`${buttonSecondary} cursor-pointer focus-within:ring-2 focus-within:ring-ink`}>
+                    {t('chooseFile')}
+                    <input
+                        type="file"
+                        accept=".paprikarecipes,.paprikarecipe,.zip,.cook,.json"
+                        onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            setFileName(file?.name ?? '');
+                            void read(file);
+                        }}
+                        className="sr-only"
+                    />
+                </label>
+                <span className="min-w-0 truncate text-sm text-muted">{fileName || t('noFile')}</span>
+            </div>
 
             {state.error && <p role="alert" className="mt-3 text-sm text-danger">{state.error}</p>}
 

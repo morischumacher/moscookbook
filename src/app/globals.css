@@ -144,6 +144,20 @@ body {
 /* Placeholders carry instructions ("(Enter)", "Zum Beispiel: …"), so they are text and get a text colour (D2 B4):
    --color-faint, 5.2:1. Tailwind's own was gray-400 at 2.4:1. Same selectors as Tailwind's base layer, so this one,
    coming later, wins; npm run check:contrast reads it. */
+/* A thumb's worth for everything pressable on a touch screen (D2 B8, frontend F27): 44 px high. Buttons and selects
+   centre what they hold, so the height costs nothing but room; a link inside a sentence is inline and not affected
+   (min-height does not apply to inline boxes). Links that stand on their own carry min-h-11 themselves.
+   npm run check:e2e measures every target on a phone (scripts/e2e-targets.mjs). */
+@media (pointer: coarse) {
+  button,
+  select,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    min-height: 2.75rem;
+  }
+}
+
 input::placeholder,
 textarea::placeholder {
   color: var(--color-faint);

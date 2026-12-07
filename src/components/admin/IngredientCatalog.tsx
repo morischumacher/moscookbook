@@ -683,7 +683,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
     const main = unitLabel(question.main, locale);
     const field = 'w-16 rounded-lg border border-control bg-page px-2 py-1 text-base outline-none focus:border-ink';
     const inline = 'inline-flex min-h-6 items-center';
-    const chip = 'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
     const key = `ai-u-${question.itemId}-${question.family}`;
     return (
         <li className="rounded-xl border border-line bg-surface p-3">
@@ -760,7 +760,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                 ))}
             </ul>
             {question.rows.length > 3 && (
-                <button type="button" aria-expanded={all} onClick={() => setAll((on) => !on)} className="mt-1 min-h-9 text-xs text-muted underline underline-offset-4 hover:text-ink">
+                <button type="button" aria-expanded={all} onClick={() => setAll((on) => !on)} className="mt-1 min-h-11 text-xs text-muted underline underline-offset-4 hover:text-ink">
                     {all ? t('fewer') : t('moreRows', { count: question.rows.length - 3 })}
                 </button>
             )}
@@ -872,7 +872,7 @@ function ItemRow({
                 aria-checked={selected}
                 aria-label={t('selectName', { name: first || second })}
                 onClick={onSelect}
-                className="flex h-11 w-9 shrink-0 items-center justify-center"
+                className="flex h-11 w-11 shrink-0 items-center justify-center"
             >
                 <span aria-hidden className={`flex h-5 w-5 items-center justify-center rounded-md border text-xs ${selected ? 'border-transparent bg-ink text-page' : 'border-control'}`}>
                     {selected ? '✓' : ''}
@@ -976,7 +976,7 @@ function ItemRow({
                     <select
                         value={item.aisle ?? ''}
                         onChange={(event) => void onSave({ de: item.de, en: item.en, aliases: item.aliases, enAliases: item.enAliases, aisle: event.target.value || null })}
-                        className="min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink"
+                        className="min-h-11 rounded-lg border border-control bg-transparent px-2 text-sm text-ink"
                     >
                         <option value="">{t('aisleAuto', { aisle: tShop(`aisle.${item.ruleAisle}`) })}</option>
                         {CHOOSABLE_AISLES.map((aisle) => (
@@ -1035,7 +1035,7 @@ function CardUnits({
     const number = (text: string) => Number(text.replace(',', '.'));
     const dirty = JSON.stringify(rows) !== JSON.stringify(initial);
     const valid = rows.every((row) => number(row.a) > 0 && number(row.b) > 0);
-    const select = 'min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink';
+    const select = 'min-h-11 rounded-lg border border-control bg-transparent px-2 text-sm text-ink';
     const field = 'w-16 rounded-lg border border-control bg-transparent px-2 py-1 text-base outline-none focus:border-ink';
     const main = item.main;
     return (
@@ -1098,7 +1098,7 @@ function CardUnits({
                                 type="button"
                                 onClick={() => setRows((now) => now.filter((_, at) => at !== index))}
                                 aria-label={t('removeUnit', { unit: unitLabel(row.unit, locale) })}
-                                className="flex h-9 w-9 items-center justify-center text-faint hover:text-danger"
+                                className="flex h-11 w-11 items-center justify-center text-faint hover:text-danger"
                             >
                                 ×
                             </button>
@@ -1119,7 +1119,7 @@ function CardUnits({
                     <button
                         type="button"
                         onClick={() => setRows((now) => [...now, { unit: choices.find((unit) => unit !== main && !now.some((row) => row.unit === unit)) ?? '', a: '1', b: '' }])}
-                        className="min-h-9 rounded-full border border-control px-3 text-xs hover:border-ink"
+                        className="min-h-11 rounded-full border border-control px-3 text-xs hover:border-ink"
                     >
                         {t('addUnit')}
                     </button>

@@ -116,7 +116,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                                                 // Read out as the current page,
                                                 // not only drawn as one.
                                                 aria-current={here ? 'page' : undefined}
-                                                className={`inline-block whitespace-nowrap border-b-2 px-2 py-3 md:px-1.5 text-sm transition-colors ${
+                                                className={`inline-block min-w-11 whitespace-nowrap border-b-2 px-2 py-3 text-center md:px-1.5 text-sm transition-colors ${
                                                     here
                                                         ? 'border-ink font-semibold text-ink'
                                                         : 'border-transparent text-muted hover:text-ink'

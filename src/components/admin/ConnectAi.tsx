@@ -89,7 +89,7 @@ export default function ConnectAi() {
             <div className="border-t border-line p-4">
                 <p className="text-sm leading-relaxed text-muted">{t('explain')}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-surface px-3 py-2">
-                    <a href="/api/work" target="_blank" rel="noopener noreferrer" className="break-all font-mono text-xs underline underline-offset-4">
+                    <a href="/api/work" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all font-mono text-xs underline underline-offset-4">
                         {publicUrl}
                     </a>
                     <button type="button" onClick={() => void copy('link', async () => publicUrl)} className="min-h-11 text-sm text-muted underline underline-offset-4">

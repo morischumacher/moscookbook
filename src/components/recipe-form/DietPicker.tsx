@@ -49,7 +49,7 @@ export default function DietPicker({
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(tag)}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm transition-colors ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm transition-colors ${
                     on ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
                 }`}
             >
@@ -98,7 +98,7 @@ export default function DietPicker({
                                 requestAnimationFrame(() => (group?.children[next] as HTMLElement | undefined)?.focus());
                             }}
                             onClick={() => onSpiciness(level)}
-                            className={`min-h-9 min-w-12 rounded-full px-3 text-sm transition-colors ${
+                            className={`min-h-11 min-w-12 rounded-full px-3 text-sm transition-colors ${
                                 spiciness === level ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink'
                             }`}
                         >

@@ -45,7 +45,7 @@ done
 curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
 
 # E2E_ONLY=e2e-axe npm run check:e2e – nur ein Schritt (zum Nacharbeiten; das Prüfsignal ist immer alles).
-for STEP in e2e-hosts e2e-cookie mobile-check e2e-auth e2e-axe e2e-loader e2e-flows; do
+for STEP in e2e-hosts e2e-cookie mobile-check e2e-auth e2e-axe e2e-loader e2e-flows e2e-targets; do
 	[[ -n "${E2E_ONLY:-}" && "$E2E_ONLY" != "$STEP" ]] && continue
 	node "scripts/$STEP.mjs" || { tail -40 "$LOG"; exit 1; }
 done

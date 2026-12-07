@@ -40,6 +40,14 @@
    the text after them, and the row jumped under the pointer. The fill
    following the pointer says enough. */
 
+/* A finger needs 44 × 44 (D2 B8); the stars stay where they are, only the hit area grows. */
+@media (pointer: coarse) {
+    .wrapper:not(.sm) .button {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+}
+
 .button:disabled {
     cursor: default;
 }

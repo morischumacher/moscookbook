@@ -366,7 +366,7 @@ export default function Cooked({
                                                             destructive
                                                             disabled={busy}
                                                             onConfirm={() => removePhoto(photo.id)}
-                                                            className={`${photoControl} h-7 w-7 text-sm leading-none`}
+                                                            className={`${photoControl} text-sm leading-none`}
                                                         />
                                                     </span>
                                                 )}

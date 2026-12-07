@@ -138,7 +138,7 @@ export default function FilterChips({
      * thing, so they look the same.
      */
     const chipClass = (active: boolean) =>
-        `flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${active
+        `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${active
             ? 'bg-ink text-page'
             : 'border border-control text-muted hover:border-ink hover:text-ink'
         }`;

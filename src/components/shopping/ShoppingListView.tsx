@@ -455,7 +455,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                                 ) : (
                                     // A native picker: on a phone it opens the system's own list.
                                     <label
-                                        className={`relative inline-flex min-h-8 items-center gap-1.5 rounded-full py-0.5 ${
+                                        className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full py-0.5 ${
                                             buyerPerson ? 'bg-surface pl-0.5 pr-2.5 font-semibold text-ink' : 'border border-line px-2.5 text-muted hover:border-ink hover:text-ink'
                                         }`}
                                     >
@@ -543,7 +543,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     );
 
     const filterChip = (active: boolean) =>
-        `inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors ${
+        `inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors ${
             active ? 'border-ink bg-ink text-page' : 'border-control text-muted hover:border-ink hover:text-ink'
         }`;
     const countFor = (match: (item: ShoppingItemRow) => boolean) => open.filter(match).length;

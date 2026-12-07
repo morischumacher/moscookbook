@@ -146,7 +146,7 @@ export default async function AdminDashboard({
                                 key={show}
                                 href={listHref(query, { show })}
                                 aria-current={query.show === show ? 'true' : undefined}
-                                className={query.show === show ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}
+                                className={`inline-flex min-h-11 items-center ${query.show === show ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}`}
                             >
                                 {t(`listShow.${show}`)}
                             </Link>
@@ -159,7 +159,7 @@ export default async function AdminDashboard({
                                 key={sort}
                                 href={listHref(query, { sort })}
                                 aria-current={query.sort === sort ? 'true' : undefined}
-                                className={query.sort === sort ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}
+                                className={`inline-flex min-h-11 items-center ${query.sort === sort ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}`}
                             >
                                 {t(`listSort.${sort}`)}
                             </Link>
@@ -173,7 +173,7 @@ export default async function AdminDashboard({
                                 ? t('listCountFiltered', { count: total, all })
                                 : t('listCount', { count: total })}
                         </span>
-                        <a href="#backup" className="underline underline-offset-4">{t('toBackup')}</a>
+                        <a href="#backup" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('toBackup')}</a>
                     </p>
                 </div>
             )}
@@ -211,7 +211,7 @@ export default async function AdminDashboard({
                             <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0">
                                 <Link
                                     href={`/recipe/${recipe.slug}`}
-                                    className="block truncate font-medium underline-offset-4 hover:underline"
+                                    className="block truncate py-3 font-medium underline-offset-4 hover:underline sm:py-0"
                                 >
                                     {recipe.title}
                                 </Link>
@@ -262,7 +262,7 @@ export default async function AdminDashboard({
                                 <Link
                                     href={`/admin/edit/${recipe.id}`}
                                     aria-label={`${t('edit')}: ${recipe.title}`}
-                                    className="underline underline-offset-4 hover:text-muted"
+                                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-muted"
                                 >
                                     {t('edit')}
                                 </Link>

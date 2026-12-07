@@ -40,3 +40,4 @@ src/components/ui/EmptyState.tsx
 src/components/recipe/BackToList.tsx
 src/lib/listMemory.ts
 tests/listMemory.test.ts
+scripts/e2e-targets.mjs

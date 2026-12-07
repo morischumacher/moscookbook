@@ -94,7 +94,7 @@ export default function PickList({
                                     type="button"
                                     {...handle(index)}
                                     aria-label={t('drag', { title: option.title })}
-                                    className="flex h-9 w-9 select-none items-center justify-center rounded-full text-lg text-muted hover:bg-surface"
+                                    className="flex h-11 w-11 select-none items-center justify-center rounded-full text-lg text-muted hover:bg-surface"
                                 >
                                     ⠿
                                 </button>
@@ -102,7 +102,7 @@ export default function PickList({
                                     type="button"
                                     onClick={() => onChange(value.filter((id) => id !== option.id))}
                                     aria-label={t('remove', { title: option.title })}
-                                    className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-danger-surface hover:text-danger"
+                                    className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-danger-surface hover:text-danger"
                                 >
                                     ×
                                 </button>
@@ -131,7 +131,7 @@ export default function PickList({
                                     onChange([...value, option.id]);
                                     setQuery('');
                                 }}
-                                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-sm transition-colors hover:border-ink"
+                                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-3 text-sm transition-colors hover:border-ink"
                             >
                                 <span aria-hidden="true">+</span> {option.title}
                             </button>

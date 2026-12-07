@@ -291,7 +291,7 @@ export default function SiteProfiles() {
                                     {source.web && !learned && source.ai > 0 && source.example && (
                                         <button
                                             type="button"
-                                            className="mt-1 min-h-8 text-sm underline underline-offset-4 disabled:opacity-50"
+                                            className="mt-1 min-h-11 text-sm underline underline-offset-4 disabled:opacity-50"
                                             disabled={busy}
                                             onClick={() => void learn(source.example!)}
                                         >

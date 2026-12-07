@@ -42,7 +42,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
                         <ul className="flex flex-col gap-2">
                             {menu.recipes.map((recipe) => (
                                 <li key={recipe.slug}>
-                                    <Link href={`/recipe/${recipe.slug}`} className="font-medium underline underline-offset-4">
+                                    <Link href={`/recipe/${recipe.slug}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
                                         {recipe.title}
                                     </Link>
                                 </li>

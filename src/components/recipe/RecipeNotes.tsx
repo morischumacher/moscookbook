@@ -100,8 +100,8 @@ export default async function RecipeNotes({
                                 {note.publishedAt === null && <span>• {t('draft')}</span>}
                             </p>
 
-                            <h3 className="mb-2 text-lg font-bold tracking-tight">
-                                <Link href={`/blog/${note.slug}`} className="underline-offset-4 hover:underline">
+                            <h3 className="mb-1 text-lg font-bold tracking-tight">
+                                <Link href={`/blog/${note.slug}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                                     {note.title}
                                 </Link>
                             </h3>

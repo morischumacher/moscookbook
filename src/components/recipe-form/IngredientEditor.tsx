@@ -60,7 +60,7 @@ export default function IngredientEditor({
             {...handle(index)}
             aria-label={t('rowDrag', { number: index + 1 })}
             title={t('rowDragHint')}
-            className="flex h-10 w-8 shrink-0 select-none items-center justify-center text-lg text-faint hover:text-ink"
+            className="flex h-11 w-11 shrink-0 select-none items-center justify-center text-lg text-faint hover:text-ink"
         >
             ⠿
         </button>
@@ -296,7 +296,7 @@ export default function IngredientEditor({
                                 type="button"
                                 onClick={() => removeRow(index)}
                                 aria-label={t('removeSection')}
-                                className="flex h-10 w-8 shrink-0 items-center justify-center text-faint hover:text-danger"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center text-faint hover:text-danger"
                             >
                                 ×
                             </button>
@@ -342,7 +342,7 @@ export default function IngredientEditor({
                                     type="button"
                                     onClick={() => removeRow(index)}
                                     aria-label={t('rowRemove', { number: index + 1 })}
-                                    className="flex h-10 w-7 items-center justify-center text-faint hover:text-danger sm:w-8"
+                                    className="flex h-11 w-11 items-center justify-center text-faint hover:text-danger"
                                 >
                                     ×
                                 </button>
@@ -386,7 +386,7 @@ export default function IngredientEditor({
                                             aria-label={t('noteLabel', { number: index + 1 })}
                                             className={fieldBase + ' w-0 flex-1 py-1.5 text-sm'}
                                         />
-                                        <label className="flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 text-sm text-muted">
+                                        <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 text-sm text-muted">
                                             <input
                                                 type="checkbox"
                                                 checked={parts.optional}
@@ -501,7 +501,7 @@ export default function IngredientEditor({
                                                             type="button"
                                                             onClick={() => setAlternatives(index, alternatives.filter((_, position) => position !== at))}
                                                             aria-label={t('altRemove', { number: index + 1 })}
-                                                            className="flex h-10 w-7 shrink-0 items-center justify-center text-faint hover:text-danger sm:w-8"
+                                                            className="flex h-11 w-11 shrink-0 items-center justify-center text-faint hover:text-danger"
                                                         >
                                                             ×
                                                         </button>

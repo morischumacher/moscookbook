@@ -44,7 +44,7 @@ export default function TagField({
                             type="button"
                             onClick={() => onChange(value.filter((entry) => entry !== tag))}
                             aria-label={t('removeTag', { tag: label(tag) })}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-danger"
+                            className="-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-danger"
                         >
                             ×
                         </button>

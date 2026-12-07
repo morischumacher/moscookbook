@@ -209,14 +209,14 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                     aria-label={t('courseName')}
                                     className={`${field} font-bold`}
                                 />
-                                <button type="button" {...courseDrag.handle(courseIndex)} aria-label={t('dragCourse')} className="flex h-10 w-9 shrink-0 select-none items-center justify-center text-lg text-muted">
+                                <button type="button" {...courseDrag.handle(courseIndex)} aria-label={t('dragCourse')} className="flex h-11 w-11 shrink-0 select-none items-center justify-center text-lg text-muted">
                                     ⠿
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => set('courses', menu.courses.filter((_, i) => i !== courseIndex))}
                                     aria-label={t('removeCourse')}
-                                    className="flex h-10 w-9 shrink-0 items-center justify-center text-muted hover:text-danger"
+                                    className="flex h-11 w-11 shrink-0 items-center justify-center text-muted hover:text-danger"
                                 >
                                     ×
                                 </button>

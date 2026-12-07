@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { parseRecipeText } from '@/lib/recipeParser';
 import type { Ingredient } from '@/lib/recipe';
 import Disclosure from '@/components/ui/Disclosure';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import Loading from '@/components/ui/Loading';
 
@@ -59,6 +59,8 @@ export default function QuickImport({
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [note, setNote] = useState('');
+    // The picture's name beside the button, in place of the browser's own English "No file chosen" (D2 B14).
+    const [photoName, setPhotoName] = useState('');
     const photoInput = useRef<HTMLInputElement>(null);
 
     const modes: { id: Mode; label: string }[] = [
@@ -387,18 +389,29 @@ export default function QuickImport({
 
             {mode === 'photo' && (
                 <div className="flex flex-col gap-3">
-                    <input
-                        ref={photoInput}
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        capture="environment"
-                        onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            if (file) handlePhoto(file);
-                        }}
-                        disabled={busy || !aiEnabled}
-                        className="text-sm"
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+                        <label
+                            className={`${buttonSecondary} focus-within:ring-2 focus-within:ring-ink ${
+                                busy || !aiEnabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+                            }`}
+                        >
+                            {t('choosePhoto')}
+                            <input
+                                ref={photoInput}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                capture="environment"
+                                onChange={(event) => {
+                                    const file = event.target.files?.[0];
+                                    setPhotoName(file?.name ?? '');
+                                    if (file) handlePhoto(file);
+                                }}
+                                disabled={busy || !aiEnabled}
+                                className="sr-only"
+                            />
+                        </label>
+                        <span className="min-w-0 truncate text-sm text-muted">{photoName || t('noPhoto')}</span>
+                    </div>
                     <p className="text-sm text-muted">
                         {aiEnabled ? t('photoHint') : tAi('polishOff')}
                     </p>

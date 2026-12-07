@@ -53,9 +53,9 @@ export default function PhotoPicker({
                             type="button"
                             onClick={() => onChange(photos.filter((photo) => photo !== url))}
                             aria-label={t('photoRemove')}
-                            className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-line bg-page text-sm shadow"
+                            className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center"
                         >
-                            ×
+                            <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-line bg-page text-sm shadow">×</span>
                         </button>
                     </div>
                 ))}

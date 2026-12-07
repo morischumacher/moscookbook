@@ -119,6 +119,11 @@ for (const file of walk('src')) {
         if (/new Intl\.DateTimeFormat\(/.test(line) && !lines.slice(index, index + 8).some((next) => /timeZone:/.test(next))) {
             problems.push(`${where}  an Intl.DateTimeFormat with no timeZone\n    Add timeZone: 'Europe/Berlin', or use src/lib/formatDate.ts: the server writes UTC, the browser German time.`);
         }
+        // A file picker is our own button over a hidden input (D2 B14): the browser draws its own in its own
+        // language ("Choose File / No file chosen"). The class is on the input's own line or the few below it.
+        if (/type="file"/.test(line) && !lines.slice(Math.max(0, index - 3), index + 16).some((l) => /\bsr-only\b/.test(l))) {
+            problems.push(`${where}  a file input drawn by the browser\n    Put it sr-only inside a <label> styled as a button, with a status line for the chosen file.`);
+        }
         // An empty state is <EmptyState> with its next step (D2 B11): a lone centred sentence was a dead end. One
         // that already carries its way out (a link or button in it) may stay as it is.
         if (/<p className="[^"]*\bpy-(?:1[2-9]|2\d)\b[^"]*\btext-center\b/.test(line)) {

@@ -64,7 +64,7 @@ export default function LabelPicker({
                             aria-pressed={on}
                             onClick={() => toggle(entry)}
                             disabled={!on && full}
-                            className={`min-h-9 rounded-full px-3 text-sm transition-colors disabled:opacity-40 ${
+                            className={`min-h-11 rounded-full px-3 text-sm transition-colors disabled:opacity-40 ${
                                 on ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
                             }`}
                         >

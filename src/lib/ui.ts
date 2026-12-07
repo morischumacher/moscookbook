@@ -104,7 +104,7 @@ export const photoBadge =
  * files, and both copies named the ink.
  */
 export const photoControl =
-    'flex h-9 w-9 items-center justify-center rounded-full bg-scrim/55 text-on-scrim';
+    'flex h-11 w-11 items-center justify-center rounded-full bg-scrim/55 text-on-scrim';
 
 /**
  * One of a small set of choices, all of them visible at once.

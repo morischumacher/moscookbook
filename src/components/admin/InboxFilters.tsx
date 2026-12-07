@@ -6,7 +6,7 @@ import { chipCount } from '@/lib/ui';
 import ScrollRail from '@/components/ui/ScrollRail';
 
 const chip = (active: boolean) =>
-    `flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
+    `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
         active ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
     }`;
 
