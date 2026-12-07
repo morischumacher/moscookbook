@@ -699,8 +699,9 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                                             {others.length > 0 ? t('sharedWith', { names: others.join(', ') }) : shareToken ? t('linkActive') : t('menuShareNone')}
                                         </span>
                                     </span>
-                                    {/* At the row's end, where the others keep their ›: the words stay in one column. */}
-                                    <ShareIcon className="h-5 w-5 text-muted" />
+                                    {/* It opens a second sheet, as "Recipes on the list" does, so it ends in the same ›. The
+                                        share symbol is kept for what leaves the cookbook: "Send as text" (D2 B20). */}
+                                    <span aria-hidden className="text-faint">›</span>
                                 </button>
                             </li>
                         ) : (

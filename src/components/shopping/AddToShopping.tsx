@@ -182,7 +182,7 @@ export default function AddToShopping(
                             {t('openList')}
                         </Link>
                         {' · '}
-                        <button type="button" onClick={() => void undo()} disabled={state === 'undoing'} className="underline underline-offset-4 hover:text-danger">
+                        <button type="button" onClick={() => void undo()} disabled={state === 'undoing'} className="underline underline-offset-4">
                             <BusyLabel busy={state === 'undoing'}>{t('undoAdd')}</BusyLabel>
                         </button>
                     </>

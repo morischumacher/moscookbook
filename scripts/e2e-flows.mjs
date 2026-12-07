@@ -266,6 +266,18 @@ await flow('Formular unvollständig (Fehler am Feld, F17/F24)', visitorPage, asy
     await fieldError(page, 'email', /vollständige E-Mail-Adresse/);
     expect(page.url().endsWith('/de/login'), 'an incomplete form went somewhere');
 
+    // A wrong password says what to do next, with the way out in the message itself (D2 B16). An address no
+    // account has, so no lockout touches the accounts the other checks sign in with.
+    await page.locator('#email').fill('nobody@mobile.test');
+    await page.locator('#password').fill('not-the-password');
+    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    const alert = page.locator('main [role=alert]');
+    expect(await visible(alert), 'a wrong password shows no message');
+    expect(
+        await visible(alert.getByRole('link', { name: 'setz dein Passwort zurück' })),
+        'the wrong-password message has no link to reset it'
+    );
+
     await page.goto(`${BASE}/de/forgot`, { waitUntil: 'networkidle' });
     await page.locator('form button[type=submit]').click();
     await fieldError(page, 'email', /E-Mail-Adresse/);

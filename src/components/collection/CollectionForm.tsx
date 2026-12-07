@@ -214,7 +214,7 @@ export default function CollectionForm({
                         destructive
                         disabled={busy}
                         onConfirm={remove}
-                        className="text-sm text-muted underline underline-offset-4 hover:text-danger"
+                        className="text-sm underline underline-offset-4 text-danger"
                     />
                 )}
             </div>

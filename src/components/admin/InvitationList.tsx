@@ -263,7 +263,7 @@ export default function InvitationList() {
                                     confirmLabel={t('revoke')}
                                     destructive
                                     onConfirm={() => revoke(invite)}
-                                    className="underline underline-offset-4 hover:text-danger"
+                                    className="underline underline-offset-4 text-danger"
                                 />
                             </div>
                         </li>

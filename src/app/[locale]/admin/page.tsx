@@ -303,6 +303,12 @@ export default async function AdminDashboard({
                     })
                     : t('noBackupYet')}
             </p>
+            {!backup.lastRunAt && (
+                <details className="mb-4 text-sm text-muted">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">{t('technicalDetails')}</summary>
+                    <p className="mt-1">{t('noBackupYetDetail')}</p>
+                </details>
+            )}
             <BackupPanel />
             <ForeignImport />
         </main>

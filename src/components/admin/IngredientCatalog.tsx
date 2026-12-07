@@ -1005,7 +1005,7 @@ function ItemRow({
                     )}
                     {item.stock && <span className="text-xs text-faint">{t('stockExplain')}</span>}
                     {item.uses === 0 && (
-                        <button type="button" onClick={onDelete} className="ml-auto min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger">
+                        <button type="button" onClick={onDelete} className="ml-auto min-h-11 px-2 text-sm underline underline-offset-4 text-danger">
                             {t('delete')}
                         </button>
                     )}

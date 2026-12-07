@@ -341,7 +341,8 @@ export default function QuickImport({
                             type="button"
                             onClick={handlePaste}
                             disabled={busy}
-                            className={buttonPrimarySmall}
+                            // Outlined: the form's one filled button is "Create recipe" (D2 B17).
+                            className={buttonSecondary}
                         >
                             <BusyLabel busy={busy} busyText={t('reading')}>{t('apply')}</BusyLabel>
                         </button>

@@ -85,7 +85,7 @@ export default function PictureField({
                         <button
                             type="button"
                             onClick={() => onChange('')}
-                            className="text-muted underline underline-offset-4 hover:text-danger"
+                            className="underline underline-offset-4 text-danger"
                         >
                             {t('removePicture')}
                         </button>

@@ -153,7 +153,7 @@ export default function Passkeys({ email }: { email: string }) {
                                 destructive
                                 disabled={busy}
                                 onConfirm={() => remove(key.id)}
-                                className="shrink-0 text-sm text-muted underline underline-offset-4 hover:text-danger"
+                                className="shrink-0 text-sm underline underline-offset-4 text-danger"
                             />
                         </li>
                     ))}

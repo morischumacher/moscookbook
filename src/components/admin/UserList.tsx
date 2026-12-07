@@ -228,7 +228,7 @@ export default function UserList() {
                                     confirmLabel={t('delete')}
                                     destructive
                                     onConfirm={() => handleDeleteUser(user.id)}
-                                    className="underline underline-offset-4 hover:text-danger"
+                                    className="underline underline-offset-4 text-danger"
                                 />
                             </div>
                             )}

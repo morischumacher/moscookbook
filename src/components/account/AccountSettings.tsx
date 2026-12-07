@@ -363,7 +363,7 @@ export default function AccountSettings({
                             <button type="button" onClick={() => void resendEmail()} disabled={busy} className="underline underline-offset-4">
                                 {t('emailResend')}
                             </button>
-                            <button type="button" onClick={() => void cancelEmail()} disabled={busy} className="text-muted underline underline-offset-4 hover:text-danger">
+                            <button type="button" onClick={() => void cancelEmail()} disabled={busy} className="underline underline-offset-4 text-danger">
                                 {t('emailCancel')}
                             </button>
                         </div>

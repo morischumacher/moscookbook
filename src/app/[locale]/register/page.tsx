@@ -39,13 +39,16 @@ export default async function RegisterPage({
 
     return (
         <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
-            <h1 className="mb-3 text-3xl font-extrabold tracking-tight">{t('registerTitle')}</h1>
-            <p className="mb-8 font-serif text-muted">{t('registerIntro')}</p>
+            {/* Without a valid invitation no account can be made here, so the heading does not promise one (D2 B19). */}
+            <h1 className="mb-3 text-3xl font-extrabold tracking-tight">
+                {state === 'valid' ? t('registerTitle') : t('inviteNeededTitle')}
+            </h1>
+            {state === 'valid' && <p className="mb-8 font-serif text-muted">{t('registerIntro')}</p>}
 
             {state === 'valid' ? (
                 <RegisterForm invite={invite as string} firstName={promised.firstName} lastName={promised.lastName} />
             ) : (
-                <div className="rounded-lg border border-line p-4">
+                <div className="mt-8 rounded-lg border border-line p-4">
                     {/* Three different situations, and the difference matters:
                         arriving with no invitation at all is somebody who needs
                         to be asked for one, while a used or expired invitation

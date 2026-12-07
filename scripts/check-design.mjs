@@ -132,6 +132,12 @@ for (const file of walk('src')) {
             if (!/<Link\b|<button\b/.test(body))
                 problems.push(`${where}  an empty state without a next step\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
         }
+        // Something that removes is red before the pointer reaches it (D2 B18): "Delete" in the recipe list looked
+        // like "Edit" until hovered, while "Empty list" was red. Applies to worded actions (underlined); a row's ×
+        // in an editor stays quiet.
+        if (/\bunderline\b/.test(line) && /\bhover:text-danger\b/.test(line)) {
+            problems.push(`${where}  a removing action that is red only on hover\n    Give it text-danger: on a phone there is no hover.`);
+        }
         if (/fixed inset-0\b[^"'`]*\b(?:items-end|bottom-0)/.test(line)) {
             problems.push(`${where}  a dialog anchored to the bottom of fixed inset-0\n    Use fixed inset-x-0 top-0 h-[100dvh]: on an iPhone the bottom of inset-0 is under Safari's toolbar.`);
         }

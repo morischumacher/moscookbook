@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
-import { buttonPrimarySmall, chip } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chip } from '@/lib/ui';
 import Loading from '@/components/ui/Loading';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useLoaderHold } from '@/components/ui/useLoader';
@@ -430,7 +430,7 @@ export default function AiKeys() {
                                 confirmLabel={t('remove')}
                                 destructive
                                 onConfirm={remove}
-                                className="text-sm text-faint underline underline-offset-4 hover:text-danger"
+                                className="text-sm underline underline-offset-4 text-danger"
                             />
                         )}
                     </div>
@@ -537,7 +537,7 @@ function WritingStyle({ initial }: { initial: string }) {
                 className="mt-3 w-full rounded-lg border border-control bg-transparent p-3 outline-none focus:border-ink"
             />
             <div className="mt-2 flex items-center gap-4">
-                <button type="button" disabled={busy} onClick={() => void save()} className={buttonPrimarySmall}>
+                <button type="button" disabled={busy} onClick={() => void save()} className={buttonSecondary}>
                     <BusyLabel busy={busy}>{t('styleSave')}</BusyLabel>
                 </button>
                 <p role="status" className="text-sm text-muted">

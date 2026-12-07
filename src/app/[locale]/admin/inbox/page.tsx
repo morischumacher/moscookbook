@@ -347,7 +347,7 @@ export default function AdminInboxPage() {
                                 <button
                                     type="button"
                                     onClick={() => discard(capture.id)}
-                                    className="shrink-0 pl-4 text-faint underline underline-offset-4 hover:text-danger"
+                                    className="shrink-0 pl-4 underline underline-offset-4 text-danger"
                                 >
                                     {t('discard')}
                                 </button>

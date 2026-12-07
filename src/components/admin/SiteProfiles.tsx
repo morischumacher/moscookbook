@@ -6,7 +6,7 @@ import InlineConfirm from '@/components/ui/InlineConfirm';
 import Disclosure from '@/components/ui/Disclosure';
 import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
@@ -189,7 +189,7 @@ export default function SiteProfiles() {
                         {...fields.field('site-url')}
                     />
                 </label>
-                <button type="submit" className={buttonPrimarySmall} disabled={busy}>
+                <button type="submit" className={buttonSecondary} disabled={busy}>
                     <BusyLabel busy={busy} busyText={t('learning')}>{t('learn')}</BusyLabel>
                 </button>
                 {fields.message('site-url')}

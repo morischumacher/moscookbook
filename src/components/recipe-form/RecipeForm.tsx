@@ -475,10 +475,11 @@ export default function RecipeForm({
                 <div>
                     <label htmlFor="slug" className={labelClass}>{t('slug')}</label>
                     <div className="flex items-center gap-2">
-                        <span className="shrink-0 text-sm text-muted">/recipe/</span>
+                        <span className="shrink-0 text-sm text-muted">…/</span>
                         <input
                             id="slug"
                             type="text"
+                            aria-describedby="slug-hint"
                             value={slug}
                             onChange={(event) => {
                                 setSlugTouched(true);
@@ -499,6 +500,8 @@ export default function RecipeForm({
                             </button>
                         )}
                     </div>
+                    {/* Said in words, not as the path's English "/recipe/" (D2 B19). */}
+                    <p id="slug-hint" className="mt-2 text-sm text-muted">{t('slugHint')}</p>
                 </div>
 
                 <div>

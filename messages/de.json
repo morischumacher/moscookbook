@@ -227,13 +227,15 @@
     "verifySending": "Sendet …",
     "emailMissing": "Gib deine E-Mail-Adresse ein.",
     "passwordMissing": "Gib dein Passwort ein.",
-    "passkeyUnsupported": "Dieser Browser kann sich nicht mit einem Passkey anmelden. Nimm dein Passwort."
+    "passkeyUnsupported": "Dieser Browser kann sich nicht mit einem Passkey anmelden. Nimm dein Passwort.",
+    "wrongNext": "Prüf die Eingabe oder <reset>setz dein Passwort zurück</reset>.",
+    "inviteNeededTitle": "Einladung nötig"
   },
   "Admin": {
     "loadingPage": "Seite wird geladen…",
     "dashboard": "Rezepte",
     "lastBackup": "Letzte automatische Sicherung: {date} – {result}",
-    "noBackupYet": "Noch keine automatische Sicherung gelaufen. Sie läuft montags um 4 Uhr, sobald CRON_SECRET in Vercel gesetzt ist.",
+    "noBackupYet": "Die automatische Sicherung ist noch nicht gelaufen. Sobald sie eingerichtet ist, läuft sie jeden Montag um 4 Uhr.",
     "createNew": "Neues Rezept",
     "view": "Ansehen",
     "edit": "Bearbeiten",
@@ -286,7 +288,9 @@
     "backupFailedWith": "fehlgeschlagen: {detail}",
     "openCount": "{count, plural, one {# offen} other {# offen}}",
     "ingredients": "Zutaten",
-    "noUsersHint": "Neue Menschen kommen über eine Einladung dazu."
+    "noUsersHint": "Neue Menschen kommen über eine Einladung dazu.",
+    "noBackupYetDetail": "Eingerichtet wird sie mit dem Geheimnis CRON_SECRET in den Vercel-Einstellungen.",
+    "technicalDetails": "Technische Einzelheiten"
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -300,7 +304,7 @@
     "altRemove": "Alternative zu Zutat {number} entfernen",
     "altLabel": "Alternative zu Zutat {number}",
     "altPlaceholder": "Andere Zutat, z. B. Hüfte",
-    "altAdd": "+ oder …",
+    "altAdd": "+ Alternative Zutat",
     "altWord": "oder",
     "mirrorUseName": "„{name}“ übernehmen",
     "mirrorOtherName": "Im Original „{source}“ – im Verzeichnis heißt das hier „{name}“",
@@ -492,7 +496,8 @@
     "unitCustomLabel": "Eigene Einheit für Zutat {number}",
     "rowDrag": "Zeile {number} verschieben (ziehen oder Pfeiltasten)",
     "rowDragHint": "Ziehen zum Verschieben",
-    "translateEmpty": "Erst Titel und Zutaten eintragen, dann übersetzen."
+    "translateEmpty": "Erst Titel und Zutaten eintragen, dann übersetzen.",
+    "slugHint": "Der letzte Teil der Adresse, unter der das Rezept zu finden ist. Er entsteht aus dem Titel."
   },
   "QuickImport": {
     "heading": "Schnell befüllen",
@@ -562,11 +567,13 @@
     "result": "Fertig: {created} angelegt, {replaced} ersetzt, {skipped} übersprungen.",
     "notJson": "Diese Datei ist kein gültiges JSON.",
     "failed": "Das Archiv konnte nicht eingelesen werden.",
-    "offlineHint": "Diese Datei verweist auf die Bilder per URL. Für eine Kopie, die auch ohne den Bildspeicher funktioniert, führe npm run backup auf deinem Rechner aus – das lädt die Bilddateien mit herunter.",
+    "offlineHint": "Die Datei enthält die Bilder nur als Verweise. Eine Kopie mit allen Bildern legt das Sicherungsprogramm auf deinem Rechner an.",
     "confirmReplaceTitle": "Vorhandenes ersetzen?",
     "confirmReplaceBody": "Jedes Rezept und jeder Beitrag aus diesem Archiv überschreibt das gleichnamige hier. Was du seit der Sicherung bearbeitet hast, ist damit weg. Was nicht im Archiv steht, bleibt unberührt.",
     "confirmReplaceGo": "Ersetzen",
-    "someFailed": "{count, plural, one {# Eintrag konnte nicht wiederhergestellt werden} other {# Einträge konnten nicht wiederhergestellt werden}}"
+    "someFailed": "{count, plural, one {# Eintrag konnte nicht wiederhergestellt werden} other {# Einträge konnten nicht wiederhergestellt werden}}",
+    "offlineHintDetail": "Im Projektordner: npm run backup – lädt die Bilddateien mit herunter.",
+    "technicalDetails": "Technische Einzelheiten"
   },
   "Inbox": {
     "title": "Eingang",

@@ -23,6 +23,8 @@ function LoginForm() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    // A wrong password comes with its way out (D2 B16): check, or reset it – a link in the message itself.
+    const [wrong, setWrong] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const fields = useFieldCheck();
 
@@ -30,6 +32,7 @@ function LoginForm() {
         event.preventDefault();
         if (!fields.check()) return;
         setError('');
+        setWrong(false);
         setIsLoading(true);
 
         try {
@@ -50,6 +53,7 @@ function LoginForm() {
             }
 
             // Said in the page's language: the server's words are English.
+            setWrong(res.status === 401);
             setError(res.status === 401 ? t('wrongCredentials') : res.status === 429 ? t('tooMany') : t('failed'));
         } catch {
             setError(t('error'));
@@ -64,6 +68,18 @@ function LoginForm() {
                 {error && (
                     <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                         {error}
+                        {wrong && (
+                            <>
+                                {' '}
+                                {t.rich('wrongNext', {
+                                    reset: (chunks) => (
+                                        <Link href="/forgot" className="font-medium underline underline-offset-4">
+                                            {chunks}
+                                        </Link>
+                                    ),
+                                })}
+                            </>
+                        )}
                     </p>
                 )}
 
@@ -109,7 +125,10 @@ function LoginForm() {
 
                 <PasskeyLogin
                     onSignedIn={(admin) => goAfterAuth(locale, destinationFrom(next, admin ? '/admin' : '/'))}
-                    onError={setError}
+                    onError={(message) => {
+                        setWrong(false);
+                        setError(message);
+                    }}
                 />
 
                 <p className="text-center text-sm">

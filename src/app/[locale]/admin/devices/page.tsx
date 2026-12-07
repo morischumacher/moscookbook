@@ -188,7 +188,7 @@ export default function AdminDevicesPage() {
                                         confirmLabel={t('revoke')}
                                         destructive
                                         onConfirm={() => revoke(token.id)}
-                                        className="text-sm text-faint underline underline-offset-4 hover:text-danger"
+                                        className="text-sm underline underline-offset-4 text-danger"
                                     />
                                 </span>
                             )}

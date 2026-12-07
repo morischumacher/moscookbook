@@ -67,7 +67,7 @@ export default function MenuShare({ id, initialToken }: { id: number; initialTok
                     type="button"
                     onClick={() => void toggle()}
                     disabled={busy}
-                    className={token ? 'text-sm text-muted underline underline-offset-4 hover:text-danger' : buttonSecondary}
+                    className={token ? 'text-sm underline underline-offset-4 text-danger' : buttonSecondary}
                 >
                     <BusyLabel busy={busy}>{token ? t('shareRemove') : t('shareCreate')}</BusyLabel>
                 </button>

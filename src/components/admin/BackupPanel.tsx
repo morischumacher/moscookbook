@@ -5,7 +5,7 @@ import { sayable } from '@/lib/apiMessage';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { useConfirm } from '@/components/ui/useConfirm';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonSecondary } from '@/lib/ui';
 
 /**
  * Downloading a copy of everything, and putting one back.
@@ -108,7 +108,8 @@ export default function BackupPanel() {
                 <a
                     href="/api/export"
                     download
-                    className={buttonPrimarySmall}
+                    // Outlined: the page's one filled button is "New recipe" (D2 B17).
+                    className={buttonSecondary}
                 >
                     {t('download')}
                 </a>
@@ -142,6 +143,11 @@ export default function BackupPanel() {
             </div>
 
             <p className="mt-4 text-sm text-muted">{t('offlineHint')}</p>
+            {/* The command for whoever runs it, folded away from everyone else (D2 B19). */}
+            <details className="mt-1 text-sm text-muted">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">{t('technicalDetails')}</summary>
+                <p className="mt-1">{t('offlineHintDetail')}</p>
+            </details>
 
             {error && <p className="mt-4 text-sm text-danger">{error}</p>}
             {message && !error && <p className="mt-4 text-sm">{message}</p>}

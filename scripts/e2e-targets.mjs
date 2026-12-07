@@ -7,6 +7,9 @@
  * box is measured. A link inside running text is not a target of its own (WCAG 2.5.8 makes the same exception), and
  * neither is a field's text box, which is as tall as its text. A place that cannot be bigger says why with
  * `data-target-ok` on the element.
+ *
+ * E3 / K1 (D2 B17): and a page has at most one filled button – the one thing it is for. A selected chip or tab is
+ * filled because it is chosen, not because it is the action, so it does not count.
  */
 import { chromium } from 'playwright';
 
@@ -68,7 +71,17 @@ for (const [who, paths] of Object.entries(PAGES)) {
                 return own.length > 0;
             };
             const out = [];
+            const filled = [];
             let count = 0;
+            const probe = (cls) => {
+                const el = document.createElement('span');
+                el.className = cls;
+                document.body.append(el);
+                const colour = getComputedStyle(el).backgroundColor;
+                el.remove();
+                return colour;
+            };
+            const fills = new Set([probe('bg-ink'), probe('bg-danger')]);
             for (const el of document.querySelectorAll(
                 'a[href], button, select, [role=button], [role=tab], input[type=checkbox], input[type=radio]'
             )) {
@@ -79,6 +92,13 @@ for (const [who, paths] of Object.entries(PAGES)) {
                 if (el.matches('input') && el.closest('label')) continue; // the label is the target
                 if (el.closest('[data-target-ok]') || inText(el)) continue;
                 count++;
+                if (
+                    fills.has(style.backgroundColor) &&
+                    !el.matches(
+                        '[aria-pressed=true], [aria-current], [aria-selected=true], [aria-checked=true], [role=tab]'
+                    )
+                )
+                    filled.push((el.textContent ?? '').trim().slice(0, 30));
                 // The label around a hidden box counts as the box.
                 const target = el.matches('input') ? (el.closest('label') ?? el) : el;
                 const r = target.getBoundingClientRect();
@@ -88,20 +108,24 @@ for (const [who, paths] of Object.entries(PAGES)) {
                         `${Math.round(r.width)}×${Math.round(r.height)} ${target.tagName.toLowerCase()} "${(target.getAttribute('aria-label') ?? target.textContent ?? '').trim().slice(0, 40)}"`
                     );
             }
-            return { out, count };
+            return { out, count, filled };
         }, MIN);
         measured += small.count;
         for (const s of small.out) problems.push(`${who} ${path}: ${s}`);
+        if (small.filled.length > 1)
+            problems.push(
+                `${who} ${path}: ${small.filled.length} filled buttons (${small.filled.join(' | ')}) – one is the action, the rest outlined`
+            );
     }
     await context.close();
 }
 await browser.close();
 
 if (problems.length) {
-    console.error(`e2e-targets — ${problems.length} target(s) under ${MIN} px:`);
+    console.error(`e2e-targets — ${problems.length} problem(s):`);
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
 }
 console.log(
-    `Targets (F27) — ${measured} on ${Object.values(PAGES).flat().length} pages, every one at least ${MIN} px.`
+    `Targets (F27) — ${measured} on ${Object.values(PAGES).flat().length} pages, every one at least ${MIN} px, at most one filled button a page.`
 );

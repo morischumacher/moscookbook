@@ -49,7 +49,7 @@ export default function MenuActions({ menuId, onItsPage = false }: { menuId: num
                     destructive
                     disabled={busy}
                     onConfirm={remove}
-                    className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-danger"
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 text-danger"
                 />
             </div>
             {error && (

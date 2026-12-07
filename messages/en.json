@@ -227,13 +227,15 @@
     "verifySending": "Sending…",
     "emailMissing": "Enter your email address.",
     "passwordMissing": "Enter your password.",
-    "passkeyUnsupported": "This browser cannot sign in with a passkey. Use your password."
+    "passkeyUnsupported": "This browser cannot sign in with a passkey. Use your password.",
+    "wrongNext": "Check what you typed or <reset>reset your password</reset>.",
+    "inviteNeededTitle": "Invitation needed"
   },
   "Admin": {
     "loadingPage": "Fetching the page…",
     "dashboard": "Recipes",
     "lastBackup": "Last scheduled backup: {date} — {result}",
-    "noBackupYet": "No scheduled backup has run yet. It runs Mondays at 4 a.m. once CRON_SECRET is set in Vercel.",
+    "noBackupYet": "The automatic backup has not run yet. Once it is set up, it runs every Monday at 4 a.m.",
     "createNew": "New recipe",
     "view": "View",
     "edit": "Edit",
@@ -286,7 +288,9 @@
     "backupFailedWith": "failed: {detail}",
     "openCount": "{count} open",
     "ingredients": "Ingredients",
-    "noUsersHint": "New people join through an invitation."
+    "noUsersHint": "New people join through an invitation.",
+    "noBackupYetDetail": "It is set up with the CRON_SECRET secret in the Vercel settings.",
+    "technicalDetails": "Technical details"
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -300,7 +304,7 @@
     "altRemove": "Remove the alternative to ingredient {number}",
     "altLabel": "Alternative to ingredient {number}",
     "altPlaceholder": "Another ingredient, e.g. rump",
-    "altAdd": "+ or …",
+    "altAdd": "+ Alternative ingredient",
     "altWord": "or",
     "mirrorUseName": "Use “{name}”",
     "mirrorOtherName": "“{source}” in the original – in the list it is called “{name}” here",
@@ -492,7 +496,8 @@
     "unitCustomLabel": "Own unit for ingredient {number}",
     "rowDrag": "Move row {number} (drag, or the arrow keys)",
     "rowDragHint": "Drag to move",
-    "translateEmpty": "Add a title and ingredients first, then translate."
+    "translateEmpty": "Add a title and ingredients first, then translate.",
+    "slugHint": "The last part of the address the recipe is found at. It is made from the title."
   },
   "QuickImport": {
     "heading": "Fill in quickly",
@@ -562,11 +567,13 @@
     "result": "Done: {created} added, {replaced} replaced, {skipped} skipped.",
     "notJson": "That file is not valid JSON.",
     "failed": "The archive could not be imported.",
-    "offlineHint": "This file references the images by URL. For a copy that survives the image store going away, run npm run backup on your machine — it downloads the picture files too.",
+    "offlineHint": "The file holds the images only as references. The backup program on your computer makes a copy with every picture.",
     "confirmReplaceTitle": "Replace what is already here?",
     "confirmReplaceBody": "Every recipe and post in this archive overwrites the one with the same address here. What you have edited since the backup was made is lost. Anything not in the archive is left alone.",
     "confirmReplaceGo": "Replace",
-    "someFailed": "{count, plural, one {# entry could not be restored} other {# entries could not be restored}}"
+    "someFailed": "{count, plural, one {# entry could not be restored} other {# entries could not be restored}}",
+    "offlineHintDetail": "In the project folder: npm run backup – downloads the picture files too.",
+    "technicalDetails": "Technical details"
   },
   "Inbox": {
     "title": "Inbox",

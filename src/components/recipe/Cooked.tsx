@@ -397,7 +397,7 @@ export default function Cooked({
                                             destructive
                                             disabled={busy}
                                             onConfirm={() => removeEntry(entry.id)}
-                                            className="text-xs text-muted underline underline-offset-4 hover:text-danger disabled:text-faint"
+                                            className="text-xs underline underline-offset-4 text-danger disabled:text-faint"
                                         />
                                     </p>
                                 )}

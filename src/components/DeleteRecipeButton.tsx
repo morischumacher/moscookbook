@@ -39,7 +39,8 @@ export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
                 destructive
                 disabled={isDeleting}
                 onConfirm={handleDelete}
-                className="inline-flex min-h-11 items-center px-2 text-sm text-muted underline underline-offset-4 hover:text-danger disabled:text-faint"
+                // In the danger colour, as "Empty list" is: it removes something (D2 B18).
+                className="inline-flex min-h-11 items-center px-2 text-sm text-danger underline underline-offset-4 disabled:text-faint"
             />
             {dialog}
         </>

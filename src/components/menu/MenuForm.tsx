@@ -260,7 +260,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                                 <button
                                                     type="button"
                                                     onClick={() => setCourse(courseIndex, { ...course, dishes: course.dishes.filter((_, i) => i !== dishIndex) })}
-                                                    className="self-start text-sm text-muted underline underline-offset-4 hover:text-danger"
+                                                    className="self-start text-sm underline underline-offset-4 text-danger"
                                                 >
                                                     {t('removeDish')}
                                                 </button>
@@ -300,7 +300,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                         destructive
                         disabled={busy}
                         onConfirm={remove}
-                        className="text-sm text-muted underline underline-offset-4 hover:text-danger"
+                        className="text-sm underline underline-offset-4 text-danger"
                     />
                 )}
             </div>
