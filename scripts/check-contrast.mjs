@@ -316,7 +316,34 @@ function over(colour, alpha, backdrop) {
                 console.error(`${file}:${i + 1} – text faded to ${match[1]} % by opacity; use chipCount or a colour token.`);
                 failures += 1;
             }
+            // A locked button stays readable (D2 B24): its words keep a text token, only the fill steps back.
+            for (const match of line.matchAll(/(?<![\w-])disabled:opacity-(\d+)\b/g)) {
+                console.error(`${file}:${i + 1} – a locked control faded to ${match[1]} %; use disabled:text-faint, or disabled:bg-surface disabled:text-muted on a filled one.`);
+                failures += 1;
+            }
         });
+    }
+
+    // What a locked filled button shows: --color-muted on the surface tint over the page, in both themes.
+    const filled = /export const buttonPrimary =\s*'[^']*'/.exec(ui)?.[0] ?? '';
+    if (!/\bdisabled:bg-surface\b/.test(filled) || !/\bdisabled:text-muted\b/.test(filled)) {
+        console.error('src/lib/ui.ts: buttonPrimary has no disabled:bg-surface disabled:text-muted, so its locked look is not the one measured here.');
+        failures += 1;
+    }
+    for (const [themeName, tokens] of [['light', light], ['dark', dark]]) {
+        const tint = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(tokens.get('surface') ?? '');
+        if (!tint) {
+            console.error(`${themeName}: --color-surface is not an rgba() tint, so a locked button cannot be measured.`);
+            failures += 1;
+            continue;
+        }
+        const bg = toRgb(tokens.get('bg'));
+        const ground = over([1, 2, 3].map((n) => Number(tint[n])), Number(tint[4]), bg);
+        const ratio = contrast(toRgb(tokens.get('muted')), ground);
+        if (ratio < 4.5) {
+            console.error(`${themeName}: a locked button (muted on surface) is ${ratio.toFixed(2)}:1, under 4.5:1.`);
+            failures += 1;
+        } else console.log(`  ok   ${themeName.padEnd(5)} locked button          ${ratio.toFixed(2)}:1`);
     }
 }
 

@@ -123,7 +123,7 @@ export default function InlineConfirm({
                     setAsking(false);
                     void onConfirm();
                 }}
-                className={`min-h-11 font-semibold underline underline-offset-4 disabled:opacity-50 ${
+                className={`min-h-11 font-semibold underline underline-offset-4 disabled:text-faint ${
                     destructive ? 'text-danger' : 'text-ink'
                 }`}
             >

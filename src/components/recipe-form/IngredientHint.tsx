@@ -96,7 +96,7 @@ export default function IngredientHint({
     if (catalog.length === 0 || name.length < 3 || name.startsWith('#')) return null;
 
     const nameOf = (entry: MatchableItem) => (language === 'de' ? entry.de || entry.en : entry.en || entry.de);
-    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-faint';
     // An amber question sits in a box of its own, so its answers read as one group under the row.
     const box = 'basis-full rounded-xl border border-line bg-surface p-3 text-xs text-muted';
     const status = (tone: 'success' | 'warning' | 'info', text: string) => (

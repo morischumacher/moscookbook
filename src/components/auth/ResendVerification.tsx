@@ -36,7 +36,7 @@ export default function ResendVerification() {
                     type="button"
                     onClick={resend}
                     disabled={state === 'sending'}
-                    className="underline underline-offset-4 disabled:opacity-50"
+                    className="underline underline-offset-4 disabled:text-faint"
                 >
                     <BusyLabel busy={state === 'sending'} busyText={t('verifySending')}>{t('verifyResend')}</BusyLabel>
                 </button>

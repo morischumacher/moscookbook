@@ -576,7 +576,7 @@ function CaptureRow({
                                 type="button"
                                 onClick={onMerge}
                                 disabled={busy}
-                                className="font-medium underline underline-offset-4 disabled:opacity-50"
+                                className="font-medium underline underline-offset-4 disabled:text-faint"
                             >
                                 {t('merge')}
                             </button>
@@ -717,7 +717,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onRetry)}
                             disabled={busy}
-                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:opacity-50"
+                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:text-faint"
                         >
                             <span className="block">{t('retry')}</span>
                             <span className="block text-xs text-muted">{t('retryExplain')}</span>
@@ -735,7 +735,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onAskAi)}
                             disabled={busy || !aiAvailable || stage === 'helped' || stage === 'alone'}
-                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:opacity-50"
+                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:text-faint"
                         >
                             <span className="block">{stage === 'failed' ? t('step.askAiAgain') : tAi('askAi')}</span>
                             <span className="block text-xs text-muted">
@@ -760,7 +760,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onAiOnly)}
                             disabled={busy || !aiAvailable || stage === 'alone'}
-                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:opacity-50"
+                            className="rounded-lg px-3 py-2 text-left hover:bg-surface disabled:text-faint"
                         >
                             <span className="block">{tAi('aiOnly')}</span>
                             <span className="block text-xs text-muted">
@@ -796,7 +796,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onDiscard)}
                             disabled={busy}
-                            className="rounded-lg px-3 py-2 text-left text-danger hover:bg-danger-surface disabled:opacity-50"
+                            className="rounded-lg px-3 py-2 text-left text-danger hover:bg-danger-surface disabled:text-faint"
                         >
                             {t('discard')}
                         </button>

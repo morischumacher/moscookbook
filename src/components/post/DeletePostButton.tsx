@@ -37,7 +37,7 @@ export default function DeletePostButton({ postId }: { postId: number }) {
                 destructive
                 disabled={busy}
                 onConfirm={remove}
-                className="text-muted underline underline-offset-4 hover:text-danger disabled:opacity-50"
+                className="text-muted underline underline-offset-4 hover:text-danger disabled:text-faint"
             />
             {dialog}
         </>

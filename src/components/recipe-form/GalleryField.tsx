@@ -169,7 +169,7 @@ export default function GalleryField({
                                         onClick={() => move(index, index - 1)}
                                         disabled={index === 0}
                                         aria-label={t('moveImageEarlier', { number: index + 1 })}
-                                        className="px-2 py-1 text-muted disabled:opacity-30"
+                                        className="px-2 py-1 text-muted disabled:text-faint"
                                     >
                                         ←
                                     </button>
@@ -178,7 +178,7 @@ export default function GalleryField({
                                         onClick={() => move(index, index + 1)}
                                         disabled={index === imageUrls.length - 1}
                                         aria-label={t('moveImageLater', { number: index + 1 })}
-                                        className="px-2 py-1 text-muted disabled:opacity-30"
+                                        className="px-2 py-1 text-muted disabled:text-faint"
                                     >
                                         →
                                     </button>

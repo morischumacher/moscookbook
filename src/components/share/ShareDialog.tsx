@@ -225,7 +225,7 @@ export default function ShareDialog({
                                 disabled={busy}
                                 onClick={() => void choose(row.stage)}
                                 aria-pressed={here}
-                                className={`rounded-lg border p-3 text-left transition-colors disabled:opacity-50 ${
+                                className={`rounded-lg border p-3 text-left transition-colors disabled:text-faint ${
                                     here ? 'border-ink' : 'border-line hover:border-control'
                                 }`}
                             >

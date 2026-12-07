@@ -576,7 +576,7 @@ function Switch({ initial, field, title, explain }: { initial: boolean; field: '
                 aria-checked={on}
                 disabled={busy}
                 onClick={() => void toggle()}
-                className="flex min-h-11 w-full items-start gap-3 text-left disabled:opacity-60"
+                className="flex min-h-11 w-full items-start gap-3 text-left disabled:text-faint"
             >
                 <span
                     aria-hidden

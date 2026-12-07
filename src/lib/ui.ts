@@ -29,18 +29,18 @@
 
 /** The one thing this page is for. */
 export const buttonPrimary =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /** A primary button standing in a row with others. */
 export const buttonPrimarySmall =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /**
  * For a hand that is busy: cook mode's "done, next", reached without looking.
  * Taller than the others and the width of its row.
  */
 export const buttonPrimaryLarge =
-    'inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-6 text-lg font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-6 text-lg font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /** Floating over the page, in a corner: a running kitchen timer. */
 export const buttonFloating =
@@ -48,11 +48,11 @@ export const buttonFloating =
 
 /** The alternative to a primary button: outlined, same size. */
 export const buttonSecondary =
-    'inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium press hover:border-ink disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium press enabled:hover:border-ink disabled:text-faint';
 
 /** A destructive primary button. Only where something is being removed. */
 export const buttonDanger =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-danger px-4 text-sm font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-danger px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /**
  * The page's own container. `md:px-8` was the majority and `sm:px-8` the rest,

@@ -363,7 +363,7 @@ export default function CookMode({
                             type="button"
                             onClick={() => go(current - 1)}
                             disabled={current === 0}
-                            className="min-h-14 flex-1 rounded-full border border-line text-lg font-medium disabled:opacity-30"
+                            className="min-h-14 flex-1 rounded-full border border-line text-lg font-medium disabled:text-faint"
                         >
                             ← {t('previousStep')}
                         </button>

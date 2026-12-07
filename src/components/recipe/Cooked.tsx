@@ -227,7 +227,7 @@ export default function Cooked({
                         type="button"
                         onClick={log}
                         disabled={busy}
-                        className="text-sm underline underline-offset-4 disabled:opacity-50"
+                        className="text-sm underline underline-offset-4 disabled:text-faint"
                     >
                         {logging ? t('logging') : t('logIt')}
                     </button>
@@ -382,7 +382,7 @@ export default function Cooked({
                                                 type="button"
                                                 onClick={() => pickFile(entry.id)}
                                                 disabled={busy}
-                                                className="text-xs text-muted underline underline-offset-4 disabled:opacity-50"
+                                                className="text-xs text-muted underline underline-offset-4 disabled:text-faint"
                                             >
                                                 {busy && target === entry.id
                                                     ? t(stage === 'preparing' ? 'preparing' : 'uploading')
@@ -397,7 +397,7 @@ export default function Cooked({
                                             destructive
                                             disabled={busy}
                                             onConfirm={() => removeEntry(entry.id)}
-                                            className="text-xs text-muted underline underline-offset-4 hover:text-danger disabled:opacity-50"
+                                            className="text-xs text-muted underline underline-offset-4 hover:text-danger disabled:text-faint"
                                         />
                                     </p>
                                 )}

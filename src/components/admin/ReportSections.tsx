@@ -190,7 +190,7 @@ export function SelectionBar({
                 <p className="text-sm font-semibold" aria-live="polite">
                     {t('selectedCount', { count: ids.length })}
                 </p>
-                <button type="button" onClick={() => selection.setPicked(all ? [] : visible)} disabled={visible.length === 0} className="min-h-11 text-sm underline underline-offset-4 disabled:opacity-50">
+                <button type="button" onClick={() => selection.setPicked(all ? [] : visible)} disabled={visible.length === 0} className="min-h-11 text-sm underline underline-offset-4 disabled:text-faint">
                     {all ? t('selectNone') : t('selectAll', { count: visible.length })}
                 </button>
             </div>

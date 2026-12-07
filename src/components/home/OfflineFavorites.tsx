@@ -43,7 +43,7 @@ export default function OfflineFavorites() {
 
     return (
         <p className="text-sm text-muted">
-            <button type="button" onClick={() => void keep()} disabled={state.busy} className="underline underline-offset-4 hover:text-ink disabled:opacity-50">
+            <button type="button" onClick={() => void keep()} disabled={state.busy} className="underline underline-offset-4 hover:text-ink disabled:text-faint">
                 <BusyLabel busy={state.busy} busyText={t('offlineKeeping', { done: state.done ?? 0, total: state.total })}>
                     {t('offlineKeep')}
                 </BusyLabel>

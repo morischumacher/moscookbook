@@ -240,7 +240,7 @@ export default function SiteProfiles() {
                             <div className="mt-3 flex flex-wrap gap-3">
                                 <button
                                     type="button"
-                                    className="text-sm underline underline-offset-4 disabled:opacity-50"
+                                    className="text-sm underline underline-offset-4 disabled:text-faint"
                                     disabled={busy}
                                     onClick={() => void learn(entry.learnedFrom)}
                                 >
@@ -291,7 +291,7 @@ export default function SiteProfiles() {
                                     {source.web && !learned && source.ai > 0 && source.example && (
                                         <button
                                             type="button"
-                                            className="mt-1 min-h-11 text-sm underline underline-offset-4 disabled:opacity-50"
+                                            className="mt-1 min-h-11 text-sm underline underline-offset-4 disabled:text-faint"
                                             disabled={busy}
                                             onClick={() => void learn(source.example!)}
                                         >

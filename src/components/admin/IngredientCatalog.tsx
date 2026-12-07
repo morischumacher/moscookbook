@@ -575,7 +575,7 @@ export default function IngredientCatalog() {
                                                 mergeSheet.filter((id) => id !== item.id),
                                             )
                                         }
-                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line px-3 text-left hover:border-ink disabled:opacity-50"
+                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line px-3 text-left hover:border-ink disabled:text-faint"
                                     >
                                         <span>
                                             {item.de || '—'} · {item.en || '—'}
@@ -683,7 +683,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
     const main = unitLabel(question.main, locale);
     const field = 'w-16 rounded-lg border border-control bg-page px-2 py-1 text-base outline-none focus:border-ink';
     const inline = 'inline-flex min-h-6 items-center';
-    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-faint';
     const key = `ai-u-${question.itemId}-${question.family}`;
     return (
         <li className="rounded-xl border border-line bg-surface p-3">

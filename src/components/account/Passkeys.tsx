@@ -167,7 +167,7 @@ export default function Passkeys({ email }: { email: string }) {
                     aria-checked={passwordOn}
                     disabled={busy}
                     onClick={() => void togglePassword()}
-                    className="mt-4 flex min-h-11 w-full items-start gap-3 text-left disabled:opacity-60"
+                    className="mt-4 flex min-h-11 w-full items-start gap-3 text-left disabled:text-faint"
                 >
                     <span
                         aria-hidden

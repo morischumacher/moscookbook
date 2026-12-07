@@ -143,7 +143,7 @@ export default function ShoppingSharing({
     };
 
     const row = 'flex min-h-12 items-center justify-between gap-3';
-    const quiet = 'min-h-11 shrink-0 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger disabled:opacity-60';
+    const quiet = 'min-h-11 shrink-0 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger disabled:text-faint';
     const heading = 'text-xs font-bold uppercase tracking-widest text-muted';
     const onList = household ? household.members.length + household.invited.length : 0;
 
@@ -238,7 +238,7 @@ export default function ShoppingSharing({
                             aria-checked={canAdd}
                             disabled={busy === 'canAdd'}
                             onClick={() => void toggleCanAdd()}
-                            className="mt-3 flex min-h-11 w-full items-center gap-3 text-left text-sm disabled:opacity-60"
+                            className="mt-3 flex min-h-11 w-full items-center gap-3 text-left text-sm disabled:text-faint"
                         >
                             <span
                                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${canAdd ? 'border-transparent bg-ink text-page' : 'border-control'}`}

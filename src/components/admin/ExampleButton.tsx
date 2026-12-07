@@ -45,7 +45,7 @@ export default function ExampleButton({ kind }: { kind: 'post' | 'collection' })
                 type="button"
                 onClick={() => void make()}
                 disabled={busy}
-                className="underline underline-offset-4 hover:text-ink disabled:opacity-50"
+                className="underline underline-offset-4 hover:text-ink disabled:text-faint"
             >
                 <BusyLabel busy={busy}>{kind === 'post' ? t('post') : t('collection')}</BusyLabel>
             </button>
