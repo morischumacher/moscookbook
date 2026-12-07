@@ -1,4 +1,5 @@
 import { getSiteUrl } from './siteUrl';
+import { APP_NAME } from './brand';
 
 /**
  * Passkeys: signing in with Face ID, Touch ID or a password manager instead
@@ -16,7 +17,7 @@ import { getSiteUrl } from './siteUrl';
  * forged Host header cannot ask for a passkey that belongs to somewhere else.
  */
 
-export const RP_NAME = "Mo'sCookbook";
+export const RP_NAME = APP_NAME;
 
 /** How long a challenge may wait for its answer. */
 export const CHALLENGE_MS = 5 * 60 * 1000;

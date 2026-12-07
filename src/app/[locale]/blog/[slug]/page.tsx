@@ -6,6 +6,7 @@ import { getCurrentUser } from '@/lib/auth';
 import PostArticle, { postAboutSelect, type PostRow } from '@/components/post/PostArticle';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { shareUrl } from '@/lib/shareToken';
+import { APP_NAME } from '@/lib/brand';
 
 const postSelect = {
     id: true,
@@ -51,13 +52,13 @@ export async function generateMetadata({
         const user = post ? await getCurrentUser() : null;
         const mayRead = Boolean(user && (post!.publishedAt !== null || user.admin));
         return {
-            title: post && mayRead ? `${post.title} — mo'scookbook` : "mo'scookbook",
+            title: post && mayRead ? `${post.title} — ${APP_NAME}` : APP_NAME,
             robots: { index: false, follow: false },
         };
     }
 
     return {
-        title: `${post.title} — mo'scookbook`,
+        title: `${post.title} — ${APP_NAME}`,
         openGraph: {
             title: post.title,
             type: 'article',

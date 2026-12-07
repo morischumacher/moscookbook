@@ -3,7 +3,7 @@
 ## 0. Core Engineering Principle: Prevent Systemic Issues
 - **Prevent Future Issues, Don't Just Patch Symptoms**: When working on any task, error, or feature, the primary goal is always to address the underlying root cause and implement guards that prevent similar problems across the entire application in the future—never just patch the single specific instance.
 - **Defensive Boundary Validation**: Always validate response formats and edge cases at system boundaries (e.g. check for HTML error documents in XML/JSON parsers, guard user-agent headers, handle HTTP 403 WAF blocks gracefully).
-- **Build Invariants**: Always run full verification (`npm run verify`, which includes linting, tests, Prisma generation, and typechecking) before committing, ensuring no broken syntax or invalid exports reach production.
+- **Build Invariants**: Always run the full check (`npm run check`, see CLAUDE.md) before committing, ensuring no broken syntax or invalid exports reach production.
 
 ## 1. Importer & Capture Pipeline Rules
 1. **Rule-Based Linked Recipe Fetching**: `fromLinkedRecipe` in `src/lib/captureProcess.ts` must use `RULES_ONLY` when parsing linked URLs from video/post captions. This ensures free JSON-LD extraction without wasting AI tokens or causing transcript replay mismatches in `tests/transcript.test.ts`.

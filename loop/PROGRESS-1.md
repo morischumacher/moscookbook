@@ -13,7 +13,10 @@
 | A7 M10 L-5 Origin | **erfüllt** | `src/lib/accessRules.ts` (`allowedOrigins`, `isCrossSiteWrite`), `tests/access.test.ts`, `scripts/e2e-cookie.mjs` |
 | A8 M10 L-7 Passwort-Rückfall | **erfüllt** | `prisma/migrations/0071_password_sign_in`, `api/account/password-sign-in`, `api/users/[id]` (PATCH), `components/account/Passkeys.tsx`, `scripts/e2e-auth.mjs`, `tests/passwordFallback.test.ts` |
 | A9 M7 axe + Überlauf | **erfüllt** | `scripts/e2e-axe.mjs` (in `scripts/e2e.sh`), Seed Sammlung + Menü in `scripts/mobile-seed.ts` |
-| A10–A12, B1–B5, C1–C6, D3–D7 | offen | |
+| A10 M8 Design-Kopie | **wartet auf Moritz (Frage 9)** | – |
+| A11 M1/M11/M12 Agenten-Doku | **erfüllt** | `CLAUDE.md`, `AGENTS.md`, `scripts/check-agent-docs.mjs` |
+| A12 Name „Cookbook“ | **erfüllt** (Wortmarke im Bild: D-Block) | `src/lib/brand.ts`, `scripts/check-name.mjs` |
+| B1–B5, C1–C6, D3–D7 | offen | |
 | D1 | **erfüllt** – von Moritz bestätigt (2026-12-07) | `mos-homebase/standard/frontend.md` |
 | D2 | **erfüllt** – Ausgangsmessung: 25 Befunde (4 Blocker, 11 hoch, 9 mittel, 1 Hinweis) | `docs/homebase/d2-befunde.md`, `scripts/shots.mjs` |
 
@@ -180,12 +183,32 @@
   erweiterten Matrix in D4/D6 dazu; A9 deckt die Seitenliste der Spec.
 - `npm run check` grün.
 
+### It. 9 – A11 Agenten-Doku, A12 Name; A10 angehalten
+- **A11:** `CLAUDE.md` nach der Homebase-Vorlage, beginnt mit den Leitplanken L1–L5, Logs, Login (nicht sensibel nach
+  G3; einzige Personendaten = Konten; Agenten nie echte Daten). `AGENTS.md` verweist nur noch darauf;
+  `.agents/rules/` gilt weiter, nennt jetzt `npm run check`. Prüfung `check:agent-docs` in `check:self`;
+  Gegenproben (L2 entfernt, AGENTS.md weg) ⇒ rot.
+- **A12:** ein Name `APP_NAME = 'Cookbook'` (`src/lib/brand.ts`) für Tab-Titel, Manifest, Home-Screen,
+  Passkey-Dialog (`RP_NAME` – nur Anzeige, die RP-ID bleibt), Mail-Absender; Mails, Texte DE/EN, Offline-Seite,
+  Aufgabenliste für Agenten umbenannt. Prüfung `check:name` (alter Name nur noch in Kommentaren und im `alt` der
+  Wortmarke); Gegenprobe (de.json zurückgesetzt) ⇒ 6 Funde.
+- **Auslegung:** Die Wortmarke (`public/logo.png`, Mail-Bild) zeigt weiter „mo'scookbook“; ihr `alt` beschreibt das
+  Bild und bleibt, bis das Bild neu ist – das gehört zur Optik (D3–D5), nicht zur Umbenennung.
+- Bestehender Test geändert: `tests/authTokens.test.ts` erwartete den alten Betreff (Spec A12 ändert ihn).
+- **A10 angehalten (Frage 9):** Die geteilten Design-Dateien der Homebase enthalten Teile, die nicht in ein
+  öffentliches Repo gehören. Einzelheiten und ein Nebenfund für C1 stehen im (privaten) Homebase-Repo,
+  `loop/PROGRESS-3.md`.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
   Klone/PRs betroffen, Force-Push auf `main`) oder so lassen? *Voreinstellung: so lassen, nur der aktuelle Stand ist
   sauber*. **Das Repo ist öffentlich** (GitHub-API `private: false`) – die Adresse ist damit für jeden lesbar.
 - **8** *Beantwortet (2026-12-07): bestätigt.* Frontend-Checkliste `mos-homebase/standard/frontend.md` (45 Regeln) bestätigen? *Ohne Bestätigung keine Messung (D2).*
+
+- **9** Was aus `vendor/` der Homebase ins öffentliche Cookbook-Repo kopiert wird – Frage und Voreinstellung im
+  Homebase-Repo (`loop/PROGRESS-3.md`, Frage 1).
 
 ## Neue Abhängigkeiten
 - (noch keine)

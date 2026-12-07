@@ -22,6 +22,7 @@ import { similarRecipes } from '@/lib/similarRecipes';
 import { inLanguage } from '@/lib/recipeTranslation';
 import { maysee } from '@/lib/recipeVisibility';
 import { loadRatingSummary } from '@/lib/ratingSummary';
+import { APP_NAME } from '@/lib/brand';
 
 // generateMetadata and the page itself both need the recipe; cache() makes
 // that a single database round trip per request instead of two. The rating
@@ -63,7 +64,7 @@ export async function generateMetadata({
     // Not even its title in the tab for somebody it is hidden from.
     if (recipe.onlyMe && !(await getCurrentUser())?.admin) return { title: t('notFound') };
 
-    const title = `${recipe.title} — mo'scookbook`;
+    const title = `${recipe.title} — ${APP_NAME}`;
 
     if (!recipe.isPublic) {
         // Not its title for a visitor it will be refused to: the metadata

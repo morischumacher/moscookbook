@@ -8,11 +8,12 @@ import ShoppingListView from '@/components/shopping/ShoppingListView';
 import ShoppingInvitations from '@/components/shopping/ShoppingInvitations';
 import ShoppingLists from '@/components/shopping/ShoppingLists';
 import { pageContainer, pageHeading, pageTop } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Shopping' });
-    return { title: `${t('title')} — mo'scookbook`, robots: { index: false, follow: false } };
+    return { title: `${t('title')} — ${APP_NAME}`, robots: { index: false, follow: false } };
 }
 
 /**

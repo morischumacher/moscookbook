@@ -147,12 +147,12 @@ export default function authTokensTests() {
     equal(
         'writes German for a German recipient',
         resetMail('a@b.c', 'Mo', 'https://x.test', 'de').subject,
-        "mo'scookbook: Passwort zurücksetzen"
+        "Cookbook: Passwort zurücksetzen"
     );
     equal(
         'falls back to English for a locale it does not know',
         resetMail('a@b.c', 'Mo', 'https://x.test', 'fr').subject,
-        "mo'scookbook: reset your password"
+        "Cookbook: reset your password"
     );
 
     // A name is user input and ends up inside an HTML document.

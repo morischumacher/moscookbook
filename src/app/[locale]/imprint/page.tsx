@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * The disclosure a published page needs.
@@ -31,7 +32,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Legal' });
-    return { title: `${t('imprintTitle')} — mo'scookbook` };
+    return { title: `${t('imprintTitle')} — ${APP_NAME}` };
 }
 
 export default async function ImprintPage() {

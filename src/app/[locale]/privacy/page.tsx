@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * What this site does with data, said in the order somebody would ask.
@@ -28,7 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Legal' });
-    return { title: `${t('privacyTitle')} — mo'scookbook` };
+    return { title: `${t('privacyTitle')} — ${APP_NAME}` };
 }
 
 /** The sections, in the order the questions come. */

@@ -5,11 +5,12 @@ import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import WelcomePicture from '@/components/account/WelcomePicture';
 import { pageContainer, pageHeading, pageTop } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Welcome' });
-    return { title: `${t('title')} — mo'scookbook`, robots: { index: false, follow: false } };
+    return { title: `${t('title')} — ${APP_NAME}`, robots: { index: false, follow: false } };
 }
 
 /** Where only the path may go on to: never another site. */

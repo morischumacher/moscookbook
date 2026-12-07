@@ -3,6 +3,7 @@ import nodemailer from 'nodemailer';
 import { getSiteUrl } from './siteUrl';
 import { BRAND_MARK_CID, BRAND_MARK_PNG_BASE64 } from './brandMark';
 import { logError } from './log';
+import { APP_NAME } from './brand';
 
 /**
  * Sending mail.
@@ -39,7 +40,7 @@ function settings(): MailSettings | null {
         user,
         password,
         // A display name so the message does not arrive looking like a machine.
-        from: process.env.MAIL_FROM || `mo'scookbook <${user}>`,
+        from: process.env.MAIL_FROM || `${APP_NAME} <${user}>`,
     };
 }
 

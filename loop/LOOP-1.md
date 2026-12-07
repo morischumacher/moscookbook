@@ -52,8 +52,8 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 - [x] A8 M10 L-7: Sperre nach Fehlversuchen, Mail bei neuem Passkey, Passwort je Konto abschaltbar, Wiederherstellung per Neu-Einladung – je ein Test.
 - [x] A9 M7: E2E gegen den Build mit axe, 0 Verstöße, 390×844 + 1280×800, hell + dunkel, Überlauf mit Ersatzschrift – auf den öffentlichen Seiten und den wichtigsten privaten. Seiten: Start, Rezept, Login, Sammlung, Menü, Konto, Einkaufsliste (Voreinstellung bestätigt).
 - [ ] A10 M8: `vendor/mos-design/` aus der Homebase kopiert, Lock + Prüfung (`check:mos-design`, alter `check:design` umbenannt). Lader: siehe D5.
-- [ ] A11 M1/M11/M12: `CLAUDE.md` mit Daten-Leitplanken, `AGENTS.md` verweist darauf; Loop-Dateien.
-- [ ] A12 Name „Cookbook“ statt „mo'scookbook“ in Titel, Manifest, `RP_NAME`; Marke „momacher“ nicht übersetzt (E13).
+- [x] A11 M1/M11/M12: `CLAUDE.md` mit Daten-Leitplanken, `AGENTS.md` verweist darauf; Loop-Dateien.
+- [x] A12 Name „Cookbook“ statt „mo'scookbook“ in Titel, Manifest, `RP_NAME`; Marke „momacher“ nicht übersetzt (E13).
 
 **B – Adressen und Login** (E8: moscookbook.com bleibt kanonisch)
 - [ ] B1 Kanonisch `https://moscookbook.com` fest in der Konfiguration; RP-ID bleibt `moscookbook.com` (L-1, L-2) –
