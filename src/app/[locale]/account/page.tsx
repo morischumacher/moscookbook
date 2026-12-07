@@ -59,7 +59,8 @@ export default async function AccountPage({
             {/* No "Mia · mia@…" line here any more: name and address each stand in their own section below, with
                 "Ändern" beside them, and said twice the page looked as if one of them were empty (D2 B12). */}
 
-            <section className="mt-10 border-t border-line pt-6">
+            {/* No rule of its own: the heading's rule is right above it, and two read as a gap (D6 R1-21). */}
+            <section className="mt-6">
                 <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
                     {t('pictureTitle')}
                 </h2>

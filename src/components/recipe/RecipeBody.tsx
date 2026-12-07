@@ -406,7 +406,7 @@ export default function RecipeBody({
                     <button
                         type="button"
                         onClick={() => setCookMode(true)}
-                        className={`${buttonPrimarySmall} flex-1 gap-2 sm:flex-none`}
+                        className={`${buttonPrimarySmall} w-full gap-2 whitespace-nowrap sm:w-auto`} // one per line on a phone: side by side, the label broke in two (D6 R1-27)
                     >
                         {cooking ? t('resumeCooking') : t('cookModeStart')}
                     </button>

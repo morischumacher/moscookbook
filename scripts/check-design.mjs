@@ -132,6 +132,15 @@ for (const file of walk('src')) {
             if (!/<Link\b|<button\b/.test(body))
                 problems.push(`${where}  an empty state without a next step\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
         }
+        // A page heading carries its rule; a first section with border-t right under it drew a second (D6 R1-21).
+        if (line.includes('{pageHeading}')) {
+            const next = lines
+                .slice(index + 1, index + 14)
+                .map((text) => text.trim())
+                .find((text) => text && !/^(\{\/\*|\*|\/\/)/.test(text) && !/\*\/\}$/.test(text) && !/^<\/h1>$/.test(text));
+            if (next && /\bborder-t\b/.test(next))
+                problems.push(`${where}  two rules under the page heading\n    The heading (pageHeading) has its rule; drop border-t on what follows it.`);
+        }
         // The same, written as a bare sentence: "Noch keine Geräte." at the top left, without what comes next
         // (D6 R1-17). A paragraph holding nothing but a "none"/"no…"/"empty…" text is an empty state too.
         // One followed by its way out (a button, a link, a component) is fine; a passing remark inside a section

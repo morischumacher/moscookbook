@@ -27,7 +27,9 @@ export function BusyLabel({
 }) {
     const shown = useLoader(busy);
     return (
-        <span className="inline-grid items-center justify-items-center" data-busy={shown ? '' : undefined}>
+        // text-decoration inherited: a grid is not underlined by its parent, so a text button's underline vanished
+        // under its label (D6 R1-15).
+        <span className="inline-grid items-center justify-items-center [text-decoration:inherit]" data-busy={shown ? '' : undefined}>
             <span className={`col-start-1 row-start-1 ${shown ? 'invisible' : ''}`}>{children}</span>
             <span
                 aria-hidden="true"
