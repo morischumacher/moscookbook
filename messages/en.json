@@ -222,7 +222,8 @@
     "resetSaving": "Saving…",
     "verifySending": "Sending…",
     "emailMissing": "Enter your email address.",
-    "passwordMissing": "Enter your password."
+    "passwordMissing": "Enter your password.",
+    "passkeyUnsupported": "This browser cannot sign in with a passkey. Use your password."
   },
   "Admin": {
     "loadingPage": "Fetching the page…",

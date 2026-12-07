@@ -222,7 +222,8 @@
     "resetSaving": "Speichert …",
     "verifySending": "Sendet …",
     "emailMissing": "Gib deine E-Mail-Adresse ein.",
-    "passwordMissing": "Gib dein Passwort ein."
+    "passwordMissing": "Gib dein Passwort ein.",
+    "passkeyUnsupported": "Dieser Browser kann sich nicht mit einem Passkey anmelden. Nimm dein Passwort."
   },
   "Admin": {
     "loadingPage": "Seite wird geladen…",

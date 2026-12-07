@@ -16,6 +16,9 @@ import { BusyLabel } from '@/components/ui/Busy';
 const AUTOFILL_REFRESH_MS = 4 * 60 * 1000;
 const AUTOFILL_RETRY_MS = 3000;
 
+/** A failure the server described, in the page's language – the one kind whose words are shown as they are. */
+class Said extends Error {}
+
 export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (admin: boolean) => void; onError: (message: string) => void }) {
     const t = useTranslations('Auth');
     const [supported, setSupported] = useState(false);
@@ -33,9 +36,21 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
         return name === 'NotAllowedError' || name === 'AbortError';
     };
 
+    /**
+     * What a failure is called on the page. The server's answers are already in the page's language (`Said`); the
+     * browser's are not – an English sentence about "allowCredentials lists" stood above the form – so those are
+     * named by their kind, never quoted.
+     */
+    const words = (error: unknown) =>
+        error instanceof Said
+            ? error.message
+            : error instanceof Error && error.name === 'NotSupportedError'
+              ? t('passkeyUnsupported')
+              : t('failed');
+
     const signIn = async (autofill: boolean, mine: number) => {
         const optionsRes = await fetch('/api/auth/passkey-options', { method: 'POST' });
-        if (!optionsRes.ok) throw new Error(await messageFrom(optionsRes, t('failed')));
+        if (!optionsRes.ok) throw new Said(await messageFrom(optionsRes, t('failed')));
         const optionsJSON = await optionsRes.json();
         if (mine !== generation.current) return 'superseded';
         const answer = await startAuthentication({ optionsJSON, useBrowserAutofill: autofill });
@@ -45,7 +60,7 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
             body: JSON.stringify(answer),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(sayable(data?.message, t('failed')));
+        if (!res.ok) throw new Said(sayable(data?.message, t('failed')));
         onSignedIn(Boolean(data.admin));
         return 'signed-in';
     };
@@ -56,8 +71,12 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
         const mine = ++generation.current;
         signIn(true, mine).catch((error) => {
             if (mine !== generation.current) return;
-            // Shown, not swallowed: an autofill that failed used to leave the page doing nothing at all.
-            if (!quiet(error)) onError(error instanceof Error && error.message ? error.message : t('failed'));
+            // The browser cannot wait for a passkey in the field after all: the button is still there, and asking
+            // again every few seconds would only fail again.
+            if (error instanceof Error && error.name === 'NotSupportedError') return;
+            // The server's refusal is shown, not swallowed: an autofill that failed used to leave the page doing
+            // nothing at all. The browser's own ends of a waiting autofill (dismissed, cancelled) are not news.
+            if (error instanceof Said) onError(error.message);
             // After a pause, so a server that keeps refusing (429) is not asked in a loop.
             window.setTimeout(() => {
                 if (mine === generation.current) startAutofill();
@@ -104,7 +123,7 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
                 try {
                     if ((await signIn(false, mine)) === 'signed-in') return;
                 } catch (error) {
-                    if (!quiet(error)) onError(error instanceof Error && error.message ? error.message : t('failed'));
+                    if (!quiet(error)) onError(words(error));
                 } finally {
                     buttonRunning.current = false;
                     setBusy(false);

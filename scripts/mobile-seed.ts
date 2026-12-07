@@ -107,6 +107,18 @@ async function main() {
             },
         });
     }
+    // A published blog entry, so the blog is seen with something in it (D2 B3).
+    if (!(await prisma.post.findUnique({ where: { slug: 'ein-abend-mit-laab-gai' } }))) {
+        await prisma.post.create({
+            data: {
+                title: 'Ein Abend mit Laab Gai',
+                slug: 'ein-abend-mit-laab-gai',
+                body: 'Viel Minze, viel Limette, und der geröstete Reis kommt erst ganz zum Schluss dazu.\n\nDazu passt Klebreis.',
+                publishedAt: new Date('2026-06-21T18:00:00Z'),
+                ...(recipe ? { recipes: { create: [{ recipeId: recipe.id, position: 0 }] } } : {}),
+            },
+        });
+    }
     console.log('mobile seed: ready');
 }
 

@@ -245,6 +245,13 @@ const visitorPage = await visitor.newPage();
 await flow('Formular unvollständig (Fehler am Feld, F17/F24)', visitorPage, async () => {
     const page = visitorPage;
     await page.goto(`${BASE}/de/login`, { waitUntil: 'networkidle' });
+    // Nothing said before anything was done: this browser has passkeys but no autofill for them, and its English
+    // refusal stood above the form (shots, D6).
+    // In <main>: Next's route announcer is an alert of its own, one pixel wide.
+    expect(
+        !(await visible(page.locator('main [role=alert]'), 2500)),
+        'the empty sign-in page shows a message by itself'
+    );
     await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
     await fieldError(page, 'email', /E-Mail-Adresse/);
     // The next missing one, once the first is there; and typing takes the first message away.
