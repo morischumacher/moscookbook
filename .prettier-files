@@ -13,3 +13,4 @@ scripts/e2e-axe.mjs
 scripts/check-agent-docs.mjs
 scripts/check-name.mjs
 src/lib/brand.ts
+scripts/e2e-hosts.mjs

@@ -16,7 +16,12 @@
 | A10 M8 Design-Kopie | **wartet auf Moritz (Frage 9)** | – |
 | A11 M1/M11/M12 Agenten-Doku | **erfüllt** | `CLAUDE.md`, `AGENTS.md`, `scripts/check-agent-docs.mjs` |
 | A12 Name „Cookbook“ | **erfüllt** (Wortmarke im Bild: D-Block) | `src/lib/brand.ts`, `scripts/check-name.mjs` |
-| B1–B5, C1–C6, D3–D7 | offen | |
+| B1 kanonische Adresse fest | **erfüllt** | `CANONICAL_SITE_URL` in `src/lib/siteUrl.ts`, `tests/siteUrl.test.ts` |
+| B2 Weiterleitung 308 | **erfüllt** (im Code; Vercel-Domain = Checkliste Moritz) | `next.config.ts`, `scripts/e2e-hosts.mjs` |
+| B3 M15-Ausnahme | **erfüllt** (Text); Domain-Verlängerung + Sperre = Checkliste Moritz | `CLAUDE.md` |
+| B4 Fuß → momacher.com/imprint | **zurückgestellt bis C1** (sonst Links ins Leere) | – |
+| B5 Passkey-Checkliste | **an Moritz übergeben** | Homebase `loop/PROGRESS-3.md` |
+| C1–C6, D3–D7 | offen | |
 | D1 | **erfüllt** – von Moritz bestätigt (2026-12-07) | `mos-homebase/standard/frontend.md` |
 | D2 | **erfüllt** – Ausgangsmessung: 25 Befunde (4 Blocker, 11 hoch, 9 mittel, 1 Hinweis) | `docs/homebase/d2-befunde.md`, `scripts/shots.mjs` |
 
@@ -198,6 +203,24 @@
 - **A10 angehalten (Frage 9):** Die geteilten Design-Dateien der Homebase enthalten Teile, die nicht in ein
   öffentliches Repo gehören. Einzelheiten und ein Nebenfund für C1 stehen im (privaten) Homebase-Repo,
   `loop/PROGRESS-3.md`.
+- `npm run check` grün.
+
+### It. 10 – B1–B3 Adressen
+- **B1:** In Produktion (`VERCEL_ENV` bzw. im Browser `NEXT_PUBLIC_VERCEL_ENV` = `production`) ist die Adresse immer
+  `https://moscookbook.com` (`CANONICAL_SITE_URL`) – keine Einstellung und kein Request ändert sie, die RP-ID bleibt
+  `moscookbook.com`, bestehende Passkeys gelten weiter, keine Mail. Previews und Entwicklung wie bisher.
+  Test zuerst: 11 rot – darunter genau das Risiko: eine falsche Einstellung hätte die RP-ID auf eine andere Domain
+  gelegt und jeden Passkey ungültig gemacht.
+- **Restrisiko aus It. 6 erledigt:** `NEXT_PUBLIC_SITE_URL` auf Vercel kann Schreiben nicht mehr mit 403 sperren.
+- **B2:** Regel in `next.config.ts` (`has: host = cookbook.momacher.com`, 308 auf denselben Pfad + Query) – läuft vor
+  dem Proxy, also nie Cookie oder Login. E2E `scripts/e2e-hosts.mjs` mit echtem Host-Header (6 Anfragen, auch POST
+  aufs Login mit richtigem Passwort) + Kontrolle der eigenen Adresse. Vorher rot: 18 Funde (Seite, Cookie, 307 auf
+  /en). Testfehler unterwegs behoben (Wurzel-URL normalisiert; der Body der Weiterleitung ist ihr Ziel).
+- **B3:** M15-Ausnahme mit Begründung in `CLAUDE.md`.
+- **Anbieter-Klicks** (Branch-Schutz, Vercel-Domain für B2, Verlängerung + Sperre, Passkeys auf den Konten) als
+  Checkliste für Moritz im privaten Homebase-Repo (`loop/PROGRESS-3.md`) – sie beschreibt, wie seine Konten
+  abgesichert sind, und gehört nicht in ein öffentliches Repo.
+- **B4 zurückgestellt bis C1:** Die Startseite ist noch nicht online; Links auf ihr Impressum gingen ins Leere.
 - `npm run check` grün.
 
 ## Fragen an Moritz (mit Voreinstellung)

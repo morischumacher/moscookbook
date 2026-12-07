@@ -56,12 +56,12 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 - [x] A12 Name „Cookbook“ statt „mo'scookbook“ in Titel, Manifest, `RP_NAME`; Marke „momacher“ nicht übersetzt (E13).
 
 **B – Adressen und Login** (E8: moscookbook.com bleibt kanonisch)
-- [ ] B1 Kanonisch `https://moscookbook.com` fest in der Konfiguration; RP-ID bleibt `moscookbook.com` (L-1, L-2) –
+- [x] B1 Kanonisch `https://moscookbook.com` fest in der Konfiguration; RP-ID bleibt `moscookbook.com` (L-1, L-2) –
       Test: ein Request mit Host `cookbook.momacher.com` oder einem fremden Host ändert die RP-ID nicht; bestehende
       Passkeys gelten weiter, **kein Hinweis, keine Mail** (Frage 4 entfällt).
-- [ ] B2 `cookbook.momacher.com` leitet per 308 auf denselben Pfad + Query unter moscookbook.com; dort gibt es nie ein
+- [x] B2 `cookbook.momacher.com` leitet per 308 auf denselben Pfad + Query unter moscookbook.com; dort gibt es nie ein
       Login, Cookie oder eine Antwort außer der Weiterleitung – Test.
-- [ ] B3 M15-Ausnahme mit Begründung in `CLAUDE.md` (E8); moscookbook.com: Auto-Verlängerung + Registrar-Sperre an
+- [x] B3 M15-Ausnahme mit Begründung in `CLAUDE.md` (E8); moscookbook.com: Auto-Verlängerung + Registrar-Sperre an
       (Checkliste Moritz, RDAP-Beleg des neuen Ablaufdatums).
 - [ ] B4 Fuß verlinkt `https://momacher.com/imprint` und `/privacy`; die alten Cookbook-Seiten leiten dorthin weiter,
       sobald die Startseite gefüllt ist (Frage 2).

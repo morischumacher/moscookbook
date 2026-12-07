@@ -34,6 +34,15 @@ einzigen Personendaten sind die Login-Konten (Name, E-Mail, Passwort-Hash, Passk
   geteilt.
 - **Keine Klicks bei Anbietern:** Domain, DNS, Vercel, Branch-Schutz, Käufe macht Moritz.
 
+## Ausnahme von M15 (Adresse)
+
+M15 verlangt `<app>.<domain>`, also `cookbook.momacher.com`. Das Cookbook bleibt **unter `moscookbook.com`**
+(Moritz, PLAN E8): die Passkeys gehören zur RP-ID `moscookbook.com` – ein Umzug machte jeden ungültig –, und Adresse,
+Mail und Name heißen gleich. `cookbook.momacher.com` leitet nur weiter (308, gleicher Pfad und Query, kein Cookie,
+kein Login; `next.config.ts`, Test `scripts/e2e-hosts.mjs`). Die Adresse ist im Code fest
+(`CANONICAL_SITE_URL` in `src/lib/siteUrl.ts`), in Produktion zählt keine Einstellung. Folge: `moscookbook.com` darf
+nie auslaufen – Auto-Verlängerung und Registrar-Sperre wie bei der Homebase-Domain (Checkliste bei Moritz).
+
 ## Befehle
 
 | Befehl | Zweck |

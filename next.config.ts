@@ -74,7 +74,19 @@ const nextConfig: NextConfig = {
   // Where a password manager sends you to change this site's password:
   // 1Password, iCloud Keychain and Chrome all look for this address.
   async redirects() {
-    return [{ source: '/.well-known/change-password', destination: '/de/account', permanent: false }];
+    return [
+      /*
+       * The old address forwards, and does nothing else (PLAN E8, spec B2): same path and query, 308 so a POST
+       * stays a POST and nothing is cached as content. Runs before the proxy – no cookie, no sign-in there.
+       */
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'cookbook.momacher.com' }],
+        destination: 'https://moscookbook.com/:path*',
+        permanent: true,
+      },
+      { source: '/.well-known/change-password', destination: '/de/account', permanent: false },
+    ];
   },
 
   async headers() {
