@@ -6,6 +6,7 @@ import { aiCapability } from './aiConfig';
 import { hostOf } from './siteProfile';
 import { anonymize, captureSnapshot, errorSnapshot, ticketSnapshot, type WorkKind } from './workItems';
 import { captureIsObvious, errorIsObvious } from './workAuto';
+import { logError } from './log';
 
 /**
  * The work list's side of the database: snapshots, and keeping each item in
@@ -331,7 +332,7 @@ export async function syncWorkItem(
     } catch (error) {
         // Never `failed()`: that records an error, which syncs, which could
         // fail again. The log is enough.
-        console.error('Work list: keeping an item in step failed:', error);
+        logError('Work list: keeping an item in step failed', error);
     }
 }
 

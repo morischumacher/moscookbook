@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { BRAND_MARK_CID, BRAND_MARK_PNG_BASE64 } from './brandMark';
+import { logError } from './log';
 
 /**
  * Sending mail.
@@ -99,7 +100,7 @@ export async function sendMail(mail: Mail): Promise<SendResult> {
     } catch (error) {
         // Never rethrown: the caller has already decided what the person sees,
         // and it must not depend on whether a mail server was reachable.
-        console.error('Could not send mail:', error);
+        logError('Could not send mail', error);
         return 'failed';
     }
 }

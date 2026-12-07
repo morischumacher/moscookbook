@@ -1,6 +1,7 @@
 import prisma from './prisma';
 import { hashToken, tokenState, type TokenPurpose, type TokenState } from './authTokens';
 import { inviteState, type InviteState } from './invite';
+import { logError } from './log';
 
 /**
  * Is this link still worth showing a form for?
@@ -44,7 +45,7 @@ export async function linkState(
         // error page: the form still works, and the API route makes the real
         // decision a moment later. Reporting "valid" here is optimistic on
         // purpose — it is the one answer that costs nothing if it is wrong.
-        console.error('Could not read link state:', error);
+        logError('Could not read link state', error);
         return 'valid';
     }
 }
@@ -75,7 +76,7 @@ export async function inviteLinkState(
 
         return inviteState(record, now);
     } catch (error) {
-        console.error('Could not read invitation state:', error);
+        logError('Could not read invitation state', error);
         return 'valid';
     }
 }

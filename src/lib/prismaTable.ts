@@ -1,4 +1,5 @@
 import prisma from './prisma';
+import { logWarn } from './log';
 
 /**
  * A Prisma model that may not be in the generated client yet.
@@ -35,10 +36,10 @@ export function optionalTable<T extends Record<string, (...args: never[]) => unk
     if (!model || typeof model[probe] !== 'function') {
         if (!warned.has(name)) {
             warned.add(name);
-            console.warn(
-                `The Prisma client does not know about "${name}" yet. ` +
-                `Run \`npx prisma generate\`. ${consequence}`
-            );
+            // The model name is from the program, never from a person; the
+            // consequence is a constant sentence for whoever reads the dev log.
+            logWarn('The Prisma client lacks a model. Run npx prisma generate', { kind: name });
+            void consequence;
         }
         return null;
     }

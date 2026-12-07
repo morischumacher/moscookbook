@@ -38,6 +38,7 @@ import ownership from './ownership.test';
 import ticketPath from './ticketPath.test';
 import activityPush from './activityPush.test';
 import oysterMark from './oysterMark.test';
+import log from './log.test';
 import cookProgress from './cookProgress.test';
 import motion from './motion.test';
 import safeFetch, { readCappedTests } from './safeFetch.test';
@@ -153,6 +154,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['ticketPath', ticketPath],
     ['activityPush', activityPush],
     ['oysterMark', oysterMark],
+    ['log', log],
     ['cookProgress', cookProgress],
     ['motion', motion],
     ['safeFetch', safeFetch],

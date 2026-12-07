@@ -2,6 +2,7 @@ import { after } from 'next/server';
 import prisma from './prisma';
 import { prepareErrorReport } from './errorReport';
 import { syncWorkItem } from './workItemsDb';
+import { logError } from './log';
 
 /**
  * Records a server-side failure alongside the client ones.
@@ -34,16 +35,17 @@ export async function reportServerError(
         // Onto the work list if it is a bug, or reopened there if it is back.
         await syncWorkItem('error', row.id);
     } catch (reportingError) {
-        console.error('Could not store a server error report:', reportingError);
+        logError('Could not store a server error report', reportingError);
     }
 }
 
 /**
  * What a route's catch block calls.
  *
- * `console.error(label, error)` stays — the platform log is still where the
- * full stack is read when somebody is looking — and the same failure is
- * recorded where somebody will *see* it. Fire-and-forget: the response goes
+ * The platform log gets the label and the kind of error only (lib/log.ts,
+ * Mo's Standard M6) — never the message, which can quote what a person typed.
+ * The message and the stack are recorded in the error log, where somebody
+ * will *see* them. Fire-and-forget: the response goes
  * out at once, and a reporter that could not write says so in the log and
  * nowhere else.
  *
@@ -52,7 +54,7 @@ export async function reportServerError(
  * is what tells two of them apart on the list.
  */
 export function failed(label: string, error: unknown): void {
-    console.error(label, error);
+    logError(label, error);
 
     /*
      * Inside `after()`, where there is a request to attach it to.

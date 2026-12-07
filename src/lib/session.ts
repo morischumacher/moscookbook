@@ -1,4 +1,5 @@
 import { SessionOptions } from 'iron-session';
+import { logWarn } from './log';
 
 /**
  * Only ever used when running locally without a configured secret.
@@ -25,10 +26,7 @@ function resolveSessionPassword(): string {
 
     if (!warnedAboutFallback) {
         warnedAboutFallback = true;
-        console.warn(
-            '[session] SECRET_COOKIE_PASSWORD is not set (or too short). ' +
-            'Falling back to an insecure development password — never use this in production.'
-        );
+        logWarn('[session] SECRET_COOKIE_PASSWORD is not set, using an insecure development password');
     }
 
     return DEV_FALLBACK_PASSWORD;

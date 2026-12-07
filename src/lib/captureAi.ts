@@ -18,6 +18,7 @@ import { titleProblem } from './draftQuality';
 import type { AiTrace, ProcessedCapture, ProcessOptions } from './captureTypes';
 import { mergeDrafts } from './captureDraft';
 import { reason } from './captureReasons';
+import { logError } from './log';
 
 /** The trace of a path that never asked. */
 export const NOT_ASKED: AiTrace = { provider: null, asked: false, failed: false };
@@ -123,7 +124,7 @@ export async function fillGapsWithAi(
         // Logged, not raised. The rules' answer is still on the table and the
         // person sharing a link in a supermarket does not care which of three
         // providers was having an afternoon.
-        console.error('The AI could not help with this capture:', error);
+        logError('The AI could not help with this capture', error);
         return { draft, trace: { provider, asked: true, failed: true } };
     }
 }

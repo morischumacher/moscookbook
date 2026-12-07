@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import prisma from '@/lib/prisma';
 import { getSiteUrl } from '@/lib/siteUrl';
+import { logError } from '@/lib/log';
 
 /**
  * Everything that is actually public, in both languages.
@@ -65,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     } catch (error) {
         // An empty sitemap is a fine answer to a crawler; an exception here
         // would be a 500 on a file robots.txt points at, which is worse.
-        console.error('Could not build the sitemap:', error);
+        logError('Could not build the sitemap', error);
         return [];
     }
 

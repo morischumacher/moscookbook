@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import prisma from './prisma';
+import { logError } from './log';
 
 /**
  * A rate limit that all the instances share.
@@ -95,7 +96,7 @@ export async function rateLimitShared(
             retryAfterSeconds,
         };
     } catch (error) {
-        console.error('Shared rate limit unavailable:', error);
+        logError('Shared rate limit unavailable', error);
         return ALLOW_ON_FAILURE;
     }
 }

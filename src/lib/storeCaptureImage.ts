@@ -1,5 +1,6 @@
 import { put } from '@vercel/blob';
 import { CONTENT_TYPE_OF, imageTypeOf } from './uploadImage';
+import { logError } from './log';
 
 /**
  * A screenshot that arrived with a share, put into our own store.
@@ -64,7 +65,7 @@ export async function storeCaptureImage(base64: string, mediaType: string): Prom
 
         return { ok: true, url: blob.url };
     } catch (error) {
-        console.error('Storing a capture picture failed:', error);
+        logError('Storing a capture picture failed', error);
         return { ok: false, reason: 'store-failed' };
     }
 }

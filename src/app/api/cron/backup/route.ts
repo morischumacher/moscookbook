@@ -19,6 +19,7 @@ import {
 } from '@/lib/archive';
 import { failed } from '@/lib/reportServerError';
 import { recordBackupRun } from '@/lib/backupStatus';
+import { logError, logInfo } from '@/lib/log';
 
 /**
  * A backup nobody has to remember.
@@ -178,10 +179,10 @@ export async function GET(req: NextRequest) {
         // And never at the backup's expense: a sweep that throws used to stop
         // the week's archive from being written.
         const sweptLimits = await sweepRateLimits().catch((error: unknown) => {
-            console.error('Backup: sweeping rate limits failed:', error);
+            logError('Backup: sweeping rate limits failed', error);
             return 0;
         });
-        if (sweptLimits > 0) console.log(`Swept ${sweptLimits} closed rate-limit windows.`);
+        if (sweptLimits > 0) logInfo('Swept closed rate-limit windows', { count: sweptLimits });
 
         await put(
             `${PREFIX}${archiveFilename()}`,
@@ -201,7 +202,7 @@ export async function GET(req: NextRequest) {
         // And the work list, caught up with whatever happened this week —
         // after the backup is written, so a slow catch-up cannot keep it
         // from being written at all.
-        await syncAll().catch((error) => console.error('Work list catch-up failed:', error));
+        await syncAll().catch((error) => logError('Work list catch-up failed', error));
 
         // Pruned after the new one is written, never before: a prune that ran
         // first and then failed to write would leave one fewer backup than

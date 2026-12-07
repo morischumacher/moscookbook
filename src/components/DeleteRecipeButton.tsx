@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { useConfirm } from '@/components/ui/useConfirm';
 import InlineConfirm from '@/components/ui/InlineConfirm';
+import { logError } from '@/lib/log';
 
 export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
     const t = useTranslations('Admin');
@@ -23,7 +24,7 @@ export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
                 await ask({ title: t('deleteFailed'), kind: 'alert' });
             }
         } catch (error) {
-            console.error(error);
+            logError('Deleting a recipe failed', error);
             await ask({ title: t('genericError'), kind: 'alert' });
         } finally {
             setIsDeleting(false);

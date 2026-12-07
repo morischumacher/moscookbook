@@ -1,4 +1,5 @@
 import { del } from '@vercel/blob';
+import { logError } from './log';
 
 /**
  * Deleting the file behind a row.
@@ -81,7 +82,7 @@ export async function deleteBlobs(urls: (string | null | undefined)[]): Promise<
         await del(ours);
         return ours.length;
     } catch (error) {
-        console.error(`Could not delete ${ours.length} blob(s):`, error);
+        logError('Could not delete blobs', error, { count: ours.length });
         return 0;
     }
 }
