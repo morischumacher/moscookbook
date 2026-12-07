@@ -168,7 +168,8 @@ for (const size of SIZES) {
                     await page.fill('#email', 'nobody@example.test');
                     await page.fill('#password', 'wrong-password');
                     await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
-                    return shown(page.getByRole('alert'));
+                    // main: Next's route announcer is an alert too, there from the start (D6 R1-2).
+                    return shown(page.locator('main [role=alert]'));
                 });
                 await state(page, tag, who, 'login-empty-submit', async () => {
                     await page.goto(`${BASE}/de/login`, { waitUntil: 'networkidle' });
