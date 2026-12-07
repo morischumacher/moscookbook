@@ -21,7 +21,7 @@
   },
   "Home": {
     "haveMode": "Recipes with all of these ingredients",
-    "searchPlaceholder": "Search recipes – or ingredients with commas: zucchini, feta",
+    "searchPlaceholder": "Recipe or ingredients, e.g. feta, zucchini",
     "sortBy": "Sort by",
     "sortRecent": "Recently added",
     "sortViews": "Most viewed",

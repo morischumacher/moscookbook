@@ -15,6 +15,7 @@ import { UNIT_CHOICES } from '@/lib/unitChoice';
 import type { AiDecision, CardUnits } from '@/lib/ingredientDecideDb';
 import Loading from '@/components/ui/Loading';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 /** A further unit on a card, with its conversion to the main one ("7 Stück = 1 Bund"). */
 interface CardUnit {
@@ -346,7 +347,7 @@ export default function IngredientCatalog() {
                     </button>
                 </div>
                 {!q && (
-                    <div role="tablist" aria-label={t('views')} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+                    <ScrollRail role="tablist" className="mt-3" label={t('views')}>
                         {views.map((entry) => (
                             <button
                                 key={entry.id}
@@ -366,7 +367,7 @@ export default function IngredientCatalog() {
                                 {entry.count !== null && <span className={entry.count > 0 && entry.attention ? 'tabular-nums text-xs font-semibold' : chipCount}>{entry.count}</span>}
                             </button>
                         ))}
-                    </div>
+                    </ScrollRail>
                 )}
 
                 {!q && current === 'decide' ? (

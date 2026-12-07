@@ -21,7 +21,7 @@
   },
   "Home": {
     "haveMode": "Rezepte mit allen diesen Zutaten",
-    "searchPlaceholder": "Rezepte suchen – oder Zutaten mit Komma: Zucchini, Feta",
+    "searchPlaceholder": "Rezept oder Zutaten, z. B. Feta, Zucchini",
     "sortBy": "Sortieren",
     "sortRecent": "Zuletzt hinzugefügt",
     "sortViews": "Meistgelesen",

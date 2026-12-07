@@ -328,6 +328,55 @@ await flow('Platzhalter lesbar (F2, hell und dunkel)', member.page, async () => 
     }
 });
 
+/*
+ * F26 and F25/F9 on a phone (D2 B5, B6, B23): a placeholder is read whole, and a row that scrolls sideways says so –
+ * an arrow on the edge where more lies, which moves the row on.
+ */
+await flow('Handy: Platzhalter ganz, Leisten mit Pfeil (F25/F26)', member.page, async () => {
+    const page = await browser.newPage({
+        storageState: await member.context.storageState(),
+        locale: 'de-DE',
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+    });
+    for (const path of ['/de', '/de/tickets', '/de/shopping', '/de/admin']) {
+        await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+        const cut = await page.evaluate(() => {
+            const context = document.createElement('canvas').getContext('2d');
+            return [...document.querySelectorAll('input[placeholder]')]
+                .filter((field) => field.offsetParent !== null && field.type !== 'hidden')
+                .filter((field) => {
+                    const style = getComputedStyle(field);
+                    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                    const room = field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                    return context.measureText(field.placeholder).width > room + 1;
+                })
+                .map((field) => field.placeholder);
+        });
+        expect(cut.length === 0, `${path}: placeholder cut off at 390 px: "${cut.join('", "')}"`);
+    }
+    await page.goto(`${BASE}/de`, { waitUntil: 'networkidle' });
+    const rails = await page.evaluate(
+        () =>
+            [...document.querySelectorAll('[role=group]')].filter((rail) => rail.scrollWidth > rail.clientWidth + 4)
+                .length
+    );
+    expect(rails > 0, 'no row on the start page is wider than the phone – the check would prove nothing');
+    const arrow = page.locator('button:text-is("›")').first();
+    expect(await visible(arrow), 'a row that scrolls shows no arrow');
+    const before = await page.evaluate(() =>
+        [...document.querySelectorAll('[role=group]')].map((r) => r.scrollLeft).join()
+    );
+    await arrow.click();
+    await page.waitForTimeout(600);
+    const after = await page.evaluate(() =>
+        [...document.querySelectorAll('[role=group]')].map((r) => r.scrollLeft).join()
+    );
+    expect(before !== after, 'the arrow does not move the row');
+    await page.close();
+});
+
 await browser.close();
 
 if (problems.length) {

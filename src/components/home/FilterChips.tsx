@@ -8,6 +8,7 @@ import { useRouter, usePathname } from '@/i18n/routing';
 import { useSearchParams } from 'next/navigation';
 import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
 import { chipCount } from '@/lib/ui';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 export interface FacetValue {
     value: string;
@@ -133,8 +134,6 @@ export default function FilterChips({
         }`;
 
     /** A row of chips that scrolls sideways rather than wrapping on a phone. */
-    const railClass =
-        '-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden';
 
     const label = (
         translate: ReturnType<typeof useTranslations>,
@@ -183,7 +182,7 @@ export default function FilterChips({
 
             {/* Horizontal scroll rather than wrapping, so a long list stays one line on a phone. */}
             {(categories.length > 0 || isLoggedIn) && (
-                <div className={railClass} role="group" aria-label={t('category')}>
+                <ScrollRail label={t('category')}>
                     {/* First in the row, where the eye starts: your own
                         favourites were a small link at the bottom of the
                         filters, easy to miss. */}
@@ -213,7 +212,7 @@ export default function FilterChips({
                             <span className={chipCount}>{facet.count}</span>
                         </button>
                     ))}
-                </div>
+                </ScrollRail>
             )}
 
             {/*
@@ -224,7 +223,7 @@ export default function FilterChips({
                 below as soon as anything is set.
             */}
             {cuisines.length > 0 && (
-                <div className={railClass} role="group" aria-label={t('nationality')}>
+                <ScrollRail label={t('nationality')}>
                     {cuisines.map((facet) => (
                         <button
                             key={facet.value}
@@ -239,7 +238,7 @@ export default function FilterChips({
                             <span className={chipCount}>{facet.count}</span>
                         </button>
                     ))}
-                </div>
+                </ScrollRail>
             )}
 
             {/*
@@ -248,7 +247,7 @@ export default function FilterChips({
                 the cookbook's own tags, busiest first.
             */}
             {(quickCount > 0 || spicyCount > 0 || tags.length > 0) && (
-                <div className={railClass} role="group" aria-label={t('tagsLabel')}>
+                <ScrollRail label={t('tagsLabel')}>
                     {quickCount > 0 && (
                         <button
                             type="button"
@@ -292,7 +291,7 @@ export default function FilterChips({
                                 <span className={chipCount}>{facet.count}</span>
                             </button>
                         ))}
-                </div>
+                </ScrollRail>
             )}
 
             {/*

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { INBOX_SORTS, INBOX_STATES, type InboxQuery } from '@/lib/inboxFilter';
 import { chipCount } from '@/lib/ui';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 const chip = (active: boolean) =>
     `flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors ${
@@ -10,8 +11,6 @@ const chip = (active: boolean) =>
     }`;
 
 /** Sideways on a phone, wrapping once there is room. */
-const rail =
-    '-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden';
 
 /**
  * Search, source, state and order for the inbox. Only the sources and states
@@ -66,7 +65,7 @@ export default function InboxFilters({
             </div>
 
             {sources.length > 1 && (
-                <div className={rail} role="group" aria-label={t('filterSource')}>
+                <ScrollRail label={t('filterSource')}>
                     <button type="button" onClick={() => set({ source: '' })} aria-pressed={!query.source} className={chip(!query.source)}>
                         {t('filterAll')}
                         <span className={chipCount}>{total}</span>
@@ -83,11 +82,11 @@ export default function InboxFilters({
                             <span className={chipCount}>{source.count}</span>
                         </button>
                     ))}
-                </div>
+                </ScrollRail>
             )}
 
             {states.length > 1 && (
-                <div className={rail} role="group" aria-label={t('filterStatus')}>
+                <ScrollRail label={t('filterStatus')}>
                     {INBOX_STATES.filter((state) => stateCount(state) > 0).map((state) => (
                         <button
                             key={state}
@@ -100,7 +99,7 @@ export default function InboxFilters({
                             <span className={chipCount}>{stateCount(state)}</span>
                         </button>
                     ))}
-                </div>
+                </ScrollRail>
             )}
         </div>
     );

@@ -8,6 +8,7 @@ import { buttonPrimarySmall, chipCount } from '@/lib/ui';
 import type { ListSummary } from '@/lib/shoppingDb';
 import { listLabel } from './listLabel';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 /**
  * The person's lists as a row of chips — the main list first, then their own
@@ -48,7 +49,7 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
 
     return (
         <div className="mb-6">
-            <nav aria-label={t('listsLabel')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            <ScrollRail as="nav" wrap={false} label={t('listsLabel')}>
                 {lists.map((list) => (
                     <Link
                         key={list.id}
@@ -70,7 +71,7 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                         {t('maxLists', { count: 3 })}
                     </span>
                 )}
-            </nav>
+            </ScrollRail>
             {creating && (
                 <form {...fields.formProps}
                     onSubmit={(event) => {

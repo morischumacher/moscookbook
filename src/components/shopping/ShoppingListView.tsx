@@ -17,6 +17,7 @@ import ShoppingSharing from './ShoppingSharing';
 import ListSettings from './ListSettings';
 import AddRecipeSearch from './AddRecipeSearch';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 /**
  * The list, in the shop.
@@ -609,7 +610,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             )}
 
             {together && items.length > 0 && (
-                <div role="group" aria-label={t('filterLabel')} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+                <ScrollRail wrap={false} className="mt-3" label={t('filterLabel')}>
                     <button type="button" aria-pressed={who === 'all'} onClick={() => setWho('all')} className={filterChip(who === 'all')}>
                         {t('filterAll')}
                     </button>
@@ -624,7 +625,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         {t('filterNobody')}
                         <span className={chipCount}>{countFor((item) => item.buyerId === null)}</span>
                     </button>
-                </div>
+                </ScrollRail>
             )}
 
             {items.length === 0 ? (
