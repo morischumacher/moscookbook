@@ -3,13 +3,13 @@
 Read from the source by `scripts/interaction-map.ts`. Do not edit; run `npm run map`.
 The analysis lives in [interaction-map.md](./interaction-map.md).
 
-48 screens · 96 endpoints · 96 link edges · 99 call edges
+48 screens · 98 endpoints · 96 link edges · 101 call edges
 
 ## Screens
 
 | Route | Access | Proxy | Calls | Links to |
 |---|---|---|---|---|
-| `/[locale]/account` | account | requires session | `* /api/account`<br>`* /api/account/email`<br>`* /api/account/name`<br>`* /api/account/password`<br>`* /api/auth/logout`<br>`DELETE /api/account/avatar`<br>`DELETE /api/account/passkeys/[id]`<br>`GET /api/account/passkeys`<br>`POST /api/account/avatar`<br>`POST /api/account/passkeys`<br>`POST /api/account/passkeys/options` | `/[locale]/login` |
+| `/[locale]/account` | account | requires session | `* /api/account`<br>`* /api/account/email`<br>`* /api/account/name`<br>`* /api/account/password`<br>`* /api/auth/logout`<br>`DELETE /api/account/avatar`<br>`DELETE /api/account/passkeys/[id]`<br>`GET /api/account/passkeys`<br>`PATCH /api/account/password-sign-in`<br>`POST /api/account/avatar`<br>`POST /api/account/passkeys`<br>`POST /api/account/passkeys/options` | `/[locale]/login` |
 | `/[locale]/admin/ai` | admin | requires admin | `* /api/work`<br>`DELETE /api/ai-keys/[id]`<br>`DELETE /api/site-profiles/[id]`<br>`GET /api/ai-keys`<br>`GET /api/site-profiles`<br>`GET /api/work`<br>`GET /api/work-items/prompt`<br>`GET /api/work-items/token`<br>`PATCH /api/ai-keys`<br>`POST /api/ai-keys`<br>`POST /api/ai-keys/[id]/test`<br>`POST /api/site-profiles`<br>`POST /api/work-items/token` | `/[locale]/admin/ai/usage` |
 | `/[locale]/admin/ai/usage` | admin | requires admin | — | `/[locale]/admin/inbox` |
 | `/[locale]/admin/collections/[id]` | admin | requires admin | `* /api/collections`<br>`* /api/collections/[id]`<br>`DELETE /api/collections/[id]` | `/[locale]/admin/collections`<br>`/[locale]/collections/[id]` |
@@ -31,7 +31,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/admin/posts` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/posts/[id]`<br>`POST /api/examples` | `/[locale]/admin/posts/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/reports` | admin | requires admin | `* /api/errors`<br>`* /api/report-photos`<br>`* /api/tickets`<br>`DELETE /api/report-photos/[id]`<br>`DELETE /api/work-items`<br>`DELETE /api/work-items/[id]`<br>`GET /api/work-items`<br>`GET /api/work-items/[id]`<br>`POST /api/errors/[id]/photos`<br>`POST /api/work-items` | `/[locale]/admin/ai` |
 | `/[locale]/admin/tickets` | admin | requires admin | — | `/[locale]/admin/reports` |
-| `/[locale]/admin/users` | admin | requires admin | `DELETE /api/invites/[id]`<br>`DELETE /api/users/[id]`<br>`GET /api/invites`<br>`GET /api/invites/name`<br>`GET /api/users`<br>`PATCH /api/users/[id]/role`<br>`POST /api/invites` | — |
+| `/[locale]/admin/users` | admin | requires admin | `DELETE /api/invites/[id]`<br>`DELETE /api/users/[id]`<br>`GET /api/invites`<br>`GET /api/invites/name`<br>`GET /api/users`<br>`PATCH /api/users/[id]`<br>`PATCH /api/users/[id]/role`<br>`POST /api/invites` | — |
 | `/[locale]/blog/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/collections/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/blog` | account | requires session | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/c/[token]` | open | steps aside | — | `/[locale]/recipe/[id]` |
@@ -73,6 +73,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | POST | `/api/account/passkeys/options` | user | zod | yes | `account/Passkeys` |
 | GET | `/api/account/passkeys` | user | — | — | `account/Passkeys` |
 | POST | `/api/account/passkeys` | user | — | — | `account/Passkeys` |
+| PATCH | `/api/account/password-sign-in` | user | zod | — | `account/Passkeys` |
 | POST | `/api/account/password` | user | zod | yes | `account/AccountSettings` |
 | DELETE | `/api/account` | user | zod | yes | `account/AccountSettings` |
 | DELETE | `/api/ai-keys/[provider]` | admin | — | — | `admin/AiKeys` |
@@ -153,7 +154,8 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | DELETE | `/api/tickets` | admin | zod | yes | `admin/TicketsPanel` |
 | POST | `/api/upload` | admin | — | — | `admin/ForeignImport`<br>`recipe-form/GalleryField` |
 | PATCH | `/api/users/[id]/role` | admin | zod | — | `admin/UserList` |
-| DELETE | `/api/users/[id]` | admin | — | — | `admin/UserList` |
+| PATCH | `/api/users/[id]` | admin | zod | — | `admin/UserList` |
+| DELETE | `/api/users/[id]` | admin | zod | — | `admin/UserList` |
 | GET | `/api/users` | admin | — | — | `admin/UserList` |
 | POST | `/api/work/[id]/done` | session (proxy only) | zod | yes | *(nothing in the UI)* |
 | GET | `/api/work/[id]/photos` | session (proxy only) | — | yes | *(nothing in the UI)* |
@@ -411,6 +413,8 @@ flowchart LR
   caccount_Passkeys --> eGET_api_account_passkeys
   ePOST_api_account_passkeys(["POST /api/account/passkeys"])
   caccount_Passkeys --> ePOST_api_account_passkeys
+  ePATCH_api_account_password_sign_in(["PATCH /api/account/password-sign-in"])
+  caccount_Passkeys --> ePATCH_api_account_password_sign_in
   ePOST_api_account_password(["POST /api/account/password"])
   caccount_AccountSettings --> ePOST_api_account_password
   eDELETE_api_account(["DELETE /api/account"])
@@ -610,6 +614,8 @@ flowchart LR
   ePATCH_api_users__id__role(["PATCH /api/users/[id]/role"])
   cadmin_UserList["admin/UserList"]
   cadmin_UserList --> ePATCH_api_users__id__role
+  ePATCH_api_users__id_(["PATCH /api/users/[id]"])
+  cadmin_UserList --> ePATCH_api_users__id_
   eDELETE_api_users__id_(["DELETE /api/users/[id]"])
   cadmin_UserList --> eDELETE_api_users__id_
   eGET_api_users(["GET /api/users"])

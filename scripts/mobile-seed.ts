@@ -29,6 +29,11 @@ async function user(email: string, name: string, admin: boolean) {
 async function main() {
     const admin = await user('admin@mobile.test', 'Ann', true);
     await user('member@mobile.test', 'Mia', false);
+    // For scripts/e2e-auth.mjs: one account per flow, so a lockout or a switched-off password never
+    // touches the accounts the phone check signs in with.
+    await user('locked@mobile.test', 'Lou', false);
+    await user('keys@mobile.test', 'Kai', false);
+    await user('keyless@mobile.test', 'Kim', false);
 
     const existing = await prisma.recipe.findUnique({ where: { slug: 'laab-gai' }, select: { id: true } });
     if (!existing) {

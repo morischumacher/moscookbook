@@ -236,6 +236,8 @@
     "makeAdmin": "Zum Admin machen",
     "revokeAdmin": "Admin-Rechte entziehen",
     "loadingUsers": "Benutzer werden geladen…",
+    "passwordSignInOff": "Passwort-Anmeldung aus",
+    "passwordSignInBack": "Passwort wieder einschalten",
     "genericError": "Etwas ist schiefgegangen.",
     "noUsers": "Keine Benutzer gefunden.",
     "viewCount": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
@@ -1083,7 +1085,13 @@
     "wrongPassword": "Das Passwort stimmt nicht.",
     "addressTaken": "Diese E-Mail-Adresse gehört schon zu einem anderen Konto.",
     "tooMany": "Zu viele Versuche. Warte bitte ein paar Minuten.",
-    "passkeyRemoveFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal."
+    "passkeyRemoveFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
+    "passwordSignIn": "Mit Passwort anmelden",
+    "passwordSignInHelp": "Schaltest du das aus, öffnen nur noch deine Passkeys das Konto. Wieder einschalten kannst du es hier – oder, falls alle Passkeys weg sind, über Mo.",
+    "passwordSignInOff": "Passwort-Anmeldung ist aus. Dein Konto öffnen jetzt nur noch deine Passkeys.",
+    "passwordSignInOn": "Passwort-Anmeldung ist wieder an.",
+    "passwordSignInNeedsPasskey": "Leg zuerst einen Passkey an – sonst könnte niemand das Konto öffnen.",
+    "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein."
   },
   "Ai": {
     "nav": "KI",

@@ -20,6 +20,8 @@ interface User {
     invitedBy: string | null;
     /** When they took it up. */
     joinedAt: string | null;
+    /** False when they switched password sign-in off (PLAN L-7). */
+    passwordEnabled: boolean;
     /** Why this row cannot be demoted or deleted here, if it cannot. */
     protectedAs: 'self' | 'owner' | 'lastAdmin' | null;
 }
@@ -76,6 +78,25 @@ export default function UserList() {
                     )
                 );
             } else {
+                await ask({ title: sayable(data.message, t('genericError')), kind: 'alert' });
+            }
+        } catch {
+            await ask({ title: t('genericError'), kind: 'alert' });
+        }
+    };
+
+    /** Recovery (PLAN L-7): somebody who switched the password off and lost every passkey. */
+    const handlePasswordBack = async (userId: number) => {
+        try {
+            const res = await fetch(`/api/users/${userId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ passwordSignIn: true }),
+            });
+            if (res.ok) {
+                setUsers((current) => current.map((user) => (user.id === userId ? { ...user, passwordEnabled: true } : user)));
+            } else {
+                const data = await res.json().catch(() => ({}));
                 await ask({ title: sayable(data.message, t('genericError')), kind: 'alert' });
             }
         } catch {
@@ -156,6 +177,22 @@ export default function UserList() {
                                         )}
                                         {user.invitedBy && !user.verified && ' · '}
                                         {!user.verified && <span>{t('unverified')}</span>}
+                                    </p>
+                                )}
+                                {!user.passwordEnabled && (
+                                    <p className="mt-0.5 text-xs text-faint">
+                                        {t('passwordSignInOff')}
+                                        {user.protectedAs !== 'self' && (
+                                            <>
+                                                {' · '}
+                                                <InlineConfirm
+                                                    label={t('passwordSignInBack')}
+                                                    confirmLabel={t('passwordSignInBack')}
+                                                    onConfirm={() => handlePasswordBack(user.id)}
+                                                    className="underline underline-offset-4 hover:text-muted"
+                                                />
+                                            </>
+                                        )}
                                     </p>
                                 )}
                             </div>

@@ -6,3 +6,6 @@ tests/log.test.ts
 scripts/check-leaks.mjs
 scripts/e2e-cookie.mjs
 scripts/shots.mjs
+scripts/e2e-auth.mjs
+tests/passwordFallback.test.ts
+src/app/api/account/password-sign-in/route.ts

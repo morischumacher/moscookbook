@@ -32,10 +32,12 @@ if curl -s -o /dev/null "$BASE/"; then
 fi
 
 LOG="$(mktemp)"
+# Mails go to a file instead of out (the server honours this only when its own address is localhost).
+export MAIL_OUTBOX="$(mktemp)"
 # Direkt, nicht über npx: sonst beendet das Aufräumen nur den Wrapper, und der Server läuft weiter.
 node node_modules/next/dist/bin/next start -p "$PORT" >"$LOG" 2>&1 &
 SERVER=$!
-trap 'kill $SERVER 2>/dev/null || true; rm -f "$LOG"' EXIT
+trap 'kill $SERVER 2>/dev/null || true; rm -f "$LOG" "$MAIL_OUTBOX"' EXIT
 for _ in $(seq 1 60); do
 	curl -s -o /dev/null "$BASE/de/login" && break
 	sleep 1
@@ -44,6 +46,7 @@ curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
 
 node scripts/e2e-cookie.mjs || { tail -40 "$LOG"; exit 1; }
 node scripts/mobile-check.mjs || { tail -40 "$LOG"; exit 1; }
+node scripts/e2e-auth.mjs || { tail -40 "$LOG"; exit 1; }
 
 # Screenshot-Matrix für den UI-Prüfer: E2E_SHOTS=1 npm run check:e2e
 if [[ -n "${E2E_SHOTS:-}" ]]; then node scripts/shots.mjs || { tail -40 "$LOG"; exit 1; }; fi

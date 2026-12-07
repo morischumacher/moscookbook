@@ -252,3 +252,35 @@ export function verifyMail(to: string, name: string, url: string, localeCode: st
         html: wrap(heading, body, 'Confirm my address', url, footer),
     };
 }
+
+/**
+ * "A passkey was added to your account" (PLAN L-7). A notice, nothing to press:
+ * whoever did not add it tells Mo, who can remove it.
+ */
+export function passkeyAddedMail(to: string, name: string, device: string, localeCode: string): Mail {
+    const language = locale(localeCode);
+
+    if (language === 'de') {
+        const heading = 'Neuer Passkey für dein Konto';
+        const body = `Hallo ${name}, zu deinem Konto bei mo'scookbook wurde eben ein Passkey hinzugefügt (${device}). Damit kann man sich ohne Passwort anmelden.`;
+        const footer = 'Warst du das nicht, melde dich bitte umgehend bei Mo.';
+
+        return {
+            to,
+            subject: "mo'scookbook: neuer Passkey",
+            text: `${heading}\n\n${body}\n\n${footer}\n`,
+            html: wrapPlain(heading, body, footer),
+        };
+    }
+
+    const heading = 'A new passkey for your account';
+    const body = `Hello ${name}, a passkey was just added to your mo'scookbook account (${device}). It signs in without a password.`;
+    const footer = 'If that was not you, please tell Mo straight away.';
+
+    return {
+        to,
+        subject: "mo'scookbook: new passkey",
+        text: `${heading}\n\n${body}\n\n${footer}\n`,
+        html: wrapPlain(heading, body, footer),
+    };
+}

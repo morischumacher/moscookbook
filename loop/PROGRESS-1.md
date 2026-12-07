@@ -11,8 +11,10 @@
 | A5 M3/M13 CI + Audit | **erfüllt** (CI grün auf 4c25d3b); Branch-Schutz = Checkliste Moritz | `.github/workflows/ci.yml` |
 | A6 M10 L-3 Cookie | **erfüllt** | `src/lib/session.ts`, `scripts/e2e-cookie.mjs` |
 | A7 M10 L-5 Origin | **erfüllt** | `src/lib/accessRules.ts` (`allowedOrigins`, `isCrossSiteWrite`), `tests/access.test.ts`, `scripts/e2e-cookie.mjs` |
-| A8–A12, B1–B5, C1–C6, D2–D7 | offen | |
-| D1 | Entwurf fertig, **wartet auf Moritz' Bestätigung** | `mos-homebase/standard/frontend.md` |
+| A8 M10 L-7 Passwort-Rückfall | **erfüllt** | `prisma/migrations/0071_password_sign_in`, `api/account/password-sign-in`, `api/users/[id]` (PATCH), `components/account/Passkeys.tsx`, `scripts/e2e-auth.mjs`, `tests/passwordFallback.test.ts` |
+| A9–A12, B1–B5, C1–C6, D3–D7 | offen | |
+| D1 | **erfüllt** – von Moritz bestätigt (2026-12-07) | `mos-homebase/standard/frontend.md` |
+| D2 | **erfüllt** – Ausgangsmessung: 25 Befunde (4 Blocker, 11 hoch, 9 mittel, 1 Hinweis) | `docs/homebase/d2-befunde.md`, `scripts/shots.mjs` |
 
 ## Iterationen
 
@@ -131,12 +133,40 @@
 - **Risiko für Moritz:** stimmt `NEXT_PUBLIC_SITE_URL` auf Vercel nicht mit der echten Adresse überein, wird jedes
   Schreiben mit 403 abgewiesen (scheitert sicher, aber sichtbar). Vor dem Deployment prüfen: Wert = `https://moscookbook.com`.
 
+### It. 7 – A8 Passwort als gehärteter Rückfall (L-7) + D2 Ausgangsmessung
+- **Sperre:** war schon da (10 je Adresse, 20 je Konto in 15 min, bekannte Adressen dürfen durch). E2E-Beleg neu:
+  20 falsche Passwörter von wechselnden Adressen ⇒ das richtige von neuer Adresse bekommt 429.
+- **Mail bei neuem Passkey:** `passkeyAddedMail` (DE/EN, ohne Knopf – nur Hinweis „warst du das nicht, melde dich
+  bei Mo“), nach der Antwort verschickt (`after`).
+- **Passwort pro Konto abschaltbar:** Spalte `User.passwordEnabled` (Voreinstellung `true`; Migration 0071 nur
+  additiv, ändert keine Daten). Schalter „Mit Passwort anmelden“ (`role="switch"`, Muster aus `AiKeys.tsx`) erscheint,
+  sobald ein Passkey da ist. Aus ⇒ Login 401 (gleiche Antwort und gleiche bcrypt-Arbeit wie ein falsches Passwort),
+  „Passwort vergessen“ schickt nichts, ein vorher verschickter Reset-Link ist tot, der letzte Passkey lässt sich
+  nicht löschen (409, in einer Transaktion). Ausschalten ohne Passkey ⇒ 409.
+- **Wiederherstellung über den Admin:** `PATCH /api/users/{id} {passwordSignIn:true}` (nur „an“; beendet die Sitzungen
+  der Person), in der Personenliste als „Passwort wieder einschalten“ mit Rückfrage.
+- **Mail-Ablage für Tests:** `MAIL_OUTBOX` – nur wenn die eigene Adresse localhost ist (`outboxPath`, Unit-Test:
+  moscookbook.com und `localhost.example.com` schreiben nie).
+- Test zuerst: 7 rot aus den richtigen Gründen. Gegenproben (ein Build, fünf Sperren zurückgenommen) ⇒ jede mit
+  eigener Meldung rot; Reset-Sperre einzeln ⇒ rot (der alte Link setzte das Passwort neu und löschte die Passkeys).
+  Die Prüfung „vergessen schickt nichts“ war zahnlos, solange die Ablage leer sein konnte ⇒ eigene Vorbedingung.
+- **Wackler gefunden und behoben (Test):** Die Login-Seite startet beim Laden die Autofill-Zeremonie; der virtuelle
+  Authenticator beantwortet sie selbst und läuft mit dem Knopf um die eine Challenge im Cookie (2 von 6 Läufen rot).
+  Für den Knopf-Schritt ist Autofill im Test aus; danach 5/5 grün. Für Menschen praktisch ausgeschlossen (der Knopf
+  bricht die Autofill-Zeremonie im Browser ab) – als Hinweis an den Code-Prüfer D3.
+- **Auslegung:** Mit abgeschaltetem Passwort fragt „Passkey hinzufügen“ weiter nach dem Passwort (Bestätigung bei
+  offener Sitzung, nicht Anmeldung). Passwort ändern bleibt möglich und schaltet es nicht wieder ein.
+- **D2 Ausgangsmessung** (frischer UI-Prüfer, nur Bilder + Checkliste): 25 Befunde, 4 Blocker
+  (`docs/homebase/d2-befunde.md`). Zwei davon (B2/B3) sind Lücken der Bildmatrix selbst – vor der Nachmessung D6
+  erweitern. Die Befunde sind die Arbeitsliste für D3–D5.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
-- **7** Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
+- **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
   Klone/PRs betroffen, Force-Push auf `main`) oder so lassen? *Voreinstellung: so lassen, nur der aktuelle Stand ist
   sauber*. **Das Repo ist öffentlich** (GitHub-API `private: false`) – die Adresse ist damit für jeden lesbar.
-- **8** Frontend-Checkliste `mos-homebase/standard/frontend.md` (45 Regeln) bestätigen? *Ohne Bestätigung keine Messung (D2).*
+- **8** *Beantwortet (2026-12-07): bestätigt.* Frontend-Checkliste `mos-homebase/standard/frontend.md` (45 Regeln) bestätigen? *Ohne Bestätigung keine Messung (D2).*
 
 ## Neue Abhängigkeiten
 - (noch keine)
@@ -144,6 +174,7 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 ## Prüfer-Runden
 | Runde | Befunde | davon KRITISCH | Frage |
 |---|---|---|---|
+| D2 UI (Ausgangsmessung, frischer Subagent, 100 Bilder) | 25 | 4 Blocker | Ehrliche Basis; B2/B3 sind Lücken der Matrix selbst (Suche ohne JS nicht ausgelöst, Ansichten fehlen) – vor D6 erweitern |
 
 ## Restrisiko
 - Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).
