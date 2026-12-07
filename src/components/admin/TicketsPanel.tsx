@@ -9,18 +9,7 @@ import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import { useCopy } from '@/components/ui/useCopy';
 import { useConfirm } from '@/components/ui/useConfirm';
 import Loading from '@/components/ui/Loading';
-import {
-    CardActions,
-    DoneFold,
-    ItemCard,
-    KindBadge,
-    NextStep,
-    SectionHeading,
-    SelectionBar,
-    SelectToggle,
-    useSelection,
-    WithAiNote,
-} from './ReportSections';
+import { CardActions, DoneFold, ItemCard, KindBadge, NextStep, SectionHeading, SelectionBar, SelectToggle, useSelection, WithAiNote } from './ReportSections';
 import { useLoaderHold } from '@/components/ui/useLoader';
 
 interface TicketRow {
@@ -60,13 +49,7 @@ interface Lists {
  * whose job is "here is what people told you", "nothing" would be the most
  * misleading thing it could say.
  */
-export default function TicketsPanel({
-    onShowWork,
-    onCount,
-}: {
-    onShowWork?: () => void;
-    /** How many need you, whenever that changes (the tab's badge). */ onCount?: (count: number) => void;
-}) {
+export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () => void; /** How many need you, whenever that changes (the tab's badge). */ onCount?: (count: number) => void }) {
     const t = useTranslations('Tickets');
     const tList = useTranslations('ReportList');
     const locale = useLocale();
@@ -113,11 +96,7 @@ export default function TicketsPanel({
     const send = async (method: 'PATCH' | 'DELETE', body: object) => {
         setBusy(true);
         try {
-            const res = await fetch('/api/tickets', {
-                method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body),
-            });
+            const res = await fetch('/api/tickets', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             if (!res.ok) setError(tList('failed'));
             return res.ok;
         } catch {
@@ -194,10 +173,7 @@ export default function TicketsPanel({
             <WithAiNote count={lists.withAi} onShow={onShowWork} />
 
             {error && (
-                <div
-                    role="alert"
-                    className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-surface p-3"
-                >
+                <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-surface p-3">
                     <p className="text-sm text-danger">{error}</p>
                 </div>
             )}
@@ -208,20 +184,10 @@ export default function TicketsPanel({
             )}
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <SectionHeading
-                    title={tList('todoHeading')}
-                    count={lists.todo.length}
-                    hint={t('todoHint')}
-                    open={todoOpen}
-                    onToggle={setTodoOpen}
-                />
+                <SectionHeading title={tList('todoHeading')} count={lists.todo.length} hint={t('todoHint')} open={todoOpen} onToggle={setTodoOpen} />
                 <div className="flex flex-wrap gap-2">
                     {lists.todo.length > 0 && (
-                        <button
-                            type="button"
-                            onClick={() => void copy(asMarkdown(), 'all')}
-                            className={buttonSecondary}
-                        >
+                        <button type="button" onClick={() => void copy(asMarkdown(), 'all')} className={buttonSecondary}>
                             {copied === 'all' ? t('copied') : t('exportMarkdown')}
                         </button>
                     )}
@@ -232,63 +198,52 @@ export default function TicketsPanel({
 
             {todoOpen && (
                 <>
-                    {lists.todo.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">
-                            {t('noneTodo')}
-                        </p>
-                    ) : (
-                        <ul className="flex flex-col gap-3">
-                            {lists.todo.map((entry) => (
-                                <ItemCard
-                                    key={entry.id}
-                                    selecting={selection.selecting}
-                                    selected={selection.picked.includes(entry.id)}
-                                    onToggle={() => selection.toggle(entry.id)}
-                                    label={`#${entry.id}`}
-                                >
-                                    {head(entry)}
-                                    <p className="mt-2 whitespace-pre-wrap font-serif leading-relaxed text-ink">
-                                        {entry.body}
-                                    </p>
-                                    <ReportPhotos photos={entry.photos} />
-                                    {entry.path && (
-                                        <p className="mt-2 break-all font-mono text-xs text-muted">{entry.path}</p>
-                                    )}
+{lists.todo.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{t('noneTodo')}</p>
+            ) : (
+                <ul className="flex flex-col gap-3">
+                    {lists.todo.map((entry) => (
+                        <ItemCard
+                            key={entry.id}
+                            selecting={selection.selecting}
+                            selected={selection.picked.includes(entry.id)}
+                            onToggle={() => selection.toggle(entry.id)}
+                            label={`#${entry.id}`}
+                        >
+                            {head(entry)}
+                            <p className="mt-2 whitespace-pre-wrap font-serif leading-relaxed text-ink">{entry.body}</p>
+                            <ReportPhotos photos={entry.photos} />
+                            {entry.path && <p className="mt-2 break-all font-mono text-xs text-muted">{entry.path}</p>}
 
-                                    <NextStep>{entry.kind === 'problem' ? t('nextProblem') : t('nextIdea')}</NextStep>
-                                    {!selection.selecting && (
-                                        <CardActions>
-                                            <ShareToWorkList
-                                                kind="ticket"
-                                                id={entry.id}
-                                                work={entry.work}
-                                                photoCount={entry.photos.length}
-                                                key={`w-${entry.id}-${entry.work?.id ?? 0}`}
-                                                buttonClassName={buttonPrimarySmall}
-                                                onChange={() => void load()}
-                                            />
-                                            <button
-                                                type="button"
-                                                disabled={busy}
-                                                onClick={() => void setResolved([entry.id], true)}
-                                                className={buttonSecondary}
-                                            >
-                                                {tList('markDone')}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => void copy(asTicket(entry), entry.id)}
-                                                title={t('ticketHint')}
-                                                className="min-h-11 text-sm text-muted underline underline-offset-4 hover:text-ink sm:px-2"
-                                            >
-                                                {copied === entry.id ? t('copied') : t('copyTicket')}
-                                            </button>
-                                        </CardActions>
-                                    )}
-                                </ItemCard>
-                            ))}
-                        </ul>
-                    )}
+                            <NextStep>{entry.kind === 'problem' ? t('nextProblem') : t('nextIdea')}</NextStep>
+                            {!selection.selecting && (
+                                <CardActions>
+                                    <ShareToWorkList
+                                        kind="ticket"
+                                        id={entry.id}
+                                        work={entry.work}
+                                        photoCount={entry.photos.length}
+                                        key={`w-${entry.id}-${entry.work?.id ?? 0}`}
+                                        buttonClassName={buttonPrimarySmall}
+                                        onChange={() => void load()}
+                                    />
+                                    <button type="button" disabled={busy} onClick={() => void setResolved([entry.id], true)} className={buttonSecondary}>
+                                        {tList('markDone')}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => void copy(asTicket(entry), entry.id)}
+                                        title={t('ticketHint')}
+                                        className="min-h-11 text-sm text-muted underline underline-offset-4 hover:text-ink sm:px-2"
+                                    >
+                                        {copied === entry.id ? t('copied') : t('copyTicket')}
+                                    </button>
+                                </CardActions>
+                            )}
+                        </ItemCard>
+                    ))}
+                </ul>
+            )}
                 </>
             )}
 
@@ -310,22 +265,11 @@ export default function TicketsPanel({
                                 label={`#${entry.id}`}
                             >
                                 {head(entry)}
-                                <p className="mt-2 line-clamp-3 whitespace-pre-wrap font-serif text-sm leading-relaxed">
-                                    {entry.body}
-                                </p>
-                                {entry.resolvedAt && (
-                                    <p className="mt-1 text-xs text-faint">
-                                        {t('doneCard', { date: formatDateTime(new Date(entry.resolvedAt), locale) })}
-                                    </p>
-                                )}
+                                <p className="mt-2 line-clamp-3 whitespace-pre-wrap font-serif text-sm leading-relaxed">{entry.body}</p>
+                                {entry.resolvedAt && <p className="mt-1 text-xs text-faint">{t('doneCard', { date: formatDateTime(new Date(entry.resolvedAt), locale) })}</p>}
                                 {!selection.selecting && (
                                     <CardActions>
-                                        <button
-                                            type="button"
-                                            disabled={busy}
-                                            onClick={() => void setResolved([entry.id], false)}
-                                            className={buttonSecondary}
-                                        >
+                                        <button type="button" disabled={busy} onClick={() => void setResolved([entry.id], false)} className={buttonSecondary}>
                                             {t('reopen')}
                                         </button>
                                     </CardActions>
@@ -344,12 +288,7 @@ export default function TicketsPanel({
                 extra={(ids) => {
                     const open = ids.filter((id) => lists.todo.some((entry) => entry.id === id));
                     return open.length > 0 ? (
-                        <button
-                            type="button"
-                            disabled={busy}
-                            onClick={() => void setResolved(open, true).then((ok) => ok && selection.stop())}
-                            className={buttonSecondary}
-                        >
+                        <button type="button" disabled={busy} onClick={() => void setResolved(open, true).then((ok) => ok && selection.stop())} className={buttonSecondary}>
                             {tList('markDoneCount', { count: open.length })}
                         </button>
                     ) : null;

@@ -128,10 +128,13 @@ export default function AdminDevicesPage() {
                     aria-label={t('labelPlaceholder')}
                     className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
                 />
-                <button type="button" onClick={create} disabled={creating} className={buttonPrimarySmall}>
-                    <BusyLabel busy={creating} busyText={t('creating')}>
-                        {t('create')}
-                    </BusyLabel>
+                <button
+                    type="button"
+                    onClick={create}
+                    disabled={creating}
+                    className={buttonPrimarySmall}
+                >
+                    <BusyLabel busy={creating} busyText={t('creating')}>{t('create')}</BusyLabel>
                 </button>
             </div>
 
@@ -173,8 +176,8 @@ export default function AdminDevicesPage() {
                                 <p className="text-sm text-faint">
                                     {token.lastUsedAt
                                         ? t('lastUsed', {
-                                              date: formatDate(token.lastUsedAt, locale, 'short'),
-                                          })
+                                            date: formatDate(token.lastUsedAt, locale, 'short'),
+                                        })
                                         : t('neverUsed')}
                                 </p>
                             </div>
@@ -244,7 +247,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc1Shots6')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-                                    {`{ "url": <Shortcut Input>, "images": <Combined Text> }`}
+{`{ "url": <Shortcut Input>, "images": <Combined Text> }`}
                                 </pre>
                             </li>
                             <li>{t('sc1Shots7')}</li>
@@ -260,7 +263,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc2Step4')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-                                    {`{ "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
+{`{ "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
                                 </pre>
                             </li>
                             <li>{t('sc2Step5')}</li>
@@ -274,7 +277,7 @@ export default function AdminDevicesPage() {
                             <li>
                                 {t('sc2Link3')}
                                 <pre className="mt-2 overflow-x-auto rounded border border-line p-3 font-mono text-xs">
-                                    {`{ "url": <Clipboard>, "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
+{`{ "url": <Clipboard>, "image": { "base64": <Base64 Encoded>, "mediaType": "image/jpeg" } }`}
                                 </pre>
                             </li>
                         </ol>
@@ -304,6 +307,7 @@ export default function AdminDevicesPage() {
                     </Disclosure>
                 </div>
             </section>
+
         </main>
     );
 }

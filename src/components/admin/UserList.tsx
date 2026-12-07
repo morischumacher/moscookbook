@@ -77,7 +77,9 @@ export default function UserList() {
 
             if (res.ok) {
                 setUsers((current) =>
-                    current.map((user) => (user.id === userId ? { ...user, admin: !currentAdminStatus } : user))
+                    current.map((user) =>
+                        user.id === userId ? { ...user, admin: !currentAdminStatus } : user
+                    )
                 );
             } else {
                 await ask({ title: sayable(data.message, t('genericError')), kind: 'alert' });
@@ -96,9 +98,7 @@ export default function UserList() {
                 body: JSON.stringify({ passwordSignIn: true }),
             });
             if (res.ok) {
-                setUsers((current) =>
-                    current.map((user) => (user.id === userId ? { ...user, passwordEnabled: true } : user))
-                );
+                setUsers((current) => current.map((user) => (user.id === userId ? { ...user, passwordEnabled: true } : user)));
             } else {
                 const data = await res.json().catch(() => ({}));
                 await ask({ title: sayable(data.message, t('genericError')), kind: 'alert' });
@@ -109,6 +109,7 @@ export default function UserList() {
     };
 
     const handleDeleteUser = async (userId: number) => {
+
         try {
             const res = await fetch(`/api/users/${userId}`, { method: 'DELETE' });
             const data = await res.json();
@@ -138,14 +139,19 @@ export default function UserList() {
             ) : (
                 <ul className="divide-y divide-line">
                     {users.map((user) => (
-                        <li key={user.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4">
+                        <li
+                            key={user.id}
+                            className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4"
+                        >
                             {/* The whole first line on a phone, the badge and the
                                 actions under it: beside them the name was "Mi…". */}
                             <div className="flex min-w-0 flex-1 basis-full items-center gap-3 sm:basis-0">
                                 <Avatar name={user.name || user.email} url={user.avatarUrl ?? null} size={40} />
                                 <div className="min-w-0">
                                     <p className="truncate font-medium">{user.name || user.email}</p>
-                                    {user.name && <p className="truncate text-sm text-muted">{user.email}</p>}
+                                    {user.name && (
+                                        <p className="truncate text-sm text-muted">{user.email}</p>
+                                    )}
                                 </div>
 
                                 {/*
@@ -196,35 +202,34 @@ export default function UserList() {
                             </div>
 
                             <span
-                                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium uppercase tracking-widest ${
-                                    user.admin ? 'bg-ink text-page' : 'border border-line text-muted'
-                                }`}
+                                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium uppercase tracking-widest ${user.admin
+                                    ? 'bg-ink text-page'
+                                    : 'border border-line text-muted'
+                                    }`}
                             >
                                 {user.admin ? t('roleAdmin') : t('roleUser')}
                             </span>
 
                             {user.protectedAs ? (
-                                <span className="shrink-0 text-sm text-muted">
-                                    {t(`protected_${user.protectedAs}`)}
-                                </span>
+                                <span className="shrink-0 text-sm text-muted">{t(`protected_${user.protectedAs}`)}</span>
                             ) : (
-                                <div className="flex shrink-0 items-center gap-3 text-sm">
-                                    {/* Asked first, like deleting beside it: one stray tap
+                            <div className="flex shrink-0 items-center gap-3 text-sm">
+                                {/* Asked first, like deleting beside it: one stray tap
                                     gave somebody the whole cookbook. */}
-                                    <InlineConfirm
-                                        label={user.admin ? t('revokeAdmin') : t('makeAdmin')}
-                                        confirmLabel={user.admin ? t('revokeAdmin') : t('makeAdmin')}
-                                        onConfirm={() => handleToggleRole(user.id, user.admin)}
-                                        className="underline underline-offset-4 hover:text-muted"
-                                    />
-                                    <InlineConfirm
-                                        label={t('delete')}
-                                        confirmLabel={t('delete')}
-                                        destructive
-                                        onConfirm={() => handleDeleteUser(user.id)}
-                                        className="underline underline-offset-4 hover:text-danger"
-                                    />
-                                </div>
+                                <InlineConfirm
+                                    label={user.admin ? t('revokeAdmin') : t('makeAdmin')}
+                                    confirmLabel={user.admin ? t('revokeAdmin') : t('makeAdmin')}
+                                    onConfirm={() => handleToggleRole(user.id, user.admin)}
+                                    className="underline underline-offset-4 hover:text-muted"
+                                />
+                                <InlineConfirm
+                                    label={t('delete')}
+                                    confirmLabel={t('delete')}
+                                    destructive
+                                    onConfirm={() => handleDeleteUser(user.id)}
+                                    className="underline underline-offset-4 hover:text-danger"
+                                />
+                            </div>
                             )}
                         </li>
                     ))}

@@ -1,13 +1,6 @@
 'use client';
 
-import {
-    useCallback,
-    useEffect,
-    useLayoutEffect,
-    useRef,
-    type PointerEvent as ReactPointerEvent,
-    type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useDialogFocus } from './useDialogFocus';
 import { capturePointer, prefersReducedMotion, springValue, type SpringValue } from './springValue';
@@ -45,15 +38,7 @@ let lastClosedAt = 0;
 
 type Drag = { id: number; startY: number; from: number; active: boolean; samples: { at: number; value: number }[] };
 
-export default function Sheet({
-    title,
-    onClose,
-    children,
-}: {
-    title: string;
-    onClose: () => void;
-    children: ReactNode;
-}) {
+export default function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
     const t = useTranslations('Dialog');
     const card = useRef<HTMLDivElement>(null);
     const backdrop = useRef<HTMLDivElement>(null);
@@ -111,11 +96,7 @@ export default function Sheet({
             onCloseRef.current();
             return;
         }
-        value.to(travel(), {
-            velocity: Math.max(velocity, 0),
-            spring: SPRING_SETTLE,
-            onRest: () => onCloseRef.current(),
-        });
+        value.to(travel(), { velocity: Math.max(velocity, 0), spring: SPRING_SETTLE, onRest: () => onCloseRef.current() });
     }, []);
 
     useDialogFocus(card, dismiss);

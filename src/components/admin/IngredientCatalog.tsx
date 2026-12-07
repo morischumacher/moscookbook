@@ -67,6 +67,7 @@ interface UnitQuestion {
 
 type View = 'decide' | 'newest' | 'used' | 'missing' | 'unused' | 'all';
 
+
 /**
  * The cookbook's ingredients, one card each:
  *
@@ -111,12 +112,7 @@ export default function IngredientCatalog() {
             setNote(t('loadFailed'));
             return;
         }
-        const data = (await res.json()) as {
-            items: Item[];
-            questions: { doubles: DoubleQuestion[]; units: UnitQuestion[] };
-            aiAvailable: boolean;
-            unlinked: number;
-        };
+        const data = (await res.json()) as { items: Item[]; questions: { doubles: DoubleQuestion[]; units: UnitQuestion[] }; aiAvailable: boolean; unlinked: number };
         setItems(data.items);
         setDoubles(data.questions.doubles);
         setUnitQuestions(data.questions.units);
@@ -135,9 +131,7 @@ export default function IngredientCatalog() {
     const request = async (key: string, init: RequestInit) => {
         setBusy(key);
         setNote('');
-        const res = await fetch('/api/ingredients', { headers: { 'Content-Type': 'application/json' }, ...init }).catch(
-            () => null
-        );
+        const res = await fetch('/api/ingredients', { headers: { 'Content-Type': 'application/json' }, ...init }).catch(() => null);
         setBusy(null);
         if (!res?.ok) {
             setNote(sayable((await res?.json().catch(() => ({})))?.message, t('failed')));
@@ -152,19 +146,13 @@ export default function IngredientCatalog() {
      */
     const save = async (id: number, next: object): Promise<SaveProblem | null> => {
         setBusy(`save-${id}`);
-        const res = await fetch('/api/ingredients', {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id, ...next }),
-        }).catch(() => null);
+        const res = await fetch('/api/ingredients', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...next }) }).catch(() => null);
         setBusy(null);
         if (res?.ok) {
             await refresh();
             return null;
         }
-        const body = (await res?.json().catch(() => ({}))) as
-            | { message?: string; clash?: { id: number; de: string; en: string } }
-            | undefined;
+        const body = (await res?.json().catch(() => ({}))) as { message?: string; clash?: { id: number; de: string; en: string } } | undefined;
         if (res?.status === 409 && body?.clash) return { clash: body.clash };
         return { message: sayable(body?.message, t('failed')) };
     };
@@ -192,13 +180,9 @@ export default function IngredientCatalog() {
 
     /** Questions left to the AI: all of them, or one; and with all, the missing translations too. */
     const aiResolve = async (body: object, key: string) => {
-        const done = (await post(key, { action: 'aiResolve', ...body })) as {
-            decisions: AiDecision[];
-            left: number;
-        } | null;
+        const done = (await post(key, { action: 'aiResolve', ...body })) as { decisions: AiDecision[]; left: number } | null;
         if (!done) return;
-        if (key === 'ai-all' && (items ?? []).some((item) => !item.de || !item.en))
-            await post('ai-all', { action: 'aiTranslate' });
+        if (key === 'ai-all' && (items ?? []).some((item) => !item.de || !item.en)) await post('ai-all', { action: 'aiTranslate' });
         setDecisions((current) => [...done.decisions, ...(key === 'ai-all' ? [] : (current ?? []))]);
         if (done.left > 0) setNote(t('aiLeft', { count: done.left }));
         await refresh();
@@ -206,16 +190,12 @@ export default function IngredientCatalog() {
 
     const undo = async (decision: AiDecision, index: number) => {
         // A unit decision: the card's units back as they were (main unit, conversions), and the rows it converted.
-        const restore = (card: CardUnits | null, itemId: number) =>
-            card ? post(`undo-${index}`, { action: 'restoreCard', id: itemId, card }) : null;
+        const restore = (card: CardUnits | null, itemId: number) => (card ? post(`undo-${index}`, { action: 'restoreCard', id: itemId, card }) : null);
         if (decision.kind === 'kept') {
-            if (!(await restore(decision.card, decision.itemId)))
-                await post(`undo-${index}`, { action: 'removeUnit', id: decision.itemId, family: decision.family });
-        } else if (decision.kind === 'different')
-            await post(`undo-${index}`, { action: 'sameAgain', a: decision.a, b: decision.b });
+            if (!(await restore(decision.card, decision.itemId))) await post(`undo-${index}`, { action: 'removeUnit', id: decision.itemId, family: decision.family });
+        } else if (decision.kind === 'different') await post(`undo-${index}`, { action: 'sameAgain', a: decision.a, b: decision.b });
         else if (decision.kind === 'converted') {
-            for (const row of decision.undo)
-                await post(`undo-${index}`, { action: 'setRowAmount', rowId: row.rowId, amount: row.amount });
+            for (const row of decision.undo) await post(`undo-${index}`, { action: 'setRowAmount', rowId: row.rowId, amount: row.amount });
             await restore(decision.card, decision.itemId);
         }
         setDecisions((current) => (current ?? []).filter((_, at) => at !== index));
@@ -223,14 +203,7 @@ export default function IngredientCatalog() {
     };
 
     const remove = async (item: Item) => {
-        if (
-            !(await ask({
-                title: t('deleteQuestion', { name: label(item) }),
-                confirmLabel: t('delete'),
-                destructive: true,
-            }))
-        )
-            return;
+        if (!(await ask({ title: t('deleteQuestion', { name: label(item) }), confirmLabel: t('delete'), destructive: true }))) return;
         setBusy(`delete-${item.id}`);
         const res = await fetch(`/api/ingredients?id=${item.id}`, { method: 'DELETE' }).catch(() => null);
         setBusy(null);
@@ -241,11 +214,7 @@ export default function IngredientCatalog() {
     /** "+ Neue Zutat": a card named from the search (or empty), opened to fill in. */
     const create = async (typed: string) => {
         const text = typed.trim();
-        const done = (await post('create', {
-            action: 'create',
-            de: locale === 'de' ? text || t('newName') : '',
-            en: locale === 'en' ? text || t('newName') : '',
-        })) as { id: number } | null;
+        const done = (await post('create', { action: 'create', de: locale === 'de' ? text || t('newName') : '', en: locale === 'en' ? text || t('newName') : '' })) as { id: number } | null;
         if (!done) return;
         setCreated(done.id);
         setQuery('');
@@ -254,8 +223,7 @@ export default function IngredientCatalog() {
     };
 
     const removeUnused = async (count: number) => {
-        if (!(await ask({ title: t('deleteUnusedQuestion', { count }), confirmLabel: t('delete'), destructive: true })))
-            return;
+        if (!(await ask({ title: t('deleteUnusedQuestion', { count }), confirmLabel: t('delete'), destructive: true }))) return;
         const done = (await post('deleteUnused', { action: 'deleteUnused' })) as { deleted: number } | null;
         if (done) {
             setNote(t('deletedUnused', { count: done.deleted }));
@@ -277,23 +245,12 @@ export default function IngredientCatalog() {
     ];
     // First what needs a decision; with nothing to decide, the newest.
     const current: View = view ?? (questionCount > 0 || touched.size > 0 ? 'decide' : 'newest');
-    const viewHint =
-        current === 'missing'
-            ? t('hint_missing')
-            : current === 'unused'
-              ? t('hint_unused')
-              : current === 'newest'
-                ? t('hint_newest')
-                : '';
+    const viewHint = current === 'missing' ? t('hint_missing') : current === 'unused' ? t('hint_unused') : current === 'newest' ? t('hint_newest') : '';
 
     const q = query.trim().toLowerCase();
     const byName = (a: Item, b: Item) => label(a).localeCompare(label(b), locale);
     const visible = q
-        ? all
-              .filter((item) =>
-                  [item.de, item.en, ...item.aliases, ...item.enAliases].some((name) => name.toLowerCase().includes(q))
-              )
-              .sort(byName)
+        ? all.filter((item) => [item.de, item.en, ...item.aliases, ...item.enAliases].some((name) => name.toLowerCase().includes(q))).sort(byName)
         : current === 'missing'
           ? all.filter((item) => !item.de || !item.en).sort((a, b) => b.uses - a.uses)
           : current === 'newest'
@@ -314,29 +271,15 @@ export default function IngredientCatalog() {
 
     // Each card's open unit questions, and the cards that have any.
     const pendingFor = (id: number) => unitQuestions.filter((question) => question.itemId === id);
-    const pendingItems = [...new Set([...unitQuestions.map((question) => question.itemId), ...touched])]
-        .map((id) => byId.get(id))
-        .filter((item): item is Item => Boolean(item));
+    const pendingItems = [...new Set([...unitQuestions.map((question) => question.itemId), ...touched])].map((id) => byId.get(id)).filter((item): item is Item => Boolean(item));
     const handlers: PendingHandlers = {
         busy,
         aiAvailable,
         onResolve: (question, choice, a, b) => {
             touch(question.itemId);
-            void act(`uq-${question.itemId}`, {
-                action: 'resolveUnit',
-                id: question.itemId,
-                unit: question.unit,
-                a,
-                b,
-                choice,
-            });
+            void act(`uq-${question.itemId}`, { action: 'resolveUnit', id: question.itemId, unit: question.unit, a, b, choice });
         },
-        onRow: (rowId, amount, name) =>
-            void act(
-                `row-${rowId}`,
-                { action: 'setRowAmount', rowId, amount, ...(name ? { name } : {}) },
-                t('rowReplaced')
-            ),
+        onRow: (rowId, amount, name) => void act(`row-${rowId}`, { action: 'setRowAmount', rowId, amount, ...(name ? { name } : {}) }, t('rowReplaced')),
         onAi: (question, key) => {
             touch(question.itemId);
             void aiResolve({ unit: { itemId: question.itemId, family: question.family } }, key);
@@ -356,9 +299,7 @@ export default function IngredientCatalog() {
             onSave={(next) => save(item.id, next)}
             onMergeInto={(into) => void merge(into, [item.id])}
             onMain={(unit) => void act(`main-${item.id}`, { action: 'setMain', id: item.id, unit })}
-            onUnits={(main, rows) =>
-                void act(`units-${item.id}`, { action: 'saveUnits', id: item.id, main, rows }, t('unitsSaved'))
-            }
+            onUnits={(main, rows) => void act(`units-${item.id}`, { action: 'saveUnits', id: item.id, main, rows }, t('unitsSaved'))}
             onDelete={() => void remove(item)}
             pending={pendingFor(item.id)}
             handlers={handlers}
@@ -378,12 +319,7 @@ export default function IngredientCatalog() {
             </p>
 
             {unlinked > 0 && (
-                <button
-                    type="button"
-                    disabled={busy !== null}
-                    onClick={() => void act('link', { action: 'linkAll' })}
-                    className={`mt-5 ${buttonPrimarySmall}`}
-                >
+                <button type="button" disabled={busy !== null} onClick={() => void act('link', { action: 'linkAll' })} className={`mt-5 ${buttonPrimarySmall}`}>
                     <BusyLabel busy={busy === 'link'}>{t('linkAll', { count: unlinked })}</BusyLabel>
                 </button>
             )}
@@ -404,21 +340,12 @@ export default function IngredientCatalog() {
                         placeholder={t('searchAll', { count: items.length })}
                         className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
                     />
-                    <button
-                        type="button"
-                        disabled={busy !== null}
-                        onClick={() => void create(query)}
-                        className={`shrink-0 ${buttonSecondary}`}
-                    >
+                    <button type="button" disabled={busy !== null} onClick={() => void create(query)} className={`shrink-0 ${buttonSecondary}`}>
                         {t('newIngredient')}
                     </button>
                 </div>
                 {!q && (
-                    <div
-                        role="tablist"
-                        aria-label={t('views')}
-                        className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0"
-                    >
+                    <div role="tablist" aria-label={t('views')} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
                         {views.map((entry) => (
                             <button
                                 key={entry.id}
@@ -431,19 +358,11 @@ export default function IngredientCatalog() {
                                     setShown(60);
                                 }}
                                 className={`flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm ${
-                                    current === entry.id
-                                        ? 'border-ink bg-ink text-page'
-                                        : 'border-control text-muted hover:border-ink hover:text-ink'
+                                    current === entry.id ? 'border-ink bg-ink text-page' : 'border-control text-muted hover:border-ink hover:text-ink'
                                 }`}
                             >
                                 {t(`view_${entry.id}`)}
-                                {entry.count !== null && (
-                                    <span
-                                        className={`text-xs ${entry.count > 0 && entry.attention ? 'font-semibold' : 'opacity-70'}`}
-                                    >
-                                        {entry.count}
-                                    </span>
-                                )}
+                                {entry.count !== null && <span className={`text-xs ${entry.count > 0 && entry.attention ? 'font-semibold' : 'opacity-70'}`}>{entry.count}</span>}
                             </button>
                         ))}
                     </div>
@@ -457,10 +376,7 @@ export default function IngredientCatalog() {
                                 <h2 className="font-bold">{t('aiDecided')}</h2>
                                 <ul className="mt-2 divide-y divide-line text-sm">
                                     {decisions.map((decision, index) => (
-                                        <li
-                                            key={index}
-                                            className="flex flex-wrap items-center justify-between gap-2 py-2"
-                                        >
+                                        <li key={index} className="flex flex-wrap items-center justify-between gap-2 py-2">
                                             <span>{describe(decision, t, locale)}</span>
                                             {decision.kind !== 'merged' && decision.kind !== 'open' && (
                                                 <button
@@ -475,20 +391,14 @@ export default function IngredientCatalog() {
                                         </li>
                                     ))}
                                 </ul>
-                                <button
-                                    type="button"
-                                    onClick={() => setDecisions(null)}
-                                    className="mt-1 min-h-11 text-sm text-muted underline underline-offset-4"
-                                >
+                                <button type="button" onClick={() => setDecisions(null)} className="mt-1 min-h-11 text-sm text-muted underline underline-offset-4">
                                     {t('close')}
                                 </button>
                             </section>
                         )}
 
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-sm text-muted">
-                                {questionCount === 0 ? t('nothingToDecide') : t('decideExplain')}
-                            </p>
+                            <p className="text-sm text-muted">{questionCount === 0 ? t('nothingToDecide') : t('decideExplain')}</p>
                             {questionCount > 0 && (
                                 <button
                                     type="button"
@@ -497,15 +407,11 @@ export default function IngredientCatalog() {
                                     onClick={() => void aiResolve({}, 'ai-all')}
                                     className={buttonPrimarySmall}
                                 >
-                                    <BusyLabel busy={busy === 'ai-all'}>
-                                        {t('aiAll', { count: questionCount })}
-                                    </BusyLabel>
+                                    <BusyLabel busy={busy === 'ai-all'}>{t('aiAll', { count: questionCount })}</BusyLabel>
                                 </button>
                             )}
                         </div>
-                        {!aiAvailable && questionCount > 0 && (
-                            <p className="mt-1 text-xs text-faint">{t('noAiShort')}</p>
-                        )}
+                        {!aiAvailable && questionCount > 0 && <p className="mt-1 text-xs text-faint">{t('noAiShort')}</p>}
 
                         <ul className="mt-3 flex flex-col gap-3">
                             {doubles.slice(0, shown).map((pair) => {
@@ -516,72 +422,45 @@ export default function IngredientCatalog() {
                                 const side = (item: Item, other: Item) => (
                                     <div className="flex flex-col gap-2">
                                         <MiniCard item={item} locale={locale} />
-                                        <button
-                                            type="button"
-                                            disabled={busy !== null}
-                                            onClick={() => void merge(item.id, [other.id])}
-                                            className={buttonSecondary}
-                                        >
+                                        <button type="button" disabled={busy !== null} onClick={() => void merge(item.id, [other.id])} className={buttonSecondary}>
                                             {t('qKeepThis')}
                                         </button>
                                     </div>
                                 );
                                 // One card with only its German name, one with only its English: the two halves of one card.
-                                const halves = Boolean(
-                                    (a.de && !a.en && b.en && !b.de) || (a.en && !a.de && b.de && !b.en)
-                                );
+                                const halves = Boolean((a.de && !a.en && b.en && !b.de) || (a.en && !a.de && b.de && !b.en));
                                 if (halves) {
                                     const [into, from] = a.uses >= b.uses ? [a, b] : [b, a];
                                     const de = a.de || b.de;
                                     const en = a.en || b.en;
                                     return (
                                         <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
-                                            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                                                {t('qTranslation')}
-                                            </p>
+                                            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('qTranslation')}</p>
                                             <p className="mt-1 text-sm">{t('qTranslationExplain', { de, en })}</p>
                                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                                 <MiniCard item={a} locale={locale} />
                                                 <MiniCard item={b} locale={locale} />
                                             </div>
                                             <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
-                                                <button
-                                                    type="button"
-                                                    disabled={busy !== null}
-                                                    onClick={() => void merge(into.id, [from.id])}
-                                                    className={buttonSecondary}
-                                                >
+                                                <button type="button" disabled={busy !== null} onClick={() => void merge(into.id, [from.id])} className={buttonSecondary}>
                                                     {t('qTranslationYes')}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     disabled={busy !== null}
-                                                    onClick={() =>
-                                                        void act(`nd-${pair.a}`, {
-                                                            action: 'notDouble',
-                                                            a: pair.a,
-                                                            b: pair.b,
-                                                        })
-                                                    }
+                                                    onClick={() => void act(`nd-${pair.a}`, { action: 'notDouble', a: pair.a, b: pair.b })}
                                                     className={buttonSecondary}
                                                 >
                                                     {t('qTranslationNo')}
                                                 </button>
-                                                <AiButton
-                                                    busy={busy}
-                                                    id={`ai-d-${pair.a}-${pair.b}`}
-                                                    available={aiAvailable}
-                                                    onClick={(key) => void aiResolve({ double: [pair.a, pair.b] }, key)}
-                                                />
+                                                <AiButton busy={busy} id={`ai-d-${pair.a}-${pair.b}`} available={aiAvailable} onClick={(key) => void aiResolve({ double: [pair.a, pair.b] }, key)} />
                                             </div>
                                         </li>
                                     );
                                 }
                                 return (
                                     <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
-                                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                                            {t('qSame')}
-                                        </p>
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('qSame')}</p>
                                         <p className="mt-1 text-sm text-muted">{t('qSameExplain')}</p>
                                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                             {side(a, b)}
@@ -591,23 +470,12 @@ export default function IngredientCatalog() {
                                             <button
                                                 type="button"
                                                 disabled={busy !== null}
-                                                onClick={() =>
-                                                    void act(`nd-${pair.a}`, {
-                                                        action: 'notDouble',
-                                                        a: pair.a,
-                                                        b: pair.b,
-                                                    })
-                                                }
+                                                onClick={() => void act(`nd-${pair.a}`, { action: 'notDouble', a: pair.a, b: pair.b })}
                                                 className={buttonSecondary}
                                             >
                                                 {t('qBoth')}
                                             </button>
-                                            <AiButton
-                                                busy={busy}
-                                                id={`ai-d-${pair.a}-${pair.b}`}
-                                                available={aiAvailable}
-                                                onClick={(key) => void aiResolve({ double: [pair.a, pair.b] }, key)}
-                                            />
+                                            <AiButton busy={busy} id={`ai-d-${pair.a}-${pair.b}`} available={aiAvailable} onClick={(key) => void aiResolve({ double: [pair.a, pair.b] }, key)} />
                                         </div>
                                     </li>
                                 );
@@ -615,11 +483,7 @@ export default function IngredientCatalog() {
                         </ul>
 
                         {/* The cards with a unit to decide, open, the same card as everywhere — the question inside its list of units. */}
-                        {pendingItems.length > 0 && (
-                            <ul className="mt-3 divide-y divide-line border-y border-line">
-                                {pendingItems.slice(0, shown).map((item) => rowFor(item, true))}
-                            </ul>
-                        )}
+                        {pendingItems.length > 0 && <ul className="mt-3 divide-y divide-line border-y border-line">{pendingItems.slice(0, shown).map((item) => rowFor(item, true))}</ul>}
 
                         {/* The rules find doubles by spelling; the AI also sees "Frühlingszwiebeln" and "green onions". */}
                         {aiAvailable && (
@@ -635,11 +499,7 @@ export default function IngredientCatalog() {
                     </div>
                 ) : (
                     <>
-                        {(q || viewHint) && (
-                            <p className="mt-3 text-sm text-muted">
-                                {q ? t('count', { count: visible.length, total: items.length }) : viewHint}
-                            </p>
-                        )}
+                        {(q || viewHint) && <p className="mt-3 text-sm text-muted">{q ? t('count', { count: visible.length, total: items.length }) : viewHint}</p>}
                         {!q && current === 'missing' && missing > 0 && aiAvailable && (
                             <button
                                 type="button"
@@ -647,61 +507,35 @@ export default function IngredientCatalog() {
                                 onClick={() => void act('aiTranslate', { action: 'aiTranslate' }, t('translatedDone'))}
                                 className={`mt-2 ${buttonSecondary}`}
                             >
-                                <BusyLabel busy={busy === 'aiTranslate'}>
-                                    {t('aiTranslate', { count: missing })}
-                                </BusyLabel>
+                                <BusyLabel busy={busy === 'aiTranslate'}>{t('aiTranslate', { count: missing })}</BusyLabel>
                             </button>
                         )}
                         {!q && current === 'all' && aiAvailable && (
-                            <button
-                                type="button"
-                                disabled={busy !== null}
-                                onClick={() => void act('aiInfo', { action: 'aiInfo' }, t('infoDone'))}
-                                className={`mt-2 ${buttonSecondary}`}
-                            >
+                            <button type="button" disabled={busy !== null} onClick={() => void act('aiInfo', { action: 'aiInfo' }, t('infoDone'))} className={`mt-2 ${buttonSecondary}`}>
                                 <BusyLabel busy={busy === 'aiInfo'}>{t('aiInfo')}</BusyLabel>
                             </button>
                         )}
                         {!q && current === 'unused' && unused.length > 0 && (
-                            <button
-                                type="button"
-                                disabled={busy !== null}
-                                onClick={() => void removeUnused(unused.length)}
-                                className={`mt-2 ${buttonSecondary}`}
-                            >
-                                <BusyLabel busy={busy === 'deleteUnused'}>
-                                    {t('deleteUnused', { count: unused.length })}
-                                </BusyLabel>
+                            <button type="button" disabled={busy !== null} onClick={() => void removeUnused(unused.length)} className={`mt-2 ${buttonSecondary}`}>
+                                <BusyLabel busy={busy === 'deleteUnused'}>{t('deleteUnused', { count: unused.length })}</BusyLabel>
                             </button>
                         )}
                         {visible.length === 0 ? (
                             <div className="mt-6 text-muted">
                                 <p>{q ? t('nothingFound') : t('nothingHere')}</p>
                                 {q && (
-                                    <button
-                                        type="button"
-                                        disabled={busy !== null}
-                                        onClick={() => void create(query)}
-                                        className={`mt-3 ${buttonSecondary}`}
-                                    >
+                                    <button type="button" disabled={busy !== null} onClick={() => void create(query)} className={`mt-3 ${buttonSecondary}`}>
                                         {t('createNamed', { name: query.trim() })}
                                     </button>
                                 )}
                             </div>
                         ) : (
-                            <ul className="mt-3 divide-y divide-line border-y border-line">
-                                {visible.slice(0, shown).map((item) => rowFor(item, false))}
-                            </ul>
+                            <ul className="mt-3 divide-y divide-line border-y border-line">{visible.slice(0, shown).map((item) => rowFor(item, false))}</ul>
                         )}
                     </>
                 )}
-                {((current === 'decide' && !q && questionCount > shown) ||
-                    ((current !== 'decide' || q) && visible.length > shown)) && (
-                    <button
-                        type="button"
-                        onClick={() => setShown((count) => count + 60)}
-                        className={`mt-4 ${buttonSecondary}`}
-                    >
+                {((current === 'decide' && !q && questionCount > shown) || ((current !== 'decide' || q) && visible.length > shown)) && (
+                    <button type="button" onClick={() => setShown((count) => count + 60)} className={`mt-4 ${buttonSecondary}`}>
                         {t('more')}
                     </button>
                 )}
@@ -711,18 +545,10 @@ export default function IngredientCatalog() {
                 <div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-full border border-line bg-page px-4 py-2 shadow-lg">
                     <span className="text-sm">{t('selected', { count: selected.size })}</span>
                     <span className="flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setSelected(new Set())}
-                            className="min-h-11 px-2 text-sm text-muted underline underline-offset-4"
-                        >
+                        <button type="button" onClick={() => setSelected(new Set())} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">
                             {t('cancel')}
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => setMergeSheet([...selected])}
-                            className={buttonPrimarySmall}
-                        >
+                        <button type="button" onClick={() => setMergeSheet([...selected])} className={buttonPrimarySmall}>
                             {t('mergeSelected')}
                         </button>
                     </span>
@@ -744,16 +570,14 @@ export default function IngredientCatalog() {
                                         onClick={() =>
                                             void merge(
                                                 item.id,
-                                                mergeSheet.filter((id) => id !== item.id)
+                                                mergeSheet.filter((id) => id !== item.id),
                                             )
                                         }
                                         className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line px-3 text-left hover:border-ink disabled:opacity-50"
                                     >
                                         <span>
                                             {item.de || '—'} · {item.en || '—'}
-                                            <span className="block text-xs text-faint">
-                                                {t('uses', { count: item.uses })}
-                                            </span>
+                                            <span className="block text-xs text-faint">{t('uses', { count: item.uses })}</span>
                                         </span>
                                         <span className="text-sm font-medium">{t('keepThis')}</span>
                                     </button>
@@ -790,26 +614,10 @@ function describe(decision: AiDecision, t: ReturnType<typeof useTranslations>, l
 }
 
 /** "Let the AI decide", on every question; greyed out without an AI. */
-function AiButton({
-    busy,
-    id,
-    available,
-    onClick,
-}: {
-    busy: string | null;
-    id: string;
-    available: boolean;
-    onClick: (key: string) => void;
-}) {
+function AiButton({ busy, id, available, onClick }: { busy: string | null; id: string; available: boolean; onClick: (key: string) => void }) {
     const t = useTranslations('Ingredients');
     return (
-        <button
-            type="button"
-            disabled={busy !== null || !available}
-            title={available ? undefined : t('noAiShort')}
-            onClick={() => onClick(id)}
-            className={buttonSecondary}
-        >
+        <button type="button" disabled={busy !== null || !available} title={available ? undefined : t('noAiShort')} onClick={() => onClick(id)} className={buttonSecondary}>
             <BusyLabel busy={busy === id}>{t('aiDecide')}</BusyLabel>
         </button>
     );
@@ -822,14 +630,8 @@ function MiniCard({ item, locale }: { item: Item; locale: 'de' | 'en' }) {
         <p className="flex gap-2">
             <span className="w-7 shrink-0 text-xs font-semibold uppercase text-faint">{code}</span>
             <span className="min-w-0">
-                {name ? (
-                    <span className="font-medium">{name}</span>
-                ) : (
-                    <span className="text-danger">{t('missing')}</span>
-                )}
-                {also.length > 0 && (
-                    <span className="block text-xs text-muted">{t('also', { names: also.join(', ') })}</span>
-                )}
+                {name ? <span className="font-medium">{name}</span> : <span className="text-danger">{t('missing')}</span>}
+                {also.length > 0 && <span className="block text-xs text-muted">{t('also', { names: also.join(', ') })}</span>}
             </span>
         </p>
     );
@@ -862,15 +664,7 @@ interface PendingHandlers {
  * take it onto the card, or remove it (those recipes in the main unit) — or
  * the AI. Cups and oz can only be removed.
  */
-function PendingUnit({
-    question,
-    locale,
-    handlers,
-}: {
-    question: UnitQuestion;
-    locale: 'de' | 'en';
-    handlers: PendingHandlers;
-}) {
+function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; locale: 'de' | 'en'; handlers: PendingHandlers }) {
     const t = useTranslations('Ingredients');
     const { busy, aiAvailable } = handlers;
     const [a, setA] = useState(question.proposal ? String(question.proposal.a) : '1');
@@ -886,8 +680,7 @@ function PendingUnit({
     const main = unitLabel(question.main, locale);
     const field = 'w-16 rounded-lg border border-control bg-page px-2 py-1 text-base outline-none focus:border-ink';
     const inline = 'inline-flex min-h-6 items-center';
-    const chip =
-        'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
     const key = `ai-u-${question.itemId}-${question.family}`;
     return (
         <li className="rounded-xl border border-line bg-surface p-3">
@@ -905,11 +698,7 @@ function PendingUnit({
                                 onSubmit={(event) => {
                                     event.preventDefault();
                                     if (!draft.trim()) return;
-                                    handlers.onRow(
-                                        row.rowId,
-                                        draft.trim(),
-                                        draftName.trim() && draftName.trim() !== row.name ? draftName.trim() : undefined
-                                    );
+                                    handlers.onRow(row.rowId, draft.trim(), draftName.trim() && draftName.trim() !== row.name ? draftName.trim() : undefined);
                                     setEditing(null);
                                 }}
                             >
@@ -928,18 +717,10 @@ function PendingUnit({
                                     className={`${field} min-w-0 flex-1 basis-48`}
                                 />
                                 {/* loader-ok: the form closes on submit; the row's own status says when it is saved. */}
-                                <button
-                                    type="submit"
-                                    disabled={busy !== null || !draft.trim()}
-                                    className={buttonPrimarySmall}
-                                >
+                                <button type="submit" disabled={busy !== null || !draft.trim()} className={buttonPrimarySmall}>
                                     {t('save')}
                                 </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setEditing(null)}
-                                    className="min-h-11 px-2 text-sm text-muted underline underline-offset-4"
-                                >
+                                <button type="button" onClick={() => setEditing(null)} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">
                                     {t('cancel')}
                                 </button>
                             </form>
@@ -951,11 +732,7 @@ function PendingUnit({
                                 <span aria-hidden className={`${inline} text-faint`}>
                                     ·
                                 </span>
-                                <Link
-                                    href={`/recipe/${row.slug}`}
-                                    target="_blank"
-                                    className={`${inline} text-muted underline underline-offset-4 hover:text-ink`}
-                                >
+                                <Link href={`/recipe/${row.slug}`} target="_blank" className={`${inline} text-muted underline underline-offset-4 hover:text-ink`}>
                                     {row.title}
                                 </Link>
                                 <button
@@ -975,61 +752,27 @@ function PendingUnit({
                 ))}
             </ul>
             {question.rows.length > 3 && (
-                <button
-                    type="button"
-                    aria-expanded={all}
-                    onClick={() => setAll((on) => !on)}
-                    className="mt-1 min-h-9 text-xs text-muted underline underline-offset-4 hover:text-ink"
-                >
+                <button type="button" aria-expanded={all} onClick={() => setAll((on) => !on)} className="mt-1 min-h-9 text-xs text-muted underline underline-offset-4 hover:text-ink">
                     {all ? t('fewer') : t('moreRows', { count: question.rows.length - 3 })}
                 </button>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                <input
-                    value={a}
-                    onChange={(event) => setA(event.target.value)}
-                    inputMode="decimal"
-                    aria-label={t('convA', { unit })}
-                    className={field}
-                />
+                <input value={a} onChange={(event) => setA(event.target.value)} inputMode="decimal" aria-label={t('convA', { unit })} className={field} />
                 <span>{unit} =</span>
-                <input
-                    value={b}
-                    onChange={(event) => setB(event.target.value)}
-                    inputMode="decimal"
-                    aria-label={t('convB', { unit: main })}
-                    placeholder="?"
-                    className={field}
-                />
+                <input value={b} onChange={(event) => setB(event.target.value)} inputMode="decimal" aria-label={t('convB', { unit: main })} placeholder="?" className={field} />
                 <span>{main}</span>
                 {!ready && <span className="text-xs text-faint">{t('convMissing')}</span>}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
                 {question.keepable && (
-                    <button
-                        type="button"
-                        disabled={busy !== null || !ready}
-                        onClick={() => handlers.onResolve(question, 'keep', number(a), number(b))}
-                        className={chip}
-                    >
+                    <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'keep', number(a), number(b))} className={chip}>
                         {t('qKeep', { unit })}
                     </button>
                 )}
-                <button
-                    type="button"
-                    disabled={busy !== null || !ready}
-                    onClick={() => handlers.onResolve(question, 'convert', number(a), number(b))}
-                    className={chip}
-                >
+                <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'convert', number(a), number(b))} className={chip}>
                     {t('qRemove', { unit, main })}
                 </button>
-                <button
-                    type="button"
-                    disabled={busy !== null || !aiAvailable}
-                    title={aiAvailable ? undefined : t('noAiShort')}
-                    onClick={() => handlers.onAi(question, key)}
-                    className={chip}
-                >
+                <button type="button" disabled={busy !== null || !aiAvailable} title={aiAvailable ? undefined : t('noAiShort')} onClick={() => handlers.onAi(question, key)} className={chip}>
                     <BusyLabel busy={busy === key}>{t('aiDecide')}</BusyLabel>
                 </button>
             </div>
@@ -1061,17 +804,7 @@ function ItemRow({
     selected: boolean;
     busy: boolean;
     onSelect: () => void;
-    onSave: (next: {
-        de: string;
-        en: string;
-        aliases: string[];
-        enAliases: string[];
-        infoDe?: string;
-        infoEn?: string;
-        aboutDe?: string;
-        aboutEn?: string;
-        aisle?: string | null;
-    }) => Promise<SaveProblem | null>;
+    onSave: (next: { de: string; en: string; aliases: string[]; enAliases: string[]; infoDe?: string; infoEn?: string; aboutDe?: string; aboutEn?: string; aisle?: string | null }) => Promise<SaveProblem | null>;
     /** This card merged into another one (the one that already has a name typed here). */
     onMergeInto: (into: number) => void;
     onMain: (unit: string | null) => void;
@@ -1097,16 +830,7 @@ function ItemRow({
     const [saving, setSaving] = useState(false);
     const [problem, setProblem] = useState<SaveProblem | null>(null);
     // The saved names and explanations changed (a save, a merge, the AI): taken over where nothing is typed and not saved.
-    const saved = {
-        de: item.de,
-        en: item.en,
-        deAlso: item.aliases.join(', '),
-        enAlso: item.enAliases.join(', '),
-        infoDe: item.infoDe,
-        infoEn: item.infoEn,
-        aboutDe: item.aboutDe,
-        aboutEn: item.aboutEn,
-    };
+    const saved = { de: item.de, en: item.en, deAlso: item.aliases.join(', '), enAlso: item.enAliases.join(', '), infoDe: item.infoDe, infoEn: item.infoEn, aboutDe: item.aboutDe, aboutEn: item.aboutEn };
     const [seen, setSeen] = useState(saved);
     if (JSON.stringify(saved) !== JSON.stringify(seen)) {
         const follow = <T,>(now: T, before: T, after: T, set: (value: T) => void) => now === before && set(after);
@@ -1127,15 +851,7 @@ function ItemRow({
             .filter(Boolean);
     const aliases = list(deAlso);
     const enAliases = list(enAlso);
-    const dirty =
-        de !== item.de ||
-        en !== item.en ||
-        aliases.join('|') !== item.aliases.join('|') ||
-        enAliases.join('|') !== item.enAliases.join('|') ||
-        infoDe !== item.infoDe ||
-        infoEn !== item.infoEn ||
-        aboutDe !== item.aboutDe ||
-        aboutEn !== item.aboutEn;
+    const dirty = de !== item.de || en !== item.en || aliases.join('|') !== item.aliases.join('|') || enAliases.join('|') !== item.enAliases.join('|') || infoDe !== item.infoDe || infoEn !== item.infoEn || aboutDe !== item.aboutDe || aboutEn !== item.aboutEn;
     const field = 'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink';
 
     const first = locale === 'de' ? item.de : item.en;
@@ -1150,49 +866,23 @@ function ItemRow({
                 onClick={onSelect}
                 className="flex h-11 w-9 shrink-0 items-center justify-center"
             >
-                <span
-                    aria-hidden
-                    className={`flex h-5 w-5 items-center justify-center rounded-md border text-xs ${selected ? 'border-transparent bg-ink text-page' : 'border-control'}`}
-                >
+                <span aria-hidden className={`flex h-5 w-5 items-center justify-center rounded-md border text-xs ${selected ? 'border-transparent bg-ink text-page' : 'border-control'}`}>
                     {selected ? '✓' : ''}
                 </span>
             </button>
-            <button
-                type="button"
-                aria-expanded={open}
-                onClick={() => setOpen((on) => !on)}
-                className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 text-left"
-            >
+            <button type="button" aria-expanded={open} onClick={() => setOpen((on) => !on)} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 text-left">
                 <span className="min-w-0 flex-1">
                     <span className="block truncate">
-                        {first || (
-                            <span className="text-danger">
-                                {t(locale === 'de' ? 'germanMissing' : 'englishMissing')}
-                            </span>
-                        )}
-                        {item.stock && (
-                            <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted">
-                                {t('stock')}
-                            </span>
-                        )}
+                        {first || <span className="text-danger">{t(locale === 'de' ? 'germanMissing' : 'englishMissing')}</span>}
+                        {item.stock && <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted">{t('stock')}</span>}
                     </span>
                     <span className="block truncate text-xs text-faint">
-                        {second || (
-                            <span className="text-danger">
-                                {t(locale === 'de' ? 'englishMissing' : 'germanMissing')}
-                            </span>
-                        )}
+                        {second || <span className="text-danger">{t(locale === 'de' ? 'englishMissing' : 'germanMissing')}</span>}
                         {item.main !== null && ` · ${unitLabel(item.main, locale)}`}
                     </span>
                 </span>
                 <span className="shrink-0 text-xs text-faint">
-                    {detail === 'date'
-                        ? new Intl.DateTimeFormat(locale, {
-                              day: 'numeric',
-                              month: 'short',
-                              timeZone: 'Europe/Berlin',
-                          }).format(new Date(item.createdAt))
-                        : t('usesShort', { count: item.uses })}
+                    {detail === 'date' ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'Europe/Berlin' }).format(new Date(item.createdAt)) : t('usesShort', { count: item.uses })}
                 </span>
                 <span aria-hidden className={`shrink-0 text-faint transition-transform ${open ? 'rotate-90' : ''}`}>
                     ›
@@ -1209,70 +899,29 @@ function ItemRow({
                 {/* One column per language — each with its name, further names, few words and explanation —
                     so it is always the column that says which language a field is in. */}
                 <div className="grid gap-4 sm:grid-cols-2">
-                    {(
-                        [
-                            {
-                                code: 'de',
-                                heading: t('german'),
-                                name: [de, setDe],
-                                also: [deAlso, setDeAlso, t('germanAlsoPlaceholder')],
-                                info: [infoDe, setInfoDe, t('infoDePlaceholder')],
-                                about: [aboutDe, setAboutDe, t('aboutDePlaceholder')],
-                            },
-                            {
-                                code: 'en',
-                                heading: t('english'),
-                                name: [en, setEn],
-                                also: [enAlso, setEnAlso, t('englishAlsoPlaceholder')],
-                                info: [infoEn, setInfoEn, t('infoEnPlaceholder')],
-                                about: [aboutEn, setAboutEn, t('aboutEnPlaceholder')],
-                            },
-                        ] as const
-                    ).map((side) => (
+                    {([
+                        { code: 'de', heading: t('german'), name: [de, setDe], also: [deAlso, setDeAlso, t('germanAlsoPlaceholder')], info: [infoDe, setInfoDe, t('infoDePlaceholder')], about: [aboutDe, setAboutDe, t('aboutDePlaceholder')] },
+                        { code: 'en', heading: t('english'), name: [en, setEn], also: [enAlso, setEnAlso, t('englishAlsoPlaceholder')], info: [infoEn, setInfoEn, t('infoEnPlaceholder')], about: [aboutEn, setAboutEn, t('aboutEnPlaceholder')] },
+                    ] as const).map((side) => (
                         <fieldset key={side.code} className="flex min-w-0 flex-col gap-2">
-                            <legend className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted">
-                                {side.heading}
-                            </legend>
+                            <legend className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted">{side.heading}</legend>
                             <label className="text-xs text-muted">
                                 {t('fieldName')}
-                                <input
-                                    value={side.name[0]}
-                                    onChange={(event) => side.name[1](event.target.value)}
-                                    className={`${field} mt-1 text-base text-ink`}
-                                    placeholder={t('missing')}
-                                />
+                                <input value={side.name[0]} onChange={(event) => side.name[1](event.target.value)} className={`${field} mt-1 text-base text-ink`} placeholder={t('missing')} />
                             </label>
                             <label className="text-xs text-muted">
                                 {t('fieldAlso')}
-                                <input
-                                    value={side.also[0]}
-                                    onChange={(event) => side.also[1](event.target.value)}
-                                    className={`${field} mt-1 text-base text-ink`}
-                                    placeholder={side.also[2]}
-                                />
+                                <input value={side.also[0]} onChange={(event) => side.also[1](event.target.value)} className={`${field} mt-1 text-base text-ink`} placeholder={side.also[2]} />
                             </label>
                             {/* What it is in a few words: under it in every recipe, and found when typed in the form. */}
                             <label className="text-xs text-muted">
                                 {t('fieldInfo')}
-                                <input
-                                    value={side.info[0]}
-                                    onChange={(event) => side.info[1](event.target.value)}
-                                    maxLength={300}
-                                    className={`${field} mt-1 text-base text-ink`}
-                                    placeholder={side.info[2]}
-                                />
+                                <input value={side.info[0]} onChange={(event) => side.info[1](event.target.value)} maxLength={300} className={`${field} mt-1 text-base text-ink`} placeholder={side.info[2]} />
                             </label>
                             {/* And at more length: opened with "mehr" in a recipe. */}
                             <label className="text-xs text-muted">
                                 {t('fieldAbout')}
-                                <textarea
-                                    value={side.about[0]}
-                                    onChange={(event) => side.about[1](event.target.value)}
-                                    maxLength={1000}
-                                    rows={4}
-                                    className={`${field} mt-1 text-base text-ink`}
-                                    placeholder={side.about[2]}
-                                />
+                                <textarea value={side.about[0]} onChange={(event) => side.about[1](event.target.value)} maxLength={1000} rows={4} className={`${field} mt-1 text-base text-ink`} placeholder={side.about[2]} />
                             </label>
                         </fieldset>
                     ))}
@@ -1285,16 +934,7 @@ function ItemRow({
                             setSaving(true);
                             setProblem(null);
                             // The explanations only when changed: an untouched empty one stays "never looked at", for the AI.
-                            const answer = await onSave({
-                                de: de.trim(),
-                                en: en.trim(),
-                                aliases,
-                                enAliases,
-                                ...(infoDe !== item.infoDe ? { infoDe: infoDe.trim() } : {}),
-                                ...(infoEn !== item.infoEn ? { infoEn: infoEn.trim() } : {}),
-                                ...(aboutDe !== item.aboutDe ? { aboutDe: aboutDe.trim() } : {}),
-                                ...(aboutEn !== item.aboutEn ? { aboutEn: aboutEn.trim() } : {}),
-                            });
+                            const answer = await onSave({ de: de.trim(), en: en.trim(), aliases, enAliases, ...(infoDe !== item.infoDe ? { infoDe: infoDe.trim() } : {}), ...(infoEn !== item.infoEn ? { infoEn: infoEn.trim() } : {}), ...(aboutDe !== item.aboutDe ? { aboutDe: aboutDe.trim() } : {}), ...(aboutEn !== item.aboutEn ? { aboutEn: aboutEn.trim() } : {}) });
                             setProblem(answer);
                             setSaving(false);
                         }}
@@ -1308,26 +948,9 @@ function ItemRow({
                     <div role="alert" className="rounded-xl border border-line bg-surface p-3 text-sm">
                         {'clash' in problem ? (
                             <>
-                                <p className="text-warning">
-                                    {t('saveClash', {
-                                        name:
-                                            locale === 'de'
-                                                ? problem.clash.de || problem.clash.en
-                                                : problem.clash.en || problem.clash.de,
-                                    })}
-                                </p>
-                                <button
-                                    type="button"
-                                    disabled={busy}
-                                    onClick={() => onMergeInto(problem.clash.id)}
-                                    className={`mt-2 ${buttonSecondary}`}
-                                >
-                                    {t('saveClashMerge', {
-                                        name:
-                                            locale === 'de'
-                                                ? problem.clash.de || problem.clash.en
-                                                : problem.clash.en || problem.clash.de,
-                                    })}
+                                <p className="text-warning">{t('saveClash', { name: (locale === 'de' ? problem.clash.de || problem.clash.en : problem.clash.en || problem.clash.de) })}</p>
+                                <button type="button" disabled={busy} onClick={() => onMergeInto(problem.clash.id)} className={`mt-2 ${buttonSecondary}`}>
+                                    {t('saveClashMerge', { name: (locale === 'de' ? problem.clash.de || problem.clash.en : problem.clash.en || problem.clash.de) })}
                                 </button>
                             </>
                         ) : (
@@ -1337,31 +960,14 @@ function ItemRow({
                 )}
 
                 {/* Its units started afresh when they change: the conversions as saved. */}
-                <CardUnits
-                    key={`${item.main}-${JSON.stringify(item.units)}-${pending.length}`}
-                    item={item}
-                    locale={locale}
-                    busy={busy}
-                    onMain={onMain}
-                    onUnits={onUnits}
-                    pending={pending}
-                    handlers={handlers}
-                />
+                <CardUnits key={`${item.main}-${JSON.stringify(item.units)}-${pending.length}`} item={item} locale={locale} busy={busy} onMain={onMain} onUnits={onUnits} pending={pending} handlers={handlers} />
 
                 {/* Where it goes on the shopping list; beats every rule. */}
                 <label className="flex flex-wrap items-center gap-2 text-xs text-muted">
                     {t('aisle')}
                     <select
                         value={item.aisle ?? ''}
-                        onChange={(event) =>
-                            void onSave({
-                                de: item.de,
-                                en: item.en,
-                                aliases: item.aliases,
-                                enAliases: item.enAliases,
-                                aisle: event.target.value || null,
-                            })
-                        }
+                        onChange={(event) => void onSave({ de: item.de, en: item.en, aliases: item.aliases, enAliases: item.enAliases, aisle: event.target.value || null })}
                         className="min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink"
                     >
                         <option value="">{t('aisleAuto', { aisle: tShop(`aisle.${item.ruleAisle}`) })}</option>
@@ -1382,11 +988,7 @@ function ItemRow({
                     )}
                     {item.stock && <span className="text-xs text-faint">{t('stockExplain')}</span>}
                     {item.uses === 0 && (
-                        <button
-                            type="button"
-                            onClick={onDelete}
-                            className="ml-auto min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger"
-                        >
+                        <button type="button" onClick={onDelete} className="ml-auto min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger">
                             {t('delete')}
                         </button>
                     )}
@@ -1419,26 +1021,14 @@ function CardUnits({
     handlers: PendingHandlers;
 }) {
     const t = useTranslations('Ingredients');
-    const choices = [
-        ...new Set([
-            ...UNIT_CHOICES,
-            ...item.unitUses.map((use) => use.unit),
-            ...item.units.map((row) => row.unit),
-            ...(item.main !== null ? [item.main] : []),
-        ]),
-    ];
-    const initial = item.units.map((row) => ({
-        unit: row.unit,
-        a: row.a === null ? '' : String(row.a),
-        b: row.b === null ? '' : String(row.b).replace('.', ','),
-    }));
+    const choices = [...new Set([...UNIT_CHOICES, ...item.unitUses.map((use) => use.unit), ...item.units.map((row) => row.unit), ...(item.main !== null ? [item.main] : [])])];
+    const initial = item.units.map((row) => ({ unit: row.unit, a: row.a === null ? '' : String(row.a), b: row.b === null ? '' : String(row.b).replace('.', ',') }));
     const [rows, setRows] = useState(initial);
     const number = (text: string) => Number(text.replace(',', '.'));
     const dirty = JSON.stringify(rows) !== JSON.stringify(initial);
     const valid = rows.every((row) => number(row.a) > 0 && number(row.b) > 0);
     const select = 'min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink';
-    const field =
-        'w-16 rounded-lg border border-control bg-transparent px-2 py-1 text-base outline-none focus:border-ink';
+    const field = 'w-16 rounded-lg border border-control bg-transparent px-2 py-1 text-base outline-none focus:border-ink';
     const main = item.main;
     return (
         <div className="text-sm">
@@ -1467,26 +1057,14 @@ function CardUnits({
                         <li key={index} className="flex flex-wrap items-center gap-2">
                             <input
                                 value={row.a}
-                                onChange={(event) =>
-                                    setRows((now) =>
-                                        now.map((other, at) =>
-                                            at === index ? { ...other, a: event.target.value } : other
-                                        )
-                                    )
-                                }
+                                onChange={(event) => setRows((now) => now.map((other, at) => (at === index ? { ...other, a: event.target.value } : other)))}
                                 inputMode="decimal"
                                 aria-label={t('convA', { unit: unitLabel(row.unit, locale) })}
                                 className={field}
                             />
                             <select
                                 value={row.unit}
-                                onChange={(event) =>
-                                    setRows((now) =>
-                                        now.map((other, at) =>
-                                            at === index ? { ...other, unit: event.target.value } : other
-                                        )
-                                    )
-                                }
+                                onChange={(event) => setRows((now) => now.map((other, at) => (at === index ? { ...other, unit: event.target.value } : other)))}
                                 aria-label={t('furtherUnit')}
                                 className={select}
                             >
@@ -1501,13 +1079,7 @@ function CardUnits({
                             <span>=</span>
                             <input
                                 value={row.b}
-                                onChange={(event) =>
-                                    setRows((now) =>
-                                        now.map((other, at) =>
-                                            at === index ? { ...other, b: event.target.value } : other
-                                        )
-                                    )
-                                }
+                                onChange={(event) => setRows((now) => now.map((other, at) => (at === index ? { ...other, b: event.target.value } : other)))}
                                 inputMode="decimal"
                                 placeholder="?"
                                 aria-label={t('convB', { unit: unitLabel(main, locale) })}
@@ -1530,12 +1102,7 @@ function CardUnits({
             {pending.length > 0 && (
                 <ul className="mt-3 flex flex-col gap-2">
                     {pending.map((question) => (
-                        <PendingUnit
-                            key={`${question.itemId}-${question.family}`}
-                            question={question}
-                            locale={locale}
-                            handlers={handlers}
-                        />
+                        <PendingUnit key={`${question.itemId}-${question.family}`} question={question} locale={locale} handlers={handlers} />
                     ))}
                 </ul>
             )}
@@ -1543,19 +1110,7 @@ function CardUnits({
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                     <button
                         type="button"
-                        onClick={() =>
-                            setRows((now) => [
-                                ...now,
-                                {
-                                    unit:
-                                        choices.find(
-                                            (unit) => unit !== main && !now.some((row) => row.unit === unit)
-                                        ) ?? '',
-                                    a: '1',
-                                    b: '',
-                                },
-                            ])
-                        }
+                        onClick={() => setRows((now) => [...now, { unit: choices.find((unit) => unit !== main && !now.some((row) => row.unit === unit)) ?? '', a: '1', b: '' }])}
                         className="min-h-9 rounded-full border border-control px-3 text-xs hover:border-ink"
                     >
                         {t('addUnit')}
@@ -1567,7 +1122,7 @@ function CardUnits({
                             onClick={() =>
                                 onUnits(
                                     main,
-                                    rows.map((row) => ({ unit: row.unit, a: number(row.a), b: number(row.b) }))
+                                    rows.map((row) => ({ unit: row.unit, a: number(row.a), b: number(row.b) })),
                                 )
                             }
                             className={buttonPrimarySmall}
@@ -1588,24 +1143,18 @@ type SaveProblem = { clash: { id: number; de: string; en: string } } | { message
 /** The recipes a card is in, loaded when the list is opened: each a link to the recipe and to its edit page, with its rows. */
 function UsedIn({ id, label }: { id: number; label: string }) {
     const t = useTranslations('Ingredients');
-    const [recipes, setRecipes] = useState<
-        { id: number; slug: string; title: string; draft: boolean; rows: string[] }[] | null
-    >(null);
+    const [recipes, setRecipes] = useState<{ id: number; slug: string; title: string; draft: boolean; rows: string[] }[] | null>(null);
     const [failed, setFailed] = useState(false);
     const load = () => {
         if (recipes !== null) return;
         fetch(`/api/ingredients?usesOf=${id}`)
             .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-            .then((data: { recipes: { id: number; slug: string; title: string; draft: boolean; rows: string[] }[] }) =>
-                setRecipes(data.recipes)
-            )
+            .then((data: { recipes: { id: number; slug: string; title: string; draft: boolean; rows: string[] }[] }) => setRecipes(data.recipes))
             .catch(() => setFailed(true));
     };
     return (
         <details className="w-full text-sm" onToggle={(event) => (event.currentTarget.open ? load() : undefined)}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-4 hover:text-ink [&::-webkit-details-marker]:hidden">
-                {label}
-            </summary>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-4 hover:text-ink [&::-webkit-details-marker]:hidden">{label}</summary>
             {failed ? (
                 <p className="text-xs text-danger">{t('failed')}</p>
             ) : recipes === null ? (
@@ -1615,17 +1164,11 @@ function UsedIn({ id, label }: { id: number; label: string }) {
                     {recipes.map((recipe) => (
                         <li key={recipe.id}>
                             <span className="flex flex-wrap items-baseline gap-x-3">
-                                <Link
-                                    href={`/recipe/${recipe.slug}`}
-                                    className="font-medium underline underline-offset-4 hover:text-ink"
-                                >
+                                <Link href={`/recipe/${recipe.slug}`} className="font-medium underline underline-offset-4 hover:text-ink">
                                     {recipe.title}
                                 </Link>
                                 {recipe.draft && <span className="text-xs text-faint">{t('draft')}</span>}
-                                <Link
-                                    href={`/admin/edit/${recipe.id}`}
-                                    className="text-xs text-muted underline underline-offset-4 hover:text-ink"
-                                >
+                                <Link href={`/admin/edit/${recipe.id}`} className="text-xs text-muted underline underline-offset-4 hover:text-ink">
                                     {t('editRecipe')}
                                 </Link>
                             </span>

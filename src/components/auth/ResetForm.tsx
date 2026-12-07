@@ -78,18 +78,13 @@ export default function ResetForm({ token }: { token: string }) {
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             {error && (
-                <p
-                    role="alert"
-                    className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
-                >
+                <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                     {error}
                 </p>
             )}
 
             <div>
-                <label htmlFor="password" className={labelClass}>
-                    {t('newPassword')}
-                </label>
+                <label htmlFor="password" className={labelClass}>{t('newPassword')}</label>
                 <input
                     type="password"
                     id="password"
@@ -105,9 +100,7 @@ export default function ResetForm({ token }: { token: string }) {
             </div>
 
             <div>
-                <label htmlFor="confirmation" className={labelClass}>
-                    {t('repeatPassword')}
-                </label>
+                <label htmlFor="confirmation" className={labelClass}>{t('repeatPassword')}</label>
                 <input
                     type="password"
                     id="confirmation"
@@ -121,10 +114,12 @@ export default function ResetForm({ token }: { token: string }) {
                 />
             </div>
 
-            <button type="submit" disabled={isLoading} className={buttonPrimary}>
-                <BusyLabel busy={isLoading} busyText={t('resetSaving')}>
-                    {t('resetSubmit')}
-                </BusyLabel>
+            <button
+                type="submit"
+                disabled={isLoading}
+                className={buttonPrimary}
+            >
+                <BusyLabel busy={isLoading} busyText={t('resetSaving')}>{t('resetSubmit')}</BusyLabel>
             </button>
         </form>
     );

@@ -89,7 +89,8 @@ export default function InvitationList() {
     const clash = firstName.trim() !== '' && check.state !== 'free';
     const needsLastName = check.state !== 'free' || lastName !== '';
 
-    const linkFor = (code: string) => `${window.location.origin}/${locale}/register?invite=${encodeURIComponent(code)}`;
+    const linkFor = (code: string) =>
+        `${window.location.origin}/${locale}/register?invite=${encodeURIComponent(code)}`;
 
     const create = async () => {
         setCreating(true);
@@ -136,6 +137,7 @@ export default function InvitationList() {
             setError(err instanceof Error ? err.message : tAdmin('genericError'));
         }
     };
+
 
     const stateLabel = (state: Invite['state']) =>
         state === 'used' ? t('stateUsed') : state === 'expired' ? t('stateExpired') : t('stateValid');
@@ -185,7 +187,9 @@ export default function InvitationList() {
                             : t('fullTaken', { name: `${firstName.trim()} ${lastName.trim()}` })}
                     </p>
                 )}
-                {!clash && firstName.trim() !== '' && <p className="text-sm text-muted">{t('nameFixed')}</p>}
+                {!clash && firstName.trim() !== '' && (
+                    <p className="text-sm text-muted">{t('nameFixed')}</p>
+                )}
 
                 <button
                     type="button"
@@ -193,9 +197,7 @@ export default function InvitationList() {
                     disabled={creating || firstName.trim() === '' || clash}
                     className={buttonPrimarySmall}
                 >
-                    <BusyLabel busy={creating} busyText={t('creating')}>
-                        {t('create')}
-                    </BusyLabel>
+                    <BusyLabel busy={creating} busyText={t('creating')}>{t('create')}</BusyLabel>
                 </button>
             </div>
 
@@ -210,7 +212,9 @@ export default function InvitationList() {
                     {invites.map((invite) => (
                         <li key={invite.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4">
                             <div className="min-w-0 flex-1 basis-full sm:basis-0">
-                                <p className="truncate font-medium">{invite.note || t('title')}</p>
+                                <p className="truncate font-medium">
+                                    {invite.note || t('title')}
+                                </p>
                                 <p className="truncate text-sm text-muted">
                                     {invite.usedByEmail
                                         ? t('usedBy', { email: invite.usedByEmail })
@@ -219,9 +223,10 @@ export default function InvitationList() {
                             </div>
 
                             <span
-                                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium uppercase tracking-widest ${
-                                    invite.state === 'valid' ? 'bg-ink text-page' : 'border border-line text-muted'
-                                }`}
+                                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium uppercase tracking-widest ${invite.state === 'valid'
+                                    ? 'bg-ink text-page'
+                                    : 'border border-line text-muted'
+                                    }`}
                             >
                                 {stateLabel(invite.state)}
                             </span>

@@ -3,51 +3,51 @@
 @tailwind utilities;
 
 :root {
-    /* Minimal binary palette & neutral */
-    --color-bg: #fff8f0;
-    /* Page background */
-    --color-fg: #111111;
-    /* Body text and headings */
-    --color-muted: #4b5563;
-    /* Secondary text: meta lines, hints, captions. 7.2:1 on the page. */
-    --color-faint: #636a76;
-    /* Tertiary: eyebrows, counts, placeholder icons. 5.2:1 on the page and
+  /* Minimal binary palette & neutral */
+  --color-bg: #FFF8F0;
+  /* Page background */
+  --color-fg: #111111;
+  /* Body text and headings */
+  --color-muted: #4B5563;
+  /* Secondary text: meta lines, hints, captions. 7.2:1 on the page. */
+  --color-faint: #636A76;
+  /* Tertiary: eyebrows, counts, placeholder icons. 5.2:1 on the page and
      4.7:1 on the surface fill (#6B7280 was 4.2:1 there, under AA). Was #9CA3AF at
      2.4:1, which fails even the 3:1 asked of a graphic, and that colour was
      carrying every uppercase label on the site. npm run check:contrast now
      refuses to let it drift back. */
-    --color-border: #eaeaee;
-    /* Hairline rules between rows. Decorative, deliberately almost invisible. */
-    --color-control: #8d877f;
-    /* The outline of something you can operate: a chip, a select, a field.
+  --color-border: #EAEAEE;
+  /* Hairline rules between rows. Decorative, deliberately almost invisible. */
+  --color-control: #8D877F;
+  /* The outline of something you can operate: a chip, a select, a field.
      WCAG asks 3:1 for the boundary of a control, and --color-border is 1.1:1 —
      which is why the filter chips read as loose words with one black pill
      among them rather than as a row of buttons. */
-    --color-surface: rgba(0, 0, 0, 0.04);
-    /* Subtle fills: thumbnails, panels */
-    --color-danger: #c81e1e;
-    /* Destructive actions only. 5.0:1 on the surface fill, where #DC2626 was 4.2:1. */
-    --color-danger-surface: #fef2f2;
-    --color-danger-line: #fca5a5;
+  --color-surface: rgba(0, 0, 0, 0.04);
+  /* Subtle fills: thumbnails, panels */
+  --color-danger: #C81E1E;
+  /* Destructive actions only. 5.0:1 on the surface fill, where #DC2626 was 4.2:1. */
+  --color-danger-surface: #FEF2F2;
+  --color-danger-line: #FCA5A5;
 
-    /* The brand orange, taken from the logo (#ff4a0e). It is 3.2:1 on the page —
+  /* The brand orange, taken from the logo (#ff4a0e). It is 3.2:1 on the page —
      enough for a shape, not for words — so text and links use the darker
      --color-accent-text, and the two are separate tokens precisely so that
      nobody has to remember the difference. */
-    --color-accent: #ff4a0e;
-    --color-accent-text: #c73500;
+  --color-accent: #ff4a0e;
+  --color-accent-text: #C73500;
 
-    /* Confirmations. Paired with --color-danger so the two readable states of a
+  /* Confirmations. Paired with --color-danger so the two readable states of a
      form have tokens rather than one having a token and the other a literal. */
-    --color-success: #15803d;
+  --color-success: #15803D;
 
-    /* Two more states, for the ingredient rows of the recipe form: something to
+  /* Two more states, for the ingredient rows of the recipe form: something to
      decide (a similar ingredient, another unit) and something new (it will be
      added to the list). Readable as text, 4.5:1 like the others. */
-    --color-warning: #a15c07;
-    --color-info: #1d4ed8;
+  --color-warning: #A15C07;
+  --color-info: #1D4ED8;
 
-    /* A darkening laid over a photograph, and what stays legible on top of it.
+  /* A darkening laid over a photograph, and what stays legible on top of it.
      These two are deliberately absent from the dark-mode block below, and that
      is the whole idea: **a photograph has no dark mode.**
 
@@ -66,81 +66,79 @@
      Plain black rather than the ink: #111111 is a considered near-black for
      *text on paper*, and none of that reasoning survives being laid over a
      photograph at 70%. */
-    --color-scrim: #000000;
-    --color-on-scrim: #ffffff;
+  --color-scrim: #000000;
+  --color-on-scrim: #FFFFFF;
 
-    --color-neutral: var(--color-muted);
-    /* Legacy alias, kept for the plain-CSS classes below */
+  --color-neutral: var(--color-muted);
+  /* Legacy alias, kept for the plain-CSS classes below */
 
-    /* Typography */
-    /* The fallback inside var() is not decoration. --font-geist-sans is set by a
+  /* Typography */
+  /* The fallback inside var() is not decoration. --font-geist-sans is set by a
      class on <body>; anywhere that class is missing — an error page, a document
      rendered outside the layout, a font that fails to load — the whole
      font-family declaration would be invalid without it, and the entire site
      would fall back to Times. Building a static preview of these pages is how
      that turned up. */
-    --font-sans:
-        var(--font-geist-sans, ui-sans-serif), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-        Arial, sans-serif;
+  --font-sans: var(--font-geist-sans, ui-sans-serif), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-    /* Spacing Scale (Base 8px) */
-    --space-xs: 0.5rem;
-    /* 8px */
-    --space-sm: 1rem;
-    /* 16px */
-    --space-md: 2rem;
-    /* 32px */
-    --space-lg: 4rem;
-    /* 64px */
-    --space-xl: 8rem;
-    /* 128px */
-    --space-xxl: 12rem;
-    /* 192px */
+  /* Spacing Scale (Base 8px) */
+  --space-xs: 0.5rem;
+  /* 8px */
+  --space-sm: 1rem;
+  /* 16px */
+  --space-md: 2rem;
+  /* 32px */
+  --space-lg: 4rem;
+  /* 64px */
+  --space-xl: 8rem;
+  /* 128px */
+  --space-xxl: 12rem;
+  /* 192px */
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
-        /* Dark mode keeps the same roles; only the values change, so no component
+  :root {
+    /* Dark mode keeps the same roles; only the values change, so no component
        needs a dark: variant for colour. */
-        --color-bg: #000000;
-        --color-fg: #eeeeee;
-        --color-muted: #9ca3af;
-        --color-faint: #767e8c;
-        --color-border: #333333;
-        --color-control: #616161;
-        --color-surface: rgba(255, 255, 255, 0.06);
-        --color-danger: #f87171;
-        --color-danger-surface: rgba(127, 29, 29, 0.35);
-        --color-danger-line: #7f1d1d;
-        /* On black the brand orange is 6.2:1, so one token does both jobs. */
-        --color-accent: #ff4a0e;
-        --color-accent-text: #ff4a0e;
-        --color-success: #34d399;
-        --color-warning: #fbbf24;
-        --color-info: #60a5fa;
-        /* --color-scrim and --color-on-scrim are not redefined here on purpose.
+    --color-bg: #000000;
+    --color-fg: #EEEEEE;
+    --color-muted: #9CA3AF;
+    --color-faint: #767E8C;
+    --color-border: #333333;
+    --color-control: #616161;
+    --color-surface: rgba(255, 255, 255, 0.06);
+    --color-danger: #F87171;
+    --color-danger-surface: rgba(127, 29, 29, 0.35);
+    --color-danger-line: #7F1D1D;
+    /* On black the brand orange is 6.2:1, so one token does both jobs. */
+    --color-accent: #ff4a0e;
+    --color-accent-text: #ff4a0e;
+    --color-success: #34D399;
+    --color-warning: #FBBF24;
+    --color-info: #60A5FA;
+    /* --color-scrim and --color-on-scrim are not redefined here on purpose.
        See the note beside them above: what they sit on is a photograph, and a
        photograph does not change with the colour scheme. */
-    }
+  }
 }
 
 * {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
 body {
-    max-width: 100vw;
-    overflow-x: hidden;
-    font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-fg);
-    line-height: 1.6;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Typography Scale */
@@ -150,58 +148,58 @@ h3,
 h4,
 h5,
 h6 {
-    font-weight: 500;
-    line-height: 1.1;
-    color: var(--color-fg);
-    letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-fg);
+  letter-spacing: -0.02em;
 }
 
 h1 {
-    font-size: 2.5rem;
-    letter-spacing: -0.04em;
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
 }
 
 @media (min-width: 768px) {
-    h1 {
-        font-size: 4rem;
-    }
+  h1 {
+    font-size: 4rem;
+  }
 }
 
 /* One step between each level, so a markdown heading reads as a hierarchy.
    Headings that carry utility classes override these. */
 h2 {
-    font-size: 1.75rem;
+  font-size: 1.75rem;
 }
 
 @media (min-width: 768px) {
-    h2 {
-        font-size: 2.25rem;
-    }
+  h2 {
+    font-size: 2.25rem;
+  }
 }
 
 h3 {
-    font-size: 1.375rem;
+  font-size: 1.375rem;
 }
 
 @media (min-width: 768px) {
-    h3 {
-        font-size: 1.5rem;
-    }
+  h3 {
+    font-size: 1.5rem;
+  }
 }
 
 h4 {
-    font-size: 1.125rem;
+  font-size: 1.125rem;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
-    cursor: pointer;
-    font-family: inherit;
-    /* No `border: none` here. The shorthand also sets border-style, and a button
+  cursor: pointer;
+  font-family: inherit;
+  /* No `border: none` here. The shorthand also sets border-style, and a button
      with border-style: none cannot be given a border by any utility class —
      Tailwind's `border` only sets the width. Every outlined button in the app
      was silently borderless because of this line, which is why the filter row
@@ -210,9 +208,9 @@ button {
 }
 
 img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ----------------------------------------------------------------- touch */
@@ -223,45 +221,46 @@ img {
  * small screens, whatever utility class it carries.
  */
 @media (max-width: 767px) {
-    input,
-    textarea,
-    select {
-        font-size: 16px;
-    }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 /* Comfortable target around a 24px star without changing how it looks. */
 @media (pointer: coarse) {
-    .starTouch {
-        padding: 6px;
-        margin: -6px;
-    }
+  .starTouch {
+    padding: 6px;
+    margin: -6px;
+  }
 }
 
 /* Keeps the last row clear of the iPhone home indicator. */
 body {
-    padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* ---------------------------------------------------------------- recipe */
 
 /* Markdown inside a single cooking step: tight, since each step is its own list item. */
 .markdown-step p {
-    margin: 0 0 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .markdown-step p:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .markdown-step ul,
 .markdown-step ol {
-    margin: 0.5rem 0 0.75rem;
-    padding-left: 1.25rem;
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.25rem;
 }
 
 .markdown-step strong {
-    font-weight: 700;
+  font-weight: 700;
 }
 
 /* ------------------------------------------------------------------ blog */
@@ -273,72 +272,68 @@ body {
  * bring a colour palette of its own that check:ui-rules exists to keep out.
  */
 .post-body > :first-child {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .post-body p {
-    margin: 0 0 1.25rem;
+  margin: 0 0 1.25rem;
 }
 
 .post-body h2,
 .post-body h3 {
-    /* Sans, against the serif body: a heading inside an entry should read as a
+  /* Sans, against the serif body: a heading inside an entry should read as a
      label for what follows, not as a smaller version of the title. */
-    font-family: var(--font-sans);
-    margin: 2.5rem 0 0.75rem;
+  font-family: var(--font-sans);
+  margin: 2.5rem 0 0.75rem;
 }
 
 .post-body ul,
 .post-body ol {
-    margin: 0 0 1.25rem;
-    padding-left: 1.5rem;
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
 }
 
 /* The markers themselves. `list-style: revert` on the items was not enough:
    an item inherits its marker from the list, and the reset had already set
    the list to none — so every list in an entry was a column of loose lines. */
 .post-body ul,
-.markdown-step ul {
-    list-style: disc;
-}
+.markdown-step ul { list-style: disc; }
 .post-body ol,
-.markdown-step ol {
-    list-style: decimal;
-}
+.markdown-step ol { list-style: decimal; }
 
 /* A link in running text has to look like one. */
 .post-body a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .post-body li {
-    margin-bottom: 0.4rem;
-    list-style: revert;
+  margin-bottom: 0.4rem;
+  list-style: revert;
 }
 
 .post-body blockquote {
-    margin: 0 0 1.25rem;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--color-border);
-    color: var(--color-muted);
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-border);
+  color: var(--color-muted);
 }
 
 .post-body img {
-    border-radius: 0.5rem;
-    margin: 0 0 1.25rem;
+  border-radius: 0.5rem;
+  margin: 0 0 1.25rem;
 }
 
 .post-body hr {
-    margin: 2.5rem 0;
-    border: 0;
-    border-top: 1px solid var(--color-border);
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
 }
 
 /* Cook mode: bigger touch targets for hands that are busy. */
 .cook-mode input[type='checkbox'] {
-    width: 1.75rem;
-    height: 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 /* ----------------------------------------------------------------- print */
@@ -364,16 +359,16 @@ body {
  * alone by being more specific than this.
  */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-fg);
-    outline-offset: 2px;
-    border-radius: 2px;
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* A label whose control is visually hidden — a file picker — shows the ring on
    the label instead, since that is the thing on screen. */
 :where(label):has(> input.sr-only:focus-visible) {
-    outline: 2px solid var(--color-fg);
-    outline-offset: 2px;
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
 }
 
 /*
@@ -406,282 +401,282 @@ body {
  * this broke before.
  */
 @media print {
-    @page {
-        size: A4;
-        margin: 14mm 15mm;
-    }
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
 
-    html,
-    body {
-        width: auto !important;
-        min-width: 0 !important;
-        max-width: none !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-        color: #000 !important;
-        font-size: 12pt;
-    }
+  html,
+  body {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
 
-    /* The layout's wrapper around every page holds a screen's height open. */
-    #content {
-        display: block !important;
-        min-height: 0 !important;
-    }
+  /* The layout's wrapper around every page holds a screen's height open. */
+  #content {
+    display: block !important;
+    min-height: 0 !important;
+  }
 
-    nav,
-    footer,
-    .print\:hidden {
-        display: none !important;
-    }
+  nav,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
 
-    /* Only the sheet, when there is one. A browser without :has() drops these
+  /* Only the sheet, when there is one. A browser without :has() drops these
      two rules and falls back to the print:hidden markup, which still works. */
-    body:has(.print-root) :not(.print-root, .print-root *, :has(.print-root)) {
-        display: none !important;
-    }
+  body:has(.print-root) :not(.print-root, .print-root *, :has(.print-root)) {
+    display: none !important;
+  }
 
-    body:has(.print-root) :has(.print-root) {
-        display: block !important;
-        position: static !important;
-        transform: none !important;
-        float: none !important;
-        width: auto !important;
-        min-width: 0 !important;
-        max-width: none !important;
-        height: auto !important;
-        min-height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: 0 !important;
-        overflow: visible !important;
-        background: transparent !important;
-        box-shadow: none !important;
-    }
+  body:has(.print-root) :has(.print-root) {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 
-    .print-root {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        overflow-wrap: break-word;
-    }
+  .print-root {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow-wrap: break-word;
+  }
 
-    /* No picture on paper may be wider than the sheet. */
-    .print-root img,
-    .print-root svg,
-    .print-root video {
-        max-width: 100% !important;
-    }
+  /* No picture on paper may be wider than the sheet. */
+  .print-root img,
+  .print-root svg,
+  .print-root video {
+    max-width: 100% !important;
+  }
 
-    article {
-        background: #fff !important;
-    }
+  article {
+    background: #fff !important;
+  }
 
-    /* A recipe should not break across pages mid-step. */
-    li,
-    section {
-        break-inside: avoid;
-    }
+  /* A recipe should not break across pages mid-step. */
+  li,
+  section {
+    break-inside: avoid;
+  }
 
-    h1 {
-        font-size: 24pt;
-    }
+  h1 {
+    font-size: 24pt;
+  }
 
-    h2 {
-        font-size: 14pt;
-    }
+  h2 {
+    font-size: 14pt;
+  }
 
-    a[href]::after {
-        content: '';
-    }
+  a[href]::after {
+    content: '';
+  }
 
-    /* ─── The recipe sheet (components/recipe/PrintSheet) ─────────────────── */
+  /* ─── The recipe sheet (components/recipe/PrintSheet) ─────────────────── */
 
-    /* The page around the sheet: no tint, no height, no padding to push it. */
-    main {
-        min-height: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-    }
+  /* The page around the sheet: no tint, no height, no padding to push it. */
+  main {
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
 
-    .print-sheet {
-        /* Paper width, not screen width: 210mm less 2 × 15mm of @page margin.
+  .print-sheet {
+    /* Paper width, not screen width: 210mm less 2 × 15mm of @page margin.
        See the comment at the top of this block, and the component. */
-        width: 180mm;
-        max-width: 100%;
-        margin: 0 auto;
-        color: #000;
-        font-family: var(--font-sans), system-ui, sans-serif;
-        font-size: 10.5pt;
-        line-height: 1.45;
-    }
+    width: 180mm;
+    max-width: 100%;
+    margin: 0 auto;
+    color: #000;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
 
-    .print-masthead {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6mm;
-        padding-bottom: 4mm;
-        border-bottom: 0.4pt solid #000;
-        margin-bottom: 6mm;
-    }
+  .print-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    padding-bottom: 4mm;
+    border-bottom: 0.4pt solid #000;
+    margin-bottom: 6mm;
+  }
 
-    .print-url {
-        min-width: 0;
-        font-size: 8.5pt;
-        color: #444;
-        overflow-wrap: anywhere;
-    }
+  .print-url {
+    min-width: 0;
+    font-size: 8.5pt;
+    color: #444;
+    overflow-wrap: anywhere;
+  }
 
-    .print-eyebrow {
-        font-size: 8.5pt;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #444;
-        margin: 0 0 1.5mm;
-    }
+  .print-eyebrow {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444;
+    margin: 0 0 1.5mm;
+  }
 
-    .print-sheet .print-title {
-        font-size: 22pt;
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.01em;
-        margin: 0;
-    }
+  .print-sheet .print-title {
+    font-size: 22pt;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
 
-    .print-description {
-        font-family: var(--font-serif), Georgia, serif;
-        font-style: italic;
-        font-size: 10.5pt;
-        color: #333;
-        margin: 2.5mm 0 0;
-        max-width: 150mm;
-    }
+  .print-description {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-size: 10.5pt;
+    color: #333;
+    margin: 2.5mm 0 0;
+    max-width: 150mm;
+  }
 
-    .print-facts {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2mm 8mm;
-        margin: 4mm 0 0;
-        padding: 2.5mm 0;
-        border-top: 0.4pt solid #bbb;
-        border-bottom: 0.4pt solid #bbb;
-    }
+  .print-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm 8mm;
+    margin: 4mm 0 0;
+    padding: 2.5mm 0;
+    border-top: 0.4pt solid #bbb;
+    border-bottom: 0.4pt solid #bbb;
+  }
 
-    .print-facts dt {
-        font-size: 7pt;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #555;
-    }
+  .print-facts dt {
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #555;
+  }
 
-    .print-facts dd {
-        margin: 0;
-        font-size: 10.5pt;
-        font-weight: 700;
-    }
+  .print-facts dd {
+    margin: 0;
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
 
-    .print-columns {
-        display: grid;
-        /* minmax(0, …): a long word or link in a step wraps instead of widening
+  .print-columns {
+    display: grid;
+    /* minmax(0, …): a long word or link in a step wraps instead of widening
        the column past the sheet. */
-        grid-template-columns: 62mm minmax(0, 1fr);
-        gap: 9mm;
-        margin-top: 6mm;
-    }
+    grid-template-columns: 62mm minmax(0, 1fr);
+    gap: 9mm;
+    margin-top: 6mm;
+  }
 
-    /* The two columns may run onto the next page; their rows and steps may
+  /* The two columns may run onto the next page; their rows and steps may
      not. Kept whole, a long method jumped to page two and left the first
      page with nothing but a title. */
-    .print-columns > section {
-        break-inside: auto;
-    }
+  .print-columns > section {
+    break-inside: auto;
+  }
 
-    .print-sheet h2 {
-        font-size: 8.5pt;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin: 0 0 2.5mm;
-        padding-bottom: 1mm;
-        border-bottom: 1.2pt solid #000;
-    }
+  .print-sheet h2 {
+    font-size: 8.5pt;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 2.5mm;
+    padding-bottom: 1mm;
+    border-bottom: 1.2pt solid #000;
+  }
 
-    .print-ingredients table {
-        width: 100%;
-        border-collapse: collapse;
-    }
+  .print-ingredients table {
+    width: 100%;
+    border-collapse: collapse;
+  }
 
-    .print-ingredients td {
-        padding: 1mm 0;
-        vertical-align: top;
-        border-bottom: 0.3pt solid #ddd;
-    }
+  .print-ingredients td {
+    padding: 1mm 0;
+    vertical-align: top;
+    border-bottom: 0.3pt solid #ddd;
+  }
 
-    .print-ingredients .print-amount {
-        width: 19mm;
-        padding-right: 2mm;
-        font-weight: 700;
-        white-space: nowrap;
-    }
+  .print-ingredients .print-amount {
+    width: 19mm;
+    padding-right: 2mm;
+    font-weight: 700;
+    white-space: nowrap;
+  }
 
-    .print-section td {
-        padding-top: 2.5mm;
-        font-size: 8pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        border-bottom: none;
-    }
+  .print-section td {
+    padding-top: 2.5mm;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: none;
+  }
 
-    .print-note {
-        margin: 2mm 0 0;
-        font-size: 8pt;
-        color: #555;
-    }
+  .print-note {
+    margin: 2mm 0 0;
+    font-size: 8pt;
+    color: #555;
+  }
 
-    .print-method ol {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        font-family: var(--font-serif), Georgia, serif;
-        font-size: 10.5pt;
-    }
+  .print-method ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 10.5pt;
+  }
 
-    .print-method li {
-        display: flex;
-        gap: 3mm;
-        margin-bottom: 2.5mm;
-        break-inside: avoid;
-    }
+  .print-method li {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 2.5mm;
+    break-inside: avoid;
+  }
 
-    .print-method li > div {
-        min-width: 0;
-    }
+  .print-method li > div {
+    min-width: 0;
+  }
 
-    .print-method li p {
-        margin: 0;
-    }
+  .print-method li p {
+    margin: 0;
+  }
 
-    /* A picture inside a step: the column's width at most, and never a page. */
-    .print-method img {
-        display: block;
-        width: auto !important;
-        height: auto !important;
-        max-height: 60mm;
-        margin: 1.5mm 0;
-        object-fit: contain;
-    }
+  /* A picture inside a step: the column's width at most, and never a page. */
+  .print-method img {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-height: 60mm;
+    margin: 1.5mm 0;
+    object-fit: contain;
+  }
 
-    .print-step-number {
-        flex: none;
-        width: 5mm;
-        font-family: var(--font-sans), system-ui, sans-serif;
-        font-size: 9pt;
-        font-weight: 800;
-        color: #555;
-    }
+  .print-step-number {
+    flex: none;
+    width: 5mm;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 800;
+    color: #555;
+  }
 }
 
 /*
@@ -694,16 +689,16 @@ body {
  * control here draws its own pressed state.
  */
 @media (max-width: 640px) {
-    input:not([type='checkbox']):not([type='radio']):not([type='range']),
-    select,
-    textarea {
-        font-size: 16px;
-    }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 html {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* ------------------------------------------------------------------ motion */
@@ -714,7 +709,7 @@ html {
  * so a button, a menu and a sheet all move alike.
  */
 :root {
-    --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* No double-tap-to-zoom wait before a tap counts. */
@@ -722,11 +717,11 @@ a,
 button,
 summary,
 label,
-[role='button'],
+[role="button"],
 input,
 select,
 textarea {
-    touch-action: manipulation;
+  touch-action: manipulation;
 }
 
 /*
@@ -747,42 +742,42 @@ textarea {
  *   class on the element wins.
  */
 .press {
-    transition-property: transform, opacity, background-color, border-color, color;
-    transition-duration: 220ms;
-    transition-timing-function: var(--ease-fluid);
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-fluid);
 }
 
 .press:active:not(:disabled) {
-    transform: scale(0.97);
-    transition-duration: 0ms;
+  transform: scale(0.97);
+  transition-duration: 0ms;
 }
 
 .press-row {
-    transition-property: background-color, opacity;
-    transition-duration: 220ms;
-    transition-timing-function: var(--ease-fluid);
+  transition-property: background-color, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-fluid);
 }
 
 .press-row:active {
-    transition-duration: 0ms;
+  transition-duration: 0ms;
 }
 
 @media (hover: none) {
-    :where(
-        a[href]:not(.press, .press-row):active,
-        button:not(:disabled, .press, .press-row):active,
-        summary:active,
-        [role='button']:not(.press, .press-row):active
+  :where(
+      a[href]:not(.press, .press-row):active,
+      button:not(:disabled, .press, .press-row):active,
+      summary:active,
+      [role="button"]:not(.press, .press-row):active
     ) {
-        opacity: 0.6;
-    }
+    opacity: 0.6;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .press:active:not(:disabled) {
-        transform: none;
-        opacity: 0.7;
-    }
+  .press:active:not(:disabled) {
+    transform: none;
+    opacity: 0.7;
+  }
 }
 
 /*
@@ -795,51 +790,51 @@ textarea {
  * it, and the open menu's cover is exactly that.
  */
 .bar-material {
-    background: transparent;
+  background: transparent;
 }
 
 .bar-material::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
 }
 
 @supports (animation-timeline: scroll()) {
-    .scroll-edge {
-        animation: scroll-edge linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 24px;
-    }
+  .scroll-edge {
+    animation: scroll-edge linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 24px;
+  }
 
-    @keyframes scroll-edge {
-        from {
-            border-bottom-color: transparent;
-        }
+  @keyframes scroll-edge {
+    from {
+      border-bottom-color: transparent;
     }
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-    .bar-material::before {
-        background: var(--color-bg);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
+  .bar-material::before {
+    background: var(--color-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 @media (prefers-contrast: more) {
-    .bar-material::before {
-        background: var(--color-bg);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
+  .bar-material::before {
+    background: var(--color-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 
-    .scroll-edge {
-        animation: none;
-    }
+  .scroll-edge {
+    animation: none;
+  }
 }
 
 /*
@@ -848,36 +843,36 @@ textarea {
  * keeps them on the page until they have gone.
  */
 .drop-panel {
-    transform-origin: top center;
-    transition:
-        transform 320ms var(--ease-fluid),
-        opacity 200ms ease;
+  transform-origin: top center;
+  transition:
+    transform 320ms var(--ease-fluid),
+    opacity 200ms ease;
 }
 
 .drop-panel[data-state='closed'] {
-    transform: translateY(-12px);
-    opacity: 0;
+  transform: translateY(-12px);
+  opacity: 0;
 }
 
 @starting-style {
-    .drop-panel[data-state='open'] {
-        transform: translateY(-12px);
-        opacity: 0;
-    }
+  .drop-panel[data-state='open'] {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
 }
 
 .fade-layer {
-    transition: opacity 240ms ease;
+  transition: opacity 240ms ease;
 }
 
 .fade-layer[data-state='closed'] {
-    opacity: 0;
+  opacity: 0;
 }
 
 @starting-style {
-    .fade-layer[data-state='open'] {
-        opacity: 0;
-    }
+  .fade-layer[data-state='open'] {
+    opacity: 0;
+  }
 }
 
 /*
@@ -886,38 +881,38 @@ textarea {
  * away with the answer.
  */
 .dialog-enter {
-    animation: dialog-enter 280ms var(--ease-fluid) both;
+  animation: dialog-enter 280ms var(--ease-fluid) both;
 }
 
 @keyframes dialog-enter {
-    from {
-        opacity: 0;
-        transform: scale(0.94);
-    }
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .drop-panel,
-    .drop-panel[data-state='closed'] {
-        transform: none;
-    }
+  .drop-panel,
+  .drop-panel[data-state='closed'] {
+    transform: none;
+  }
 
-    @starting-style {
-        .drop-panel[data-state='open'] {
-            transform: none;
-        }
+  @starting-style {
+    .drop-panel[data-state='open'] {
+      transform: none;
     }
+  }
 
-    .dialog-enter {
-        animation-name: dialog-fade;
-        animation-duration: 160ms;
-    }
+  .dialog-enter {
+    animation-name: dialog-fade;
+    animation-duration: 160ms;
+  }
 
-    @keyframes dialog-fade {
-        from {
-            opacity: 0;
-        }
+  @keyframes dialog-fade {
+    from {
+      opacity: 0;
     }
+  }
 }
 
 /* ---------------------------------------------------------------- autofill */
@@ -930,8 +925,8 @@ textarea {
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-    -webkit-text-fill-color: var(--color-fg);
-    -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
-    caret-color: var(--color-fg);
-    transition: background-color 9999s ease-out 0s;
+  -webkit-text-fill-color: var(--color-fg);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
+  caret-color: var(--color-fg);
+  transition: background-color 9999s ease-out 0s;
 }

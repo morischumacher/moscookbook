@@ -82,13 +82,7 @@ export default function FilterChips({
     const spicyOnly = searchParams.get('spicy') === 'true';
 
     const hasFilters = Boolean(
-        activeCategory ||
-        activeCuisine ||
-        favoritesOnly ||
-        activeTag ||
-        quickOnly ||
-        spicyOnly ||
-        searchParams.get('search') ||
+        activeCategory || activeCuisine || favoritesOnly || activeTag || quickOnly || spicyOnly || searchParams.get('search') ||
         searchParams.get('have')
     );
 
@@ -132,16 +126,19 @@ export default function FilterChips({
      * thing, so they look the same.
      */
     const chipClass = (active: boolean) =>
-        `flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${
-            active ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
+        `flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${active
+            ? 'bg-ink text-page'
+            : 'border border-control text-muted hover:border-ink hover:text-ink'
         }`;
 
     /** A row of chips that scrolls sideways rather than wrapping on a phone. */
     const railClass =
         '-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden';
 
-    const label = (translate: ReturnType<typeof useTranslations>, value: string) =>
-        translate.has(value) ? translate(value) : value;
+    const label = (
+        translate: ReturnType<typeof useTranslations>,
+        value: string
+    ) => (translate.has(value) ? translate(value) : value);
 
     return (
         <div
@@ -199,12 +196,7 @@ export default function FilterChips({
                             <span aria-hidden="true">♥</span> {t('favoritesChip')}
                         </button>
                     )}
-                    <button
-                        type="button"
-                        onClick={() => setParam('category', '')}
-                        aria-pressed={!activeCategory}
-                        className={chipClass(!activeCategory)}
-                    >
+                    <button type="button" onClick={() => setParam('category', '')} aria-pressed={!activeCategory} className={chipClass(!activeCategory)}>
                         {t('allCategories')}
                         <span className="tabular-nums text-xs opacity-60">{total}</span>
                     </button>
@@ -236,7 +228,9 @@ export default function FilterChips({
                         <button
                             key={facet.value}
                             type="button"
-                            onClick={() => setParam('nationality', activeCuisine === facet.value ? '' : facet.value)}
+                            onClick={() =>
+                                setParam('nationality', activeCuisine === facet.value ? '' : facet.value)
+                            }
                             aria-pressed={activeCuisine === facet.value}
                             className={chipClass(activeCuisine === facet.value)}
                         >
@@ -289,8 +283,7 @@ export default function FilterChips({
                             >
                                 {isDiet(facet.value) ? (
                                     <>
-                                        <span aria-hidden="true">{TAG_ICONS[facet.value]}</span>{' '}
-                                        {tTags(facet.value as 'vegan')}
+                                        <span aria-hidden="true">{TAG_ICONS[facet.value]}</span> {tTags(facet.value as 'vegan')}
                                     </>
                                 ) : (
                                     `#${facet.value}`

@@ -64,10 +64,7 @@ export default function MarkdownEditor({
         if (!area) return;
         const start = value.lastIndexOf('\n', area.selectionStart - 1) + 1;
         const end = area.selectionEnd;
-        const lines = value
-            .slice(start, end)
-            .split('\n')
-            .map((line) => (line.startsWith(prefix) ? line : prefix + line));
+        const lines = value.slice(start, end).split('\n').map((line) => (line.startsWith(prefix) ? line : prefix + line));
         onChange(value.slice(0, start) + lines.join('\n') + value.slice(end));
         requestAnimationFrame(() => area.focus());
     };
@@ -90,8 +87,7 @@ export default function MarkdownEditor({
         onChange(value.slice(0, at) + snippet + value.slice(at));
     };
 
-    const tool =
-        'flex h-9 min-w-9 items-center justify-center rounded-md px-2 text-sm hover:bg-surface disabled:opacity-40';
+    const tool = 'flex h-9 min-w-9 items-center justify-center rounded-md px-2 text-sm hover:bg-surface disabled:opacity-40';
 
     return (
         <div>
@@ -118,62 +114,23 @@ export default function MarkdownEditor({
 
             {tab === 'write' ? (
                 <div className="rounded-lg border border-control focus-within:border-ink">
-                    <div
-                        role="toolbar"
-                        className="flex flex-wrap items-center gap-0.5 border-b border-line px-1 py-1"
-                        aria-label={t('toolbar')}
-                    >
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => prefixLines('## ')}
-                            title={t('heading')}
-                            aria-label={t('heading')}
-                        >
+                    <div role="toolbar" className="flex flex-wrap items-center gap-0.5 border-b border-line px-1 py-1" aria-label={t('toolbar')}>
+                        <button type="button" className={tool} onClick={() => prefixLines('## ')} title={t('heading')} aria-label={t('heading')}>
                             <span className="font-bold">H</span>
                         </button>
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => wrap('**', '**', t('boldText'))}
-                            title={t('bold')}
-                            aria-label={t('bold')}
-                        >
+                        <button type="button" className={tool} onClick={() => wrap('**', '**', t('boldText'))} title={t('bold')} aria-label={t('bold')}>
                             <span className="font-bold">B</span>
                         </button>
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => wrap('*', '*', t('italicText'))}
-                            title={t('italic')}
-                            aria-label={t('italic')}
-                        >
+                        <button type="button" className={tool} onClick={() => wrap('*', '*', t('italicText'))} title={t('italic')} aria-label={t('italic')}>
                             <span className="italic">I</span>
                         </button>
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => prefixLines('- ')}
-                            title={t('list')}
-                            aria-label={t('list')}
-                        >
+                        <button type="button" className={tool} onClick={() => prefixLines('- ')} title={t('list')} aria-label={t('list')}>
                             •
                         </button>
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => prefixLines('1. ')}
-                            title={t('numbered')}
-                            aria-label={t('numbered')}
-                        >
+                        <button type="button" className={tool} onClick={() => prefixLines('1. ')} title={t('numbered')} aria-label={t('numbered')}>
                             1.
                         </button>
-                        <button
-                            type="button"
-                            className={tool}
-                            onClick={() => wrap('[', '](https://)', t('linkText'))}
-                            title={t('link')}
-                        >
+                        <button type="button" className={tool} onClick={() => wrap('[', '](https://)', t('linkText'))} title={t('link')}>
                             {t('link')}
                         </button>
                         {pictures && (
@@ -234,27 +191,13 @@ export default function MarkdownEditor({
                 </div>
             )}
 
-            {error && (
-                <p className="mt-2 text-sm text-danger" role="alert">
-                    {error}
-                </p>
-            )}
+            {error && <p className="mt-2 text-sm text-danger" role="alert">{error}</p>}
 
             <details className="mt-2 text-sm text-muted">
                 <summary className="cursor-pointer underline underline-offset-4">{t('formatHelpTitle')}</summary>
                 <table className="mt-2 w-full border-collapse text-left">
                     <tbody className="divide-y divide-line">
-                        {(
-                            [
-                                'helpHeading',
-                                'helpBold',
-                                'helpItalic',
-                                'helpList',
-                                'helpLink',
-                                'helpPicture',
-                                'helpParagraph',
-                            ] as const
-                        ).map((key) => {
+                        {(['helpHeading', 'helpBold', 'helpItalic', 'helpList', 'helpLink', 'helpPicture', 'helpParagraph'] as const).map((key) => {
                             const [code, meaning] = t(key).split(' → ');
                             return (
                                 <tr key={key}>

@@ -107,11 +107,7 @@ export default function PictureField({
             </div>
 
             {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}
-            {error && (
-                <p className="mt-2 text-sm text-danger" role="alert">
-                    {error}
-                </p>
-            )}
+            {error && <p className="mt-2 text-sm text-danger" role="alert">{error}</p>}
         </div>
     );
 }

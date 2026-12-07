@@ -120,10 +120,7 @@ export default function GalleryField({
             const res = await fetch('/api/ai/picture', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    title: ai.title.trim().slice(0, 200),
-                    ingredients: ai.ingredients.slice(0, 100),
-                }),
+                body: JSON.stringify({ title: ai.title.trim().slice(0, 200), ingredients: ai.ingredients.slice(0, 100) }),
             });
             const data: { url?: string; message?: string } = await res.json().catch(() => ({}));
             if (!res.ok || !data.url) return onError(sayable(data.message, t('uploadFailed')));
@@ -224,9 +221,8 @@ export default function GalleryField({
                     setDragging(false);
                     upload(Array.from(event.dataTransfer.files ?? []));
                 }}
-                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${
-                    dragging ? 'border-ink bg-surface' : 'border-control'
-                }`}
+                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${dragging ? 'border-ink bg-surface' : 'border-control'
+                    }`}
             >
                 {uploading > 0 ? (
                     <Loading label={t('imageUploading')} className="justify-center py-5" />

@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from 'react';
 
-const FOCUSABLE =
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * What a modal owes a keyboard: focus goes in when it opens, Tab stays
@@ -15,11 +14,7 @@ const FOCUSABLE =
  * depended on a callback that was new on every render; the callback is read
  * through a ref here, so this runs once per opening.
  */
-export function useDialogFocus(
-    container: RefObject<HTMLElement | null>,
-    onClose: () => void,
-    initial?: RefObject<HTMLElement | null>
-) {
+export function useDialogFocus(container: RefObject<HTMLElement | null>, onClose: () => void, initial?: RefObject<HTMLElement | null>) {
     const close = useRef(onClose);
     useEffect(() => {
         close.current = onClose;
@@ -39,9 +34,7 @@ export function useDialogFocus(
                 return;
             }
             if (event.key !== 'Tab' || !container.current) return;
-            const items = [...container.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-                (item) => item.offsetParent !== null
-            );
+            const items = [...container.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((item) => item.offsetParent !== null);
             if (items.length === 0) return;
             const first = items[0];
             const last = items[items.length - 1];

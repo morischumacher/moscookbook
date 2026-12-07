@@ -35,11 +35,8 @@ function Picture({ src, alt, title }: { src: string; alt?: string; title?: strin
         <span className="my-8 block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={alt ?? ''} loading="lazy" className="w-full rounded-lg border border-line" />
-            {title && (
-                <span className="mt-2 block text-center text-sm text-muted [font-family:var(--font-sans)]">
-                    {title}
-                </span>
-            )}
+            {title && <span className="mt-2 block text-center text-sm text-muted [font-family:var(--font-sans)]">{title}</span>}
         </span>
     );
 }
+

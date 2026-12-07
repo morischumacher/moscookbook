@@ -11,8 +11,16 @@ export default function loaderTests() {
     suite('loader timing: the numbers are the shared tokens');
     const tokens = readFileSync('vendor/mos-design/tokens.css', 'utf8');
     const token = (name: string) => Number(new RegExp(`--mos-${name}:\\s*(\\d+)ms`).exec(tokens)?.[1]);
-    check('delay = --mos-loader-delay', LOADER_DELAY_MS === token('loader-delay'), `${LOADER_DELAY_MS} vs ${token('loader-delay')}`);
-    check('minimum = --mos-loader-min', LOADER_MIN_MS === token('loader-min'), `${LOADER_MIN_MS} vs ${token('loader-min')}`);
+    check(
+        'delay = --mos-loader-delay',
+        LOADER_DELAY_MS === token('loader-delay'),
+        `${LOADER_DELAY_MS} vs ${token('loader-delay')}`
+    );
+    check(
+        'minimum = --mos-loader-min',
+        LOADER_MIN_MS === token('loader-min'),
+        `${LOADER_MIN_MS} vs ${token('loader-min')}`
+    );
 
     suite('loader timing: when it shows');
     // loaderShown(startedAt, endedAt | null, now)

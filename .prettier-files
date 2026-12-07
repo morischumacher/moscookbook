@@ -15,3 +15,15 @@ scripts/check-name.mjs
 src/lib/brand.ts
 scripts/e2e-hosts.mjs
 scripts/check-mos-design.mjs
+src/lib/loaderTiming.ts
+tests/loader.test.ts
+scripts/check-loader.mjs
+scripts/e2e-loader.mjs
+src/components/brand/OysterGrow.tsx
+src/components/ui/LoaderMark.tsx
+src/components/ui/Loading.tsx
+src/components/ui/Loading.module.css
+src/components/ui/Busy.tsx
+src/components/ui/useLoader.ts
+src/components/ui/PendingPill.tsx
+src/components/ui/NavigationProgress.tsx

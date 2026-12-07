@@ -266,6 +266,10 @@
 - **Auslegungen:** Die Mindestzeit gilt dort, wo der Client das Ende bestimmt (Knöpfe, Pille, `useLoaderHold`); bei
   `loading.tsx` tauscht Next die Seite, sobald sie da ist – dort gilt nur die Verzögerung. `Suspense`-Fallbacks sind
   keine Wartezeichen (Platzhalter ohne Inhalt bzw. `useSearchParams`-Hüllen) und bleiben.
+- **Eigener Fehler, behoben:** Der erste Push (`3fbdbcd`) hatte 30 Bestandsdateien mit `prettier --write`
+  umformatiert (gegen `.prettier-files`: „Nie `prettier --write .`“) – 6500 Zeilen Rauschen. Der Folge-Commit setzt
+  sie auf den alten Stil zurück und behält nur die inhaltlichen Änderungen; die neuen bzw. ganz neu geschriebenen
+  Lader-Dateien stehen jetzt in `.prettier-files`. Künftig nur Dateien aus der Liste formatieren.
 - `npm run check` grün.
 
 ## Fragen an Moritz (mit Voreinstellung)
