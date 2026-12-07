@@ -78,6 +78,35 @@ async function main() {
             ],
         });
     }
+    // A collection and a menu with something in them, so the checks see more than the empty state.
+    const recipe = await prisma.recipe.findUnique({ where: { slug: 'laab-gai' }, select: { id: true } });
+    if (recipe && !(await prisma.collection.findUnique({ where: { slug: 'thai-abend' } }))) {
+        await prisma.collection.create({
+            data: {
+                title: 'Thai-Abend',
+                slug: 'thai-abend',
+                description: 'Scharf, sauer, frisch – für einen Abend mit Freunden.',
+                isPublic: true,
+                recipes: { create: [{ recipeId: recipe.id, position: 0 }] },
+            },
+        });
+    }
+    if (recipe && !(await prisma.menu.findUnique({ where: { slug: 'sommerabend' } }))) {
+        await prisma.menu.create({
+            data: {
+                title: 'Sommerabend',
+                slug: 'sommerabend',
+                occasion: 'Grillen im Garten',
+                guests: 6,
+                items: {
+                    create: [
+                        { position: 0, course: 'Hauptgang', recipeId: recipe.id, title: 'Laab Gai' },
+                        { position: 1, course: 'Dessert', title: 'Mango mit Klebreis', description: 'Reife Mango, Kokosmilch.' },
+                    ],
+                },
+            },
+        });
+    }
     console.log('mobile seed: ready');
 }
 

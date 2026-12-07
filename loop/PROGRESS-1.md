@@ -12,7 +12,8 @@
 | A6 M10 L-3 Cookie | **erfüllt** | `src/lib/session.ts`, `scripts/e2e-cookie.mjs` |
 | A7 M10 L-5 Origin | **erfüllt** | `src/lib/accessRules.ts` (`allowedOrigins`, `isCrossSiteWrite`), `tests/access.test.ts`, `scripts/e2e-cookie.mjs` |
 | A8 M10 L-7 Passwort-Rückfall | **erfüllt** | `prisma/migrations/0071_password_sign_in`, `api/account/password-sign-in`, `api/users/[id]` (PATCH), `components/account/Passkeys.tsx`, `scripts/e2e-auth.mjs`, `tests/passwordFallback.test.ts` |
-| A9–A12, B1–B5, C1–C6, D3–D7 | offen | |
+| A9 M7 axe + Überlauf | **erfüllt** | `scripts/e2e-axe.mjs` (in `scripts/e2e.sh`), Seed Sammlung + Menü in `scripts/mobile-seed.ts` |
+| A10–A12, B1–B5, C1–C6, D3–D7 | offen | |
 | D1 | **erfüllt** – von Moritz bestätigt (2026-12-07) | `mos-homebase/standard/frontend.md` |
 | D2 | **erfüllt** – Ausgangsmessung: 25 Befunde (4 Blocker, 11 hoch, 9 mittel, 1 Hinweis) | `docs/homebase/d2-befunde.md`, `scripts/shots.mjs` |
 
@@ -161,6 +162,24 @@
   erweitern. Die Befunde sind die Arbeitsliste für D3–D5.
 - `npm run check` grün.
 
+### It. 8 – A9 axe und Überlauf mit Ersatzschrift (M7)
+- `scripts/e2e-axe.mjs` am gebauten Server: axe-core (Standard-Regelsatz) auf Start (DE/EN), Rezept, Login (DE/EN),
+  Sammlungen + eine Sammlung, Menüs + ein Menü, Konto, Einkaufsliste – 390×844 und 1280×800, hell und dunkel
+  (44 Ansichten). Danach dieselben Seiten bei 390 px mit breiterer Ersatzschrift (Verdana statt Webfont).
+- Seed ergänzt: öffentliche Sammlung „Thai-Abend“ und Menü „Sommerabend“ mit Inhalt (sonst nur Leerzustände geprüft).
+- **Erster Lauf rot, echter Fehler:** Menükarte im Dunkelmodus – die globale Überschriftenfarbe (`--color-fg`) machte
+  den Titel hell auf dem cremefarbenen „Papier“. Fix: `.card :is(h1,h2,h3) { color: inherit }`; die Stilfarben
+  bleiben vorrangig.
+- **Prüfer zweimal nachgeschärft (Gegenprobe `white-space: nowrap` auf h1/p):** (1) `overflow: hidden` bei einem
+  Vorfahren zählte als erlaubt – abgeschnittener Text ist aber ein Mangel (F26); (2) gemessen wurden nur Boxen, nicht
+  der Text, der aus einer Box läuft – so blieb die Gegenprobe auf 10 von 11 Seiten grün. Jetzt werden die Textzeilen
+  gemessen; erlaubt sind nur Scroller, feste Leisten (misst `mobile-check`), Ellipse, Line-Clamp und die 1-px-Box für
+  Screenreader. Danach: Gegenprobe 22 Funde auf allen Seiten, Normalfall grün.
+- `E2E_ONLY=<schritt>` in `scripts/e2e.sh` zum Nacharbeiten eines Schritts; das Prüfsignal läuft immer alles.
+- **Abgrenzung:** offene Zustände (Dialog, Formular mit Fehler, Filter) verlangt F1 auch – die kommen mit der
+  erweiterten Matrix in D4/D6 dazu; A9 deckt die Seitenliste der Spec.
+- `npm run check` grün.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -170,6 +189,7 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 
 ## Neue Abhängigkeiten
 - (noch keine)
+- `axe-core` 4.11.1 (dev, exakt): lag schon als Unterabhängigkeit von eslint-plugin-jsx-a11y vor; ausdrücklich, damit A9 nicht an einer fremden Abhängigkeit hängt. Ohne `@axe-core/playwright` – das Skript lädt `axe.min.js` selbst.
 
 ## Prüfer-Runden
 | Runde | Befunde | davon KRITISCH | Frage |

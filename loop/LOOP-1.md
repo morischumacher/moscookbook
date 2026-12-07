@@ -42,15 +42,15 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 §7-Regel: alle ✗/~/? der Cookbook-Spalte).
 
 **A – Cookbook-Repo auf Standard** (in Risiko-Reihenfolge)
-- [ ] A1 M6: 24 `console.*` geprüft; Ergebnis (Logger mit Feld-Allowlist + Unit-Test + Lint-Regel, oder Befund „ok“ mit Beleg) in PROGRESS.
-- [ ] A2 M4: gitleaks gepinnt (Version + SHA-256) in `.tools/`, Pre-Commit-Hook, `check:secrets` rot bei Fake-Schlüssel.
-- [ ] A3 M5: Leck-Scan über Repo **und** Build-Ausgabe (Lücke 2), rot je eingebautem Leck, auch in abgeleiteter Form.
-- [ ] A4 M2: `npm run check` hart verkettet in der Standard-Reihenfolge; jede Stufe einmal rot gesehen.
-- [ ] A5 M3/M13: CI ruft `npm run check` (+ die Postgres-Schritte), `permissions: contents: read`, `npm audit`; grün auf dem letzten Commit. Branch-Schutz: Checkliste für Moritz.
-- [ ] A6 M10 L-3: Cookie `__Host-…`; Test prüft Attribute (Secure, Path=/, kein Domain, HttpOnly, Lax).
-- [ ] A7 M10 L-5: Origin exakt gegen den konfigurierten Host; fehlende Origin bei Schreibzugriff abgelehnt; Test je Fall (fremde Subdomain, keine Origin, gleiche Origin).
-- [ ] A8 M10 L-7: Sperre nach Fehlversuchen, Mail bei neuem Passkey, Passwort je Konto abschaltbar, Wiederherstellung per Neu-Einladung – je ein Test.
-- [ ] A9 M7: E2E gegen den Build mit axe, 0 Verstöße, 390×844 + 1280×800, hell + dunkel, Überlauf mit Ersatzschrift – auf den öffentlichen Seiten und den wichtigsten privaten. Seiten: Start, Rezept, Login, Sammlung, Menü, Konto, Einkaufsliste (Voreinstellung bestätigt).
+- [x] A1 M6: 24 `console.*` geprüft; Ergebnis (Logger mit Feld-Allowlist + Unit-Test + Lint-Regel, oder Befund „ok“ mit Beleg) in PROGRESS.
+- [x] A2 M4: gitleaks gepinnt (Version + SHA-256) in `.tools/`, Pre-Commit-Hook, `check:secrets` rot bei Fake-Schlüssel.
+- [x] A3 M5: Leck-Scan über Repo **und** Build-Ausgabe (Lücke 2), rot je eingebautem Leck, auch in abgeleiteter Form.
+- [x] A4 M2: `npm run check` hart verkettet in der Standard-Reihenfolge; jede Stufe einmal rot gesehen.
+- [x] A5 M3/M13: CI ruft `npm run check` (+ die Postgres-Schritte), `permissions: contents: read`, `npm audit`; grün auf dem letzten Commit. Branch-Schutz: Checkliste für Moritz.
+- [x] A6 M10 L-3: Cookie `__Host-…`; Test prüft Attribute (Secure, Path=/, kein Domain, HttpOnly, Lax).
+- [x] A7 M10 L-5: Origin exakt gegen den konfigurierten Host; fehlende Origin bei Schreibzugriff abgelehnt; Test je Fall (fremde Subdomain, keine Origin, gleiche Origin).
+- [x] A8 M10 L-7: Sperre nach Fehlversuchen, Mail bei neuem Passkey, Passwort je Konto abschaltbar, Wiederherstellung per Neu-Einladung – je ein Test.
+- [x] A9 M7: E2E gegen den Build mit axe, 0 Verstöße, 390×844 + 1280×800, hell + dunkel, Überlauf mit Ersatzschrift – auf den öffentlichen Seiten und den wichtigsten privaten. Seiten: Start, Rezept, Login, Sammlung, Menü, Konto, Einkaufsliste (Voreinstellung bestätigt).
 - [ ] A10 M8: `vendor/mos-design/` aus der Homebase kopiert, Lock + Prüfung (`check:mos-design`, alter `check:design` umbenannt). Lader: siehe D5.
 - [ ] A11 M1/M11/M12: `CLAUDE.md` mit Daten-Leitplanken, `AGENTS.md` verweist darauf; Loop-Dateien.
 - [ ] A12 Name „Cookbook“ statt „mo'scookbook“ in Titel, Manifest, `RP_NAME`; Marke „momacher“ nicht übersetzt (E13).

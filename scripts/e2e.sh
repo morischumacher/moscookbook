@@ -44,9 +44,11 @@ for _ in $(seq 1 60); do
 done
 curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
 
-node scripts/e2e-cookie.mjs || { tail -40 "$LOG"; exit 1; }
-node scripts/mobile-check.mjs || { tail -40 "$LOG"; exit 1; }
-node scripts/e2e-auth.mjs || { tail -40 "$LOG"; exit 1; }
+# E2E_ONLY=e2e-axe npm run check:e2e – nur ein Schritt (zum Nacharbeiten; das Prüfsignal ist immer alles).
+for STEP in e2e-cookie mobile-check e2e-auth e2e-axe; do
+	[[ -n "${E2E_ONLY:-}" && "$E2E_ONLY" != "$STEP" ]] && continue
+	node "scripts/$STEP.mjs" || { tail -40 "$LOG"; exit 1; }
+done
 
 # Screenshot-Matrix für den UI-Prüfer: E2E_SHOTS=1 npm run check:e2e
 if [[ -n "${E2E_SHOTS:-}" ]]; then node scripts/shots.mjs || { tail -40 "$LOG"; exit 1; }; fi
