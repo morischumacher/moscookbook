@@ -7,6 +7,7 @@ import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimarySmall } from '@/lib/ui';
 import type { ListSummary } from '@/lib/shoppingDb';
 import { listLabel } from './listLabel';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /**
  * The person's lists as a row of chips — the main list first, then their own
@@ -14,6 +15,7 @@ import { listLabel } from './listLabel';
  */
 export default function ShoppingLists({ lists, current }: { lists: ListSummary[]; current: number }) {
     const t = useTranslations('Shopping');
+    const fields = useFieldCheck();
     const router = useRouter();
     const [creating, setCreating] = useState(false);
     const [name, setName] = useState('');
@@ -70,12 +72,13 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                 )}
             </nav>
             {creating && (
-                <form
+                <form {...fields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!fields.check()) return;
                         void create();
                     }}
-                    className="mt-3 flex gap-2"
+                    className="mt-3 flex flex-wrap gap-2"
                 >
                     <label htmlFor="new-list" className="sr-only">
                         {t('listName')}
@@ -95,8 +98,10 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                             }
                         }}
                         className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
+                        required
+                        {...fields.field('new-list')}
                     />
-                    <button type="submit" disabled={busy || !name.trim()} className={buttonPrimarySmall}>
+                    <button type="submit" disabled={busy} className={buttonPrimarySmall}>
                         <BusyLabel busy={busy}>{t('createList')}</BusyLabel>
                     </button>
                     {/* Changed their mind: the field goes again. */}
@@ -112,6 +117,7 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                     >
                         ×
                     </button>
+                    {fields.message('new-list')}
                 </form>
             )}
             {failed && <p role="alert" className="mt-2 text-sm text-danger">{t('failed')}</p>}

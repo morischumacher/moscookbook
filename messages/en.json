@@ -220,7 +220,9 @@
     "loggingIn": "Signing in…",
     "forgotSending": "Sending…",
     "resetSaving": "Saving…",
-    "verifySending": "Sending…"
+    "verifySending": "Sending…",
+    "emailMissing": "Enter your email address.",
+    "passwordMissing": "Enter your password."
   },
   "Admin": {
     "loadingPage": "Fetching the page…",
@@ -1025,7 +1027,8 @@
     "doneCard": "Done {date}",
     "thanksTask": "It is on the task list to be fixed.",
     "toAi": "Straight to the AI",
-    "toAiExplain": "Goes onto the AI's task list at once. Without the tick it lands with you first, like everybody else's tickets."
+    "toAiExplain": "Goes onto the AI's task list at once. Without the tick it lands with you first, like everybody else's tickets.",
+    "bodyMissing": "Describe briefly what it is about."
   },
   "Account": {
     "devicesTitle": "Devices",
@@ -1095,7 +1098,9 @@
     "passwordSignInOff": "Password sign-in is off. Only your passkeys open your account now.",
     "passwordSignInOn": "Password sign-in is on again.",
     "passwordSignInNeedsPasskey": "Add a passkey first – otherwise nobody could open the account.",
-    "passkeyLastOne": "This is your last passkey. Switch password sign-in back on first."
+    "passkeyLastOne": "This is your last passkey. Switch password sign-in back on first.",
+    "deletePasswordMissing": "Enter your password to delete the account.",
+    "passkeyPasswordMissing": "Enter your password to add a passkey."
   },
   "Ai": {
     "nav": "AI",
@@ -1896,5 +1901,13 @@
     "usesShort": "{count, plural, =0 {unused} one {# recipe line} other {# recipe lines}}",
     "aisle": "Aisle on the shopping list",
     "aisleAuto": "Automatic ({aisle})"
+  },
+  "Field": {
+    "missing": "Please fill this in.",
+    "email": "That is not a complete email address, e.g. name@example.com.",
+    "tooShort": "At least {min} characters.",
+    "tooLong": "At most {max} characters.",
+    "range": "That number does not fit here.",
+    "format": "That format does not fit."
   }
 }

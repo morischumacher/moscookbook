@@ -8,6 +8,7 @@ import { forgetLocalData, forgetOfflineCopies } from '@/lib/offlineCopies';
 import { useConfirm } from '@/components/ui/useConfirm';
 import { buttonPrimarySmall, buttonDanger } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /**
  * The three things every tool of this shape lets you do to your own account,
@@ -42,6 +43,9 @@ export default function AccountSettings({
     passkeys?: ReactNode;
 }) {
     const t = useTranslations('Account');
+    const emailFields = useFieldCheck();
+    const passwordFields = useFieldCheck();
+    const deleteFields = useFieldCheck();
     const locale = useLocale();
     const router = useRouter();
     const [ask, dialog] = useConfirm();
@@ -364,9 +368,10 @@ export default function AccountSettings({
                 )}
 
                 {open === 'email' && (
-                    <form
+                    <form {...emailFields.formProps}
                         onSubmit={(event) => {
                             event.preventDefault();
+                            if (!emailFields.check()) return;
                             void saveEmail();
                         }}
                         className="mt-4 flex flex-col gap-3"
@@ -385,7 +390,10 @@ export default function AccountSettings({
                                 onChange={(event) => setNextEmail(event.target.value)}
                                 autoComplete="email"
                                 className={field}
+                                required
+                                {...emailFields.field('account-email')}
                             />
+                            {emailFields.message('account-email')}
                         </div>
 
                         <div className={row}>
@@ -399,7 +407,10 @@ export default function AccountSettings({
                                 onChange={(event) => setPassword(event.target.value)}
                                 autoComplete="current-password"
                                 className={field}
+                                required
+                                {...emailFields.field('account-email-password')}
                             />
+                            {emailFields.message('account-email-password')}
                         </div>
 
                         <button type="submit" disabled={busy} className={buttonPrimarySmall}>
@@ -427,9 +438,10 @@ export default function AccountSettings({
                 </div>
 
                 {open === 'password' && (
-                    <form
+                    <form {...passwordFields.formProps}
                         onSubmit={(event) => {
                             event.preventDefault();
+                            if (!passwordFields.check() || mismatch) return;
                             void savePassword();
                         }}
                         className="mt-4 flex flex-col gap-3"
@@ -446,7 +458,10 @@ export default function AccountSettings({
                                 onChange={(event) => setCurrent(event.target.value)}
                                 autoComplete="current-password"
                                 className={field}
+                                required
+                                {...passwordFields.field('account-current')}
                             />
+                            {passwordFields.message('account-current')}
                         </div>
 
                         <div className={row}>
@@ -467,7 +482,10 @@ export default function AccountSettings({
                                     // fits the rule the server applies.
                                     {...{ passwordrules: 'minlength: 8;' }}
                                     className={field}
+                                    required
+                                    {...passwordFields.field('account-next')}
                                 />
+                                {passwordFields.message('account-next')}
                                 <button
                                     type="button"
                                     onClick={() => setReveal((shown) => !shown)}
@@ -490,10 +508,11 @@ export default function AccountSettings({
                                 value={again}
                                 onChange={(event) => setAgain(event.target.value)}
                                 autoComplete="new-password"
-                                aria-invalid={mismatch}
-                                aria-describedby={mismatch ? 'account-again-error' : undefined}
                                 className={`${field} ${mismatch ? 'border-danger' : ''}`}
+                                required
+                                {...passwordFields.field('account-again', { invalid: mismatch, describedBy: mismatch ? 'account-again-error' : undefined })}
                             />
+                            {passwordFields.message('account-again')}
                             {mismatch && (
                                 <p id="account-again-error" className="text-xs text-danger">
                                     {t('passwordMismatch')}
@@ -501,7 +520,7 @@ export default function AccountSettings({
                             )}
                         </div>
 
-                        <button type="submit" disabled={busy || next.length < 8 || !current || again !== next} className={buttonPrimarySmall}>
+                        <button type="submit" disabled={busy} className={buttonPrimarySmall}>
                             <BusyLabel busy={busy}>{t('save')}</BusyLabel>
                         </button>
                     </form>
@@ -531,9 +550,10 @@ export default function AccountSettings({
                 <h2 className={legend}>{t('deleteTitle')}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t('deleteExplain')}</p>
 
-                <form
+                <form {...deleteFields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!deleteFields.check()) return;
                         void remove();
                     }}
                     className="mt-4 flex flex-col gap-3"
@@ -554,10 +574,13 @@ export default function AccountSettings({
                             autoComplete="off"
                             {...{ 'data-1p-ignore': true }}
                             className={field}
+                            required
+                            {...deleteFields.field('account-delete-password', { missing: t('deletePasswordMissing') })}
                         />
+                        {deleteFields.message('account-delete-password')}
                     </div>
 
-                    <button type="submit" disabled={busy || deletePassword === ''} className={buttonDanger}>
+                    <button type="submit" disabled={busy} className={buttonDanger}>
                         <BusyLabel busy={busy && deletePassword !== ''}>{t('deleteAction')}</BusyLabel>
                     </button>
                 </form>

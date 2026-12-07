@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/formatDate';
 import { BusyLabel } from '@/components/ui/Busy';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 interface Passkey {
     id: number;
@@ -23,6 +24,7 @@ interface Passkey {
  */
 export default function Passkeys({ email }: { email: string }) {
     const t = useTranslations('Account');
+    const fields = useFieldCheck();
     const locale = useLocale();
     const [keys, setKeys] = useState<Passkey[] | null>(null);
     const [supported, setSupported] = useState(true);
@@ -181,9 +183,10 @@ export default function Passkeys({ email }: { email: string }) {
             )}
 
             {adding && (
-                <form
+                <form {...fields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!fields.check()) return;
                         void add();
                     }}
                     className="mt-4 flex flex-col gap-3"
@@ -199,9 +202,12 @@ export default function Passkeys({ email }: { email: string }) {
                         onChange={(event) => setPassword(event.target.value)}
                         autoComplete="current-password"
                         className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 text-base outline-none transition-colors focus:border-ink"
+                        required
+                        {...fields.field('passkey-password', { missing: t('passkeyPasswordMissing') })}
                     />
+                    {fields.message('passkey-password')}
                     <div className="flex flex-wrap items-center gap-3">
-                        <button type="submit" disabled={busy || !password} className={buttonPrimarySmall}>
+                        <button type="submit" disabled={busy} className={buttonPrimarySmall}>
                             <BusyLabel busy={busy}>{t('passkeyCreate')}</BusyLabel>
                         </button>
                         <button type="button" onClick={() => setAdding(false)} className={buttonSecondary}>

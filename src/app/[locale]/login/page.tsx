@@ -10,6 +10,7 @@ import { buttonPrimary } from '@/lib/ui';
 import PasskeyLogin from '@/components/auth/PasskeyLogin';
 import { forgetOfflineCopies } from '@/lib/offlineCopies';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -23,9 +24,11 @@ function LoginForm() {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const fields = useFieldCheck();
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
         setIsLoading(true);
 
@@ -57,7 +60,7 @@ function LoginForm() {
 
     return (
         <>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
                 {error && (
                     <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                         {error}
@@ -76,7 +79,9 @@ function LoginForm() {
                         onChange={(event) => setEmail(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('email', { missing: t('emailMissing') })}
                     />
+                    {fields.message('email')}
                 </div>
 
                 <div>
@@ -89,7 +94,9 @@ function LoginForm() {
                         onChange={(event) => setPassword(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('password', { missing: t('passwordMissing') })}
                     />
+                    {fields.message('password')}
                 </div>
 
                 <button

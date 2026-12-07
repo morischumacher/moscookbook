@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimarySmall } from '@/lib/ui';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /**
  * A link — or a whole recipe's text — pasted straight into the inbox, for the
@@ -12,6 +13,7 @@ import { buttonPrimarySmall } from '@/lib/ui';
  */
 export default function InboxPaste({ onAdded }: { onAdded: () => void }) {
     const t = useTranslations('Inbox');
+    const fields = useFieldCheck();
     const [value, setValue] = useState('');
     const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
 
@@ -41,9 +43,10 @@ export default function InboxPaste({ onAdded }: { onAdded: () => void }) {
     };
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
+                if (!fields.check()) return;
                 void add();
             }}
             className="mb-6"
@@ -67,17 +70,21 @@ export default function InboxPaste({ onAdded }: { onAdded: () => void }) {
                         // Enter adds a link; in a pasted recipe it is a new line.
                         if (event.key === 'Enter' && !event.shiftKey && !value.includes('\n')) {
                             event.preventDefault();
-                            void add();
+                            // Through the form, so an empty field is said at the field (useFieldCheck).
+                            event.currentTarget.form?.requestSubmit();
                         }
                     }}
                     placeholder={t('pastePlaceholder')}
                     autoComplete="off"
                     className="w-full min-w-0 resize-none rounded-2xl border border-control bg-transparent px-4 py-2 outline-none transition-colors focus:border-ink"
+                    required
+                    {...fields.field('inbox-paste')}
                 />
-                <button type="submit" disabled={state === 'busy' || !value.trim()} className={`${buttonPrimarySmall} shrink-0`}>
+                <button type="submit" disabled={state === 'busy'} className={`${buttonPrimarySmall} shrink-0`}>
                     <BusyLabel busy={state === 'busy'}>{t('pasteAdd')}</BusyLabel>
                 </button>
             </div>
+            {fields.message('inbox-paste')}
             {state === 'failed' && (
                 <p role="alert" className="mt-2 text-sm text-danger">
                     {t('pasteFailed')}

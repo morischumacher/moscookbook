@@ -220,7 +220,9 @@
     "loggingIn": "Meldet an …",
     "forgotSending": "Sendet …",
     "resetSaving": "Speichert …",
-    "verifySending": "Sendet …"
+    "verifySending": "Sendet …",
+    "emailMissing": "Gib deine E-Mail-Adresse ein.",
+    "passwordMissing": "Gib dein Passwort ein."
   },
   "Admin": {
     "loadingPage": "Seite wird geladen…",
@@ -1025,7 +1027,8 @@
     "doneCard": "Erledigt {date}",
     "thanksTask": "Es steht schon auf der Aufgabenliste zum Beheben.",
     "toAi": "Direkt an die KI",
-    "toAiExplain": "Kommt sofort auf die Aufgabenliste der KI. Ohne Haken landet es wie alle anderen Tickets erst bei dir."
+    "toAiExplain": "Kommt sofort auf die Aufgabenliste der KI. Ohne Haken landet es wie alle anderen Tickets erst bei dir.",
+    "bodyMissing": "Beschreib kurz, worum es geht."
   },
   "Account": {
     "devicesTitle": "Geräte",
@@ -1095,7 +1098,9 @@
     "passwordSignInOff": "Passwort-Anmeldung ist aus. Dein Konto öffnen jetzt nur noch deine Passkeys.",
     "passwordSignInOn": "Passwort-Anmeldung ist wieder an.",
     "passwordSignInNeedsPasskey": "Leg zuerst einen Passkey an – sonst könnte niemand das Konto öffnen.",
-    "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein."
+    "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein.",
+    "deletePasswordMissing": "Gib dein Passwort ein, um das Konto zu löschen.",
+    "passkeyPasswordMissing": "Gib dein Passwort ein, um einen Passkey anzulegen."
   },
   "Ai": {
     "nav": "KI",
@@ -1896,5 +1901,13 @@
     "usesShort": "{count, plural, =0 {ungenutzt} one {# Rezeptzeile} other {# Rezeptzeilen}}",
     "aisle": "Abteilung in der Einkaufsliste",
     "aisleAuto": "Automatisch ({aisle})"
+  },
+  "Field": {
+    "missing": "Bitte ausfüllen.",
+    "email": "Das ist keine vollständige E-Mail-Adresse, z. B. name@example.com.",
+    "tooShort": "Mindestens {min} Zeichen.",
+    "tooLong": "Höchstens {max} Zeichen.",
+    "range": "Diese Zahl passt hier nicht.",
+    "format": "Das Format passt nicht."
   }
 }

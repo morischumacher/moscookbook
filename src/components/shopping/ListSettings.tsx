@@ -5,10 +5,12 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimarySmall } from '@/lib/ui';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /** A named list's new name, from the list's menu. The main list has none; deleting is in the menu itself. */
 export default function ListSettings({ listId, name, onDone }: { listId: number; name: string; onDone: () => void }) {
     const t = useTranslations('Shopping');
+    const fields = useFieldCheck();
     const router = useRouter();
     const [draft, setDraft] = useState(name);
     const [busy, setBusy] = useState(false);
@@ -31,9 +33,10 @@ export default function ListSettings({ listId, name, onDone }: { listId: number;
     };
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
+                if (!fields.check()) return;
                 void rename();
             }}
         >
@@ -47,11 +50,14 @@ export default function ListSettings({ listId, name, onDone }: { listId: number;
                     maxLength={60}
                     onChange={(event) => setDraft(event.target.value)}
                     className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
+                    required
+                    {...fields.field('list-name')}
                 />
-                <button type="submit" disabled={busy || !draft.trim()} className={buttonPrimarySmall}>
+                <button type="submit" disabled={busy} className={buttonPrimarySmall}>
                     <BusyLabel busy={busy}>{t('save')}</BusyLabel>
                 </button>
             </div>
+            {fields.message('list-name')}
             {failed && (
                 <p role="alert" className="mt-2 text-danger">
                     {t('failed')}

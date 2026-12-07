@@ -31,3 +31,7 @@ scripts/e2e-flows.mjs
 tests/dataPath.test.ts
 tests/imageMetadata.test.ts
 src/lib/imageMetadata.ts
+scripts/check-forms.mjs
+src/components/ui/useFieldCheck.tsx
+src/lib/fieldCheck.ts
+tests/fieldCheck.test.ts

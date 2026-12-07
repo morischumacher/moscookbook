@@ -16,6 +16,7 @@ import Avatar from '@/components/Avatar';
 import ShoppingSharing from './ShoppingSharing';
 import ListSettings from './ListSettings';
 import AddRecipeSearch from './AddRecipeSearch';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /**
  * The list, in the shop.
@@ -89,6 +90,7 @@ function writePending(base: string, pending: Record<number, boolean>) {
 
 export default function ShoppingListView({ initial, mode }: { initial: ShoppingItemRow[]; mode: Mode }) {
     const t = useTranslations('Shopping');
+    const fields = useFieldCheck();
     const locale = useLocale() as 'en' | 'de';
     const [ask, dialog] = useConfirm();
     const router = useRouter();
@@ -497,12 +499,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const adder = canEdit && (
         <div className="mt-6">
             {adderOpen ? (
-                <form
+                <form {...fields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!fields.check()) return;
                         void add();
                     }}
-                    className="flex gap-2"
+                    className="flex flex-wrap gap-2"
                 >
                     <label htmlFor="shopping-add" className="sr-only">
                         {t('addLabel')}
@@ -515,10 +518,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         onChange={(event) => setText(event.target.value)}
                         placeholder={t('addPlaceholder')}
                         className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
+                        required
+                        {...fields.field('shopping-add')}
                     />
-                    <button type="submit" disabled={adding || !text.trim()} className={buttonPrimarySmall}>
+                    <button type="submit" disabled={adding} className={buttonPrimarySmall}>
                         <BusyLabel busy={adding}>{t('add')}</BusyLabel>
                     </button>
+                    {fields.message('shopping-add')}
                 </form>
             ) : items.length > 0 ? (
                 <span className="flex flex-wrap gap-x-5">

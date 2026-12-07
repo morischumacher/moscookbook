@@ -9,6 +9,7 @@ import InlineConfirm from '@/components/ui/InlineConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimary, buttonSecondary } from '@/lib/ui';
 import { COURSE_PRESETS, MENU_STYLES, type MenuStyle } from '@/lib/menu';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 interface Dish {
     recipeId: number | null;
@@ -45,6 +46,7 @@ const emptyDish = (): Dish => ({ recipeId: null, title: '', description: '' });
  */
 export default function MenuForm({ initial, recipes }: { initial: MenuDraft; recipes: { id: number; title: string }[] }) {
     const t = useTranslations('Menus');
+    const fields = useFieldCheck();
     const locale = useLocale() as 'en' | 'de';
     const router = useRouter();
 
@@ -75,6 +77,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
         }));
 
     const save = async () => {
+        if (!fields.check()) return;
         let left = false;
         setBusy(true);
         setError('');
@@ -126,7 +129,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
     };
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
                 void save();
@@ -137,7 +140,8 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
 
             <div>
                 <label htmlFor="menu-title" className={label}>{t('fieldTitle')}</label>
-                <input id="menu-title" value={menu.title} onChange={(event) => set('title', event.target.value)} required maxLength={120} placeholder={t('titlePlaceholder')} className={field} />
+                <input id="menu-title" value={menu.title} onChange={(event) => set('title', event.target.value)} required maxLength={120} placeholder={t('titlePlaceholder')} className={field} {...fields.field('menu-title')} />
+                {fields.message('menu-title')}
             </div>
 
             <div className="grid gap-6 sm:grid-cols-3">
@@ -285,7 +289,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             </div>
 
             <div className="flex flex-wrap items-center gap-6 border-t border-line pt-6">
-                <button type="submit" disabled={busy || !menu.title.trim()} className={buttonPrimary}>
+                <button type="submit" disabled={busy} className={buttonPrimary}>
                     <BusyLabel busy={busy}>{t('save')}</BusyLabel>
                 </button>
                 {menu.id && (

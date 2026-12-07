@@ -14,6 +14,7 @@ import { unitLabel, type UnitUse } from '@/lib/ingredientUnits';
 import { UNIT_CHOICES } from '@/lib/unitChoice';
 import type { AiDecision, CardUnits } from '@/lib/ingredientDecideDb';
 import Loading from '@/components/ui/Loading';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /** A further unit on a card, with its conversion to the main one ("7 Stück = 1 Bund"). */
 interface CardUnit {
@@ -674,6 +675,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
     const [draft, setDraft] = useState('');
     // The row's name, editable too: an import that read "2 Inches daikon radish" put the unit into it.
     const [draftName, setDraftName] = useState('');
+    const fields = useFieldCheck();
     const number = (text: string) => Number(text.replace(',', '.'));
     const ready = number(a) > 0 && number(b) > 0;
     const unit = unitLabel(question.unit, locale);
@@ -694,21 +696,25 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                     <li key={row.rowId} className="flex flex-wrap items-center gap-x-2">
                         {editing === row.rowId ? (
                             <form
+                                {...fields.formProps}
                                 className="flex w-full flex-wrap items-center gap-2 py-1"
                                 onSubmit={(event) => {
                                     event.preventDefault();
-                                    if (!draft.trim()) return;
+                                    if (!fields.check()) return;
                                     handlers.onRow(row.rowId, draft.trim(), draftName.trim() && draftName.trim() !== row.name ? draftName.trim() : undefined);
                                     setEditing(null);
                                 }}
                             >
                                 <input
+                                    id={`row-amount-${row.rowId}`}
                                     value={draft}
                                     onChange={(event) => setDraft(event.target.value)}
                                     aria-label={t('rowAmount', { recipe: row.title })}
                                     placeholder={t('rowAmountPlaceholder')}
                                     autoFocus
+                                    required
                                     className={`${field} w-32`}
+                                    {...fields.field(`row-amount-${row.rowId}`)}
                                 />
                                 <input
                                     value={draftName}
@@ -717,12 +723,13 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                                     className={`${field} min-w-0 flex-1 basis-48`}
                                 />
                                 {/* loader-ok: the form closes on submit; the row's own status says when it is saved. */}
-                                <button type="submit" disabled={busy !== null || !draft.trim()} className={buttonPrimarySmall}>
+                                <button type="submit" disabled={busy !== null} className={buttonPrimarySmall}>
                                     {t('save')}
                                 </button>
                                 <button type="button" onClick={() => setEditing(null)} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">
                                     {t('cancel')}
                                 </button>
+                                {fields.message(`row-amount-${row.rowId}`)}
                             </form>
                         ) : (
                             <>

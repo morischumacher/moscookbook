@@ -211,6 +211,78 @@ await flow('Menü teilen (Link für Gäste, zurückziehen)', admin.page, async (
     await guest.close();
 });
 
+/*
+ * F17/K6 and F24 (D2 B1, B7): a form sent incomplete says so at the field – its own words in the page's language,
+ * the field marked and focused – instead of a browser bubble that a screenshot, a screen reader and a second look
+ * all miss. And the button stays pressable: a greyed-out "Absenden" with no reason was the other half of it.
+ */
+async function fieldError(page, id, words) {
+    const field = page.locator(`#${id}`);
+    expect((await field.getAttribute('aria-invalid')) === 'true', `#${id} is not marked invalid`);
+    const describedBy = (await field.getAttribute('aria-describedby')) ?? '';
+    const said = await Promise.all(
+        describedBy
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((ref) =>
+                page
+                    .locator(`#${ref}`)
+                    .textContent()
+                    .catch(() => '')
+            )
+    );
+    expect(
+        said.some((text) => words.test(text ?? '')),
+        `#${id} does not say "${words.source}" (${said.join(' | ')})`
+    );
+    expect(await visible(page.getByText(words)), `the message for #${id} is not on the page`);
+    expect((await page.evaluate(() => document.activeElement?.id)) === id, `the focus is not on #${id}`);
+}
+
+const visitor = await browser.newContext({ locale: 'de-DE', viewport: { width: 390, height: 844 } });
+const visitorPage = await visitor.newPage();
+
+await flow('Formular unvollständig (Fehler am Feld, F17/F24)', visitorPage, async () => {
+    const page = visitorPage;
+    await page.goto(`${BASE}/de/login`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    await fieldError(page, 'email', /E-Mail-Adresse/);
+    // The next missing one, once the first is there; and typing takes the first message away.
+    await page.locator('#email').fill('member@mobile.test');
+    expect(!(await visible(page.getByText('Gib deine E-Mail-Adresse ein.'), 300)), 'the message stays after typing');
+    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    await fieldError(page, 'password', /Passwort/);
+    // Not a mail address: said as such, not as "missing".
+    await page.locator('#email').fill('mo');
+    await page.locator('#password').fill('x');
+    await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+    await fieldError(page, 'email', /vollständige E-Mail-Adresse/);
+    expect(page.url().endsWith('/de/login'), 'an incomplete form went somewhere');
+
+    await page.goto(`${BASE}/de/forgot`, { waitUntil: 'networkidle' });
+    await page.locator('form button[type=submit]').click();
+    await fieldError(page, 'email', /E-Mail-Adresse/);
+});
+
+await flow('Ticket ohne Text (Knopf aktiv, Fehler am Feld)', member.page, async () => {
+    const { page } = member;
+    let posted = 0;
+    await page.route('**/api/tickets', (route) => {
+        posted += 1;
+        return route.abort();
+    });
+    await page.goto(`${BASE}/de/tickets`, { waitUntil: 'networkidle' });
+    const send = page.getByRole('button', { name: 'Absenden' });
+    expect(await send.isEnabled(), 'the send button is greyed out with no reason given');
+    // Spaces are not a description.
+    await page.locator('#body').fill('   ');
+    await send.click();
+    await fieldError(page, 'body', /Beschreib/);
+    expect(posted === 0, 'an empty ticket was sent');
+    await page.unroute('**/api/tickets');
+});
+await visitor.close();
+
 await browser.close();
 
 if (problems.length) {

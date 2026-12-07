@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
 import { buttonPrimarySmall } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /**
  * The sites the cookbook has worked out how to read.
@@ -65,6 +66,7 @@ interface Source {
 
 export default function SiteProfiles() {
     const t = useTranslations('SiteProfiles');
+    const fields = useFieldCheck();
     const locale = useLocale();
 
     const [profiles, setProfiles] = useState<Profile[] | null>(null);
@@ -164,16 +166,18 @@ export default function SiteProfiles() {
             <h2 className="mb-2 text-xl font-bold tracking-tight">{t('title')}</h2>
             <p className="mb-6 font-serif text-muted">{t('intro')}</p>
 
-            <form
+            <form {...fields.formProps}
                 className="mb-6 flex flex-wrap items-end gap-2"
                 onSubmit={(event) => {
                     event.preventDefault();
+                    if (!fields.check()) return;
                     void learn(url);
                 }}
             >
                 <label className="min-w-[16rem] flex-1">
                     <span className="mb-1 block text-sm text-muted">{t('urlLabel')}</span>
                     <input
+                        id="site-url"
                         type="url"
                         value={url}
                         onChange={(event) => setUrl(event.target.value)}
@@ -181,11 +185,14 @@ export default function SiteProfiles() {
                         autoComplete="off"
                         spellCheck={false}
                         className="w-full rounded-lg border border-control bg-transparent px-3 py-2 text-sm outline-none transition-colors focus:border-ink"
+                        required
+                        {...fields.field('site-url')}
                     />
                 </label>
-                <button type="submit" className={buttonPrimarySmall} disabled={busy || url.trim() === ''}>
+                <button type="submit" className={buttonPrimarySmall} disabled={busy}>
                     <BusyLabel busy={busy} busyText={t('learning')}>{t('learn')}</BusyLabel>
                 </button>
+                {fields.message('site-url')}
             </form>
 
             {message && (

@@ -30,6 +30,7 @@ import access from './access.test';
 import channels from './channels.test';
 import post from './post.test';
 import uploadImage from './uploadImage.test';
+import fieldCheck from './fieldCheck.test';
 import ingredientSearch from './ingredientSearch.test';
 import blobCleanup from './blobCleanup.test';
 import imageCompression from './imageCompression.test';
@@ -149,6 +150,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['channels', channels],
     ['post', post],
     ['uploadImage', uploadImage],
+    ['fieldCheck', fieldCheck],
     ['ingredientSearch', ingredientSearch],
     ['blobCleanup', blobCleanup],
     ['imageCompression', imageCompression],

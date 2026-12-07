@@ -8,6 +8,7 @@ import { buttonPrimary, chip, pageContainer, pageHeading, pageTop } from '@/lib/
 import { safeTicketPath } from '@/lib/ticketPath';
 import { BusyLabel } from '@/components/ui/Busy';
 import PhotoPicker from '@/components/ui/PhotoPicker';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 /** idea | problem | other. Three, because a chooser with eight is a form. */
 const KINDS = ['idea', 'problem', 'other'] as const;
@@ -32,6 +33,7 @@ const KINDS = ['idea', 'problem', 'other'] as const;
  */
 function TicketForm({ admin }: { admin: boolean }) {
     const t = useTranslations('Tickets');
+    const fields = useFieldCheck();
 
     const [kind, setKind] = useState<(typeof KINDS)[number]>('idea');
 
@@ -80,6 +82,7 @@ function TicketForm({ admin }: { admin: boolean }) {
 
     const send = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setBusy(true);
         setError('');
 
@@ -137,7 +140,7 @@ function TicketForm({ admin }: { admin: boolean }) {
             <h1 className={pageHeading}>{t('title')}</h1>
             <p className="mt-6 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
 
-            <form onSubmit={send} className="mt-8 flex flex-col gap-6">
+            <form {...fields.formProps} onSubmit={send} className="mt-8 flex flex-col gap-6">
                 {error && (
                     <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                         {error}
@@ -186,7 +189,9 @@ function TicketForm({ admin }: { admin: boolean }) {
                         placeholder={t('bodyPlaceholder')}
                         // 16px, or iOS Safari zooms the page in on focus.
                         className="w-full rounded-lg border border-control bg-transparent p-3 text-base leading-relaxed outline-none transition-colors focus:border-ink"
+                        {...fields.field('body', { missing: t('bodyMissing') })}
                     />
+                    {fields.message('body')}
                 </div>
 
                 {/* A screenshot says in one picture what takes a paragraph. */}
@@ -244,7 +249,7 @@ function TicketForm({ admin }: { admin: boolean }) {
                     </button>
                 )}
 
-                <button type="submit" disabled={busy || body.trim() === ''} className={buttonPrimary}>
+                <button type="submit" disabled={busy} className={buttonPrimary}>
                     <BusyLabel busy={busy} busyText={t('sending')}>{t('send')}</BusyLabel>
                 </button>
             </form>

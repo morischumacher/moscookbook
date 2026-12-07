@@ -24,6 +24,7 @@ import DietPicker from './DietPicker';
 import { CATEGORY_PRESETS, CUISINE_PRESETS } from '@/lib/recipeLabels';
 import { KNOWN_TAGS } from '@/lib/tags';
 import { followedRows, syncedRows } from '@/lib/ingredientMatch';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 export interface RecipeFormValues {
     id?: number;
@@ -85,6 +86,7 @@ export default function RecipeForm({
     version?: string;
 }) {
     const t = useTranslations('RecipeForm');
+    const fields = useFieldCheck();
     const router = useRouter();
 
     const initialIngredients = useMemo(() => {
@@ -295,6 +297,7 @@ export default function RecipeForm({
 
     const handleSubmit = async (event: React.FormEvent, isDraft = false) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
 
         // A row with no ingredient is no row, whatever its other fields hold ("(optional)" ticked on the empty last row).
@@ -454,7 +457,7 @@ export default function RecipeForm({
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-8">
                 <div>
                     <label htmlFor="title" className={labelClass}>{t('title')}</label>
                     <input
@@ -464,7 +467,9 @@ export default function RecipeForm({
                         onChange={(event) => setTitle(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('title')}
                     />
+                    {fields.message('title')}
                 </div>
 
                 <div>
@@ -622,6 +627,7 @@ export default function RecipeForm({
                             <ReactMarkdown components={{ img: StorePicture }}>{instructions || t('previewEmpty')}</ReactMarkdown>
                         </div>
                     ) : (
+                        <>
                         <textarea
                             id="instructions"
                             value={instructions}
@@ -630,7 +636,10 @@ export default function RecipeForm({
                             rows={14}
                             placeholder={t('instructionsPlaceholder')}
                             className={fieldClass + ' font-mono text-sm'}
+                            {...fields.field('instructions')}
                         />
+                        {fields.message('instructions')}
+                        </>
                     )}
 
                     {/* Under the method, because that is where both buttons
