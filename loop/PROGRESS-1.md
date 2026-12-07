@@ -323,6 +323,33 @@
   lesbar, Drehung 6 erhalten, kein GPS; Chromium zeigt das JPEG gedreht.
 - `npm run check` grün.
 
+### It. 16 – D6 Blocker und hohe Befunde (B1–B8, B11–B15, B23)
+- **B1/B7 Formulare:** `useFieldCheck` + `lib/fieldCheck` melden leere und ungültige Felder am Feld (19 Formulare),
+  Absende-Knöpfe sperren nur noch, solange etwas läuft. Neue Prüfung `check:forms`.
+- **B2/B3 Matrix:** `scripts/shots.mjs` neu – alle Ansichten, 14 Zustände, jeder vor dem Bild geprüft, `INDEX.md`.
+- **B4 Kontrast:** Platzhalter mit `--color-faint`, Zähler `chipCount` 80 %; `check:contrast` rechnet beides in
+  beiden Themen nach und verbietet Text-Opacity unter 80 %.
+- **B5/B6/B23:** `ScrollRail` (Kante nur, wo mehr liegt; mobil Pfeile; aktiver Eintrag im Bild), kürzerer
+  Suchplatzhalter.
+- **B11–B15:** `EmptyState` mit nächstem Schritt, Name im Konto, Sprache mobil sichtbar, Dateiwahl in App-Optik,
+  „Zurück zur Liste“ mit Suche und Filtern (`lib/listMemory`).
+- **B8 Tippflächen:** E2E `e2e-targets` misst 447 Ziele auf 16 Seiten bei 390 px (vorher 222 zu klein).
+- Gefunden über die Bilder: rohe englische Passkey-Meldung auf leerer Login-Seite (`PasskeyLogin`, behoben).
+
+### It. 17 – D6 mittlere Befunde (B7-Rest, B9, B10, B16–B22, B24) und D3-Reste
+- **B24/B7:** Gesperrte Knöpfe bleiben lesbar (kein `disabled:opacity`, gemessen 6,6:1/7,6:1); jeder gesperrte Knopf
+  nennt den Grund daneben, KI-Knöpfe ohne KI entfallen. `check:forms` prüft jetzt alle Knöpfe – und las den Tag vorher
+  nur bis zum ersten `=>`, sah also Sperren hinter einem `onClick={() => …}` nie (behoben).
+- **B9:** Klebende Aktionsleiste im Rezeptformular. Ursache, dass nichts kleben konnte: `overflow-x: hidden` auf
+  `html` und `body` – jetzt `clip`.
+- **B10/B21:** Stufen `lead`/`hint`/`countLine`, ein `SearchField`, ein `SortSelect`, `chip()` für jede Auswahl.
+- **B16–B20, B22:** Login-Fehler mit Ausweg, ein gefüllter Knopf je Seite (E2E zählt), Entfernen rot, Laien-Texte,
+  eigenes Symbol, ruhige Bewertungszeile.
+- **D3 #6/#7/#8/#10:** Zufallsteil in allen Blob-Namen (`check:blobs`), `after()` für die Bestätigungsmail
+  (`check:ui-rules`), keine stillen Fehler in der Einkaufsliste, Fehlerzustand der Passkey-Liste (beide E2E).
+- Stand je Befund: `docs/homebase/d2-befunde.md` („Stand nach D6“), `d3-befunde.md`. Jede neue Prüfung einmal rot
+  gegen den alten Code gesehen. Neue Abhängigkeiten: keine.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle

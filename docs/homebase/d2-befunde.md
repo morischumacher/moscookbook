@@ -35,6 +35,39 @@ Kontrastwerte unten sind aus Bildpixeln geschätzt (Kantenglättung macht dünne
 | B24 | F2 (abgeleitet) | mittel | `*_member__de_account.png`, `*_state_keyboard-focus.png` | „Mein Konto löschen“ im gesperrten Zustand: Weiß auf Blassrot (hell, ca. 2,4:1) bzw. Schwarz auf Dunkelrot (dunkel, ca. 2,5:1). Die Beschriftung ist schwer lesbar. | Gesperrte Knöpfe lesbar halten (≥ 4,5:1 für den Text) und nur die Fläche zurücknehmen. Zusammen mit B7 lösen. |
 | B25 | E1, K5 (nur Hinweis, Ladeanimation nicht Teil der Messung) | – | ganze Matrix | Kein Bild zeigt einen Lade- oder Wartezustand, obwohl es viele Aktionen mit Server- bzw. Netzzeit gibt: Anmelden, Link importieren/Übernehmen, Hinzufügen (Eingang), Bilder hochladen, Sicherung herunterladen/wiederherstellen, Datei-Import, Ticket absenden, „Auf die Einkaufsliste“, Passkey. | Wenn E1 kommt, je Aktion „Verb im Verlauf“ am Knopf zeigen und den Zustand in die Matrix aufnehmen. |
 
+## Stand nach D6 (Loop 1, It. 16–17)
+
+Jeder Befund ist behoben und hat eine Prüfung, die ihn künftig verhindert. Jede Prüfung war gegen den alten Code
+einmal rot (Gegenprobe). Die Bilder dazu entstehen in der nächsten Prüfer-Runde neu.
+
+| ID | Behoben | Prüfung |
+|---|---|---|
+| B1 | Fehler am Feld bei leerem/ungültigem Absenden (`useFieldCheck`), 19 Formulare | `check:forms`, E2E „Formular unvollständig“ |
+| B2 | Zustand „Suche findet nichts“ in der Matrix, jeder Zustand wird vor dem Bild geprüft | `shots.mjs` bricht ab, wenn ein Zustand fehlt |
+| B3 | Matrix mit allen Ansichten und 14 Zuständen | `shots.mjs` + `INDEX.md` |
+| B4 | Zähler 80 % statt 60 %, Platzhalter mit Text-Token | `check:contrast` (berechnet), E2E „Platzhalter lesbar“ |
+| B5 | `ScrollRail`: Ausblendkante nur, wo mehr liegt, mobil Pfeile | E2E „Leisten mit Pfeil“ |
+| B6 | Suchplatzhalter kürzer, passt bei 390 px | E2E „Platzhalter ganz“ |
+| B7 | Kein Knopf grau ohne Grund (Absenden und alle anderen) | `check:forms` (alle Knöpfe) |
+| B8 | 44-px-Tippflächen überall | E2E `e2e-targets` (447 Ziele, 16 Seiten) |
+| B9 | Klebende Aktionsleiste im Rezeptformular, `overflow-x: clip` | E2E `e2e-targets` (Knopf im Bild) |
+| B10 | Stufen `lead`, `hint`, `countLine` in `lib/ui.ts` | `check:ui-rules` (Lead unter h1, Hilfe nicht text-xs) |
+| B11 | `EmptyState` mit nächstem Schritt | `check:ui-rules` |
+| B12 | Name im Konto, keine Doppelzeile | E2E „Wege und Werte“ |
+| B13 | Sprache mobil sichtbar | E2E „Wege und Werte“ |
+| B14 | Dateiwahl als eigener Knopf mit Dateiname | `check:ui-rules` |
+| B15 | „Zurück zur Liste“ mit Suche und Filtern | Unit `listMemory`, E2E „Wege und Werte“ |
+| B16 | Login-Fehler mit Link „Passwort zurücksetzen“ | E2E „Formular unvollständig“ |
+| B17 | Ein gefüllter Knopf je Seite | E2E `e2e-targets` (zählt gefüllte Knöpfe) |
+| B18 | Was entfernt, ist rot – nicht erst beim Hover | `check:ui-rules` |
+| B19 | Laien-Texte, Fachdetails eingeklappt, „+ Alternative Zutat“, „Einladung nötig“ | Durchsicht (Text) |
+| B20 | „Teilen & Personen“ mit ›, Teilen-Symbol nur für Senden | Durchsicht (Bild) |
+| B21 | `SearchField`, `SortSelect`, `chip()` für jede Auswahl | `check:ui-rules` (kein eigenes Suchfeld) |
+| B22 | Bewertungszeile ohne verwaisten Punkt | Durchsicht (Bild) |
+| B23 | Admin-Unternavigation scrollt den aktiven Eintrag ins Bild, mit Pfeil | E2E „Leisten mit Pfeil“ |
+| B24 | Gesperrte Knöpfe lesbar (nur die Fläche tritt zurück) | `check:contrast` (kein `disabled:opacity`, gemessen) |
+| B25 | Wartezustand „busy-sending“ in der Matrix | `shots.mjs` |
+
 ## Erfüllt (mit Bild)
 
 - **F3/K4 Fokus sichtbar:** deutlicher Ring um „Rezepte“ bzw. das Menü-Icon, hell (dunkel) und dunkel (weiß). Bilder: `*_member__state_keyboard-focus.png`. Fokus im Passwortfeld nach Fehler: `*_state_login-error.png`.
