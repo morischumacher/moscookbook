@@ -117,6 +117,23 @@ for (const [who, paths] of Object.entries(PAGES)) {
                 `${who} ${path}: ${small.filled.length} filled buttons (${small.filled.join(' | ')}) – one is the action, the rest outlined`
             );
     }
+    // F27 (D2 B9): the form's action is in reach without scrolling to its end, on a page some 4600 px long.
+    if (who === 'admin') {
+        await page.goto(`${BASE}/de/admin/create`, { waitUntil: 'networkidle' });
+        await page.locator('#title').scrollIntoViewIfNeeded();
+        const reach = await page.evaluate(() => {
+            const submit = document.querySelector('main form button[type=submit]');
+            if (!submit) return 'no submit button';
+            const r = submit.getBoundingClientRect();
+            return r.top >= 0 && r.bottom <= window.innerHeight
+                ? ''
+                : `at ${Math.round(r.top)} px, screen ${window.innerHeight} px`;
+        });
+        if (reach)
+            problems.push(
+                `admin /de/admin/create: "Rezept anlegen" is not on screen at the start of the form (${reach})`
+            );
+    }
     await context.close();
 }
 await browser.close();

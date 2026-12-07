@@ -702,7 +702,9 @@ export default function RecipeForm({
                     onKnown={(index, names, rows) => setIngredients((current) => syncedRows(current, rows, index, names[language]))}
                 />
 
-                <div className="flex flex-wrap items-center gap-4">
+                {/* Sticks to the bottom while the form is on screen (D2 B9): on a phone the form is some 4600 px
+                    long, and "Create recipe" was only at its very end, out of the thumb's reach. */}
+                <div className="sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
                     <button
                         type="submit"
                         disabled={saving}
