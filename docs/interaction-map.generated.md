@@ -223,7 +223,7 @@ Rendered by a layout rather than a page, so they are on every screen (or every a
 | Where | Component | Links to |
 |---|---|---|
 | Header | `Navbar` | `/[locale]`<br>`/[locale]/account`<br>`/[locale]/admin`<br>`/[locale]/blog`<br>`/[locale]/collections`<br>`/[locale]/login`<br>`/[locale]/menus`<br>`/[locale]/shopping` |
-| Footer | `Footer` | `/[locale]/imprint`<br>`/[locale]/privacy` |
+| Footer | `Footer` | — |
 | Admin nav | `admin/AdminNav` | `/[locale]/admin`<br>`/[locale]/admin/ai`<br>`/[locale]/admin/collections`<br>`/[locale]/admin/devices`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/inbox`<br>`/[locale]/admin/ingredients`<br>`/[locale]/admin/posts`<br>`/[locale]/admin/reports`<br>`/[locale]/admin/users` |
 
 ## Navigation
