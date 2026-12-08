@@ -12,6 +12,7 @@ interface UserRow {
     admin: boolean;
     avatarUrl: string | null;
     emailVerifiedAt: Date | null;
+    passwordEnabled: boolean;
     invitesUsed: { usedAt: Date | null; createdBy: { name: string } | null }[];
 }
 
@@ -28,6 +29,7 @@ export async function GET() {
                 admin: true,
                 avatarUrl: true,
                 emailVerifiedAt: true,
+                passwordEnabled: true,
                 /*
                  * Who let this person in, and when.
                  *
@@ -62,6 +64,7 @@ export async function GET() {
                 email: user.email,
                 admin: user.admin,
                 verified: user.emailVerifiedAt !== null,
+                passwordEnabled: user.passwordEnabled,
                 invitedBy: user.invitesUsed[0]?.createdBy?.name ?? null,
                 joinedAt: user.invitesUsed[0]?.usedAt ?? null,
             })),

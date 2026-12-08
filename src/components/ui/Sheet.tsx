@@ -223,4 +223,4 @@ export default function Sheet({ title, onClose, children }: { title: string; onC
 
 /** One row of a sheet's menu: the width of the sheet, easy to hit. */
 export const sheetItem =
-    'press-row flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 text-left font-medium hover:bg-surface active:bg-surface disabled:opacity-50';
+    'press-row flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 text-left font-medium hover:bg-surface active:bg-surface disabled:text-faint';

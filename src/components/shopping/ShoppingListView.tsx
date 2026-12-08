@@ -9,13 +9,16 @@ import type { ShoppingItemRow } from '@/lib/shoppingDb';
 import { partsOf } from '@/lib/shoppingParts';
 import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chipCount } from '@/lib/ui';
 import Sheet, { sheetItem } from '@/components/ui/Sheet';
 import ShareIcon from '@/components/ui/ShareIcon';
 import Avatar from '@/components/Avatar';
 import ShoppingSharing from './ShoppingSharing';
 import ListSettings from './ListSettings';
 import AddRecipeSearch from './AddRecipeSearch';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
 
 /**
  * The list, in the shop.
@@ -89,6 +92,7 @@ function writePending(base: string, pending: Record<number, boolean>) {
 
 export default function ShoppingListView({ initial, mode }: { initial: ShoppingItemRow[]; mode: Mode }) {
     const t = useTranslations('Shopping');
+    const fields = useFieldCheck();
     const locale = useLocale() as 'en' | 'de';
     const [ask, dialog] = useConfirm();
     const router = useRouter();
@@ -115,7 +119,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const personOf = useCallback((id: number | null) => people.find((person) => person.id === id) ?? null, [people]);
     const [who, setWho] = useState<'all' | 'nobody' | number>('all');
 
-    /** Sends one tick. Returns false when it could not be sent. */
+    /** Sends one tick: 'sent', 'refused' (a link that may not tick, D3 #8) or 'offline' (to be sent later). */
     const sendTick = useCallback(
         async (id: number, checked: boolean) => {
             try {
@@ -131,11 +135,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({ itemId: id, checked }),
                           });
-                // A 404 is an item somebody else removed, a 403 a link that may
-                // no longer tick: nothing left to send either way.
-                return res.ok || res.status === 404 || res.status === 403;
+                // A 404 is an item somebody else removed: nothing left to send. A 403 is a link that may no
+                // longer tick – nothing to send either, but the tick did not count, and that is said (D3 #8).
+                if (res.status === 403) return 'refused' as const;
+                return res.ok || res.status === 404 ? ('sent' as const) : ('offline' as const);
             } catch {
-                return false;
+                return 'offline' as const;
             }
         },
         [base, mode.kind],
@@ -145,7 +150,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const flush = useCallback(async () => {
         const pending = readPending(base);
         for (const [id, checked] of Object.entries(pending)) {
-            if (await sendTick(Number(id), checked)) delete pending[Number(id)];
+            if ((await sendTick(Number(id), checked)) !== 'offline') delete pending[Number(id)];
         }
         writePending(base, pending);
     }, [base, sendTick]);
@@ -208,7 +213,11 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const toggle = async (id: number, checked: boolean) => {
         setItems((current) => current.map((item) => (item.id === id ? { ...item, checked } : item)));
         const pending = readPending(base);
-        if (await sendTick(id, checked)) {
+        const sent = await sendTick(id, checked);
+        if (sent === 'refused') {
+            setItems((current) => current.map((item) => (item.id === id ? { ...item, checked: !checked } : item)));
+            setNote(t('linkViewOnly'));
+        } else if (sent === 'sent') {
             // A newer tick that got through replaces one still queued from
             // offline, which would otherwise be sent later and undo it.
             if (id in pending) {
@@ -263,8 +272,15 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
 
     const remove = async (id: number) => {
         keepFocusAfter(id);
+        const before = items;
         setItems((current) => current.filter((item) => item.id !== id));
-        await fetch(`/api/shopping/${id}`, { method: 'DELETE' }).catch(() => undefined);
+        const res = await fetch(`/api/shopping/${id}`, { method: 'DELETE' }).catch(() => null);
+        // Gone already (404) is what was wanted. Anything else: the line comes back and that is said, instead of a
+        // line that disappeared here and is still on the list everywhere else (D3 #8).
+        if (!res || (!res.ok && res.status !== 404)) {
+            setItems(before);
+            setNote(res?.status === 403 ? t('linkViewOnly') : res ? t('failed') : t('removeOffline'));
+        }
     };
 
     const clear = async (which: 'checked' | 'all') => {
@@ -452,8 +468,8 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                                 ) : (
                                     // A native picker: on a phone it opens the system's own list.
                                     <label
-                                        className={`relative inline-flex min-h-8 items-center gap-1.5 rounded-full py-0.5 ${
-                                            buyerPerson ? 'bg-surface pl-0.5 pr-2.5 font-semibold text-ink' : 'border border-line px-2.5 text-muted hover:border-ink hover:text-ink'
+                                        className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full py-0.5 ${
+                                            buyerPerson ? 'bg-surface pl-0.5 pr-2.5 font-semibold text-ink' : 'border border-control px-2.5 text-muted hover:border-ink hover:text-ink'
                                         }`}
                                     >
                                         {buyerPerson && <Avatar name={buyerPerson.name} url={buyerPerson.avatarUrl ?? null} size={22} />}
@@ -497,12 +513,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const adder = canEdit && (
         <div className="mt-6">
             {adderOpen ? (
-                <form
+                <form {...fields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!fields.check()) return;
                         void add();
                     }}
-                    className="flex gap-2"
+                    className="flex flex-wrap gap-2"
                 >
                     <label htmlFor="shopping-add" className="sr-only">
                         {t('addLabel')}
@@ -515,10 +532,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         onChange={(event) => setText(event.target.value)}
                         placeholder={t('addPlaceholder')}
                         className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
+                        required
+                        {...fields.field('shopping-add')}
                     />
-                    <button type="submit" disabled={adding || !text.trim()} className={buttonPrimarySmall}>
+                    <button type="submit" disabled={adding} className={buttonPrimarySmall}>
                         <BusyLabel busy={adding}>{t('add')}</BusyLabel>
                     </button>
+                    {fields.message('shopping-add')}
                 </form>
             ) : items.length > 0 ? (
                 <span className="flex flex-wrap gap-x-5">
@@ -536,7 +556,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     );
 
     const filterChip = (active: boolean) =>
-        `inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors ${
+        `inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors ${
             active ? 'border-ink bg-ink text-page' : 'border-control text-muted hover:border-ink hover:text-ink'
         }`;
     const countFor = (match: (item: ShoppingItemRow) => boolean) => open.filter(match).length;
@@ -578,13 +598,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         <label htmlFor="shopping-search" className="sr-only">
                             {t('searchLabel')}
                         </label>
-                        <input
+                        <SearchField
                             id="shopping-search"
-                            type="search"
+                            className="flex-1"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder={t('searchPlaceholder')}
-                            className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 text-sm outline-none placeholder:text-faint focus:border-ink"
                         />
                     </>
                 )}
@@ -603,7 +622,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             )}
 
             {together && items.length > 0 && (
-                <div role="group" aria-label={t('filterLabel')} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+                <ScrollRail wrap={false} className="mt-3" label={t('filterLabel')}>
                     <button type="button" aria-pressed={who === 'all'} onClick={() => setWho('all')} className={filterChip(who === 'all')}>
                         {t('filterAll')}
                     </button>
@@ -611,14 +630,14 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         <button key={person.id} type="button" aria-pressed={who === person.id} onClick={() => setWho(person.id)} className={`${filterChip(who === person.id)} pl-1`}>
                             <Avatar name={person.name} url={person.avatarUrl ?? null} size={26} />
                             {mode.kind === 'account' && person.id === mode.me ? t('me') : person.name}
-                            <span className="text-xs opacity-70">{countFor((item) => item.buyerId === person.id)}</span>
+                            <span className={chipCount}>{countFor((item) => item.buyerId === person.id)}</span>
                         </button>
                     ))}
                     <button type="button" aria-pressed={who === 'nobody'} onClick={() => setWho('nobody')} className={filterChip(who === 'nobody')}>
                         {t('filterNobody')}
-                        <span className="text-xs opacity-70">{countFor((item) => item.buyerId === null)}</span>
+                        <span className={chipCount}>{countFor((item) => item.buyerId === null)}</span>
                     </button>
-                </div>
+                </ScrollRail>
             )}
 
             {items.length === 0 ? (
@@ -692,8 +711,9 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                                             {others.length > 0 ? t('sharedWith', { names: others.join(', ') }) : shareToken ? t('linkActive') : t('menuShareNone')}
                                         </span>
                                     </span>
-                                    {/* At the row's end, where the others keep their ›: the words stay in one column. */}
-                                    <ShareIcon className="h-5 w-5 text-muted" />
+                                    {/* It opens a second sheet, as "Recipes on the list" does, so it ends in the same ›. The
+                                        share symbol is kept for what leaves the cookbook: "Send as text" (D2 B20). */}
+                                    <span aria-hidden className="text-faint">›</span>
                                 </button>
                             </li>
                         ) : (

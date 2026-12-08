@@ -5,6 +5,10 @@ on:
     branches: ['**']
   pull_request:
 
+# Mo's Standard M3: read-only token, nothing here writes to the repository.
+permissions:
+  contents: read
+
 # A second push to the same branch cancels the first — no point finishing a run
 # for code that has already been replaced.
 concurrency:
@@ -12,21 +16,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  check:
     # Pinned rather than ubuntu-latest: "latest" moved to Ubuntu 26 on
-    # 19 October 2026, and `playwright install --with-deps` (the phone check)
-    # installs system packages for the Ubuntu versions it knows. A new image is
-    # a change to make on purpose, together with Playwright, not one that
-    # turns every pull request red overnight.
+    # 19 October 2026, and `playwright install --with-deps` installs system
+    # packages for the Ubuntu versions it knows. A new image is a change to make
+    # on purpose, together with Playwright.
     runs-on: ubuntu-24.04
 
-    # A throwaway Postgres, so the migrations and the German search are checked
-    # against the real thing rather than against an assumption about it.
+    # A throwaway Postgres for the E2E stage: migrations from empty, the German
+    # search, and the pages against the built server, all with fake data.
     services:
       postgres:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cookbook_e2e
         ports: ['5432:5432']
         options: >-
           --health-cmd pg_isready
@@ -45,96 +49,18 @@ jobs:
       # postinstall runs `prisma generate`, which needs no database.
       - run: npm ci
 
-      # Cheapest checks first, so an obvious mistake fails in seconds.
-      - name: Translations
-        run: npm run check:messages
+      # The browser for the version pinned in package.json.
+      - run: npx playwright install --with-deps chromium
 
-      - name: Recipe writers maintain the search columns
-        run: npm run check:search
-
-      - name: Colour contrast
-        run: npm run check:contrast
-
-      - name: Colours stay inside the design tokens
-        run: npm run check:design
-
-      - name: Colour classes survive the build
-        run: npm run check:tokens
-
-      - name: The oyster is actually in the icons
-        run: npm run check:icons
-
-      - name: The blob sweep knows every picture column
-        run: npm run check:blobs
-
-      - name: The AI keys are read in one place
-        run: npm run check:secrets
-
-      - name: Backup coverage
-        run: npm run check:backup
-
-      # The two guards that were in package.json and not here. The first was
-      # written after a red deploy to catch the one class of error a local
-      # type-check cannot see, and then ran nowhere.
-      - name: Prisma typing a local tsc cannot see
-        run: npm run check:prisma
-
-      - name: Every test file is registered
-        run: npm run check:tests
-
-      - name: Interaction map is current
-        run: npm run check:map
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Tests
-        run: npm test
-
-      - name: Types
-        run: npm run typecheck
-
-      - name: Migrations apply to an empty database
+      # Mo's Standard M2: the same one command as on a laptop. Format → lint →
+      # types → unit → self-checks → leak scan → gitleaks → npm audit → build →
+      # leak scan of the build → E2E (scripts/e2e.sh).
+      - name: npm run check
         env:
-          POSTGRES_PRISMA_URL: postgresql://postgres:postgres@localhost:5432/migrations
-          POSTGRES_URL_NON_POOLING: postgresql://postgres:postgres@localhost:5432/migrations
-        run: |
-          psql postgresql://postgres:postgres@localhost:5432/postgres -c 'CREATE DATABASE migrations'
-          npx prisma migrate deploy
+          E2E_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cookbook_e2e
+        run: npm run check
 
-      - name: German search against a real Postgres
-        env:
-          VERIFY_SEARCH_URL: postgresql://postgres:postgres@localhost:5432/migrations
-        run: npm run verify:search
-
-      - name: Build
-        # Placeholder values: nothing here connects to a database or serves a
-        # request, but Prisma refuses to construct a client without a URL and
-        # the session helper refuses to run in production without a secret.
-        env:
-          POSTGRES_PRISMA_URL: postgresql://ci:ci@localhost:5432/ci
-          POSTGRES_URL_NON_POOLING: postgresql://ci:ci@localhost:5432/ci
-          SECRET_COOKIE_PASSWORD: ci-placeholder-secret-at-least-32-characters
-          NEXT_PUBLIC_SITE_URL: https://example.com
-        run: npm run build
-
-      # The pages at an iPhone's size, with touch, as a visitor, a member and
-      # the admin: nothing wider than the screen, nothing too small to tap,
-      # the list's menu inside what is visible (scripts/mobile-check.mjs).
       # The pictures of every page are kept with the run, to look at.
-      - name: Phone check
-        env:
-          POSTGRES_PRISMA_URL: postgresql://postgres:postgres@localhost:5432/migrations
-          POSTGRES_URL_NON_POOLING: postgresql://postgres:postgres@localhost:5432/migrations
-          SECRET_COOKIE_PASSWORD: ci-placeholder-secret-at-least-32-characters
-          BASE: http://localhost:3000
-        run: |
-          npx ts-node --transpile-only --project tests/tsconfig.json scripts/mobile-seed.ts
-          npx playwright install --with-deps chromium
-          (npm start -- -p 3000 > server.log 2>&1 &)
-          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3000/de/login && break; sleep 1; done
-          node scripts/mobile-check.mjs || (tail -40 server.log; exit 1)
-
       - name: Phone pictures
         if: always()
         uses: actions/upload-artifact@v4

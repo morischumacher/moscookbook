@@ -11,7 +11,7 @@ import { compressImage, UPLOAD_LIMIT_BYTES } from '@/lib/imageCompression';
 import { formatDate } from '@/lib/formatDate';
 import { sinceCooked } from '@/lib/sinceCooked';
 import Avatar from '@/components/Avatar';
-import { photoControl } from '@/lib/ui';
+import { hint, photoControl } from '@/lib/ui';
 
 export interface CookedEntry {
     id: number;
@@ -227,7 +227,7 @@ export default function Cooked({
                         type="button"
                         onClick={log}
                         disabled={busy}
-                        className="text-sm underline underline-offset-4 disabled:opacity-50"
+                        className="font-sans text-sm underline underline-offset-4 disabled:text-faint"
                     >
                         {logging ? t('logging') : t('logIt')}
                     </button>
@@ -258,7 +258,7 @@ export default function Cooked({
                 was for, and somebody had to ask. Once there is an entry the
                 entries explain themselves and this would be clutter. */}
             {entries.length === 0 && canLog && (
-                <p className="mb-4 text-sm leading-snug text-muted">{t('explain')}</p>
+                <p className={`mb-4 ${hint}`}>{t('explain')}</p>
             )}
 
             <input
@@ -366,7 +366,7 @@ export default function Cooked({
                                                             destructive
                                                             disabled={busy}
                                                             onConfirm={() => removePhoto(photo.id)}
-                                                            className={`${photoControl} h-7 w-7 text-sm leading-none`}
+                                                            className={`${photoControl} text-sm leading-none`}
                                                         />
                                                     </span>
                                                 )}
@@ -382,7 +382,7 @@ export default function Cooked({
                                                 type="button"
                                                 onClick={() => pickFile(entry.id)}
                                                 disabled={busy}
-                                                className="text-xs text-muted underline underline-offset-4 disabled:opacity-50"
+                                                className="text-xs text-muted underline underline-offset-4 disabled:text-faint"
                                             >
                                                 {busy && target === entry.id
                                                     ? t(stage === 'preparing' ? 'preparing' : 'uploading')
@@ -397,7 +397,7 @@ export default function Cooked({
                                             destructive
                                             disabled={busy}
                                             onConfirm={() => removeEntry(entry.id)}
-                                            className="text-xs text-muted underline underline-offset-4 hover:text-danger disabled:opacity-50"
+                                            className="text-xs underline underline-offset-4 text-danger disabled:text-faint"
                                         />
                                     </p>
                                 )}

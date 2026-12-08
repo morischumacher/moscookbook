@@ -14,6 +14,7 @@ import ServiceWorker from "@/components/ServiceWorker";
 import NavigationProgress from "@/components/ui/NavigationProgress";
 import GlobalErrorReporter from "@/components/GlobalErrorReporter";
 import "../globals.css";
+import { APP_NAME } from '@/lib/brand';
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -93,7 +94,7 @@ export async function generateMetadata({
         manifest: '/manifest.webmanifest',
         appleWebApp: {
             capable: true,
-            title: "Mo'sCookbook",
+            title: APP_NAME,
             // The page is cream and the status bar should be too; `default`
             // draws it as an opaque light bar rather than letting the content
             // run under it.

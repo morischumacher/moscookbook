@@ -139,7 +139,7 @@ export default function CookMode({
             aria-modal="true"
             aria-label={t('cookMode')}
             tabIndex={-1}
-            className="fixed inset-x-0 top-0 z-[200] flex h-[100dvh] flex-col bg-page text-ink outline-none"
+            className="fixed inset-x-0 top-0 z-[200] flex h-[100dvh] flex-col bg-page font-sans text-ink outline-none"
         >
             {/* Top: where you are. */}
             <header className="border-b border-line px-4 pb-2 pt-3">
@@ -148,7 +148,7 @@ export default function CookMode({
                         type="button"
                         onClick={onClose}
                         aria-label={t('cookModeExit')}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-xl"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-control text-xl"
                     >
                         ×
                     </button>
@@ -195,13 +195,14 @@ export default function CookMode({
                                     type="button"
                                     onClick={() => onDismissTimer(timer.id)}
                                     className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-lg tabular-nums ${
-                                        timer.done ? 'animate-pulse bg-accent text-page motion-reduce:animate-none' : 'border border-line bg-page'
+                                        // loader-ok: the pulse is an alarm (a timer is done), not a wait.
+                                        timer.done ? 'animate-pulse bg-accent text-page motion-reduce:animate-none' : 'border border-control bg-page'
                                     }`}
                                     aria-label={timer.done ? t('timerDoneDismiss', { label: timer.label }) : t('timerStop', { label: timer.label })}
                                 >
                                     <span aria-hidden="true">⏱</span>
                                     {timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}
-                                    <span className="font-sans text-xs opacity-70">{t('stepShort', { number: timer.step + 1 })}</span>
+                                    <span className="font-sans text-xs opacity-80">{t('stepShort', { number: timer.step + 1 })}</span>
                                 </button>
                             </li>
                         ))}
@@ -225,7 +226,7 @@ export default function CookMode({
                                 that the step had changed. */}
                             <div
                                 aria-live="polite"
-                                className={`markdown-step mt-4 text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'opacity-50' : ''}`}
+                                className={`markdown-step mt-4 font-serif text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
                             >
                                 {steps[current]}
                             </div>
@@ -267,7 +268,7 @@ export default function CookMode({
                             {ingredients.length > 0 && (
                                 <section>
                                     <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('ingredients')}</h2>
-                                    <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
+                                    <ul className="mt-2 flex flex-col divide-y divide-line font-serif text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
                                                 {row.section && row.section !== ingredients[index - 1]?.section && (
@@ -311,7 +312,7 @@ export default function CookMode({
                                                             {done ? '✓' : index + 1}
                                                         </button>
                                                         <div
-                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
+                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 font-serif text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
                                                             onClick={() => onToggleStep(index)}
                                                         >
                                                             {step}
@@ -362,7 +363,8 @@ export default function CookMode({
                             type="button"
                             onClick={() => go(current - 1)}
                             disabled={current === 0}
-                            className="min-h-14 flex-1 rounded-full border border-line text-lg font-medium disabled:opacity-30"
+                            // disabled-ok: the first step: there is no step before it
+                            className="min-h-14 flex-1 rounded-full border border-control text-lg font-medium disabled:text-faint"
                         >
                             ← {t('previousStep')}
                         </button>

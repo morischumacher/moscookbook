@@ -101,7 +101,7 @@ export default function InlineConfirm({
     return (
         <span
             ref={box}
-            className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs"
+            className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm"
             // Clicking away is an answer of "no". Checked against the box
             // rather than against a single element, because focus moves
             // between the two buttons inside it.
@@ -123,7 +123,7 @@ export default function InlineConfirm({
                     setAsking(false);
                     void onConfirm();
                 }}
-                className={`min-h-11 font-semibold underline underline-offset-4 disabled:opacity-50 ${
+                className={`min-h-11 font-semibold underline underline-offset-4 disabled:text-faint ${
                     destructive ? 'text-danger' : 'text-ink'
                 }`}
             >

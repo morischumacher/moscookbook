@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ShoppingItemRow } from '@/lib/shoppingDb';
 import { buttonSecondary } from '@/lib/ui';
+import SearchField from '@/components/ui/SearchField';
 
 interface Found {
     id: number;
@@ -69,14 +70,13 @@ export default function AddRecipeSearch({ listId, onAdded }: { listId: number; o
             <label htmlFor="add-recipe" className="text-xs font-bold uppercase tracking-widest text-muted">
                 {t('addRecipeTitle')}
             </label>
-            <input
+            <SearchField
                 id="add-recipe"
-                type="search"
+                className="mt-2"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t('addRecipeSearch')}
                 autoComplete="off"
-                className="mt-2 w-full rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
             />
             {found && (
                 <ul className="mt-1 divide-y divide-line" aria-live="polite">

@@ -27,16 +27,19 @@ export default function Reports({
     openErrors,
     openTickets,
     toConfirm = 0,
+    open,
 }: {
     openErrors: number;
     openTickets: number;
+    /** The side asked for by the address (`?side=errors`, the old /admin/errors and /admin/tickets): it wins (D6 R1-14). */
+    open?: Side;
     /** Tasks reported done, waiting for a confirmation. */
     toConfirm?: number;
 }) {
     const t = useTranslations('Reports');
     const tWork = useTranslations('Work');
     const tAdmin = useTranslations('Admin');
-    const [side, setSide] = useState<Side>(toConfirm > 0 ? 'work' : openTickets > 0 ? 'tickets' : 'errors');
+    const [side, setSide] = useState<Side>(open ?? (toConfirm > 0 ? 'work' : openTickets > 0 ? 'tickets' : 'errors'));
 
     /*
      * The badges follow the lists (work #54). Counted once by the page, they

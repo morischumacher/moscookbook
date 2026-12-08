@@ -219,7 +219,7 @@ export default function RecipeCard({
                     className={
                         imageUrl
                             ? photoControl
-                            : 'flex h-9 w-9 items-center justify-center'
+                            : 'flex h-11 w-11 items-center justify-center'
                     }
                 >
                     <FavoriteButton

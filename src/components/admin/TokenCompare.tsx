@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { UsageComparison } from '@/lib/tokenUsage';
+import Loading from '@/components/ui/Loading';
 
 interface Answer {
     source: string | null;
@@ -35,7 +36,7 @@ export default function TokenCompare({ captureId }: { captureId: number }) {
     const number = (value: number) => new Intl.NumberFormat(locale).format(value);
 
     if (failed) return <p className="mt-3 text-sm text-muted">{t('loadFailed')}</p>;
-    if (!answer) return <p className="mt-3 text-sm text-faint">{t('loading')}</p>;
+    if (!answer) return <Loading label={t('loading')} size={22} className="mt-3" />;
 
     const { comparison, calls } = answer;
     const sourceName = answer.source && tInbox.has(`source.${answer.source}`) ? tInbox(`source.${answer.source}`) : answer.source ?? '';

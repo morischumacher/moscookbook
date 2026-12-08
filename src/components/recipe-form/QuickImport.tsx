@@ -6,8 +6,9 @@ import { useTranslations } from 'next-intl';
 import { parseRecipeText } from '@/lib/recipeParser';
 import type { Ingredient } from '@/lib/recipe';
 import Disclosure from '@/components/ui/Disclosure';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import Loading from '@/components/ui/Loading';
 
 export interface ImportedDraft {
     title: string;
@@ -58,6 +59,8 @@ export default function QuickImport({
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [note, setNote] = useState('');
+    // The picture's name beside the button, in place of the browser's own English "No file chosen" (D2 B14).
+    const [photoName, setPhotoName] = useState('');
     const photoInput = useRef<HTMLInputElement>(null);
 
     const modes: { id: Mode; label: string }[] = [
@@ -295,7 +298,7 @@ export default function QuickImport({
                         }}
                         className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${mode === entry.id
                             ? 'bg-ink text-page'
-                            : 'border border-line hover:border-ink'
+                            : 'border border-control hover:border-ink'
                             }`}
                     >
                         {entry.label}
@@ -305,12 +308,13 @@ export default function QuickImport({
 
             {mode === 'paste' && (
                 <div className="flex flex-col gap-3">
+                    <label htmlFor="quick-import-text" className="-mb-2 text-sm font-medium">{t('pasteLabel')}</label>
                     <textarea
+                        id="quick-import-text"
                         value={text}
                         onChange={(event) => setText(event.target.value)}
                         rows={8}
                         placeholder={t('pastePlaceholder')}
-                        aria-label={t('pastePlaceholder')}
                         className="w-full rounded-lg border border-control bg-transparent p-3 font-mono text-sm outline-none focus:border-ink"
                     />
                     {/*
@@ -338,7 +342,8 @@ export default function QuickImport({
                             type="button"
                             onClick={handlePaste}
                             disabled={busy}
-                            className={buttonPrimarySmall}
+                            // Outlined: the form's one filled button is "Create recipe" (D2 B17).
+                            className={buttonSecondary}
                         >
                             <BusyLabel busy={busy} busyText={t('reading')}>{t('apply')}</BusyLabel>
                         </button>
@@ -386,26 +391,34 @@ export default function QuickImport({
 
             {mode === 'photo' && (
                 <div className="flex flex-col gap-3">
-                    <input
-                        ref={photoInput}
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        capture="environment"
-                        onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            if (file) handlePhoto(file);
-                        }}
-                        disabled={busy || !aiEnabled}
-                        className="text-sm"
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+                        <label
+                            className={`${buttonSecondary} focus-within:ring-2 focus-within:ring-ink ${
+                                busy || !aiEnabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+                            }`}
+                        >
+                            {t('choosePhoto')}
+                            <input
+                                ref={photoInput}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                capture="environment"
+                                onChange={(event) => {
+                                    const file = event.target.files?.[0];
+                                    setPhotoName(file?.name ?? '');
+                                    if (file) handlePhoto(file);
+                                }}
+                                disabled={busy || !aiEnabled}
+                                // disabled-ok: polishOff stands under it
+                                className="sr-only"
+                            />
+                        </label>
+                        <span className="min-w-0 truncate text-sm text-muted">{photoName || t('noPhoto')}</span>
+                    </div>
                     <p className="text-sm text-muted">
                         {aiEnabled ? t('photoHint') : tAi('polishOff')}
-                        {busy && (
-                            <span className="ml-2 inline-flex align-middle">
-                                <BusyLabel busy>{t('reading')}</BusyLabel>
-                            </span>
-                        )}
                     </p>
+                    {busy && <Loading label={t('reading')} size={22} />}
                 </div>
             )}
 
@@ -416,6 +429,7 @@ export default function QuickImport({
                     type="button"
                     onClick={handleAi}
                     disabled={busy || !aiEnabled}
+                    // disabled-ok: polishOff stands under it
                     className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                 >
                     <BusyLabel busy={busy} busyText={t('reading')}>{tAi('rebuildWithAi')}</BusyLabel>

@@ -144,7 +144,12 @@ export default function accountTests() {
         'the notice goes after the move'
     );
     check('a taken address is a 409, not a 500', email.includes('status: 409') && verify.includes('status: 409'), 'both routes');
-    check('and mail failing does not fail the request', email.includes('void issueToken('), 'fire-and-forget');
+    // After the answer, with its failure caught (D3 #7: after(), not a promise left running).
+    check(
+        'and mail failing does not fail the request',
+        /after\(\(\) =>\s*issueToken\([^;]*\)\.catch\(/.test(email),
+        'sent in after() with .catch'
+    );
 
     suite('account: who may reach it');
 

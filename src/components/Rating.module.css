@@ -40,6 +40,14 @@
    the text after them, and the row jumped under the pointer. The fill
    following the pointer says enough. */
 
+/* A finger needs 44 × 44 (D2 B8); the stars stay where they are, only the hit area grows. */
+@media (pointer: coarse) {
+    .wrapper:not(.sm) .button {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+}
+
 .button:disabled {
     cursor: default;
 }
@@ -61,8 +69,8 @@
 
 .empty {
     display: block;
-    color: var(--color-faint);
-    opacity: 0.55;
+    /* The outline of a control, so it is held at 3:1 like every other one (D6 R1-5): faint at 55 % measured 2.2:1. */
+    color: var(--color-control);
 }
 
 /* Over a photograph. --color-faint is a colour chosen against the page, and on

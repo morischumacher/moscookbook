@@ -96,7 +96,7 @@ export default function IngredientHint({
     if (catalog.length === 0 || name.length < 3 || name.startsWith('#')) return null;
 
     const nameOf = (entry: MatchableItem) => (language === 'de' ? entry.de || entry.en : entry.en || entry.de);
-    const chip = 'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-faint';
     // An amber question sits in a box of its own, so its answers read as one group under the row.
     const box = 'basis-full rounded-xl border border-line bg-surface p-3 text-xs text-muted';
     const status = (tone: 'success' | 'warning' | 'info', text: string) => (
@@ -111,11 +111,13 @@ export default function IngredientHint({
         setAsking(false);
         if (answer) apply(answer);
     };
-    const aiButton = (question: object, apply: (answer: RowAnswer) => void) => (
-        <button type="button" disabled={!aiAvailable || asking} title={aiAvailable ? undefined : t('hintNoAi')} onClick={() => void ai(question, apply)} className={chip}>
-            {asking ? t('hintAsking') : t('hintAi')}
-        </button>
-    );
+    // Without an AI it is not offered: a greyed chip said nothing on a phone, where a title never shows (D2 B7).
+    const aiButton = (question: object, apply: (answer: RowAnswer) => void) =>
+        aiAvailable ? (
+            <button type="button" disabled={asking} onClick={() => void ai(question, apply)} className={chip}>
+                {asking ? t('hintAsking') : t('hintAi')}
+            </button>
+        ) : null;
 
     // Cards with no name in this language yet: a new name here may be one of them, in this language.
     const otherLanguage = language === 'de' ? 'en' : 'de';
@@ -127,7 +129,7 @@ export default function IngredientHint({
                 <select
                     value=""
                     onChange={(event) => event.target.value && onGiveName(Number(event.target.value), shapeOf(name).base)}
-                    className="min-h-9 max-w-full rounded-lg border border-control bg-page px-2 text-xs text-ink"
+                    className="min-h-11 max-w-full rounded-lg border border-control bg-page px-2 text-xs text-ink"
                 >
                     <option value="">{t('hintChoose')}</option>
                     {halfCards.map((entry) => (
@@ -261,6 +263,7 @@ export default function IngredientHint({
             </div>
             <div className={group}>
                 <span className={groupLabel}>{t('hintThisRow')}</span>
+                {/* disabled-ok: hintConvMissing stands next to the fields */}
                 <button type="button" disabled={!ready} onClick={() => convert(number(a), number(b))} className={chip}>
                     {t('hintConvertTo', { unit: mainLabel })}
                 </button>
@@ -271,6 +274,7 @@ export default function IngredientHint({
             {isEuropean(rowUnit) && (
                 <div className={group}>
                     <span className={groupLabel}>{t('hintTheCard')}</span>
+                    {/* disabled-ok: hintConvMissing stands next to the fields */}
                     <button type="button" disabled={!ready} onClick={() => onKeepUnit(known.id, rowUnit, number(a), number(b))} className={chip}>
                         {t('hintKeepUnit', { unit: rowLabel })}
                     </button>
@@ -342,7 +346,7 @@ export function MirrorHint({
 }) {
     const t = useTranslations('RecipeForm');
     if (!tone) return null;
-    const chip = 'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink';
     const color = tone === 'success' ? 'text-success' : tone === 'warning' ? 'text-warning' : 'text-info';
     const line = (text: string) => (
         <span className={`inline-flex items-center gap-1.5 font-medium ${color}`}>
@@ -356,7 +360,7 @@ export function MirrorHint({
             <div className="basis-full text-xs" role="note">
                 {line(t('mirrorNameMissing', { name: card[language === 'de' ? 'en' : 'de'] }))}
                 <div className="mt-1">
-                    <button type="button" onClick={() => onGiveName(card.id, base)} className="min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink">
+                    <button type="button" onClick={() => onGiveName(card.id, base)} className="min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink">
                         {t('mirrorTakeName', { name: base })}
                     </button>
                 </div>
@@ -439,7 +443,7 @@ function InfoLine({ info, onSave }: { info: string; onSave: (info: string) => vo
                     onSave(text.trim());
                     setEditing(false);
                 }}
-                className="min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink"
+                className="min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink"
             >
                 {t('infoSave')}
             </button>
@@ -472,7 +476,7 @@ export function AltHint({ name, catalog, language, onTake }: { name: string; cat
                 {line('warning', t('altAlike'))}
                 <span className="mt-1 flex flex-wrap gap-2">
                     {alike.map((entry) => (
-                        <button key={entry.id} type="button" onClick={() => onTake(nameOf(entry))} className="min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink">
+                        <button key={entry.id} type="button" onClick={() => onTake(nameOf(entry))} className="min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink">
                             {t('altTake', { name: nameOf(entry) })}
                         </button>
                     ))}

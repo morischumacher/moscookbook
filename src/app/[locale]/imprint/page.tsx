@@ -1,6 +1,9 @@
+import { permanentRedirect } from 'next/navigation';
+import { LEGAL_ON_HOMEBASE, homebaseLegalUrl } from '@/lib/legal';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * The disclosure a published page needs.
@@ -31,43 +34,45 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Legal' });
-    return { title: `${t('imprintTitle')} — mo'scookbook` };
+    return { title: `${t('imprintTitle')} — ${APP_NAME}` };
 }
 
-export default async function ImprintPage() {
+export default async function ImprintPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Once the homebase holds it (B4), the old address forwards there, same language.
+    if (LEGAL_ON_HOMEBASE) permanentRedirect(homebaseLegalUrl('imprint', (await params).locale));
     const t = await getTranslations('Legal');
 
     return (
         <main className={`${pageContainer} ${pageTop} pb-32`}>
             <h1 className={pageHeading}>{t('imprintTitle')}</h1>
 
-            <dl className="mt-8 flex flex-col gap-6 font-serif">
+            <dl className="mt-8 flex flex-col gap-6">
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('operator')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('operatorName')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('operatorName')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('residence')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('residenceValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('residenceValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('contact')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('contactValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('contactValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('purpose')}
                     </dt>
-                    <dd className="mt-1 text-ink">{t('purposeValue')}</dd>
+                    <dd className="mt-1 font-serif text-ink">{t('purposeValue')}</dd>
                 </div>
             </dl>
 

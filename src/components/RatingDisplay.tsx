@@ -94,7 +94,7 @@ export default function RatingDisplay({
                     width: switching between them moved everything after it,
                     which was the jumping. No "/5" after the average: five
                     oysters say that already. */}
-                <span className="grid text-muted">
+                <span className="grid leading-snug text-muted">
                     <span className={`col-start-1 row-start-1 ${showingYours ? 'invisible' : ''}`} aria-hidden={showingYours}>
                         {t('summary', { count, average: oneDecimal.format(average) })}
                     </span>
@@ -109,14 +109,9 @@ export default function RatingDisplay({
                 </span>
             </span>
 
-            {/* The dot only beside the rating: on a phone the views wrap to a
-                line of their own, where a dot in front of them was a stray. */}
-            <span className="whitespace-nowrap">
-                <span aria-hidden="true" className="mr-5 hidden sm:inline">
-                    •
-                </span>
-                {tRecipe('views', { count: views })}
-            </span>
+            {/* No dot between them (D2 B22): on a desktop it hung in a wide gap, and on a phone, where the views wrap
+                to a line of their own, it was a stray. The row's gap is the separator. */}
+            <span className="whitespace-nowrap leading-snug">{tRecipe('views', { count: views })}</span>
         </div>
     );
 }

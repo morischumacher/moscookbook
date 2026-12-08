@@ -40,7 +40,7 @@ export default async function SharePage({
             {user?.admin ? (
                 <ShareIntoInbox title={title} text={text} url={url} confirm={confirm} />
             ) : (
-                <p className="text-muted">{t('adminOnly')}</p>
+                <p className="text-muted">{/* lead-ok: a refusal, not an introduction */}{t('adminOnly')}</p>
             )}
         </main>
     );

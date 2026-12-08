@@ -251,6 +251,110 @@ function over(colour, alpha, backdrop) {
     }
 }
 
+/**
+ * Text that is not a token (D2 B4): placeholders, and counts set back with opacity.
+ *
+ * Both measured under 3:1 on screen while every token passed: the placeholder took Tailwind's gray-400, and the
+ * counts in the chips were the label's colour at 60 % – which a 12px figure, antialiased, does not survive.
+ */
+{
+    const textTokens = new Set(RULES.filter(([, minimum]) => minimum >= 4.5).map(([name]) => name));
+    const placeholder = /textarea::placeholder\s*\{[^}]*color:\s*var\(--color-([\w-]+)\)/.exec(CSS);
+    if (!placeholder || !textTokens.has(placeholder[1])) {
+        console.error(
+            `placeholders take ${placeholder ? `--color-${placeholder[1]}` : "the browser's colour"}: they carry instructions, so they need a text token (globals.css).`
+        );
+        failures += 1;
+    } else console.log(`  ok   placeholders         --color-${placeholder[1]}`);
+
+    /** The least opacity small text may have, with the antialiasing margin; see chipCount in src/lib/ui.ts. */
+    const LEAST = 80;
+    const ui = readFileSync('src/lib/ui.ts', 'utf8');
+    const count = /export const chipCount = '[^']*\bopacity-(\d+)\b/.exec(ui);
+    if (!count) {
+        console.error('src/lib/ui.ts: chipCount with an opacity-N class not found.');
+        failures += 1;
+    } else {
+        const alpha = Number(count[1]) / 100;
+        if (alpha * 100 < LEAST) {
+            console.error(`chipCount is at ${count[1]} %, under the ${LEAST} % small text needs on screen.`);
+            failures += 1;
+        }
+        for (const [themeName, tokens] of [['light', light], ['dark', dark]]) {
+            const fg = toRgb(tokens.get('fg'));
+            const bg = toRgb(tokens.get('bg'));
+            // Not selected: the label's colour on the page. Selected: the chip inverts.
+            for (const [state, text, ground] of [['chip', fg, bg], ['selected chip', bg, fg]]) {
+                const ratio = contrast(over(text, alpha, ground), ground);
+                if (ratio < 4.5) {
+                    console.error(`${themeName}: the count in a ${state} is ${ratio.toFixed(2)}:1, under 4.5:1.`);
+                    failures += 1;
+                } else console.log(`  ok   ${themeName.padEnd(5)} count in ${state.padEnd(13)} ${ratio.toFixed(2)}:1`);
+            }
+        }
+    }
+
+    // And nothing else fades text by opacity below that – a passing state (busy, pending) aside, or a place that
+    // says why with `contrast-ok:`.
+    const { readdirSync, statSync } = await import('fs');
+    const { join } = await import('path');
+    const files = [];
+    (function walk(dir) {
+        for (const name of readdirSync(dir)) {
+            const path = join(dir, name);
+            if (statSync(path).isDirectory()) walk(path);
+            else if (/\.tsx?$/.test(name)) files.push(path);
+        }
+    })('src');
+    for (const file of files) {
+        const lines = readFileSync(file, 'utf8').split('\n');
+        lines.forEach((line, i) => {
+            for (const match of line.matchAll(/(?<![\w:-])opacity-(\d+)\b/g)) {
+                if (Number(match[1]) >= LEAST || Number(match[1]) === 0) continue;
+                if (/\b(busy|isPending|pending|painting|uploading|disabled)\b[^?\n]*\?[^:\n]*opacity-/.test(line)) continue;
+                if (lines.slice(Math.max(0, i - 3), i + 1).some((l) => /contrast-ok:/.test(l))) continue;
+                console.error(`${file}:${i + 1} – text faded to ${match[1]} % by opacity; use chipCount or a colour token.`);
+                failures += 1;
+            }
+            // A locked button stays readable (D2 B24): its words keep a text token, only the fill steps back.
+            for (const match of line.matchAll(/(?<![\w-])disabled:opacity-(\d+)\b/g)) {
+                console.error(`${file}:${i + 1} – a locked control faded to ${match[1]} %; use disabled:text-faint, or disabled:bg-surface disabled:text-muted on a filled one.`);
+                failures += 1;
+            }
+        });
+    }
+
+    // The empty rating shells are the outline of a control (D6 R1-5): the control token, not faded.
+    const rating = readFileSync('src/components/Rating.module.css', 'utf8');
+    const empty = /\n\.empty\s*\{([^}]*)\}/.exec(rating)?.[1] ?? '';
+    if (!/color:\s*var\(--color-control\)/.test(empty) || /opacity/.test(empty)) {
+        console.error('src/components/Rating.module.css: .empty is not --color-control at full strength – the shells to tap fall under 3:1.');
+        failures += 1;
+    } else console.log('  ok   rating shells         --color-control');
+
+    // What a locked filled button shows: --color-muted on the surface tint over the page, in both themes.
+    const filled = /export const buttonPrimary =\s*'[^']*'/.exec(ui)?.[0] ?? '';
+    if (!/\bdisabled:bg-surface\b/.test(filled) || !/\bdisabled:text-muted\b/.test(filled)) {
+        console.error('src/lib/ui.ts: buttonPrimary has no disabled:bg-surface disabled:text-muted, so its locked look is not the one measured here.');
+        failures += 1;
+    }
+    for (const [themeName, tokens] of [['light', light], ['dark', dark]]) {
+        const tint = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(tokens.get('surface') ?? '');
+        if (!tint) {
+            console.error(`${themeName}: --color-surface is not an rgba() tint, so a locked button cannot be measured.`);
+            failures += 1;
+            continue;
+        }
+        const bg = toRgb(tokens.get('bg'));
+        const ground = over([1, 2, 3].map((n) => Number(tint[n])), Number(tint[4]), bg);
+        const ratio = contrast(toRgb(tokens.get('muted')), ground);
+        if (ratio < 4.5) {
+            console.error(`${themeName}: a locked button (muted on surface) is ${ratio.toFixed(2)}:1, under 4.5:1.`);
+            failures += 1;
+        } else console.log(`  ok   ${themeName.padEnd(5)} locked button          ${ratio.toFixed(2)}:1`);
+    }
+}
+
 // Named so that a reader of this file knows the omission is deliberate.
 console.log(`  --   not measured: ${[...DECORATIVE].join(', ')} (decorative by design)`);
 

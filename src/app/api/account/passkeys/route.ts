@@ -1,9 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { verifyRegistrationResponse, type RegistrationResponseJSON } from '@simplewebauthn/server';
 import prisma from '@/lib/prisma';
 import { getSession, requireUser } from '@/lib/auth';
-import { deviceName, freshChallenge, relyingParty } from '@/lib/passkeys';
+import { deviceName, spendChallenge, relyingParty } from '@/lib/passkeys';
 import { failed } from '@/lib/reportServerError';
+import { sendMail } from '@/lib/mailer';
+import { passkeyAddedMail } from '@/lib/authMail';
 
 /** Your passkeys, for the list on the account page. */
 export async function GET() {
@@ -15,7 +17,8 @@ export async function GET() {
         orderBy: { createdAt: 'asc' },
         select: { id: true, name: true, backedUp: true, createdAt: true, lastUsedAt: true },
     });
-    return NextResponse.json({ passkeys });
+    const user = await prisma.user.findUnique({ where: { id: auth.user.id }, select: { passwordEnabled: true } });
+    return NextResponse.json({ passkeys, passwordEnabled: user?.passwordEnabled ?? true });
 }
 
 /**
@@ -27,14 +30,15 @@ export async function POST(req: NextRequest) {
     if ('response' in auth) return auth.response;
 
     const session = await getSession();
-    const challenge = freshChallenge(session.passkey, 'register');
+    const response = (await req.json().catch(() => null)) as RegistrationResponseJSON | null;
+    const { challenge, rest } = spendChallenge(session.passkeys, 'register', response?.response?.clientDataJSON);
+    session.passkeys = rest;
     session.passkey = undefined;
     await session.save();
     if (!challenge) {
-        return NextResponse.json({ message: 'That took too long. Please try again.' }, { status: 400 });
+        return NextResponse.json({ message: 'That took too long. Please try again.', reason: 'stale' }, { status: 400 });
     }
 
-    const response = (await req.json().catch(() => null)) as RegistrationResponseJSON | null;
     if (!response) return NextResponse.json({ message: 'Nothing was sent.' }, { status: 400 });
 
     const { rpID, origins } = relyingParty(req.headers.get('origin'));
@@ -64,6 +68,17 @@ export async function POST(req: NextRequest) {
             },
             select: { id: true, name: true, backedUp: true, createdAt: true, lastUsedAt: true },
         });
+        // The account's own address is told (PLAN L-7): a passkey is a key to the
+        // account, and one added by somebody else must not go unnoticed.
+        const locale = req.nextUrl.searchParams.get('locale') === 'de' ? 'de' : 'en';
+        const owner = await prisma.user.findUnique({ where: { id: auth.user.id }, select: { email: true, name: true } });
+        if (owner) {
+            after(() =>
+                sendMail(passkeyAddedMail(owner.email, owner.name, saved.name, locale)).catch((error) =>
+                    failed('account/passkeys: notice', error)
+                )
+            );
+        }
         return NextResponse.json({ passkey: saved }, { status: 201 });
     } catch (error) {
         failed('Adding a passkey failed:', error);

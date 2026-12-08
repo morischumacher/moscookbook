@@ -93,6 +93,8 @@ export async function POST(req: NextRequest) {
         const blob = await put(blobName(`avatar_${user.id}`, filename), buffer, {
             access: 'public',
             contentType,
+            // Not guessable, and no two uploads in one millisecond overwrite each other (D3 #6).
+            addRandomSuffix: true,
         });
 
         await prisma.user.update({

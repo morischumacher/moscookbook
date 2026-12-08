@@ -10,6 +10,7 @@ import PrintButton from '@/components/menu/PrintButton';
 import MenuActions from '@/components/menu/MenuActions';
 import AddToShopping from '@/components/shopping/AddToShopping';
 import { pageContainer } from '@/lib/ui';
+import BackLink from '@/components/ui/BackLink';
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -25,6 +26,11 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
     return (
         <main className={`${pageContainer} pb-32 pt-6 sm:pt-10 print:p-0`}>
+            {user && (
+                <div className="mb-4">
+                    <BackLink href="/menus" label={t('title')} />
+                </div>
+            )}
             <div className="-mx-4 sm:mx-0 print:mx-0">
                 <MenuCard menu={menu} locale={locale} />
             </div>
@@ -42,7 +48,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
                         <ul className="flex flex-col gap-2">
                             {menu.recipes.map((recipe) => (
                                 <li key={recipe.slug}>
-                                    <Link href={`/recipe/${recipe.slug}`} className="font-medium underline underline-offset-4">
+                                    <Link href={`/recipe/${recipe.slug}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
                                         {recipe.title}
                                     </Link>
                                 </li>

@@ -9,6 +9,7 @@ import InlineConfirm from '@/components/ui/InlineConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimary, buttonSecondary } from '@/lib/ui';
 import { COURSE_PRESETS, MENU_STYLES, type MenuStyle } from '@/lib/menu';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 interface Dish {
     recipeId: number | null;
@@ -35,6 +36,9 @@ export interface MenuDraft {
 const field =
     'w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
 const label = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+// The small name above each field of a course or dish: placeholders alone went
+// the moment somebody typed (D6 R1-7).
+const sub = 'mb-1 block text-xs text-muted';
 
 const emptyDish = (): Dish => ({ recipeId: null, title: '', description: '' });
 
@@ -45,6 +49,7 @@ const emptyDish = (): Dish => ({ recipeId: null, title: '', description: '' });
  */
 export default function MenuForm({ initial, recipes }: { initial: MenuDraft; recipes: { id: number; title: string }[] }) {
     const t = useTranslations('Menus');
+    const fields = useFieldCheck();
     const locale = useLocale() as 'en' | 'de';
     const router = useRouter();
 
@@ -75,6 +80,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
         }));
 
     const save = async () => {
+        if (!fields.check()) return;
         let left = false;
         setBusy(true);
         setError('');
@@ -126,7 +132,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
     };
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
                 void save();
@@ -137,7 +143,8 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
 
             <div>
                 <label htmlFor="menu-title" className={label}>{t('fieldTitle')}</label>
-                <input id="menu-title" value={menu.title} onChange={(event) => set('title', event.target.value)} required maxLength={120} placeholder={t('titlePlaceholder')} className={field} />
+                <input id="menu-title" value={menu.title} onChange={(event) => set('title', event.target.value)} required maxLength={120} placeholder={t('titlePlaceholder')} className={field} {...fields.field('menu-title')} />
+                {fields.message('menu-title')}
             </div>
 
             <div className="grid gap-6 sm:grid-cols-3">
@@ -173,7 +180,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                             type="button"
                             aria-pressed={menu.style === style}
                             onClick={() => chooseStyle(style)}
-                            className={`rounded-xl border p-3 text-left transition-colors ${menu.style === style ? 'border-ink bg-surface' : 'border-line'}`}
+                            className={`rounded-xl border p-3 text-left transition-colors ${menu.style === style ? 'border-ink bg-surface' : 'border-control'}`}
                         >
                             <span className="block text-sm font-bold">{t(`style_${style}`)}</span>
                             <span className="mt-1 block text-xs text-muted">{t(`style_${style}_hint`)}</span>
@@ -197,22 +204,24 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                             style={courseDrag.rowStyle(courseIndex)}
                             className="rounded-2xl border border-line bg-page p-3"
                         >
-                            <div className="flex items-center gap-1">
-                                <input
-                                    value={course.name}
-                                    maxLength={60}
-                                    onChange={(event) => setCourse(courseIndex, { ...course, name: event.target.value })}
-                                    aria-label={t('courseName')}
-                                    className={`${field} font-bold`}
-                                />
-                                <button type="button" {...courseDrag.handle(courseIndex)} aria-label={t('dragCourse')} className="flex h-10 w-9 shrink-0 select-none items-center justify-center text-lg text-muted">
+                            <div className="flex items-end gap-1">
+                                <label className="min-w-0 flex-1">
+                                    <span className={sub}>{t('courseName')}</span>
+                                    <input
+                                        value={course.name}
+                                        maxLength={60}
+                                        onChange={(event) => setCourse(courseIndex, { ...course, name: event.target.value })}
+                                        className={`${field} font-bold`}
+                                    />
+                                </label>
+                                <button type="button" {...courseDrag.handle(courseIndex)} aria-label={t('dragCourse')} className="flex h-11 w-11 shrink-0 select-none items-center justify-center text-lg text-muted">
                                     ⠿
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => set('courses', menu.courses.filter((_, i) => i !== courseIndex))}
                                     aria-label={t('removeCourse')}
-                                    className="flex h-10 w-9 shrink-0 items-center justify-center text-muted hover:text-danger"
+                                    className="flex h-11 w-11 shrink-0 items-center justify-center text-muted hover:text-danger"
                                 >
                                     ×
                                 </button>
@@ -223,40 +232,49 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                     const setDish = (next: Dish) =>
                                         setCourse(courseIndex, { ...course, dishes: course.dishes.map((d, i) => (i === dishIndex ? next : d)) });
                                     const chosen = recipes.find((recipe) => recipe.id === dish.recipeId);
+                                    // The example once, at the first dish: "Brot & gesalzene Butter" under the dessert too
+                                    // read as a suggestion for it (D6 R1-26).
+                                    const first = courseIndex === 0 && dishIndex === 0;
                                     return (
                                         <li key={dishIndex} className="flex flex-col gap-2 border-l-2 border-line pl-3">
-                                            <select
-                                                value={dish.recipeId ?? ''}
-                                                onChange={(event) => setDish({ ...dish, recipeId: event.target.value ? Number(event.target.value) : null })}
-                                                aria-label={t('dishRecipe')}
-                                                className={field}
-                                            >
-                                                <option value="">{t('ownDish')}</option>
-                                                {recipes.map((recipe) => (
-                                                    <option key={recipe.id} value={recipe.id}>{recipe.title}</option>
-                                                ))}
-                                            </select>
-                                            <input
-                                                value={dish.title}
-                                                maxLength={160}
-                                                onChange={(event) => setDish({ ...dish, title: event.target.value })}
-                                                placeholder={chosen ? chosen.title : t('dishTitlePlaceholder')}
-                                                aria-label={t('dishTitle')}
-                                                className={field}
-                                            />
-                                            <input
-                                                value={dish.description}
-                                                maxLength={240}
-                                                onChange={(event) => setDish({ ...dish, description: event.target.value })}
-                                                placeholder={t('dishDescriptionPlaceholder')}
-                                                aria-label={t('dishDescription')}
-                                                className={`${field} text-sm italic`}
-                                            />
+                                            <label>
+                                                <span className={sub}>{t('dishRecipe')}</span>
+                                                <select
+                                                    value={dish.recipeId ?? ''}
+                                                    onChange={(event) => setDish({ ...dish, recipeId: event.target.value ? Number(event.target.value) : null })}
+                                                    className={field}
+                                                >
+                                                    <option value="">{t('ownDish')}</option>
+                                                    {recipes.map((recipe) => (
+                                                        <option key={recipe.id} value={recipe.id}>{recipe.title}</option>
+                                                    ))}
+                                                </select>
+                                            </label>
+                                            <label>
+                                                <span className={sub}>{t('dishTitle')}</span>
+                                                <input
+                                                    value={dish.title}
+                                                    maxLength={160}
+                                                    onChange={(event) => setDish({ ...dish, title: event.target.value })}
+                                                    placeholder={chosen ? chosen.title : first ? t('dishTitlePlaceholder') : undefined}
+                                                    className={field}
+                                                />
+                                            </label>
+                                            <label>
+                                                <span className={sub}>{t('dishDescription')}</span>
+                                                <input
+                                                    value={dish.description}
+                                                    maxLength={240}
+                                                    onChange={(event) => setDish({ ...dish, description: event.target.value })}
+                                                    placeholder={first ? t('dishDescriptionPlaceholder') : undefined}
+                                                    className={`${field} text-sm italic`}
+                                                />
+                                            </label>
                                             {course.dishes.length > 1 && (
                                                 <button
                                                     type="button"
                                                     onClick={() => setCourse(courseIndex, { ...course, dishes: course.dishes.filter((_, i) => i !== dishIndex) })}
-                                                    className="self-start text-sm text-muted underline underline-offset-4 hover:text-danger"
+                                                    className="self-start text-sm underline underline-offset-4 text-danger"
                                                 >
                                                     {t('removeDish')}
                                                 </button>
@@ -285,7 +303,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             </div>
 
             <div className="flex flex-wrap items-center gap-6 border-t border-line pt-6">
-                <button type="submit" disabled={busy || !menu.title.trim()} className={buttonPrimary}>
+                <button type="submit" disabled={busy} className={buttonPrimary}>
                     <BusyLabel busy={busy}>{t('save')}</BusyLabel>
                 </button>
                 {menu.id && (
@@ -296,7 +314,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                         destructive
                         disabled={busy}
                         onConfirm={remove}
-                        className="text-sm text-muted underline underline-offset-4 hover:text-danger"
+                        className="text-sm underline underline-offset-4 text-danger"
                     />
                 )}
             </div>

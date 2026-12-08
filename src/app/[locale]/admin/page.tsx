@@ -11,7 +11,7 @@ import BackupPanel from '@/components/admin/BackupPanel';
 import ForeignImport from '@/components/admin/ForeignImport';
 import { backupStatus } from '@/lib/backupStatus';
 import { formatDate } from '@/lib/formatDate';
-import { buttonPrimarySmall, pageContainer } from '@/lib/ui';
+import { buttonPrimarySmall, countLine, pageContainer, chip } from '@/lib/ui';
 import PageHeader from '@/components/admin/PageHeader';
 import { searchableText } from '@/lib/searchText';
 import {
@@ -23,6 +23,8 @@ import {
     showWhere,
     sortOrder,
 } from '@/lib/adminRecipeList';
+import SearchField from '@/components/ui/SearchField';
+import SortSelect from '@/components/ui/SortSelect';
 
 interface AdminRecipeRow {
     id: number;
@@ -127,53 +129,46 @@ export default async function AdminDashboard({
                     {/* A plain form: works before any script has loaded, and
                         the address is the state. */}
                     <form action={`/${locale}/admin`} className="flex gap-2">
-                        <input
-                            type="search"
+                        <SearchField
+                            className="flex-1"
                             name="q"
                             defaultValue={query.q}
                             placeholder={t('listSearch')}
                             aria-label={t('listSearch')}
-                            className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
                         />
                         {query.sort !== 'new' && <input type="hidden" name="sort" value={query.sort} />}
                         {query.show !== 'all' && <input type="hidden" name="show" value={query.show} />}
                     </form>
 
-                    <div className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:gap-3">
-                        <div className="flex flex-wrap gap-x-3 gap-y-1">
+                    <div className="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                        {/* Chosen is filled, as every other choice in the app (D2 B21). */}
+                        <div className="flex flex-wrap gap-2">
                         {ADMIN_SHOWS.map((show) => (
                             <Link
                                 key={show}
                                 href={listHref(query, { show })}
                                 aria-current={query.show === show ? 'true' : undefined}
-                                className={query.show === show ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}
+                                className={chip(query.show === show)}
                             >
                                 {t(`listShow.${show}`)}
                             </Link>
                         ))}
                         </div>
-                        <span aria-hidden="true" className="hidden h-4 w-px bg-line sm:block" />
-                        <div className="flex flex-wrap gap-x-3 gap-y-1">
-                        {ADMIN_SORTS.map((sort) => (
-                            <Link
-                                key={sort}
-                                href={listHref(query, { sort })}
-                                aria-current={query.sort === sort ? 'true' : undefined}
-                                className={query.sort === sort ? 'font-semibold text-ink' : 'text-muted hover:text-ink'}
-                            >
-                                {t(`listSort.${sort}`)}
-                            </Link>
-                        ))}
-                        </div>
+                        <SortSelect
+                            label={t('listSortLabel')}
+                            value={query.sort}
+                            fallback="new"
+                            options={ADMIN_SORTS.map((sort) => ({ value: sort, label: t(`listSort.${sort}`) }))}
+                        />
                     </div>
 
-                    <p className="flex flex-wrap justify-between gap-2 text-xs text-muted">
+                    <p className={`flex flex-wrap items-center justify-between gap-2 ${countLine}`}>
                         <span>
                             {query.q || query.show !== 'all'
                                 ? t('listCountFiltered', { count: total, all })
                                 : t('listCount', { count: total })}
                         </span>
-                        <a href="#backup" className="underline underline-offset-4">{t('toBackup')}</a>
+                        <a href="#backup" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('toBackup')}</a>
                     </p>
                 </div>
             )}
@@ -211,7 +206,7 @@ export default async function AdminDashboard({
                             <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0">
                                 <Link
                                     href={`/recipe/${recipe.slug}`}
-                                    className="block truncate font-medium underline-offset-4 hover:underline"
+                                    className="block truncate py-3 font-medium underline-offset-4 hover:underline sm:py-0"
                                 >
                                     {recipe.title}
                                 </Link>
@@ -222,7 +217,8 @@ export default async function AdminDashboard({
                                             : recipe.category
                                         : '—'}
                                     {' · '}
-                                    {t('viewCount', { count: recipe.views })}
+                                    {/* Number and word kept together (D6 R2-2). */}
+                                    <span className="whitespace-nowrap">{t('viewCount', { count: recipe.views })}</span>
                                     {/* Who can see it, here rather than beside the
                                         buttons (on a phone that made every row
                                         three lines long) — and only when it is
@@ -262,11 +258,11 @@ export default async function AdminDashboard({
                                 <Link
                                     href={`/admin/edit/${recipe.id}`}
                                     aria-label={`${t('edit')}: ${recipe.title}`}
-                                    className="underline underline-offset-4 hover:text-muted"
+                                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-muted"
                                 >
                                     {t('edit')}
                                 </Link>
-                                <DeleteRecipeButton recipeId={recipe.id} />
+                                <DeleteRecipeButton recipeId={recipe.id} title={recipe.title} />
                             </div>
                         </li>
                     ))}
@@ -303,6 +299,12 @@ export default async function AdminDashboard({
                     })
                     : t('noBackupYet')}
             </p>
+            {!backup.lastRunAt && (
+                <details className="mb-4 text-sm text-muted">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">{t('technicalDetails')}</summary>
+                    <p className="mt-1">{t('noBackupYetDetail')}</p>
+                </details>
+            )}
             <BackupPanel />
             <ForeignImport />
         </main>

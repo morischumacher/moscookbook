@@ -11,6 +11,7 @@ import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 import { newRecipeData } from '../src/lib/recipeRepo';
 import { toStructuredIngredients } from '../src/lib/ingredientParts';
+import { postSearchFields } from '../src/lib/searchText';
 
 const prisma = new PrismaClient();
 const PASSWORD = process.env.MOBILE_PASSWORD ?? 'mobile-check-123';
@@ -29,6 +30,11 @@ async function user(email: string, name: string, admin: boolean) {
 async function main() {
     const admin = await user('admin@mobile.test', 'Ann', true);
     await user('member@mobile.test', 'Mia', false);
+    // For scripts/e2e-auth.mjs: one account per flow, so a lockout or a switched-off password never
+    // touches the accounts the phone check signs in with.
+    await user('locked@mobile.test', 'Lou', false);
+    await user('keys@mobile.test', 'Kai', false);
+    await user('keyless@mobile.test', 'Kim', false);
 
     const existing = await prisma.recipe.findUnique({ where: { slug: 'laab-gai' }, select: { id: true } });
     if (!existing) {
@@ -71,6 +77,50 @@ async function main() {
                 { listId: list.id, name: 'Hähnchenoberschenkel', key: 'haehnchenoberschenkel', measure: 'mass', amount: 800, aisle: 'meat', sources: ['Laab Gai'] },
                 { listId: list.id, name: 'Zucker', key: 'zucker', measure: 'spoon', amount: 30, aisle: 'basics', sources: [] },
             ],
+        });
+    }
+    // A collection and a menu with something in them, so the checks see more than the empty state.
+    const recipe = await prisma.recipe.findUnique({ where: { slug: 'laab-gai' }, select: { id: true } });
+    if (recipe && !(await prisma.collection.findUnique({ where: { slug: 'thai-abend' } }))) {
+        await prisma.collection.create({
+            data: {
+                title: 'Thai-Abend',
+                slug: 'thai-abend',
+                description: 'Scharf, sauer, frisch – für einen Abend mit Freunden.',
+                isPublic: true,
+                recipes: { create: [{ recipeId: recipe.id, position: 0 }] },
+            },
+        });
+    }
+    if (recipe && !(await prisma.menu.findUnique({ where: { slug: 'sommerabend' } }))) {
+        await prisma.menu.create({
+            data: {
+                title: 'Sommerabend',
+                slug: 'sommerabend',
+                occasion: 'Grillen im Garten',
+                guests: 6,
+                items: {
+                    create: [
+                        { position: 0, course: 'Hauptgang', recipeId: recipe.id, title: 'Laab Gai' },
+                        { position: 1, course: 'Dessert', title: 'Mango mit Klebreis', description: 'Reife Mango, Kokosmilch.' },
+                    ],
+                },
+            },
+        });
+    }
+    // A published blog entry, so the blog is seen with something in it (D2 B3).
+    if (!(await prisma.post.findUnique({ where: { slug: 'ein-abend-mit-laab-gai' } }))) {
+        const title = 'Ein Abend mit Laab Gai';
+        const body = 'Viel Minze, viel Limette, und der geröstete Reis kommt erst ganz zum Schluss dazu.\n\nDazu passt Klebreis.';
+        await prisma.post.create({
+            data: {
+                title,
+                slug: 'ein-abend-mit-laab-gai',
+                body,
+                ...postSearchFields({ title, body }),
+                publishedAt: new Date('2026-06-21T18:00:00Z'),
+                ...(recipe ? { recipes: { create: [{ recipeId: recipe.id, position: 0 }] } } : {}),
+            },
         });
     }
     console.log('mobile seed: ready');

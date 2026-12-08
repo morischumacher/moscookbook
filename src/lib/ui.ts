@@ -29,18 +29,18 @@
 
 /** The one thing this page is for. */
 export const buttonPrimary =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /** A primary button standing in a row with others. */
 export const buttonPrimarySmall =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /**
  * For a hand that is busy: cook mode's "done, next", reached without looking.
  * Taller than the others and the width of its row.
  */
 export const buttonPrimaryLarge =
-    'inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-6 text-lg font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-6 text-lg font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /** Floating over the page, in a corner: a running kitchen timer. */
 export const buttonFloating =
@@ -48,11 +48,11 @@ export const buttonFloating =
 
 /** The alternative to a primary button: outlined, same size. */
 export const buttonSecondary =
-    'inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium press hover:border-ink disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full border border-control px-4 text-sm font-medium press enabled:hover:border-ink disabled:text-faint';
 
 /** A destructive primary button. Only where something is being removed. */
 export const buttonDanger =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-danger px-4 text-sm font-medium text-page press hover:opacity-85 disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center rounded-full bg-danger px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
 
 /**
  * The page's own container. `md:px-8` was the majority and `sm:px-8` the rest,
@@ -104,7 +104,7 @@ export const photoBadge =
  * files, and both copies named the ink.
  */
 export const photoControl =
-    'flex h-9 w-9 items-center justify-center rounded-full bg-scrim/55 text-on-scrim';
+    'flex h-11 w-11 items-center justify-center rounded-full bg-scrim/55 text-on-scrim';
 
 /**
  * One of a small set of choices, all of them visible at once.
@@ -119,9 +119,34 @@ export const photoControl =
  * button uses, because "this is the one" should look the same wherever it is
  * said.
  */
+/**
+ * The count beside a chip's or a tab's label ("Salat 1"): set back from the label, still text (D2 B4).
+ *
+ * Opacity rather than a colour, because the chip inverts when selected and the count has to follow it. 80 %, not
+ * the 60 % it was: a 12px figure loses some of its contrast to antialiasing, and at 60 % it measured 2.9:1 on
+ * screen. `npm run check:contrast` works this value out in both themes, selected and not, and refuses any lower
+ * opacity on text.
+ */
+export const chipCount = 'tabular-nums text-xs opacity-80';
+
 export function chip(selected: boolean): string {
     return (
         'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium press ' +
         (selected ? 'border-ink bg-ink text-page' : 'border-control hover:border-ink')
     );
 }
+
+/*
+ * Type roles (D2 B10): the same role reads the same everywhere. The introduction under a page's h1 was serif on
+ * five pages and sans on two; help under a field was 11 px in one place and 14 px in the next; a count was
+ * "1 REZEPT" on the start page and "1 Rezept" in the admin's list.
+ */
+
+/** The sentence under a page's h1 that says what the page is for. Serif, like a recipe's own description. */
+export const lead = 'font-serif text-lg leading-relaxed text-muted';
+
+/** Help under a field or a control: what it does, or how to fill it in. */
+export const hint = 'text-sm text-muted';
+
+/** How many there are, over or under a list. */
+export const countLine = 'text-xs uppercase tracking-widest text-faint';

@@ -1,3 +1,4 @@
+import { stripImageMetadata } from './imageMetadata';
 /**
  * Accepting a picture from a person.
  *
@@ -194,7 +195,7 @@ export async function normaliseUpload(
         return {
             ok: true,
             image: {
-                buffer: await convertHeic(buffer),
+                buffer: stripImageMetadata(await convertHeic(buffer)),
                 filename: `${stem}.jpg`,
                 contentType: 'image/jpeg',
             },
@@ -203,7 +204,9 @@ export async function normaliseUpload(
 
     return {
         ok: true,
-        image: { buffer, filename: `${stem}.${EXTENSION_OF[type]}`, contentType: CONTENT_TYPE_OF[type] },
+        // Without place, device and time (lib/imageMetadata): a phone photo under 1 MB is not re-encoded by the
+        // browser, so this is the one place every stored picture passes.
+        image: { buffer: stripImageMetadata(buffer), filename: `${stem}.${EXTENSION_OF[type]}`, contentType: CONTENT_TYPE_OF[type] },
     };
 }
 

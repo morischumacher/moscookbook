@@ -107,13 +107,39 @@ for (const column of columns) {
     );
 }
 
+/*
+ * And every file written to the store has a name nobody can guess (D3 #6). The store is public: a name of title and
+ * time alone could be worked out, and two uploads in one millisecond overwrote each other. `put(` from
+ * @vercel/blob passes `addRandomSuffix: true` in its options.
+ */
+const { readdirSync, statSync } = await import('fs');
+const { join } = await import('path');
+let writers = 0;
+(function walk(dir) {
+    for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) walk(path);
+        else if (/\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name)) {
+            const text = readFileSync(path, 'utf8');
+            if (!/from '@vercel\/blob'/.test(text)) continue;
+            const lines = text.split('\n');
+            lines.forEach((line, i) => {
+                if (!/(?<![\w.])put\(/.test(line)) return;
+                writers += 1;
+                if (!lines.slice(i, i + 16).join('\n').match(/addRandomSuffix:\s*true/))
+                    problems.push(`${path}:${i + 1} writes a file without addRandomSuffix: true – its name can be guessed.`);
+            });
+        }
+    }
+})('src');
+
 if (problems.length > 0) {
-    console.error('Picture columns the blob sweep does not know about:\n');
+    console.error('Picture columns the blob sweep does not know about, or files written under a guessable name:\n');
     for (const problem of problems) console.error(`  • ${problem}\n`);
     process.exit(1);
 }
 
 console.log(
     `check:blobs — ${covered} picture column(s) read by the sweep, ` +
-    `${NOT_OURS.size} deliberately not ours.`
+    `${NOT_OURS.size} deliberately not ours; ${writers} upload(s), each under a name with a random part.`
 );

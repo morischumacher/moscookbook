@@ -1,5 +1,9 @@
+import { appendFileSync } from 'node:fs';
 import nodemailer from 'nodemailer';
+import { getSiteUrl } from './siteUrl';
 import { BRAND_MARK_CID, BRAND_MARK_PNG_BASE64 } from './brandMark';
+import { logError } from './log';
+import { APP_NAME } from './brand';
 
 /**
  * Sending mail.
@@ -36,7 +40,7 @@ function settings(): MailSettings | null {
         user,
         password,
         // A display name so the message does not arrive looking like a machine.
-        from: process.env.MAIL_FROM || `mo'scookbook <${user}>`,
+        from: process.env.MAIL_FROM || `${APP_NAME} <${user}>`,
     };
 }
 
@@ -76,7 +80,24 @@ function inlineAttachments(html: string | undefined) {
     ];
 }
 
+/**
+ * Where a test server puts its mail instead of sending it: the file named by
+ * MAIL_OUTBOX, one JSON line per message. Only when the server's own address is
+ * localhost – a deployment never writes mail to its disk, whatever is set.
+ */
+export function outboxPath(outbox: string | undefined, siteUrl: string): string | null {
+    if (!outbox) return null;
+    const host = new URL(siteUrl).hostname;
+    return host === 'localhost' || host === '127.0.0.1' ? outbox : null;
+}
+
 export async function sendMail(mail: Mail): Promise<SendResult> {
+    const outbox = outboxPath(process.env.MAIL_OUTBOX, getSiteUrl());
+    if (outbox) {
+        appendFileSync(outbox, JSON.stringify({ to: mail.to, subject: mail.subject, text: mail.text }) + '\n');
+        return 'sent';
+    }
+
     const config = settings();
     if (!config) return 'notConfigured';
 
@@ -99,7 +120,7 @@ export async function sendMail(mail: Mail): Promise<SendResult> {
     } catch (error) {
         // Never rethrown: the caller has already decided what the person sees,
         // and it must not depend on whether a mail server was reachable.
-        console.error('Could not send mail:', error);
+        logError('Could not send mail', error);
         return 'failed';
     }
 }

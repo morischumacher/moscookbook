@@ -2,7 +2,7 @@
  * Refuses colours that bypass the design tokens, and buttons that bypass the
  * shapes.
  *
- *   npm run check:design
+ *   npm run check:ui-rules
  *
  * The site has one palette, defined once in globals.css and measured for
  * contrast by check:contrast. A literal like `text-blue-600` sidesteps both: it
@@ -119,6 +119,78 @@ for (const file of walk('src')) {
         if (/new Intl\.DateTimeFormat\(/.test(line) && !lines.slice(index, index + 8).some((next) => /timeZone:/.test(next))) {
             problems.push(`${where}  an Intl.DateTimeFormat with no timeZone\n    Add timeZone: 'Europe/Berlin', or use src/lib/formatDate.ts: the server writes UTC, the browser German time.`);
         }
+        // A file picker is our own button over a hidden input (D2 B14): the browser draws its own in its own
+        // language ("Choose File / No file chosen"). The class is on the input's own line or the few below it.
+        if (/type="file"/.test(line) && !lines.slice(Math.max(0, index - 3), index + 16).some((l) => /\bsr-only\b/.test(l))) {
+            problems.push(`${where}  a file input drawn by the browser\n    Put it sr-only inside a <label> styled as a button, with a status line for the chosen file.`);
+        }
+        // An empty state is <EmptyState> with its next step (D2 B11): a lone centred sentence was a dead end. One
+        // that already carries its way out (a link or button in it) may stay as it is.
+        if (/<p className="[^"]*\bpy-(?:1[2-9]|2\d)\b[^"]*\btext-center\b/.test(line)) {
+            const block = lines.slice(index, index + 12).join('\n');
+            const body = block.slice(0, block.indexOf('</p>') === -1 ? undefined : block.indexOf('</p>'));
+            if (!/<Link\b|<button\b/.test(body))
+                problems.push(`${where}  an empty state without a next step\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
+        }
+        // A page heading carries its rule; a first section with border-t right under it drew a second (D6 R1-21).
+        if (line.includes('{pageHeading}')) {
+            const next = lines
+                .slice(index + 1, index + 14)
+                .map((text) => text.trim())
+                .find((text) => text && !/^(\{\/\*|\*|\/\/)/.test(text) && !/\*\/\}$/.test(text) && !/^<\/h1>$/.test(text));
+            if (next && /\bborder-t\b/.test(next))
+                problems.push(`${where}  two rules under the page heading\n    The heading (pageHeading) has its rule; drop border-t on what follows it.`);
+        }
+        // The same, written as a bare sentence: "Noch keine Geräte." at the top left, without what comes next
+        // (D6 R1-17). A paragraph holding nothing but a "none"/"no…"/"empty…" text is an empty state too.
+        // One followed by its way out (a button, a link, a component) is fine; a passing remark inside a section
+        // ("no match", "no keys yet" over the form that adds one) says why with `empty-ok:` in the tag.
+        if (
+            /<p\b[^>]*>\s*\{t\('(?:none|no[A-Z]\w*|empty\w*)'\)\}\s*<\/p>/.test(line) &&
+            !/empty-ok:/.test(line) &&
+            !/<(?:[A-Z]|button\b|Link\b)/.test(lines.slice(index + 1, index + 7).join('\n'))
+        )
+            problems.push(`${where}  an empty state as a bare sentence\n    Use <EmptyState text hint action> from src/components/ui/EmptyState.tsx.`);
+        // Something that removes is red before the pointer reaches it (D2 B18): "Delete" in the recipe list looked
+        // like "Edit" until hovered, while "Empty list" was red. Applies to worded actions (underlined); a row's ×
+        // in an editor stays quiet.
+        if (/\bunderline\b/.test(line) && /\bhover:text-danger\b/.test(line)) {
+            problems.push(`${where}  a removing action that is red only on hover\n    Give it text-danger: on a phone there is no hover.`);
+        }
+        // One role, one look (D2 B10): the paragraph right under a page's h1 is its lead. It was serif on five pages
+        // and sans on two. A notice (role=alert/status) there is not a lead.
+        if (/<h1\b/.test(line)) {
+            const after = lines.slice(index + 1, index + 5);
+            const close = after.findIndex((l) => /<\/h1>/.test(l));
+            const next = after.slice(close + 1).find((l) => /<p\b/.test(l));
+            // Not leads: a notice, a meta line (uppercase), a boxed message, a design of its own (mail, print, menu card).
+            const own = /role=|\buppercase\b|\bborder\b|style=|styles\.|print-|lead-ok:/.test(next ?? '');
+            if (next && !/\blead\b/.test(next) && !own && !file.includes(`${join('src', 'lib')}`))
+                problems.push(`${where}  the sentence under the h1 is not set as a lead\n    Use lead from src/lib/ui.ts (or PageHeader's intro).`);
+        }
+        // A route handler that answers and leaves work running (D3 #7): on Vercel the function may stop with the
+        // response, and the mail or write with it. after() from next/server waits for it.
+        if (file.includes(join('src', 'app', 'api')) && /^\s*void [a-zA-Z_]\w*(\.\w+)*\(/.test(line)) {
+            problems.push(`${where}  work left running after the answer\n    Wrap it in after(() => …) from next/server.`);
+        }
+        // The edge of something to press is a control's edge (D6 R1-1, WCAG 1.4.11): --color-line is decoration and
+        // measured 1.1:1, --color-control is held at 3:1 by check:contrast. A card that is a link may keep the quiet
+        // line; its text says what it is.
+        if (/\bborder-line\b/.test(line) && !/\bborder-[tblrxy]\b|divide-line/.test(line)) {
+            let k = index;
+            while (k >= 0 && !/<\w/.test(lines[k])) k -= 1;
+            const tag = k >= 0 ? /<(\w+)/.exec(lines[k])[1] : '';
+            if (['button', 'label', 'summary', 'select', 'a'].includes(tag) || (/hover:border-ink/.test(line) && tag !== 'li' && tag !== 'Link'))
+                problems.push(`${where}  a control drawn with --color-line\n    Use border-control: a pressable edge needs 3:1.`);
+        }
+        // One search field (D2 B21): a line with a magnifier, from src/components/ui/SearchField.tsx.
+        if (/type="search"/.test(line) && !file.endsWith(join('ui', 'SearchField.tsx'))) {
+            problems.push(`${where}  a search field of its own\n    Use <SearchField> from src/components/ui/SearchField.tsx.`);
+        }
+        // Help under a field is one size: hint (text-sm), never text-xs.
+        if (/<p className="[^"]*\btext-xs\b[^"]*\btext-muted\b[^"]*">\{t\('\w*Hint'\)\}/.test(line)) {
+            problems.push(`${where}  a field's help in text-xs\n    Use hint from src/lib/ui.ts.`);
+        }
         if (/fixed inset-0\b[^"'`]*\b(?:items-end|bottom-0)/.test(line)) {
             problems.push(`${where}  a dialog anchored to the bottom of fixed inset-0\n    Use fixed inset-x-0 top-0 h-[100dvh]: on an iPhone the bottom of inset-0 is under Safari's toolbar.`);
         }
@@ -229,7 +301,7 @@ if (problems.length > 0) {
 }
 
 console.log(
-    `check:design — ${scanned} files, no colours outside the tokens, ` +
+    `check:ui-rules — ${scanned} files, no colours outside the tokens, ` +
     'no primary buttons outside lib/ui, both link pages check before they ask, ' +
     'and the recipe page still guards itself.'
 );

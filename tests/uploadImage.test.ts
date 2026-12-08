@@ -177,6 +177,14 @@ export default async function uploadImageTests() {
     const bare = await normaliseUpload('IMG_0042', heicFile, fakeConvert);
     check('a HEIC with no extension still gets .jpg', bare.ok && bare.image.filename === 'IMG_0042.jpg', bare);
 
+    // Every stored picture loses its place on the way (lib/imageMetadata).
+    const app1 = Buffer.from('Exif\0\0MM\0*\0\0\0\x08\0\0\0\0\0\0GPS-52.5200N', 'latin1');
+    const located = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe1, 0, app1.length + 2]), app1, Buffer.from([0xff, 0xd9])]);
+    const stored = await normaliseUpload('walk.jpg', located, fakeConvert);
+    check('a JPEG with a position is stored without it', stored.ok && !stored.image.buffer.toString('latin1').includes('GPS-52'), stored);
+    const convertedWithPlace = await normaliseUpload('IMG_1.HEIC', heicFile, async () => located);
+    check('so is a converted HEIC', convertedWithPlace.ok && !convertedWithPlace.image.buffer.toString('latin1').includes('GPS-52'));
+
     const refused = await normaliseUpload('photo.jpg', Buffer.from('<html>not a picture at all</html>'), fakeConvert);
     check('something that is not a picture is refused', !refused.ok && refused.reason === 'not-an-image', refused);
 

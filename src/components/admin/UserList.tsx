@@ -7,6 +7,9 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { formatDate } from '@/lib/formatDate';
 import Avatar from '@/components/Avatar';
+import Loading from '@/components/ui/Loading';
+import { useLoaderHold } from '@/components/ui/useLoader';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface User {
     id: number;
@@ -20,6 +23,8 @@ interface User {
     invitedBy: string | null;
     /** When they took it up. */
     joinedAt: string | null;
+    /** False when they switched password sign-in off (PLAN L-7). */
+    passwordEnabled: boolean;
     /** Why this row cannot be demoted or deleted here, if it cannot. */
     protectedAs: 'self' | 'owner' | 'lastAdmin' | null;
 }
@@ -41,6 +46,8 @@ export default function UserList() {
 
     const [users, setUsers] = useState<User[]>([]);
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [error, setError] = useState('');
 
     const fetchUsers = useCallback(async () => {
@@ -83,6 +90,25 @@ export default function UserList() {
         }
     };
 
+    /** Recovery (PLAN L-7): somebody who switched the password off and lost every passkey. */
+    const handlePasswordBack = async (userId: number) => {
+        try {
+            const res = await fetch(`/api/users/${userId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ passwordSignIn: true }),
+            });
+            if (res.ok) {
+                setUsers((current) => current.map((user) => (user.id === userId ? { ...user, passwordEnabled: true } : user)));
+            } else {
+                const data = await res.json().catch(() => ({}));
+                await ask({ title: sayable(data.message, t('genericError')), kind: 'alert' });
+            }
+        } catch {
+            await ask({ title: t('genericError'), kind: 'alert' });
+        }
+    };
+
     const handleDeleteUser = async (userId: number) => {
 
         try {
@@ -107,10 +133,10 @@ export default function UserList() {
 
             {error && <p className="py-6 text-sm text-danger">{error}</p>}
 
-            {loading ? (
-                <p className="py-20 text-center text-muted">{t('loadingUsers')}</p>
+            {holdLoading ? (
+                <Loading label={t('loadingUsers')} className="justify-center py-20" />
             ) : users.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('noUsers')}</p>
+                <EmptyState text={t('noUsers')} hint={t('noUsersHint')} />
             ) : (
                 <ul className="divide-y divide-line">
                     {users.map((user) => (
@@ -158,6 +184,22 @@ export default function UserList() {
                                         {!user.verified && <span>{t('unverified')}</span>}
                                     </p>
                                 )}
+                                {!user.passwordEnabled && (
+                                    <p className="mt-0.5 text-xs text-faint">
+                                        {t('passwordSignInOff')}
+                                        {user.protectedAs !== 'self' && (
+                                            <>
+                                                {' · '}
+                                                <InlineConfirm
+                                                    label={t('passwordSignInBack')}
+                                                    confirmLabel={t('passwordSignInBack')}
+                                                    onConfirm={() => handlePasswordBack(user.id)}
+                                                    className="underline underline-offset-4 hover:text-muted"
+                                                />
+                                            </>
+                                        )}
+                                    </p>
+                                )}
                             </div>
 
                             <span
@@ -186,7 +228,7 @@ export default function UserList() {
                                     confirmLabel={t('delete')}
                                     destructive
                                     onConfirm={() => handleDeleteUser(user.id)}
-                                    className="underline underline-offset-4 hover:text-danger"
+                                    className="underline underline-offset-4 text-danger"
                                 />
                             </div>
                             )}

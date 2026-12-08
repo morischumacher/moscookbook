@@ -131,7 +131,9 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden on both made <body> a scroll container of its own, and nothing inside could stick
+     to the screen (the form's action bar, D2 B9). clip cuts the same overflow without scrolling. */
+  overflow-x: clip;
   font-family: var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-fg);
@@ -139,6 +141,29 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Placeholders carry instructions ("(Enter)", "Zum Beispiel: …"), so they are text and get a text colour (D2 B4):
+   --color-faint, 5.2:1. Tailwind's own was gray-400 at 2.4:1. Same selectors as Tailwind's base layer, so this one,
+   coming later, wins; npm run check:contrast reads it. */
+/* A thumb's worth for everything pressable on a touch screen (D2 B8, frontend F27): 44 px high. Buttons and selects
+   centre what they hold, so the height costs nothing but room; a link inside a sentence is inline and not affected
+   (min-height does not apply to inline boxes). Links that stand on their own carry min-h-11 themselves.
+   npm run check:e2e measures every target on a phone (scripts/e2e-targets.mjs). */
+@media (pointer: coarse) {
+  button,
+  select,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    min-height: 2.75rem;
+  }
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-faint);
+  opacity: 1;
 }
 
 /* Typography Scale */
@@ -269,7 +294,7 @@ body {
  * Markdown in a written entry: the long-form counterpart to .markdown-step.
  * Written out rather than pulled in with a typography plugin, because the
  * whole vocabulary an entry uses is these seven rules, and a plugin would
- * bring a colour palette of its own that check:design exists to keep out.
+ * bring a colour palette of its own that check:ui-rules exists to keep out.
  */
 .post-body > :first-child {
   margin-top: 0;
@@ -680,25 +705,6 @@ body {
 }
 
 /*
- * The navigation line (components/ui/NavigationProgress). It runs fast at
- * first and slows as it goes, so it is always moving and never arrives before
- * the page does: an honest "still coming" rather than a fake percentage.
- */
-.nav-progress-run {
-  width: 85%;
-  animation: nav-progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) both;
-}
-
-@keyframes nav-progress {
-  from { width: 0; }
-  to { width: 85%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-progress-run { animation: none; width: 60%; }
-}
-
-/*
  * iPhone.
  *
  * Safari zooms the whole page into any field whose text is smaller than 16px
@@ -948,4 +954,13 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
   caret-color: var(--color-fg);
   transition: background-color 9999s ease-out 0s;
+}
+
+/* A field the form's check found wanting is marked at the field, not only by the sentence under it (D6 R1-20).
+   Every form goes through useFieldCheck, which sets aria-invalid; this draws it, in focus too. */
+/* Two attribute selectors: above the specificity of `focus:border-ink`, so the mark stays while typing in it. */
+input[aria-invalid='true'][aria-invalid],
+textarea[aria-invalid='true'][aria-invalid],
+select[aria-invalid='true'][aria-invalid] {
+  border-color: var(--color-danger);
 }

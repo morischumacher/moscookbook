@@ -1,6 +1,6 @@
 {
   "Site": {
-    "title": "mo'scookbook",
+    "title": "Cookbook",
     "description": "My favourite recipes – cooked, kept, passed on.",
     "rightsReserved": "All rights reserved.",
     "skipToContent": "Skip to content"
@@ -21,7 +21,7 @@
   },
   "Home": {
     "haveMode": "Recipes with all of these ingredients",
-    "searchPlaceholder": "Search recipes – or ingredients with commas: zucchini, feta",
+    "searchPlaceholder": "Recipe or ingredients, e.g. feta, zucchini",
     "sortBy": "Sort by",
     "sortRecent": "Recently added",
     "sortViews": "Most viewed",
@@ -46,7 +46,10 @@
     "offlineKept": "{count, plural, one {# recipe} other {# recipes}} can now be opened without signal.",
     "favoritesChip": "Favourites",
     "toFirstPage": "Back to the first page",
-    "sortRelevance": "Best match"
+    "sortRelevance": "Best match",
+    "noResultsHint": "Try fewer filters or another word.",
+    "resetAll": "Clear search and filters",
+    "noRecipesHint": "Recipes appear here as soon as the first one is added."
   },
   "Categories": {
     "Breakfast": "Breakfast",
@@ -106,7 +109,7 @@
     "cookTime": "Cook",
     "views": "{count, plural, one {# view} other {# views}}",
     "notFound": "Recipe not found",
-    "metaFallback": "Recipe from mo'scookbook",
+    "metaFallback": "Recipe from Cookbook",
     "totalTime": "Total",
     "imageOf": "Picture {number} of {total}: {title}",
     "showImage": "Show picture {number}",
@@ -118,7 +121,7 @@
     "units": "Units",
     "unitsMetric": "g / ml",
     "unitsUS": "cups / oz",
-    "screenMayDim": "The screen may turn off.",
+    "screenMayDim": "The screen may turn off – tap now and then, or set a longer auto-lock.",
     "stepOf": "Step {number} of {total}",
     "stepDone": "done",
     "startTimer": "{label}",
@@ -145,7 +148,8 @@
     "timerDoneSaid": "Timer for {label} is done.",
     "cookView": "View",
     "edit": "Edit",
-    "translationStillCurrent": "Still current"
+    "translationStillCurrent": "Still current",
+    "backToList": "Recipes"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Not rated yet} one {# person rated this {average}} other {# people rated this {average}}}",
@@ -205,7 +209,7 @@
     "verifyResend": "Send the e-mail again",
     "verifyResent": "Sent. Have a look in your inbox.",
     "verifyResendFailed": "that did not work – try again later",
-    "inviteShareTitle": "You have been invited to mo'scookbook",
+    "inviteShareTitle": "You have been invited to Cookbook",
     "inviteShareDescription": "A private cookbook. Open the link to create your account.",
     "inviteUsed": "This invitation has already been used. If the account is yours, sign in — or ask Mo for a new link.",
     "inviteExpired": "This invitation has expired. Ask Mo for a new link.",
@@ -216,18 +220,28 @@
     "tooMany": "Too many attempts. Please wait a few minutes.",
     "nameTaken": "Somebody here already has that name. Please add or change your last name.",
     "accountExists": "There is already an account for this e-mail address. Sign in with it.",
-    "registerCheck": "Please check your details – the password needs at least 8 characters."
+    "registerCheck": "Please check your details – the password needs at least 8 characters.",
+    "loggingIn": "Signing in…",
+    "forgotSending": "Sending…",
+    "resetSaving": "Saving…",
+    "verifySending": "Sending…",
+    "emailMissing": "Enter your email address.",
+    "passwordMissing": "Enter your password.",
+    "passkeyUnsupported": "This browser cannot sign in with a passkey. Use your password.",
+    "wrongNext": "Check what you typed or <reset>reset your password</reset>.",
+    "inviteNeededTitle": "Invitation needed"
   },
   "Admin": {
     "loadingPage": "Fetching the page…",
     "dashboard": "Recipes",
     "lastBackup": "Last scheduled backup: {date} — {result}",
-    "noBackupYet": "No scheduled backup has run yet. It runs Mondays at 4 a.m. once CRON_SECRET is set in Vercel.",
+    "noBackupYet": "The automatic backup has not run yet. Once it is set up, it runs every Monday at 4 a.m.",
     "createNew": "New recipe",
     "view": "View",
     "edit": "Edit",
     "delete": "Delete",
     "deleting": "Deleting…",
+    "deleteNamed": "Delete “{title}”?",
     "noRecipes": "No recipes yet.",
     "deleteFailed": "The recipe could not be deleted.",
     "userManagement": "People",
@@ -236,6 +250,8 @@
     "makeAdmin": "Make admin",
     "revokeAdmin": "Revoke admin",
     "loadingUsers": "Loading users…",
+    "passwordSignInOff": "Password sign-in off",
+    "passwordSignInBack": "Switch password back on",
     "genericError": "Something went wrong.",
     "noUsers": "No users found.",
     "viewCount": "{count, plural, one {# view} other {# views}}",
@@ -272,7 +288,11 @@
     "backupCounts": "{recipes, plural, one {# recipe} other {# recipes}}, {posts, plural, one {# post} other {# posts}}, {cooks, plural, one {cooked once} other {cooked # times}}",
     "backupFailedWith": "failed: {detail}",
     "openCount": "{count} open",
-    "ingredients": "Ingredients"
+    "ingredients": "Ingredients",
+    "noUsersHint": "New people join through an invitation.",
+    "noBackupYetDetail": "It is set up with the CRON_SECRET secret in the Vercel settings.",
+    "technicalDetails": "Technical details",
+    "listSortLabel": "Sort"
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -286,7 +306,7 @@
     "altRemove": "Remove the alternative to ingredient {number}",
     "altLabel": "Alternative to ingredient {number}",
     "altPlaceholder": "Another ingredient, e.g. rump",
-    "altAdd": "+ or …",
+    "altAdd": "+ Alternative ingredient",
     "altWord": "or",
     "mirrorUseName": "Use “{name}”",
     "mirrorOtherName": "“{source}” in the original – in the list it is called “{name}” here",
@@ -311,7 +331,7 @@
     "mirrorNew": "As in the original: a new ingredient, added with the original",
     "mirrorOpen": "As in the original: still to settle above",
     "mirrorKnown": "As in the original: {name}",
-    "hintChoose": "Choose …",
+    "hintChoose": "Choose…",
     "hintEnglishOf": "Or the English version of a German ingredient:",
     "hintGermanOf": "Or the German version of an English ingredient:",
     "usAmount": "In cups/oz: {amount}",
@@ -330,7 +350,7 @@
     "hintUnitQuestion": "{name} does not know {unit} yet (main unit {main}). A new unit?",
     "hintKnownUnitMain": "In the list: {name} · {unit} (main unit {main})",
     "hintNoAi": "This needs a connected AI (Admin → AI).",
-    "hintAsking": "AI thinking …",
+    "hintAsking": "AI thinking…",
     "hintAi": "Let the AI decide",
     "hintOverwriteUnit": "Make {unit} the main unit",
     "hintOverwriteName": "Rename “{old}” to “{name}”",
@@ -473,11 +493,14 @@
     "quantityPlaceholder": "Qty",
     "unitLabel": "Unit for ingredient {number}",
     "unitNone": "–",
-    "unitCustom": "Own …",
+    "unitCustom": "Own…",
     "unitCustomPlaceholder": "e.g. can, bunch",
     "unitCustomLabel": "Own unit for ingredient {number}",
     "rowDrag": "Move row {number} (drag, or the arrow keys)",
-    "rowDragHint": "Drag to move"
+    "rowDragHint": "Drag to move",
+    "translateEmpty": "Add a title and ingredients first, then translate.",
+    "slugHint": "The last part of the address the recipe is found at. It is made from the title.",
+    "rowsLegend": "Each row: amount, unit and ingredient; below it the preparation (e.g. chopped) and a note (e.g. large cloves)."
   },
   "QuickImport": {
     "heading": "Fill in quickly",
@@ -485,6 +508,7 @@
     "tabLink": "Import a link",
     "tabPhoto": "Photo",
     "pastePlaceholder": "Type or paste the recipe here…",
+    "pasteLabel": "Recipe text",
     "apply": "Apply",
     "reading": "Reading…",
     "useAi": "Use AI — better with flowing prose",
@@ -509,7 +533,9 @@
     "formatIntro": "The example below is one of many. Headings are optional, bullets and numbers are stripped, German and English both work. It reads fractions (½, 1/2, 1 1/2), ranges (2–3 tbsp), “about”, and around ninety units.",
     "formatExample": "Cheese spaetzle\n\nIngredients\n400 g spaetzle\n200 g cheese\n2 onions\nSalt\n\nMethod\nFry the onions in butter until golden.\nCook the spaetzle and drain.\nLayer everything and serve.",
     "applyNote": "After that the fields below are the recipe; this box is only the way in.",
-    "formatCaveat": "Two cases go wrong: ingredients with no quantities and no “Ingredients” heading (they end up in the method), and a recipe written as a single flowing paragraph. The AI button below is for both."
+    "formatCaveat": "Two cases go wrong: ingredients with no quantities and no “Ingredients” heading (they end up in the method), and a recipe written as a single flowing paragraph. The AI button below is for both.",
+    "choosePhoto": "Choose a photo",
+    "noPhoto": "No photo chosen yet."
   },
   "Invites": {
     "title": "Invitations",
@@ -531,7 +557,9 @@
     "firstTaken": "“{name}” already exists ({holders}). Pick another first name or add a last name.",
     "fullTaken": "“{name}” already exists. Please pick another name.",
     "nameFixed": "The name is filled into the registration form and cannot be changed there.",
-    "firstTakenPlain": "“{name}” already exists. Pick another first name or add a last name."
+    "firstTakenPlain": "“{name}” already exists. Pick another first name or add a last name.",
+    "noneHint": "Enter a name above: you get a link to pass on.",
+    "firstNameMissing": "Enter a first name."
   },
   "Backup": {
     "title": "Backup",
@@ -543,11 +571,13 @@
     "result": "Done: {created} added, {replaced} replaced, {skipped} skipped.",
     "notJson": "That file is not valid JSON.",
     "failed": "The archive could not be imported.",
-    "offlineHint": "This file references the images by URL. For a copy that survives the image store going away, run npm run backup on your machine — it downloads the picture files too.",
+    "offlineHint": "The file holds the images only as references. The backup program on your computer makes a copy with every picture.",
     "confirmReplaceTitle": "Replace what is already here?",
     "confirmReplaceBody": "Every recipe and post in this archive overwrites the one with the same address here. What you have edited since the backup was made is lost. Anything not in the archive is left alone.",
     "confirmReplaceGo": "Replace",
-    "someFailed": "{count, plural, one {# entry could not be restored} other {# entries could not be restored}}"
+    "someFailed": "{count, plural, one {# entry could not be restored} other {# entries could not be restored}}",
+    "offlineHintDetail": "In the project folder: npm run backup – downloads the picture files too.",
+    "technicalDetails": "Technical details"
   },
   "Inbox": {
     "title": "Inbox",
@@ -602,7 +632,7 @@
     "pasteAdd": "Add",
     "pasteFailed": "That could not be added. Is it a link or some text?",
     "searchPlaceholder": "Search",
-    "sortLabel": "Order",
+    "sortLabel": "Sort",
     "sort": {
       "newest": "Newest first",
       "oldest": "Oldest first",
@@ -673,7 +703,9 @@
     "loading": "Loading devices…",
     "devicesHeading": "Keys",
     "noDevices": "No devices yet.",
+    "noDevicesHint": "Name one above and tap “New key”. Then put the key into the device’s shortcut.",
     "labelPlaceholder": "e.g. my iPhone",
+    "labelName": "Device name",
     "defaultLabel": "Phone",
     "create": "New key",
     "creating": "Creating…",
@@ -751,9 +783,9 @@
     "linkLabel": "Link to this recipe",
     "copyLink": "Copy link",
     "revoke": "Withdraw link",
-    "sharedNotice": "A recipe from mo'scookbook, shared with you.",
+    "sharedNotice": "A recipe from Cookbook, shared with you.",
     "sharedLogin": "Sign in",
-    "sharedPostNotice": "A post from mo'scookbook, shared with you.",
+    "sharedPostNotice": "A post from Cookbook, shared with you.",
     "preparing": "Preparing link…",
     "copyFailed": "Could not copy — the link is in the field above.",
     "whoCanSee": "Who can see this",
@@ -851,7 +883,8 @@
     "slugHint": "The last part of the post's link. It is made from the title; change it only if you want a different link, and not once the post has been shared.",
     "readMore": "Read on",
     "unpublish": "Unpublish",
-    "unpublishQuestion": "Take it offline? The post becomes a draft again and its shared link stops working."
+    "unpublishQuestion": "Take it offline? The post becomes a draft again and its shared link stops working.",
+    "emptyHint": "Posts appear here as soon as Mo writes something."
   },
   "Cooked": {
     "add": "Add a photo",
@@ -920,7 +953,7 @@
     "confirmDelete": "Delete this collection? The recipes themselves stay.",
     "newTitle": "New collection",
     "editTitle": "Edit collection",
-    "sharedBy": "A collection from mo'scookbook",
+    "sharedBy": "A collection from Cookbook",
     "hiddenCount": "{count, plural, one {# more, private} other {# more, private}}",
     "fieldImage": "Cover picture",
     "imageHint": "Without one, the first recipe's picture is used.",
@@ -930,7 +963,10 @@
     "adminEmpty": "No collections yet.",
     "isPublic": "Public",
     "isPrivate": "Members only",
-    "view": "View"
+    "view": "View",
+    "noneHint": "Collections are put together by Mo, for an occasion for example. Until then: keep recipes with ♥, they show under Favourites.",
+    "noneHintAdmin": "Group recipes into a collection, for an occasion or a cuisine for example.",
+    "emptyHint": "As soon as a recipe joins this collection, it shows here."
   },
   "Legal": {
     "imprintTitle": "Imprint",
@@ -948,18 +984,18 @@
     "controllerTitle": "Who is responsible",
     "controllerBody": "Moritz Schumacher, Vienna, reachable at moscookbook@gmail.com. Questions about your data are answered at that address.",
     "whatDataTitle": "What is stored",
-    "whatDataBody": "With an account: a first and last name, an e-mail address, and a password kept only as a bcrypt hash. If you set up a passkey, also its public key and a device label such as “iPhone · Safari” – the private key never leaves your device. Plus whatever you enter yourself — ratings, cooking notes, photographs you upload. Without an account: only the technical data that fetching a page produces.",
+    "whatDataBody": "With an account: a first and last name, an e-mail address, and a password kept only in a form that cannot be turned back (a hash). If you set up a passkey, also its public key and a device label such as “iPhone · Safari” – the private key never leaves your device. Plus whatever you enter yourself – ratings, cooking notes, photographs you upload. Without an account: only the technical data that fetching a page produces.",
     "whyTitle": "What for",
     "whyBody": "Only to run the cookbook: to sign you in, to attribute your contributions to the right person, and to send you a link if you need to reset your password. The legal basis is Art. 6(1)(b) GDPR, and for keeping the accounts and preventing abuse also (f).",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Exactly one: an encrypted session cookie that keeps you signed in. It is strictly necessary, so it needs no consent, and it does not follow you beyond this site. There is no consent banner because there is nothing to consent to.",
     "processorsTitle": "Who else sees data",
-    "processorsBody": "Vercel (hosting and image storage), Neon (the database, in the Frankfurt region) and Google (sending the few e-mails, through a Gmail account). That is the whole list.",
+    "processorsBody": "Vercel (hosting and image storage), Neon (the database, in the Frankfurt region) and Google (sending the few e-mails, through a Gmail account). To read in, translate and illustrate recipes, an AI – Anthropic, OpenAI or Google, depending on the settings – receives recipe content only: text, links and photos to read in, never accounts, names or e-mail addresses. A recipe page that cannot be read directly is fetched by the reading service Jina AI, which sees only that page’s address.",
     "retentionTitle": "For how long",
     "retentionBody": "Accounts and contributions stay until you ask for them to go. Password reset links expire after an hour. Counters against too many requests hold an IP address for a few minutes and are then swept. The error log records a path and a message, and neither an IP address nor an account.",
     "rightsTitle": "Your rights",
     "rightsBody": "You may ask for access, correction, deletion, restriction and portability of your data, and you may object to its processing. Writing to me is enough. If you would like to complain, the Austrian Data Protection Authority in Vienna is the place.",
-    "privacyUpdated": "As of September 2026. If something on the site changes that is described here, this text changes with it."
+    "privacyUpdated": "As of December 2026. If something on the site changes that is described here, this text changes with it."
   },
   "Reports": {
     "nav": "Reports",
@@ -1019,7 +1055,8 @@
     "doneCard": "Done {date}",
     "thanksTask": "It is on the task list to be fixed.",
     "toAi": "Straight to the AI",
-    "toAiExplain": "Goes onto the AI's task list at once. Without the tick it lands with you first, like everybody else's tickets."
+    "toAiExplain": "Goes onto the AI's task list at once. Without the tick it lands with you first, like everybody else's tickets.",
+    "bodyMissing": "Describe briefly what it is about."
   },
   "Account": {
     "devicesTitle": "Devices",
@@ -1083,7 +1120,19 @@
     "wrongPassword": "That password is not right.",
     "addressTaken": "That address already belongs to another account.",
     "tooMany": "Too many attempts. Please wait a few minutes.",
-    "passkeyRemoveFailed": "That did not work. Please try again."
+    "passkeyRemoveFailed": "That did not work. Please try again.",
+    "passwordSignIn": "Sign in with password",
+    "passwordSignInHelp": "Switch it off and only your passkeys open the account. You can switch it back on here – or, if every passkey is gone, through Mo.",
+    "passwordSignInOff": "Password sign-in is off. Only your passkeys open your account now.",
+    "passwordSignInOn": "Password sign-in is on again.",
+    "passwordSignInNeedsPasskey": "Add a passkey first – otherwise nobody could open the account.",
+    "passkeyLastOne": "This is your last passkey. Switch password sign-in back on first.",
+    "deletePasswordMissing": "Enter your password to delete the account.",
+    "passkeyPasswordMissing": "Enter your password to add a passkey.",
+    "noName": "No name yet.",
+    "passkeysLoading": "Loading passkeys…",
+    "passkeysUnread": "The passkeys could not be loaded.",
+    "tryAgain": "Try again"
   },
   "Ai": {
     "nav": "AI",
@@ -1167,7 +1216,10 @@
     "proxyTitle": "Fetch blocked pages through a reading service",
     "proxyExplain": "Some recipe sites (e.g. maangchi.com) refuse every server. The cookbook then asks once more through the reading service r.jina.ai, which sees that page's address. Switched off, such a page lands in the inbox as “could not be read”.",
     "smallFirstTitle": "Read recipes from text with the small model first",
-    "smallFirstExplain": "A small model (e.g. Claude Haiku) costs a fraction per token and is enough for most recipes. When its answer is incomplete – ingredients with no method, a title and nothing else – the configured model reads the same again. Photos are always read by the configured model. “Usage” shows which model was needed how often."
+    "smallFirstExplain": "A small model (e.g. Claude Haiku) costs a fraction per token and is enough for most recipes. When its answer is incomplete – ingredients with no method, a title and nothing else – the configured model reads the same again. Photos are always read by the configured model. “Usage” shows which model was needed how often.",
+    "nothingToSave": "Nothing changed yet.",
+    "testNeedsKey": "Save a key first, then test it.",
+    "polishEmpty": "Type some text first, then the AI can rework it."
   },
   "SiteProfiles": {
     "title": "Learned sites",
@@ -1176,7 +1228,8 @@
     "learn": "Learn this site",
     "learning": "Learning…",
     "failed": "That did not work.",
-    "none": "Nothing learned yet. That happens on the next import from a website without recipe markup where the AI helped. Photos from a cookbook never appear here: a photo has no address to remember a page layout under – it is read afresh every time.",
+    "none": "Nothing learned yet.",
+    "noneHint": "That happens on the next import from a website without recipe markup where the AI helped. Photos from a cookbook never appear here: a photo has no address to remember a page layout under – it is read afresh every time.",
     "learnedOn": "learned {date} by {by}",
     "stale": "Set aside: three imports in a row fell short. The next import will learn the site again.",
     "failures": "{count, plural, one {# recent import} other {# recent imports}} below the threshold.",
@@ -1214,7 +1267,9 @@
   "Drafts": {
     "title": "Drafts",
     "intro": "Recipes that have been imported and tidied up but are not yet yours. They appear nowhere else — not in the list, not in search, not as a suggestion, never in public, and no post can be written about one. Cook it once, adjust it, then finish it.",
-    "none": "No drafts. From the inbox you can put a recipe here as a draft instead of adding it to the cookbook straight away.",
+    "none": "No drafts.",
+    "noneHint": "From the inbox you can put a recipe here as a draft instead of adding it to the cookbook straight away.",
+    "toInbox": "To the inbox",
     "added": "since {date}",
     "addedFrom": "since {date}, from {host}",
     "edit": "Edit",
@@ -1230,7 +1285,8 @@
     "page": "Loading…",
     "recipes": "Loading the recipes…",
     "entries": "Loading the posts…",
-    "collections": "Loading the collections…"
+    "collections": "Loading the collections…",
+    "searching": "Searching…"
   },
   "Editor": {
     "write": "Write",
@@ -1364,7 +1420,7 @@
     "inviteNoMatch": "Nobody by that name.",
     "invitedNote": "{name} is invited.",
     "searchLabel": "Search the list",
-    "searchPlaceholder": "Search the list …",
+    "searchPlaceholder": "Search the list…",
     "menu": "More for this list",
     "menuShare": "Sharing & people",
     "menuShareNone": "Only you",
@@ -1383,7 +1439,7 @@
     "maxLists": "At most {count} lists",
     "cancelNewList": "No new list after all",
     "addRecipeTitle": "Add a recipe",
-    "addRecipeSearch": "Search a recipe …",
+    "addRecipeSearch": "Search a recipe…",
     "addRecipeNone": "No recipe by that name.",
     "addRecipeOne": "Add",
     "recipeAdded": "“{recipe}” is on the list now.",
@@ -1393,7 +1449,8 @@
     "simplified": "{count, plural, =0 {Nothing to combine.} one {One line combined.} other {# lines combined.}}",
     "simplifyOpen": "Could not convert: {names}. An admin can set the conversion under Ingredients.",
     "addRecipeToList": "+ Add a recipe",
-    "listOptions": "Share, rename and more …"
+    "listOptions": "Share, rename and more…",
+    "removeOffline": "No signal – the line is still on the list. Try again once you are back online."
   },
   "Tags": {
     "vegetarian": "Vegetarian",
@@ -1431,7 +1488,10 @@
     "importing": "Importing {done} of {total}…",
     "failed": "The import stopped. What arrived so far is under Drafts; choose the file again for the rest.",
     "result": "{created, plural, one {# recipe} other {# recipes}} imported{skipped, plural, =0 {} other {, # already here}}.",
-    "toDrafts": "Open Drafts"
+    "toDrafts": "Open Drafts",
+    "chooseFile": "Choose a file",
+    "noFile": "No file chosen yet.",
+    "chooseSome": "Pick at least one recipe."
   },
   "Menus": {
     "title": "Menus",
@@ -1479,13 +1539,15 @@
     "removeDish": "Remove dish",
     "addDish": "+ Dish",
     "addCourse": "+ Course",
-    "save": "Save",
+    "save": "Save menu",
     "saveFailed": "The menu could not be saved.",
     "delete": "Delete",
     "confirmDelete": "Delete this menu?",
     "shareFailed": "That did not work. Please try again.",
     "deleteFailed": "The menu could not be deleted.",
-    "dragCourse": "Move course (drag, or the arrow keys)"
+    "dragCourse": "Move course (drag, or the arrow keys)",
+    "emptyHint": "Menus are put together by Mo for an occasion, with courses and guests.",
+    "emptyHintAdmin": "Put courses together for an occasion and share the menu by link."
   },
   "Work": {
     "tab": "Tasks",
@@ -1817,7 +1879,7 @@
     "noConflicts": "Every ingredient is written in one unit – or in those you allowed.",
     "view_units": "Units",
     "intro": "Every ingredient of the cookbook once, in German and English. Recipes point at them, the shopping list merges on them, and the ingredient field suggests them. New ones are added by themselves when a recipe is saved; doubles you merge here.",
-    "loading": "Loading …",
+    "loading": "Loading…",
     "loadFailed": "The ingredients could not be loaded.",
     "failed": "That did not work.",
     "linkAll": "{count, plural, one {Match # recipe ingredient} other {Match # recipe ingredients}}",
@@ -1882,6 +1944,16 @@
     "englishMissing": "English missing",
     "usesShort": "{count, plural, =0 {unused} one {# recipe line} other {# recipe lines}}",
     "aisle": "Aisle on the shopping list",
-    "aisleAuto": "Automatic ({aisle})"
+    "aisleAuto": "Automatic ({aisle})",
+    "nameNeeded": "Enter at least one name, German or English."
+  },
+  "Field": {
+    "missing": "Please fill this in.",
+    "missingNamed": "Please fill in “{label}”.",
+    "email": "That is not a complete email address, e.g. name@example.com.",
+    "tooShort": "At least {min} characters.",
+    "tooLong": "At most {max} characters.",
+    "range": "That number does not fit here.",
+    "format": "That format does not fit."
   }
 }

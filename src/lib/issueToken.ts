@@ -9,6 +9,7 @@ import {
     tokenUrl,
     type TokenPurpose,
 } from './authTokens';
+import { logWarn } from './log';
 
 /**
  * Mint a token and mail it. An earlier verify link is made useless; an
@@ -68,7 +69,7 @@ export async function issueToken(
         // The row stays. A token nobody received simply expires, and leaving it
         // keeps this function free of the question "did the mail server answer
         // before or after the write".
-        console.warn(`[auth] ${purpose} mail for user ${user.id}: ${result}`);
+        logWarn('[auth] A mail with a link was not sent', { kind: purpose });
     }
 
     return result;

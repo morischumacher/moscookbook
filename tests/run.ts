@@ -12,6 +12,7 @@ import recipeParser from './recipeParser.test';
 import recipeFromHtml from './recipeFromHtml.test';
 import amount from './amount.test';
 import siteUrl from './siteUrl.test';
+import legal from './legal.test';
 import ingredientParts, { ingredientSectionTests } from './ingredientParts.test';
 import invite from './invite.test';
 import archive, { archiveCollectionsTests, archiveBackupNameTests } from './archive.test';
@@ -30,14 +31,18 @@ import access from './access.test';
 import channels from './channels.test';
 import post from './post.test';
 import uploadImage from './uploadImage.test';
+import fieldCheck from './fieldCheck.test';
+import listMemory from './listMemory.test';
 import ingredientSearch from './ingredientSearch.test';
 import blobCleanup from './blobCleanup.test';
 import imageCompression from './imageCompression.test';
 import navigation from './navigation.test';
 import ownership from './ownership.test';
 import ticketPath from './ticketPath.test';
-import activityPush from './activityPush.test';
 import oysterMark from './oysterMark.test';
+import log from './log.test';
+import passwordFallback from './passwordFallback.test';
+import loader from './loader.test';
 import cookProgress from './cookProgress.test';
 import motion from './motion.test';
 import safeFetch, { readCappedTests } from './safeFetch.test';
@@ -105,6 +110,8 @@ import unitChoice from './unitChoice.test';
 import classNames from './classNames.test';
 import ingredientNames from './ingredientNames.test';
 import ingredientDoubles from './ingredientDoubles.test';
+import dataPath from './dataPath.test';
+import imageMetadata from './imageMetadata.test';
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so
 // they are run in order rather than fired off together.
@@ -122,6 +129,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['recipeFromHtml', recipeFromHtml],
     ['amount', amount],
     ['siteUrl', siteUrl],
+    ['legal', legal],
     ['ingredientParts', ingredientParts],
     ['ingredientSectionTests', ingredientSectionTests],
     ['invite', invite],
@@ -145,14 +153,18 @@ const suites: [string, () => void | Promise<void>][] = [
     ['channels', channels],
     ['post', post],
     ['uploadImage', uploadImage],
+    ['fieldCheck', fieldCheck],
+    ['listMemory', listMemory],
     ['ingredientSearch', ingredientSearch],
     ['blobCleanup', blobCleanup],
     ['imageCompression', imageCompression],
     ['navigation', navigation],
     ['ownership', ownership],
     ['ticketPath', ticketPath],
-    ['activityPush', activityPush],
     ['oysterMark', oysterMark],
+    ['passwordFallback', passwordFallback],
+    ['loader', loader],
+    ['log', log],
     ['cookProgress', cookProgress],
     ['motion', motion],
     ['safeFetch', safeFetch],
@@ -226,6 +238,8 @@ const suites: [string, () => void | Promise<void>][] = [
     ['fixtures', fixtures],
     ['pageTitle', pageTitle],
     ['transcripts', transcripts],
+    ['dataPath', dataPath],
+    ['imageMetadata', imageMetadata],
 ];
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so

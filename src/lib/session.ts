@@ -1,4 +1,5 @@
 import { SessionOptions } from 'iron-session';
+import { logWarn } from './log';
 
 /**
  * Only ever used when running locally without a configured secret.
@@ -25,13 +26,14 @@ function resolveSessionPassword(): string {
 
     if (!warnedAboutFallback) {
         warnedAboutFallback = true;
-        console.warn(
-            '[session] SECRET_COOKIE_PASSWORD is not set (or too short). ' +
-            'Falling back to an insecure development password — never use this in production.'
-        );
+        logWarn('[session] SECRET_COOKIE_PASSWORD is not set, using an insecure development password');
     }
 
     return DEV_FALLBACK_PASSWORD;
+}
+
+export function sessionCookieName(nodeEnv: string | undefined): string {
+    return nodeEnv === 'production' ? '__Host-cookbook_session' : 'cookbook_session';
 }
 
 export const sessionOptions: SessionOptions = {
@@ -40,7 +42,13 @@ export const sessionOptions: SessionOptions = {
     get password() {
         return resolveSessionPassword();
     },
-    cookieName: 'mos_cookbook_session',
+    /*
+     * `__Host-` (PLAN §3 L-3): the browser takes the cookie only if it is Secure, Path=/ and has no
+     * Domain, so no other site under the same domain can set or overwrite it. Local development
+     * runs on plain http, where a Secure cookie is not kept, so there the prefix is left off.
+     * Renamed from `mos_cookbook_session` in December 2026: everybody signs in once more.
+     */
+    cookieName: sessionCookieName(process.env.NODE_ENV),
     /*
      * Fourteen days, which was already the case — it is iron-session's
      * default — but it was the case by omission, and a number that matters
@@ -85,11 +93,13 @@ export interface SessionData {
      */
     checkedAt?: number;
     /**
-     * The challenge of a passkey ceremony in progress: made by the options
-     * route, spent by the matching verify route, and only good for a few
-     * minutes. Kept in the sealed cookie, so there is no table of them.
+     * The challenges of passkey ceremonies in progress: made by the options routes, each spent by the verify route
+     * it was answered to, and only good for a few minutes (lib/passkeys: keepChallenge, spendChallenge). Kept in the
+     * sealed cookie, so there is no table of them.
      */
-    passkey?: { challenge: string; purpose: 'register' | 'login'; at: number };
+    passkeys?: { challenge: string; purpose: 'register' | 'login'; at: number }[];
+    /** The single challenge of before: no longer written, cleared wherever the list is. */
+    passkey?: unknown;
 }
 
 /** The fields a session is made from, as they are read from a `User` row. */

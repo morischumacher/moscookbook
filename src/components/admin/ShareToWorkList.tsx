@@ -91,7 +91,7 @@ export default function ShareToWorkList({
         return (
             <span className={`inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${className}`}>
                 <span className="text-muted">{state.done ? t('sharedDone') : state.auto ? t('sharedAuto') : t('shared')}</span>
-                <button type="button" onClick={() => void withdraw()} disabled={busy} className="text-muted underline underline-offset-4 hover:text-danger">
+                <button type="button" onClick={() => void withdraw()} disabled={busy} className="underline underline-offset-4 text-danger">
                     <BusyLabel busy={busy}>{t('withdraw')}</BusyLabel>
                 </button>
             </span>

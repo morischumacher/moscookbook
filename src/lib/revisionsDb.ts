@@ -1,6 +1,7 @@
 import prisma from './prisma';
 import { toJsonObject } from './json';
 import { KEEP_REVISIONS, type RecipeSnapshot } from './revisions';
+import { logError } from './log';
 
 /**
  * Stores a replaced version and lets the oldest go beyond `KEEP_REVISIONS`.
@@ -15,7 +16,7 @@ export async function keepRevisionOf(recipeId: number, snapshot: RecipeSnapshot,
 
         await trimRevisions(recipeId);
     } catch (error) {
-        console.error('Could not keep a recipe revision:', error);
+        logError('Could not keep a recipe revision', error);
     }
 }
 

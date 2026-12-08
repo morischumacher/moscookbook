@@ -12,6 +12,7 @@ import MarkdownEditor from '@/components/ui/MarkdownEditor';
 import PictureField from '@/components/ui/PictureField';
 import PickList, { type PickOption } from '@/components/ui/PickList';
 import { collectionSlug } from '@/lib/collectionSchema';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 export interface CollectionDraft {
     id?: number;
@@ -43,6 +44,7 @@ export default function CollectionForm({
     recipes: PickOption[];
 }) {
     const t = useTranslations('Collections');
+    const fields = useFieldCheck();
     const router = useRouter();
 
     const [title, setTitle] = useState(initial.title);
@@ -55,6 +57,7 @@ export default function CollectionForm({
     const [error, setError] = useState('');
 
     const save = async () => {
+        if (!fields.check()) return;
         let left = false;
         setBusy(true);
         setError('');
@@ -120,7 +123,7 @@ export default function CollectionForm({
     const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
                 void save();
@@ -143,7 +146,9 @@ export default function CollectionForm({
                     required
                     maxLength={80}
                     className={fieldClass}
+                    {...fields.field('collection-title')}
                 />
+                {fields.message('collection-title')}
             </div>
 
             {/* Optional. Left empty, a new collection takes its address from
@@ -152,7 +157,7 @@ export default function CollectionForm({
             <div>
                 <label htmlFor="collection-slug" className={labelClass}>{t('fieldSlug')}</label>
                 <div className="flex items-center gap-1">
-                    <span className="shrink-0 text-sm text-muted">/collections/</span>
+                    <span className="shrink-0 text-sm text-muted">…/</span>
                     <input
                         id="collection-slug"
                         type="text"
@@ -197,7 +202,7 @@ export default function CollectionForm({
             />
 
             <div className="flex flex-wrap items-center gap-6 border-t border-line pt-6">
-                <button type="submit" disabled={busy || !title.trim()} className={buttonPrimary}>
+                <button type="submit" disabled={busy} className={buttonPrimary}>
                     <BusyLabel busy={busy} busyText={t('saving')}>{t('save')}</BusyLabel>
                 </button>
 
@@ -209,7 +214,7 @@ export default function CollectionForm({
                         destructive
                         disabled={busy}
                         onConfirm={remove}
-                        className="text-sm text-muted underline underline-offset-4 hover:text-danger"
+                        className="text-sm underline underline-offset-4 text-danger"
                     />
                 )}
             </div>

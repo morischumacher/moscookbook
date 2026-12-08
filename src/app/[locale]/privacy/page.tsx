@@ -1,6 +1,9 @@
+import { permanentRedirect } from 'next/navigation';
+import { LEGAL_ON_HOMEBASE, homebaseLegalUrl } from '@/lib/legal';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
+import { lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * What this site does with data, said in the order somebody would ask.
@@ -28,7 +31,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Legal' });
-    return { title: `${t('privacyTitle')} — mo'scookbook` };
+    return { title: `${t('privacyTitle')} — ${APP_NAME}` };
 }
 
 /** The sections, in the order the questions come. */
@@ -42,14 +45,16 @@ const SECTIONS = [
     'rights',
 ] as const;
 
-export default async function PrivacyPage() {
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Once the homebase holds it (B4), the old address forwards there, same language.
+    if (LEGAL_ON_HOMEBASE) permanentRedirect(homebaseLegalUrl('privacy', (await params).locale));
     const t = await getTranslations('Legal');
 
     return (
         <main className={`${pageContainer} ${pageTop} pb-32`}>
             <h1 className={pageHeading}>{t('privacyTitle')}</h1>
 
-            <p className="mt-8 font-serif text-lg leading-relaxed text-muted">{t('privacyIntro')}</p>
+            <p className={`mt-8 ${lead}`}>{t('privacyIntro')}</p>
 
             <div className="mt-10 flex flex-col gap-8">
                 {SECTIONS.map((section) => (

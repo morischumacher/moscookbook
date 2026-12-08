@@ -101,6 +101,7 @@ export default function PolishPanel({
                         type="button"
                         onClick={() => run(mode)}
                         disabled={disabled || empty || busy !== '' || !available}
+                        // disabled-ok: polishOff or polishEmpty stands under it
                         className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                     >
                         {busy === mode
@@ -115,6 +116,7 @@ export default function PolishPanel({
             </div>
 
             {!available && <p className="mt-2 text-sm text-faint">{t('polishOff')}</p>}
+            {available && empty && <p className="mt-2 text-sm text-faint">{t('polishEmpty')}</p>}
 
             {note && <p className="mt-2 text-sm text-muted">{note}</p>}
 

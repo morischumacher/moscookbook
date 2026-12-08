@@ -6,6 +6,7 @@ import DeleteRecipeButton from '@/components/DeleteRecipeButton';
 import { buttonSecondary, pageContainer } from '@/lib/ui';
 import { formatDate } from '@/lib/formatDate';
 import PageHeader from '@/components/admin/PageHeader';
+import EmptyState from '@/components/ui/EmptyState';
 
 /**
  * Recipes that have been imported and tidied but that nobody here has stood
@@ -53,7 +54,15 @@ export default async function DraftsPage({ params }: { params: Promise<{ locale:
             <PageHeader title={t('title')} intro={t('intro')} />
 
             {drafts.length === 0 ? (
-                <p className="font-serif text-muted">{t('none')}</p>
+                <EmptyState
+                    text={t('none')}
+                    hint={t('noneHint')}
+                    action={
+                        <Link href="/admin/inbox" className={buttonSecondary}>
+                            {t('toInbox')}
+                        </Link>
+                    }
+                />
             ) : (
                 <ul className="flex flex-col gap-4">
                     {drafts.map((draft) => {
@@ -104,7 +113,7 @@ export default async function DraftsPage({ params }: { params: Promise<{ locale:
                                         {t('edit')}
                                     </Link>
                                     <FinishDraft recipeId={draft.id} />
-                                    <DeleteRecipeButton recipeId={draft.id} />
+                                    <DeleteRecipeButton recipeId={draft.id} title={draft.title} />
                                 </div>
                             </li>
                         );

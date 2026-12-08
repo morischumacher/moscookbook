@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { goAfterAuth } from '@/lib/afterAuth';
 import { Link } from '@/i18n/routing';
 import { buttonPrimary } from '@/lib/ui';
+import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -29,6 +31,7 @@ export default function RegisterForm({
     lastName?: string | null;
 }) {
     const t = useTranslations('Auth');
+    const fields = useFieldCheck();
     const locale = useLocale();
     const [firstName, setFirstName] = useState(promisedFirst ?? '');
     const [lastName, setLastName] = useState(promisedLast ?? '');
@@ -40,6 +43,7 @@ export default function RegisterForm({
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
         // The same check as the reset form: a typo in a password nobody can
         // see is an account nobody can open.
@@ -83,7 +87,7 @@ export default function RegisterForm({
     };
 
     return (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
                 {error && (
                     <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                         {error}
@@ -102,10 +106,11 @@ export default function RegisterForm({
                             value={firstName}
                             onChange={(event) => setFirstName(event.target.value)}
                             readOnly={Boolean(promisedFirst)}
-                            aria-describedby={promisedFirst ? 'name-fixed' : undefined}
                             required
                             className={promisedFirst ? `${fieldClass} bg-surface text-muted` : fieldClass}
+                            {...fields.field('firstName', { describedBy: promisedFirst ? 'name-fixed' : undefined })}
                         />
+                        {fields.message('firstName')}
                     </div>
 
                     <div className="flex-1">
@@ -119,7 +124,9 @@ export default function RegisterForm({
                             readOnly={Boolean(promisedLast)}
                             required
                             className={promisedLast ? `${fieldClass} bg-surface text-muted` : fieldClass}
+                            {...fields.field('lastName')}
                         />
+                        {fields.message('lastName')}
                     </div>
                 </div>
                 {promisedFirst && (
@@ -136,7 +143,9 @@ export default function RegisterForm({
                         onChange={(event) => setEmail(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('email', { missing: t('emailMissing') })}
                     />
+                    {fields.message('email')}
                 </div>
 
                 <div>
@@ -150,7 +159,9 @@ export default function RegisterForm({
                         onChange={(event) => setPassword(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('password')}
                     />
+                    {fields.message('password')}
                     <p className="mt-2 text-sm text-muted">{t('passwordHint')}</p>
                 </div>
 
@@ -165,7 +176,9 @@ export default function RegisterForm({
                         onChange={(event) => setConfirmation(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('confirmation')}
                     />
+                    {fields.message('confirmation')}
                 </div>
 
                 <button
@@ -173,7 +186,7 @@ export default function RegisterForm({
                     disabled={isLoading}
                     className={buttonPrimary}
                 >
-                    {isLoading ? t('creatingAccount') : t('submitRegister')}
+                    <BusyLabel busy={isLoading} busyText={t('creatingAccount')}>{t('submitRegister')}</BusyLabel>
                 </button>
 
                 <p className="text-center text-sm text-muted">

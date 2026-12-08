@@ -23,7 +23,7 @@ export default function TranslationFresh({ recipeId, locale }: { recipeId: numbe
                 setBusy(false);
                 if (res?.ok) router.refresh();
             }}
-            className="ml-2 underline underline-offset-2 hover:text-ink disabled:opacity-50"
+            className="ml-2 underline underline-offset-2 hover:text-ink disabled:text-faint"
         >
             {t('translationStillCurrent')}
         </button>

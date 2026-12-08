@@ -6,8 +6,10 @@ import InlineConfirm from '@/components/ui/InlineConfirm';
 import Disclosure from '@/components/ui/Disclosure';
 import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonSecondary, lead } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import EmptyState from '@/components/ui/EmptyState';
 
 /**
  * The sites the cookbook has worked out how to read.
@@ -65,6 +67,7 @@ interface Source {
 
 export default function SiteProfiles() {
     const t = useTranslations('SiteProfiles');
+    const fields = useFieldCheck();
     const locale = useLocale();
 
     const [profiles, setProfiles] = useState<Profile[] | null>(null);
@@ -162,18 +165,20 @@ export default function SiteProfiles() {
     return (
         <section className="mt-14">
             <h2 className="mb-2 text-xl font-bold tracking-tight">{t('title')}</h2>
-            <p className="mb-6 font-serif text-muted">{t('intro')}</p>
+            <p className={`mb-6 ${lead}`}>{t('intro')}</p>
 
-            <form
+            <form {...fields.formProps}
                 className="mb-6 flex flex-wrap items-end gap-2"
                 onSubmit={(event) => {
                     event.preventDefault();
+                    if (!fields.check()) return;
                     void learn(url);
                 }}
             >
                 <label className="min-w-[16rem] flex-1">
                     <span className="mb-1 block text-sm text-muted">{t('urlLabel')}</span>
                     <input
+                        id="site-url"
                         type="url"
                         value={url}
                         onChange={(event) => setUrl(event.target.value)}
@@ -181,11 +186,14 @@ export default function SiteProfiles() {
                         autoComplete="off"
                         spellCheck={false}
                         className="w-full rounded-lg border border-control bg-transparent px-3 py-2 text-sm outline-none transition-colors focus:border-ink"
+                        required
+                        {...fields.field('site-url')}
                     />
                 </label>
-                <button type="submit" className={buttonPrimarySmall} disabled={busy || url.trim() === ''}>
+                <button type="submit" className={buttonSecondary} disabled={busy}>
                     <BusyLabel busy={busy} busyText={t('learning')}>{t('learn')}</BusyLabel>
                 </button>
+                {fields.message('site-url')}
             </form>
 
             {message && (
@@ -195,7 +203,7 @@ export default function SiteProfiles() {
             )}
 
             {profiles === null ? null : profiles.length === 0 ? (
-                <p className="font-serif text-muted">{t('none')}</p>
+                <EmptyState text={t('none')} hint={t('noneHint')} />
             ) : (
                 <ul className="flex flex-col gap-4">
                     {profiles.map((entry) => (
@@ -233,7 +241,7 @@ export default function SiteProfiles() {
                             <div className="mt-3 flex flex-wrap gap-3">
                                 <button
                                     type="button"
-                                    className="text-sm underline underline-offset-4 disabled:opacity-50"
+                                    className="text-sm underline underline-offset-4 disabled:text-faint"
                                     disabled={busy}
                                     onClick={() => void learn(entry.learnedFrom)}
                                 >
@@ -284,7 +292,7 @@ export default function SiteProfiles() {
                                     {source.web && !learned && source.ai > 0 && source.example && (
                                         <button
                                             type="button"
-                                            className="mt-1 min-h-8 text-sm underline underline-offset-4 disabled:opacity-50"
+                                            className="mt-1 min-h-11 text-sm underline underline-offset-4 disabled:text-faint"
                                             disabled={busy}
                                             onClick={() => void learn(source.example!)}
                                         >

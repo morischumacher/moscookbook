@@ -5,11 +5,12 @@ import ReportPhotos, { type ReportPhoto } from '@/components/admin/ReportPhotos'
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatDateTime } from '@/lib/formatDate';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonSecondary } from '@/lib/ui';
 import { useCopy } from '@/components/ui/useCopy';
 import { useConfirm } from '@/components/ui/useConfirm';
 import Loading from '@/components/ui/Loading';
 import { CardActions, DoneFold, ItemCard, KindBadge, NextStep, SectionHeading, SelectionBar, SelectToggle, useSelection, WithAiNote } from './ReportSections';
+import { useLoaderHold } from '@/components/ui/useLoader';
 
 interface ErrorRow {
     photos: ReportPhoto[];
@@ -53,6 +54,8 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
 
     const [lists, setLists] = useState<Lists>({ todo: [], done: [], withAi: 0 });
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [error, setError] = useState('');
     const [expanded, setExpanded] = useState<number | null>(null);
     const [doneOpen, setDoneOpen] = useState(false);
@@ -149,7 +152,7 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
             </button>
         );
 
-    if (loading) return <Loading label={t('loading')} />;
+    if (holdLoading) return <Loading label={t('loading')} />;
 
     return (
         <div>
@@ -206,7 +209,7 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
                                         work={row.work}
                                         photoCount={row.photos.length}
                                         key={`w-${row.id}-${row.work?.id ?? 0}`}
-                                        buttonClassName={buttonPrimarySmall}
+                                        buttonClassName={buttonSecondary} // outlined: one per card, so never the page's one filled action (D6 R1-11)
                                         onChange={() => void load()}
                                     />
                                     <button type="button" disabled={busy} onClick={() => void setResolved([row.id], true)} className={buttonSecondary}>

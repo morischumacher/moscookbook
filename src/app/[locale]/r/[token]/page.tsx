@@ -9,6 +9,7 @@ import prisma from '@/lib/prisma';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { shareUrl } from '@/lib/shareToken';
 import { loadRatingSummary } from '@/lib/ratingSummary';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * A recipe someone was given a link to.
@@ -73,7 +74,7 @@ export async function generateMetadata({
     const url = shareUrl(getSiteUrl(), locale, token);
 
     return {
-        title: `${recipe.title} — mo'scookbook`,
+        title: `${recipe.title} — ${APP_NAME}`,
         description,
         // The link is secret, and a page a search engine has indexed is not.
         // The preview cards below still work: WhatsApp, Signal and iMessage
@@ -81,7 +82,7 @@ export async function generateMetadata({
         robots: { index: false, follow: false, nocache: true },
         openGraph: {
             type: 'article',
-            siteName: "mo'scookbook",
+            siteName: APP_NAME,
             locale,
             title: recipe.title,
             description,

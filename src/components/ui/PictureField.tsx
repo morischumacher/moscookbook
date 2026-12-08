@@ -75,7 +75,7 @@ export default function PictureField({
                         type="button"
                         onClick={() => input.current?.click()}
                         disabled={busy}
-                        className="font-medium underline underline-offset-4 disabled:opacity-50"
+                        className="font-medium underline underline-offset-4 disabled:text-faint"
                     >
                         <BusyLabel busy={busy} busyText={t('uploading')}>
                             {value ? t('replacePicture') : t('choosePicture')}
@@ -85,7 +85,7 @@ export default function PictureField({
                         <button
                             type="button"
                             onClick={() => onChange('')}
-                            className="text-muted underline underline-offset-4 hover:text-danger"
+                            className="underline underline-offset-4 text-danger"
                         >
                             {t('removePicture')}
                         </button>

@@ -55,7 +55,9 @@ export async function POST(req: NextRequest) {
         const tokenHash = hashToken(token);
 
         const claimed = await prisma.authToken.updateMany({
-            where: { tokenHash, purpose: 'reset', usedAt: null, expiresAt: { gt: now } },
+            // A link mailed before password sign-in was switched off does not
+            // switch it back on (PLAN L-7).
+            where: { tokenHash, purpose: 'reset', usedAt: null, expiresAt: { gt: now }, user: { passwordEnabled: true } },
             data: { usedAt: now },
         });
 

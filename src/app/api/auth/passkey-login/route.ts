@@ -4,7 +4,7 @@ import prisma from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { sessionUserFrom } from '@/lib/session';
 import { clientKey, rateLimitShared } from '@/lib/rateLimitShared';
-import { freshChallenge, relyingParty } from '@/lib/passkeys';
+import { relyingParty, spendChallenge } from '@/lib/passkeys';
 import { failed } from '@/lib/reportServerError';
 
 /**
@@ -19,13 +19,16 @@ export async function POST(req: NextRequest) {
     }
 
     const session = await getSession();
-    const challenge = freshChallenge(session.passkey, 'login');
+    const response = (await req.json().catch(() => null)) as AuthenticationResponseJSON | null;
+    const { challenge, rest } = spendChallenge(session.passkeys, 'login', response?.response?.clientDataJSON);
+    session.passkeys = rest;
     session.passkey = undefined;
 
-    const response = (await req.json().catch(() => null)) as AuthenticationResponseJSON | null;
+    // An answer to a challenge that expired or was never given here: the person's wait, not our failure – said as
+    // such (`stale`), and not reported as a server error.
     if (!challenge || !response?.id) {
         await session.save();
-        return NextResponse.json({ message: 'That took too long. Please try again.' }, { status: 400 });
+        return NextResponse.json({ message: 'That took too long. Please try again.', reason: 'stale' }, { status: 400 });
     }
 
     const passkey = await prisma.passkey.findUnique({

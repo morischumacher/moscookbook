@@ -7,6 +7,9 @@ import { formatDate } from '@/lib/formatDate';
 import { buttonPrimarySmall } from '@/lib/ui';
 import Loading from '@/components/ui/Loading';
 import type { NameCheck } from '@/lib/inviteName';
+import { BusyLabel } from '@/components/ui/Busy';
+import { useLoaderHold } from '@/components/ui/useLoader';
+import EmptyState from '@/components/ui/EmptyState';
 
 interface Invite {
     id: number;
@@ -34,8 +37,12 @@ export default function InvitationList() {
 
     const [invites, setInvites] = useState<Invite[]>([]);
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [creating, setCreating] = useState(false);
     const [firstName, setFirstName] = useState('');
+    // Said at the field when "Create" is pressed without a name, instead of a button that is grey for no stated reason (D2 B7).
+    const [nameMissing, setNameMissing] = useState(false);
     const [lastName, setLastName] = useState('');
     const [check, setCheck] = useState<NameCheck>({ state: 'free' });
     const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -89,6 +96,11 @@ export default function InvitationList() {
         `${window.location.origin}/${locale}/register?invite=${encodeURIComponent(code)}`;
 
     const create = async () => {
+        if (firstName.trim() === '') {
+            setNameMissing(true);
+            document.getElementById('invite-first-name')?.focus();
+            return;
+        }
         setCreating(true);
         setError('');
         try {
@@ -146,34 +158,44 @@ export default function InvitationList() {
 
             <div className="flex flex-col gap-3 border-b border-line py-6">
                 <div className="flex flex-col gap-3 sm:flex-row">
+                    <label className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-sm font-medium">{t('firstNamePlaceholder')}</span>
                     <input
                         type="text"
                         value={firstName}
                         onChange={(event) => {
                             setFirstName(event.target.value);
+                            setNameMissing(false);
                             if (event.target.value.trim() === '') setCheck({ state: 'free' });
                         }}
-                        placeholder={t('firstNamePlaceholder')}
-                        // A placeholder is not a label: it vanishes the moment
-                        // somebody types, taking the only explanation with it.
-                        aria-label={t('firstNamePlaceholder')}
-                        aria-invalid={clash}
+                        // Named by the visible label around it: a placeholder
+                        // vanishes the moment somebody types (D6 R1-7).
+                        id="invite-first-name"
+                        aria-invalid={clash || nameMissing}
+                        aria-describedby={nameMissing ? 'invite-first-name-error' : undefined}
                         autoComplete="off"
-                        className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
+                        className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
                     />
+                    </label>
                     {needsLastName && (
+                        <label className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="text-sm font-medium">{t('lastNamePlaceholder')}</span>
                         <input
                             type="text"
                             value={lastName}
                             onChange={(event) => setLastName(event.target.value)}
-                            placeholder={t('lastNamePlaceholder')}
-                            aria-label={t('lastNamePlaceholder')}
                             autoComplete="off"
-                            className="min-w-0 flex-1 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
+                            className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none focus:border-ink"
                         />
+                        </label>
                     )}
                 </div>
 
+                {nameMissing && (
+                    <p id="invite-first-name-error" className="text-sm font-medium text-danger">
+                        {t('firstNameMissing')}
+                    </p>
+                )}
                 {clash && (
                     <p role="status" className="text-sm text-danger">
                         {check.state === 'firstTaken'
@@ -190,19 +212,20 @@ export default function InvitationList() {
                 <button
                     type="button"
                     onClick={create}
-                    disabled={creating || firstName.trim() === '' || clash}
+                    disabled={creating || clash}
+                    // disabled-ok: the clash sentence above says why
                     className={buttonPrimarySmall}
                 >
-                    {creating ? t('creating') : t('create')}
+                    <BusyLabel busy={creating} busyText={t('creating')}>{t('create')}</BusyLabel>
                 </button>
             </div>
 
             {error && <p className="py-4 text-sm text-danger">{error}</p>}
 
-            {loading ? (
+            {holdLoading ? (
                 <Loading label={t('loading')} className="py-20" />
             ) : invites.length === 0 ? (
-                <p className="py-20 text-center text-muted">{t('none')}</p>
+                <EmptyState text={t('none')} hint={t('noneHint')} />
             ) : (
                 <ul className="divide-y divide-line">
                     {invites.map((invite) => (
@@ -242,7 +265,7 @@ export default function InvitationList() {
                                     confirmLabel={t('revoke')}
                                     destructive
                                     onConfirm={() => revoke(invite)}
-                                    className="underline underline-offset-4 hover:text-danger"
+                                    className="underline underline-offset-4 text-danger"
                                 />
                             </div>
                         </li>

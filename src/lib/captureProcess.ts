@@ -22,6 +22,7 @@ import { recipeElsewhere } from './socialHints';
 import { instagramEmbedUrl, instagramShortcode, readInstagramEmbed } from './instagram';
 import { bestCaptionTrack, captionText, captionTracksFrom } from './youtubeCaptions';
 import { dishName, handleFromUrl, NO_ACCOUNT_SITES, pickResult, resultsFromSearchHtml, resultsFromWpJson, searchUrls, sitesInText } from './authorSite';
+import { logError } from './log';
 
 // The public shapes, re-exported: routes and tests import them from here.
 export type { ProcessableCapture, ProcessedCapture, ProcessOptions } from './captureTypes';
@@ -608,7 +609,7 @@ async function processImage(
     } catch (error) {
         // A missing key, a rate limit, a bad month at every provider. None of
         // it is worth losing the screenshot over.
-        console.error('Reading a picture failed:', error);
+        logError('Reading a picture failed', error);
         return outcome(
             'needsWork',
             withPicture,
@@ -770,7 +771,7 @@ async function readCapture(capture: ProcessableCapture, ai: AiCapability, option
     } catch (error) {
         // The raw capture is still in the database, so this is recoverable:
         // the inbox offers a retry once the cause is fixed.
-        console.error('Capture processing error:', error);
+        logError('Capture processing error', error);
         return outcome('failed', null, reason('somethingWrong'));
     }
 }
@@ -911,7 +912,7 @@ export async function readWithAiOnly(
                     return outcome(status, draft, reasonFor(status, draft, trace, 'page'), trace, 'ai');
                 }
             } catch (error) {
-                console.error('Reading with the model alone failed:', error);
+                logError('Reading with the model alone failed', error);
                 if (!capture.imageUrl) {
                     return outcome('needsWork', null, reason('somethingWrong'), { provider, asked: true, failed: true }, 'rules+ai-failed');
                 }
@@ -922,7 +923,7 @@ export async function readWithAiOnly(
         if (capture.imageUrl) return onlyIfRead(await processImage(capture.imageUrl, ai, options, { more: capture.moreImageUrls ?? [], sourceUrl: capture.sourceUrl }));
         return outcome('failed', null, reason('nothingSent'));
     } catch (error) {
-        console.error('Capture processing error:', error);
+        logError('Capture processing error', error);
         return outcome('failed', null, reason('somethingWrong'));
     }
 }

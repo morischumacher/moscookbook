@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DIET_TAGS, normaliseTags } from '@/lib/tags';
 import { labelClass } from './formStyles';
+import { hint } from '@/lib/ui';
 
 /**
  * The recipe's tags: typed, one at a time (Enter or a comma adds one), shown
@@ -44,7 +45,7 @@ export default function TagField({
                             type="button"
                             onClick={() => onChange(value.filter((entry) => entry !== tag))}
                             aria-label={t('removeTag', { tag: label(tag) })}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-danger"
+                            className="-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-danger"
                         >
                             ×
                         </button>
@@ -70,7 +71,7 @@ export default function TagField({
                 />
             </div>
 
-            <p className="mt-2 text-sm text-muted">{t('tagsHint')}</p>
+            <p className={`mt-2 ${hint}`}>{t('tagsHint')}</p>
         </div>
     );
 }

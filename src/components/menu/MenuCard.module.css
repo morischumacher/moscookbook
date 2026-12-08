@@ -15,6 +15,21 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 
+/* Still paper in dark mode, but paper in a dim room (D6 R1-6): at full brightness it was a glaring island on black.
+   A filter dims everything on it alike, so its own contrasts stay as they are; print is untouched. */
+@media screen and (prefers-color-scheme: dark) {
+  .card {
+    filter: brightness(0.82);
+  }
+}
+
+/* The global heading colour follows the page's scheme (app/globals.css); on the
+   card's paper that made the title light-on-cream in dark mode. The card's own
+   ink instead – each style's heading colours below still win (more specific). */
+.card :is(h1, h2, h3) {
+  color: inherit;
+}
+
 .logo {
   margin: 0 auto 2rem;
   display: flex;

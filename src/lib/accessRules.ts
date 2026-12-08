@@ -1,3 +1,5 @@
+import { getSiteUrl } from './siteUrl';
+
 /**
  * Who may see which page.
  *
@@ -39,7 +41,7 @@ export type Access =
      * `/recipe/<slug>/edit` tomorrow falls back to needing an account, rather
      * than inheriting a door somebody opened for a different purpose.
      *
-     * Each of the three pages must enforce it, and check:design refuses to
+     * Each of the three pages must enforce it, and check:ui-rules refuses to
      * let the recipe one stop.
      */
     | 'decides';
@@ -158,15 +160,15 @@ export function apiAccess(pathname: string): ApiAccess {
  * Two headers, both set by the browser and neither settable by a page:
  *
  * `Sec-Fetch-Site` says where the request came from relative to its target.
- * `cross-site` is refused outright. `same-origin`, `none` (typed into the
- * address bar, or a non-browser client) and absent (older browsers, curl,
- * the iPhone shortcut) are allowed through to the next check.
+ * `cross-site` is refused outright, and so is `same-site`: another app under
+ * the same domain is same-site, and Lax lets its forms carry the cookie.
  *
- * `Origin` is compared, host to host, with the `Host` the request arrived on.
- * A request with no `Origin` at all is allowed: that is what a non-browser
- * client sends, and a non-browser client has no cookie jar to be tricked out
- * of. It is also what some browsers send on a same-origin GET, but GETs are
- * not checked here.
+ * `Origin` is compared, exactly, with the origins the configuration allows
+ * (allowedOrigins) – never with the `Host` the request names, which is the
+ * request's own word (PLAN §3 L-5). A write without `Origin` is refused when it
+ * carries the session cookie, unless the browser says `same-origin`; without
+ * the cookie it is a non-browser client (the iPhone shortcut with its capture
+ * token, curl, the scheduler) with no cookie jar to be tricked out of.
  *
  * Reads are not checked. A cross-site GET carries the cookie under Lax and
  * always has; refusing it would break links from anywhere, and a GET that
@@ -174,26 +176,45 @@ export function apiAccess(pathname: string): ApiAccess {
  */
 const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
+/** Session cookie names, the current one and the one before December 2026. */
+const SESSION_COOKIE = /(?:^|;\s*)(?:__Host-cookbook_session|cookbook_session|mos_cookbook_session)=/;
+
+/**
+ * The origins a browser may write from: the configured site and its www form, plus this deployment as
+ * the platform names it (`VERCEL_URL`, so a preview can be used). Never anything from the request.
+ * `cookbook.momacher.com` only redirects and is deliberately not here.
+ */
+export function allowedOrigins(siteUrl: string = getSiteUrl(), deployment = process.env.VERCEL_URL): string[] {
+    const site = new URL(siteUrl);
+    if (site.hostname === 'localhost' || site.hostname === '127.0.0.1') return [site.origin];
+    const bare = site.host.replace(/^www\./, '');
+    const out = [`${site.protocol}//${bare}`, `${site.protocol}//www.${bare}`];
+    const own = deployment?.trim();
+    if (own) out.push(`https://${own.replace(/^https?:\/\//, '').replace(/\/$/, '')}`);
+    return [...new Set(out.map((o) => o.toLowerCase()))];
+}
+
 export function isCrossSiteWrite(
     method: string,
-    headers: { get(name: string): string | null }
+    headers: { get(name: string): string | null },
+    allowed: string[] = allowedOrigins()
 ): boolean {
     if (!MUTATING.has(method.toUpperCase())) return false;
 
+    // cross-site, and same-site too: a sibling under the same domain is same-site, and SameSite=Lax
+    // lets its forms carry the cookie (PLAN §3 L-5).
     const site = headers.get('sec-fetch-site');
-    if (site === 'cross-site') return true;
+    if (site === 'cross-site' || site === 'same-site') return true;
 
     const origin = headers.get('origin');
-    if (!origin) return false;
-
-    // Vercel puts the public host in x-forwarded-host; a request that never
-    // went through a proxy has it in Host. Either is the host the browser
-    // believes it is talking to, which is what Origin must match.
-    const host = headers.get('x-forwarded-host') ?? headers.get('host');
-    if (!host) return true;
+    if (!origin) {
+        if (site === 'same-origin') return false;
+        // Without a session cookie there is nothing to forge (shortcut, curl, the scheduler).
+        return SESSION_COOKIE.test(headers.get('cookie') ?? '');
+    }
 
     try {
-        return new URL(origin).host.toLowerCase() !== host.toLowerCase();
+        return !allowed.includes(new URL(origin).origin.toLowerCase());
     } catch {
         return true;
     }

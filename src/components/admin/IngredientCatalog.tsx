@@ -8,11 +8,15 @@ import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import Sheet from '@/components/ui/Sheet';
 import { Link } from '@/i18n/routing';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chipCount, lead } from '@/lib/ui';
 import { CHOOSABLE_AISLES } from '@/lib/shopping';
 import { unitLabel, type UnitUse } from '@/lib/ingredientUnits';
 import { UNIT_CHOICES } from '@/lib/unitChoice';
 import type { AiDecision, CardUnits } from '@/lib/ingredientDecideDb';
+import Loading from '@/components/ui/Loading';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
+import ScrollRail from '@/components/ui/ScrollRail';
+import SearchField from '@/components/ui/SearchField';
 
 /** A further unit on a card, with its conversion to the main one ("7 Stück = 1 Bund"). */
 interface CardUnit {
@@ -306,12 +310,12 @@ export default function IngredientCatalog() {
         />
     );
 
-    if (items === null) return <p className="text-muted">{note || t('loading')}</p>;
+    if (items === null) return note ? <p className="text-muted">{note}</p> : <Loading label={t('loading')} />;
 
     return (
         <div>
             {dialog}
-            <p className="font-serif text-muted">{t('introCard')}</p>
+            <p className={lead}>{t('introCard')}</p>
 
             <p role="status" className={note ? 'mt-4 rounded-lg bg-surface px-3 py-2 text-sm' : 'sr-only'}>
                 {note}
@@ -328,23 +332,22 @@ export default function IngredientCatalog() {
                     {t('search')}
                 </label>
                 <div className="flex gap-2">
-                    <input
+                    <SearchField
                         id="ingredient-search"
-                        type="search"
+                        className="flex-1"
                         value={query}
                         onChange={(event) => {
                             setQuery(event.target.value);
                             setShown(60);
                         }}
                         placeholder={t('searchAll', { count: items.length })}
-                        className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
                     />
                     <button type="button" disabled={busy !== null} onClick={() => void create(query)} className={`shrink-0 ${buttonSecondary}`}>
                         {t('newIngredient')}
                     </button>
                 </div>
                 {!q && (
-                    <div role="tablist" aria-label={t('views')} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+                    <ScrollRail role="tablist" className="mt-3" label={t('views')}>
                         {views.map((entry) => (
                             <button
                                 key={entry.id}
@@ -361,10 +364,10 @@ export default function IngredientCatalog() {
                                 }`}
                             >
                                 {t(`view_${entry.id}`)}
-                                {entry.count !== null && <span className={`text-xs ${entry.count > 0 && entry.attention ? 'font-semibold' : 'opacity-70'}`}>{entry.count}</span>}
+                                {entry.count !== null && <span className={entry.count > 0 && entry.attention ? 'tabular-nums text-xs font-semibold' : chipCount}>{entry.count}</span>}
                             </button>
                         ))}
-                    </div>
+                    </ScrollRail>
                 )}
 
                 {!q && current === 'decide' ? (
@@ -402,6 +405,7 @@ export default function IngredientCatalog() {
                                 <button
                                     type="button"
                                     disabled={busy !== null || !aiAvailable}
+                                    // disabled-ok: noAiShort stands under the row
                                     title={aiAvailable ? undefined : t('noAiShort')}
                                     onClick={() => void aiResolve({}, 'ai-all')}
                                     className={buttonPrimarySmall}
@@ -410,7 +414,7 @@ export default function IngredientCatalog() {
                                 </button>
                             )}
                         </div>
-                        {!aiAvailable && questionCount > 0 && <p className="mt-1 text-xs text-faint">{t('noAiShort')}</p>}
+                        {!aiAvailable && questionCount > 0 && <p /* empty-ok: not a list: a note that the AI is off */ className="mt-1 text-xs text-faint">{t('noAiShort')}</p>}
 
                         <ul className="mt-3 flex flex-col gap-3">
                             {doubles.slice(0, shown).map((pair) => {
@@ -572,7 +576,7 @@ export default function IngredientCatalog() {
                                                 mergeSheet.filter((id) => id !== item.id),
                                             )
                                         }
-                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line px-3 text-left hover:border-ink disabled:opacity-50"
+                                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-control px-3 text-left hover:border-ink disabled:text-faint"
                                     >
                                         <span>
                                             {item.de || '—'} · {item.en || '—'}
@@ -612,11 +616,13 @@ function describe(decision: AiDecision, t: ReturnType<typeof useTranslations>, l
     }
 }
 
-/** "Let the AI decide", on every question; greyed out without an AI. */
+/** "Let the AI decide", on every question; not there without an AI. */
 function AiButton({ busy, id, available, onClick }: { busy: string | null; id: string; available: boolean; onClick: (key: string) => void }) {
     const t = useTranslations('Ingredients');
+    // Without an AI it is not offered at all: the panel says once that the AI is off (D2 B7).
+    if (!available) return null;
     return (
-        <button type="button" disabled={busy !== null || !available} title={available ? undefined : t('noAiShort')} onClick={() => onClick(id)} className={buttonSecondary}>
+        <button type="button" disabled={busy !== null} onClick={() => onClick(id)} className={buttonSecondary}>
             <BusyLabel busy={busy === id}>{t('aiDecide')}</BusyLabel>
         </button>
     );
@@ -673,13 +679,14 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
     const [draft, setDraft] = useState('');
     // The row's name, editable too: an import that read "2 Inches daikon radish" put the unit into it.
     const [draftName, setDraftName] = useState('');
+    const fields = useFieldCheck();
     const number = (text: string) => Number(text.replace(',', '.'));
     const ready = number(a) > 0 && number(b) > 0;
     const unit = unitLabel(question.unit, locale);
     const main = unitLabel(question.main, locale);
     const field = 'w-16 rounded-lg border border-control bg-page px-2 py-1 text-base outline-none focus:border-ink';
     const inline = 'inline-flex min-h-6 items-center';
-    const chip = 'min-h-9 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+    const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-faint';
     const key = `ai-u-${question.itemId}-${question.family}`;
     return (
         <li className="rounded-xl border border-line bg-surface p-3">
@@ -693,21 +700,25 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                     <li key={row.rowId} className="flex flex-wrap items-center gap-x-2">
                         {editing === row.rowId ? (
                             <form
+                                {...fields.formProps}
                                 className="flex w-full flex-wrap items-center gap-2 py-1"
                                 onSubmit={(event) => {
                                     event.preventDefault();
-                                    if (!draft.trim()) return;
+                                    if (!fields.check()) return;
                                     handlers.onRow(row.rowId, draft.trim(), draftName.trim() && draftName.trim() !== row.name ? draftName.trim() : undefined);
                                     setEditing(null);
                                 }}
                             >
                                 <input
+                                    id={`row-amount-${row.rowId}`}
                                     value={draft}
                                     onChange={(event) => setDraft(event.target.value)}
                                     aria-label={t('rowAmount', { recipe: row.title })}
                                     placeholder={t('rowAmountPlaceholder')}
                                     autoFocus
+                                    required
                                     className={`${field} w-32`}
+                                    {...fields.field(`row-amount-${row.rowId}`)}
                                 />
                                 <input
                                     value={draftName}
@@ -715,12 +726,14 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                                     aria-label={t('rowName', { recipe: row.title })}
                                     className={`${field} min-w-0 flex-1 basis-48`}
                                 />
-                                <button type="submit" disabled={busy !== null || !draft.trim()} className={buttonPrimarySmall}>
+                                {/* loader-ok: the form closes on submit; the row's own status says when it is saved. */}
+                                <button type="submit" disabled={busy !== null} className={buttonPrimarySmall}>
                                     {t('save')}
                                 </button>
                                 <button type="button" onClick={() => setEditing(null)} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">
                                     {t('cancel')}
                                 </button>
+                                {fields.message(`row-amount-${row.rowId}`)}
                             </form>
                         ) : (
                             <>
@@ -750,7 +763,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                 ))}
             </ul>
             {question.rows.length > 3 && (
-                <button type="button" aria-expanded={all} onClick={() => setAll((on) => !on)} className="mt-1 min-h-9 text-xs text-muted underline underline-offset-4 hover:text-ink">
+                <button type="button" aria-expanded={all} onClick={() => setAll((on) => !on)} className="mt-1 min-h-11 text-xs text-muted underline underline-offset-4 hover:text-ink">
                     {all ? t('fewer') : t('moreRows', { count: question.rows.length - 3 })}
                 </button>
             )}
@@ -762,17 +775,21 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
                 {!ready && <span className="text-xs text-faint">{t('convMissing')}</span>}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
+                {/* disabled-ok: convMissing stands next to the fields */}
                 {question.keepable && (
                     <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'keep', number(a), number(b))} className={chip}>
                         {t('qKeep', { unit })}
                     </button>
                 )}
+                {/* disabled-ok: convMissing stands next to the fields */}
                 <button type="button" disabled={busy !== null || !ready} onClick={() => handlers.onResolve(question, 'convert', number(a), number(b))} className={chip}>
                     {t('qRemove', { unit, main })}
                 </button>
-                <button type="button" disabled={busy !== null || !aiAvailable} title={aiAvailable ? undefined : t('noAiShort')} onClick={() => handlers.onAi(question, key)} className={chip}>
-                    <BusyLabel busy={busy === key}>{t('aiDecide')}</BusyLabel>
-                </button>
+                {aiAvailable && (
+                    <button type="button" disabled={busy !== null} onClick={() => handlers.onAi(question, key)} className={chip}>
+                        <BusyLabel busy={busy === key}>{t('aiDecide')}</BusyLabel>
+                    </button>
+                )}
             </div>
             {!question.keepable && <p className="mt-2 text-xs text-faint">{t('qNotEuropean', { unit })}</p>}
         </li>
@@ -862,7 +879,7 @@ function ItemRow({
                 aria-checked={selected}
                 aria-label={t('selectName', { name: first || second })}
                 onClick={onSelect}
-                className="flex h-11 w-9 shrink-0 items-center justify-center"
+                className="flex h-11 w-11 shrink-0 items-center justify-center"
             >
                 <span aria-hidden className={`flex h-5 w-5 items-center justify-center rounded-md border text-xs ${selected ? 'border-transparent bg-ink text-page' : 'border-control'}`}>
                     {selected ? '✓' : ''}
@@ -928,6 +945,7 @@ function ItemRow({
                     <button
                         type="button"
                         disabled={saving || (!de.trim() && !en.trim())}
+                        // disabled-ok: nameNeeded stands under it
                         onClick={async () => {
                             setSaving(true);
                             setProblem(null);
@@ -941,6 +959,7 @@ function ItemRow({
                         <BusyLabel busy={saving}>{t('save')}</BusyLabel>
                     </button>
                 )}
+                {dirty && !de.trim() && !en.trim() && <p className="text-xs text-faint">{t('nameNeeded')}</p>}
                 {/* Why it did not save, at the button: another card has the name — merge into it — or what went wrong. */}
                 {problem && (
                     <div role="alert" className="rounded-xl border border-line bg-surface p-3 text-sm">
@@ -966,7 +985,7 @@ function ItemRow({
                     <select
                         value={item.aisle ?? ''}
                         onChange={(event) => void onSave({ de: item.de, en: item.en, aliases: item.aliases, enAliases: item.enAliases, aisle: event.target.value || null })}
-                        className="min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink"
+                        className="min-h-11 rounded-lg border border-control bg-transparent px-2 text-sm text-ink"
                     >
                         <option value="">{t('aisleAuto', { aisle: tShop(`aisle.${item.ruleAisle}`) })}</option>
                         {CHOOSABLE_AISLES.map((aisle) => (
@@ -986,7 +1005,7 @@ function ItemRow({
                     )}
                     {item.stock && <span className="text-xs text-faint">{t('stockExplain')}</span>}
                     {item.uses === 0 && (
-                        <button type="button" onClick={onDelete} className="ml-auto min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-danger">
+                        <button type="button" onClick={onDelete} className="ml-auto min-h-11 px-2 text-sm underline underline-offset-4 text-danger">
                             {t('delete')}
                         </button>
                     )}
@@ -1025,7 +1044,7 @@ function CardUnits({
     const number = (text: string) => Number(text.replace(',', '.'));
     const dirty = JSON.stringify(rows) !== JSON.stringify(initial);
     const valid = rows.every((row) => number(row.a) > 0 && number(row.b) > 0);
-    const select = 'min-h-9 rounded-lg border border-control bg-transparent px-2 text-sm text-ink';
+    const select = 'min-h-11 rounded-lg border border-control bg-transparent px-2 text-sm text-ink';
     const field = 'w-16 rounded-lg border border-control bg-transparent px-2 py-1 text-base outline-none focus:border-ink';
     const main = item.main;
     return (
@@ -1088,7 +1107,7 @@ function CardUnits({
                                 type="button"
                                 onClick={() => setRows((now) => now.filter((_, at) => at !== index))}
                                 aria-label={t('removeUnit', { unit: unitLabel(row.unit, locale) })}
-                                className="flex h-9 w-9 items-center justify-center text-faint hover:text-danger"
+                                className="flex h-11 w-11 items-center justify-center text-faint hover:text-danger"
                             >
                                 ×
                             </button>
@@ -1109,7 +1128,7 @@ function CardUnits({
                     <button
                         type="button"
                         onClick={() => setRows((now) => [...now, { unit: choices.find((unit) => unit !== main && !now.some((row) => row.unit === unit)) ?? '', a: '1', b: '' }])}
-                        className="min-h-9 rounded-full border border-control px-3 text-xs hover:border-ink"
+                        className="min-h-11 rounded-full border border-control px-3 text-xs hover:border-ink"
                     >
                         {t('addUnit')}
                     </button>
@@ -1117,6 +1136,7 @@ function CardUnits({
                         <button
                             type="button"
                             disabled={busy || !valid}
+                            // disabled-ok: convMissing stands next to it when a field is empty
                             onClick={() =>
                                 onUnits(
                                     main,

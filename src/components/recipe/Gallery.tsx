@@ -108,6 +108,7 @@ export default function Gallery({
                                 className={`relative block shrink-0 overflow-hidden border-2 transition-colors ${hero ? 'h-11 w-14 rounded-lg' : 'h-16 w-20 rounded-md'
                                     } ${index === selected
                                         ? hero ? 'border-white' : 'border-ink'
+                                        // contrast-ok: a thumbnail, not text – the one shown stands out from the rest.
                                         : 'border-transparent opacity-70 hover:opacity-100'
                                     }`}
                             >

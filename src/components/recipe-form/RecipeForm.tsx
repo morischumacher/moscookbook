@@ -17,13 +17,14 @@ import TagField from './TagField';
 import IngredientEditor, { EMPTY_ROW } from './IngredientEditor';
 import { fieldClass, labelClass } from './formStyles';
 import QuickImport, { type ImportedDraft } from './QuickImport';
-import { buttonPrimary, buttonSecondary } from '@/lib/ui';
+import { buttonPrimary, buttonSecondary, hint } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
 import LabelPicker from './LabelPicker';
 import DietPicker from './DietPicker';
 import { CATEGORY_PRESETS, CUISINE_PRESETS } from '@/lib/recipeLabels';
 import { KNOWN_TAGS } from '@/lib/tags';
 import { followedRows, syncedRows } from '@/lib/ingredientMatch';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 export interface RecipeFormValues {
     id?: number;
@@ -85,6 +86,7 @@ export default function RecipeForm({
     version?: string;
 }) {
     const t = useTranslations('RecipeForm');
+    const fields = useFieldCheck();
     const router = useRouter();
 
     const initialIngredients = useMemo(() => {
@@ -123,7 +125,9 @@ export default function RecipeForm({
         guessLanguage([title, description, instructions, ...ingredients.map((row) => row.item)].join(' '));
 
     const [preview, setPreview] = useState(false);
-    const [saving, setSaving] = useState(false);
+    // Which of the three save buttons is working: each says so itself (D5), and all three wait.
+    const [savingAs, setSavingAs] = useState<'save' | 'draft' | 'inbox' | null>(null);
+    const saving = savingAs !== null;
     const [error, setError] = useState('');
 
     /**
@@ -293,6 +297,7 @@ export default function RecipeForm({
 
     const handleSubmit = async (event: React.FormEvent, isDraft = false) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
 
         // A row with no ingredient is no row, whatever its other fields hold ("(optional)" ticked on the empty last row).
@@ -312,7 +317,7 @@ export default function RecipeForm({
             return;
         }
 
-        setSaving(true);
+        setSavingAs(isDraft ? 'draft' : 'save');
         let saved = false;
         try {
             const endpoint = mode === 'create' ? '/api/recipes' : `/api/recipes/${initial?.id}`;
@@ -375,7 +380,7 @@ export default function RecipeForm({
         } catch {
             failWith(t('saveFailed'));
         } finally {
-            if (!saved) setSaving(false);
+            if (!saved) setSavingAs(null);
         }
     };
 
@@ -383,7 +388,7 @@ export default function RecipeForm({
     const saveToInbox = async () => {
         if (!captureId) return;
         setError('');
-        setSaving(true);
+        setSavingAs('inbox');
         let saved = false;
         try {
             const res = await fetch(`/api/capture/${captureId}`, {
@@ -414,7 +419,7 @@ export default function RecipeForm({
         } catch {
             failWith(t('saveFailed'));
         } finally {
-            if (!saved) setSaving(false);
+            if (!saved) setSavingAs(null);
         }
     };
 
@@ -452,7 +457,7 @@ export default function RecipeForm({
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-8">
                 <div>
                     <label htmlFor="title" className={labelClass}>{t('title')}</label>
                     <input
@@ -462,16 +467,19 @@ export default function RecipeForm({
                         onChange={(event) => setTitle(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('title')}
                     />
+                    {fields.message('title')}
                 </div>
 
                 <div>
                     <label htmlFor="slug" className={labelClass}>{t('slug')}</label>
                     <div className="flex items-center gap-2">
-                        <span className="shrink-0 text-sm text-muted">/recipe/</span>
+                        <span className="shrink-0 text-sm text-muted">…/</span>
                         <input
                             id="slug"
                             type="text"
+                            aria-describedby="slug-hint"
                             value={slug}
                             onChange={(event) => {
                                 setSlugTouched(true);
@@ -492,6 +500,8 @@ export default function RecipeForm({
                             </button>
                         )}
                     </div>
+                    {/* Said in words, not as the path's English "/recipe/" (D2 B19). */}
+                    <p id="slug-hint" className="mt-2 text-sm text-muted">{t('slugHint')}</p>
                 </div>
 
                 <div>
@@ -545,7 +555,7 @@ export default function RecipeForm({
                             placeholder="4"
                             className={fieldClass}
                         />
-                        <p className="mt-1 text-xs text-muted">{t('servingsHint')}</p>
+                        <p className={`mt-1 ${hint}`}>{t('servingsHint')}</p>
                     </div>
                     <div>
                         <label htmlFor="prepMinutes" className={labelClass}>{t('prepMinutes')}</label>
@@ -620,6 +630,7 @@ export default function RecipeForm({
                             <ReactMarkdown components={{ img: StorePicture }}>{instructions || t('previewEmpty')}</ReactMarkdown>
                         </div>
                     ) : (
+                        <>
                         <textarea
                             id="instructions"
                             value={instructions}
@@ -628,7 +639,10 @@ export default function RecipeForm({
                             rows={14}
                             placeholder={t('instructionsPlaceholder')}
                             className={fieldClass + ' font-mono text-sm'}
+                            {...fields.field('instructions')}
                         />
+                        {fields.message('instructions')}
+                        </>
                     )}
 
                     {/* Under the method, because that is where both buttons
@@ -667,7 +681,7 @@ export default function RecipeForm({
                             className={fieldClass + ' text-sm'}
                         />
                     )}
-                    <p className="mt-1 text-xs text-muted">{t('tipsHint')}</p>
+                    <p className={`mt-1 ${hint}`}>{t('tipsHint')}</p>
                 </div>
 
                 <TranslationPanel
@@ -688,19 +702,21 @@ export default function RecipeForm({
                     onKnown={(index, names, rows) => setIngredients((current) => syncedRows(current, rows, index, names[language]))}
                 />
 
-                <div className="flex flex-wrap items-center gap-4">
+                {/* Sticks to the bottom while the form is on screen (D2 B9): on a phone the form is some 4600 px
+                    long, and "Create recipe" was only at its very end, out of the thumb's reach. */}
+                <div className="sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
                     <button
                         type="submit"
                         disabled={saving}
                         className={buttonPrimary}
                     >
-                        <BusyLabel busy={saving} busyText={t('saving')}>
+                        <BusyLabel busy={savingAs === 'save'} busyText={t('saving')}>
                             {mode === 'create' ? t('create') : t('save')}
                         </BusyLabel>
                     </button>
                     {captureId && (
                         <button type="button" disabled={saving} onClick={() => void saveToInbox()} className={buttonSecondary}>
-                            {t('saveToInbox')}
+                            <BusyLabel busy={savingAs === 'inbox'} busyText={t('saving')}>{t('saveToInbox')}</BusyLabel>
                         </button>
                     )}
                     <button
@@ -709,7 +725,7 @@ export default function RecipeForm({
                         onClick={(event) => void handleSubmit(event, true)}
                         className={buttonSecondary}
                     >
-                        {t('saveAsDraft')}
+                        <BusyLabel busy={savingAs === 'draft'} busyText={t('saving')}>{t('saveAsDraft')}</BusyLabel>
                     </button>
                     <button
                         type="button"

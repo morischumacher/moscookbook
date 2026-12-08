@@ -5,9 +5,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { formatDate } from '@/lib/formatDate';
 import { messageFrom, sayable } from '@/lib/apiMessage';
-import { buttonPrimarySmall, chip } from '@/lib/ui';
+import { buttonPrimarySmall, buttonSecondary, chip } from '@/lib/ui';
 import Loading from '@/components/ui/Loading';
 import { BusyLabel } from '@/components/ui/Busy';
+import { useLoaderHold } from '@/components/ui/useLoader';
 
 /**
  * Where the AI keys are set.
@@ -72,6 +73,8 @@ export default function AiKeys() {
     const [proxy, setProxy] = useState<boolean | null>(null);
     const [smallFirst, setSmallFirst] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
+    // Stays its minimum time once shown, so a quick answer after 300 ms is not a flicker (D5).
+    const holdLoading = useLoaderHold(loading);
     const [error, setError] = useState('');
 
     /** Which provider the card is showing. */
@@ -251,7 +254,7 @@ export default function AiKeys() {
         }
     };
 
-    if (loading) return <Loading label={t('loading')} />;
+    if (holdLoading) return <Loading label={t('loading')} />;
 
     // "Configured" for the menu, "usable" for the sentence about what runs:
     // an untested key is set up and is not being used, and saying otherwise
@@ -301,7 +304,7 @@ export default function AiKeys() {
                 <p className="mt-3 text-sm text-muted">{t(`modeHelp_${mode}`)}</p>
 
                 {mode !== 'off' && configured.length === 0 && (
-                    <p className="mt-3 text-sm text-faint">{t('noKeysYet')}</p>
+                    <p /* empty-ok: the form to add one is right below */ className="mt-3 text-sm text-faint">{t('noKeysYet')}</p>
                 )}
             </section>
 
@@ -403,6 +406,7 @@ export default function AiKeys() {
                             type="button"
                             onClick={() => save(chosen)}
                             disabled={busy || (!keyDraft.trim() && modelDraft === null)}
+                            // disabled-ok: nothingToSave stands beside it
                             className={buttonPrimarySmall}
                         >
                             <BusyLabel busy={busy} busyText={t('saving')}>{t('save')}</BusyLabel>
@@ -412,10 +416,13 @@ export default function AiKeys() {
                             type="button"
                             onClick={runTest}
                             disabled={busy || current.origin === 'none'}
+                            // disabled-ok: testNeedsKey stands beside it
                             className="text-sm underline underline-offset-4 disabled:text-faint disabled:no-underline"
                         >
                             {t('test')}
                         </button>
+                        {!busy && !keyDraft.trim() && modelDraft === null && <span className="text-sm text-faint">{t('nothingToSave')}</span>}
+                        {current.origin === 'none' && <span className="text-sm text-faint">{t('testNeedsKey')}</span>}
 
                         {current.origin === 'row' && (
                             <InlineConfirm
@@ -423,7 +430,7 @@ export default function AiKeys() {
                                 confirmLabel={t('remove')}
                                 destructive
                                 onConfirm={remove}
-                                className="text-sm text-faint underline underline-offset-4 hover:text-danger"
+                                className="text-sm underline underline-offset-4 text-danger"
                             />
                         )}
                     </div>
@@ -495,7 +502,6 @@ export default function AiKeys() {
 function WritingStyle({ initial }: { initial: string }) {
     const t = useTranslations('Ai');
     const [value, setValue] = useState(initial);
-    const [saved, setSaved] = useState(initial);
     const [busy, setBusy] = useState(false);
     const [note, setNote] = useState('');
 
@@ -509,7 +515,6 @@ function WritingStyle({ initial }: { initial: string }) {
         }).catch(() => null);
         setBusy(false);
         if (res?.ok) {
-            setSaved(value);
             setNote(t('styleSaved'));
         } else setNote(res ? await messageFrom(res, t('styleFailed')) : t('styleFailed'));
     };
@@ -530,7 +535,7 @@ function WritingStyle({ initial }: { initial: string }) {
                 className="mt-3 w-full rounded-lg border border-control bg-transparent p-3 outline-none focus:border-ink"
             />
             <div className="mt-2 flex items-center gap-4">
-                <button type="button" disabled={busy || value === saved} onClick={() => void save()} className={buttonPrimarySmall}>
+                <button type="button" disabled={busy} onClick={() => void save()} className={buttonSecondary}>
                     <BusyLabel busy={busy}>{t('styleSave')}</BusyLabel>
                 </button>
                 <p role="status" className="text-sm text-muted">
@@ -573,7 +578,7 @@ function Switch({ initial, field, title, explain }: { initial: boolean; field: '
                 aria-checked={on}
                 disabled={busy}
                 onClick={() => void toggle()}
-                className="flex min-h-11 w-full items-start gap-3 text-left disabled:opacity-60"
+                className="flex min-h-11 w-full items-start gap-3 text-left disabled:text-faint"
             >
                 <span
                     aria-hidden

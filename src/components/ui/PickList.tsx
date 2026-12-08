@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { moved, useDragReorder } from './useDragReorder';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import SearchField from '@/components/ui/SearchField';
 
 export interface PickOption {
     id: number;
@@ -94,7 +95,7 @@ export default function PickList({
                                     type="button"
                                     {...handle(index)}
                                     aria-label={t('drag', { title: option.title })}
-                                    className="flex h-9 w-9 select-none items-center justify-center rounded-full text-lg text-muted hover:bg-surface"
+                                    className="flex h-11 w-11 select-none items-center justify-center rounded-full text-lg text-muted hover:bg-surface"
                                 >
                                     ⠿
                                 </button>
@@ -102,7 +103,7 @@ export default function PickList({
                                     type="button"
                                     onClick={() => onChange(value.filter((id) => id !== option.id))}
                                     aria-label={t('remove', { title: option.title })}
-                                    className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-danger-surface hover:text-danger"
+                                    className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-danger-surface hover:text-danger"
                                 >
                                     ×
                                 </button>
@@ -112,14 +113,7 @@ export default function PickList({
                 </ol>
             )}
 
-            <input
-                id={searchId}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('searchToAdd')}
-                className="w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink"
-            />
+            <SearchField id={searchId} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('searchToAdd')} />
 
             {matches.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2">
@@ -131,7 +125,7 @@ export default function PickList({
                                     onChange([...value, option.id]);
                                     setQuery('');
                                 }}
-                                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-sm transition-colors hover:border-ink"
+                                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-control px-3 text-sm transition-colors hover:border-ink"
                             >
                                 <span aria-hidden="true">+</span> {option.title}
                             </button>
@@ -140,7 +134,7 @@ export default function PickList({
                 </ul>
             )}
             {query.trim() !== '' && matches.length === 0 && (
-                <p className="mt-2 text-sm text-faint">{t('noMatch')}</p>
+                <p /* empty-ok: the search field above is the way out */ className="mt-2 text-sm text-faint">{t('noMatch')}</p>
             )}
 
             {hint && <p className="mt-2 text-sm text-muted">{hint}</p>}

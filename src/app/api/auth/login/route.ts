@@ -82,7 +82,9 @@ export async function POST(req: NextRequest) {
             await bcrypt.compare(password, DUMMY_HASH);
         }
 
-        if (!user || !isValid) {
+        // Switched off by the person (PLAN L-7): the same answer as a wrong
+        // password, after the same bcrypt work, so it says nothing about the account.
+        if (!user || !isValid || !user.passwordEnabled) {
             return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
         }
 

@@ -1,6 +1,6 @@
 {
   "Site": {
-    "title": "mo'scookbook",
+    "title": "Cookbook",
     "description": "Meine Lieblingsrezepte – gekocht, gesammelt, weitergegeben.",
     "rightsReserved": "Alle Rechte vorbehalten.",
     "skipToContent": "Zum Inhalt springen"
@@ -21,7 +21,7 @@
   },
   "Home": {
     "haveMode": "Rezepte mit allen diesen Zutaten",
-    "searchPlaceholder": "Rezepte suchen – oder Zutaten mit Komma: Zucchini, Feta",
+    "searchPlaceholder": "Rezept oder Zutaten, z. B. Feta, Zucchini",
     "sortBy": "Sortieren",
     "sortRecent": "Zuletzt hinzugefügt",
     "sortViews": "Meistgelesen",
@@ -46,7 +46,10 @@
     "offlineKept": "{count, plural, one {# Rezept lässt} other {# Rezepte lassen}} sich jetzt ohne Netz öffnen.",
     "favoritesChip": "Favoriten",
     "toFirstPage": "Zur ersten Seite",
-    "sortRelevance": "Beste Treffer"
+    "sortRelevance": "Beste Treffer",
+    "noResultsHint": "Versuch es mit weniger Filtern oder einem anderen Wort.",
+    "resetAll": "Suche und Filter zurücksetzen",
+    "noRecipesHint": "Hier stehen die Rezepte, sobald das erste angelegt ist."
   },
   "Categories": {
     "Breakfast": "Frühstück",
@@ -106,7 +109,7 @@
     "cookTime": "Kochzeit",
     "views": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
     "notFound": "Rezept nicht gefunden",
-    "metaFallback": "Rezept aus mo'scookbook",
+    "metaFallback": "Rezept aus dem Cookbook",
     "totalTime": "Gesamt",
     "imageOf": "Bild {number} von {total}: {title}",
     "showImage": "Bild {number} anzeigen",
@@ -118,7 +121,7 @@
     "units": "Einheiten",
     "unitsMetric": "g / ml",
     "unitsUS": "Cups / oz",
-    "screenMayDim": "Bildschirm kann ausgehen.",
+    "screenMayDim": "Bildschirm kann ausgehen – tipp ab und zu, oder stell die Sperre länger.",
     "stepOf": "Schritt {number} von {total}",
     "stepDone": "erledigt",
     "startTimer": "{label}",
@@ -145,7 +148,8 @@
     "timerDoneSaid": "Timer für {label} ist abgelaufen.",
     "cookView": "Ansicht",
     "edit": "Bearbeiten",
-    "translationStillCurrent": "Ist aktuell"
+    "translationStillCurrent": "Ist aktuell",
+    "backToList": "Rezepte"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Noch nicht bewertet} one {# Person bewertete dies mit {average}} other {# Personen bewerteten dies mit {average}}}",
@@ -205,7 +209,7 @@
     "verifyResend": "E-Mail noch einmal schicken",
     "verifyResent": "Abgeschickt. Schau in dein Postfach.",
     "verifyResendFailed": "hat nicht geklappt – bitte später noch einmal",
-    "inviteShareTitle": "Du bist zu mo'scookbook eingeladen",
+    "inviteShareTitle": "Du bist zum Cookbook eingeladen",
     "inviteShareDescription": "Ein privates Kochbuch. Über den Link legst du dein Konto an.",
     "inviteUsed": "Diese Einladung wurde schon benutzt. Wenn das Konto deins ist, melde dich an – sonst frag Mo nach einem neuen Link.",
     "inviteExpired": "Diese Einladung ist abgelaufen. Frag Mo nach einem neuen Link.",
@@ -216,18 +220,28 @@
     "tooMany": "Zu viele Versuche. Warte bitte ein paar Minuten.",
     "nameTaken": "Diesen Namen gibt es hier schon. Bitte ergänze oder ändere deinen Nachnamen.",
     "accountExists": "Für diese E-Mail-Adresse gibt es schon ein Konto. Melde dich damit an.",
-    "registerCheck": "Bitte prüfe deine Angaben – das Passwort braucht mindestens 8 Zeichen."
+    "registerCheck": "Bitte prüfe deine Angaben – das Passwort braucht mindestens 8 Zeichen.",
+    "loggingIn": "Meldet an…",
+    "forgotSending": "Sendet…",
+    "resetSaving": "Speichert…",
+    "verifySending": "Sendet…",
+    "emailMissing": "Gib deine E-Mail-Adresse ein.",
+    "passwordMissing": "Gib dein Passwort ein.",
+    "passkeyUnsupported": "Dieser Browser kann sich nicht mit einem Passkey anmelden. Nimm dein Passwort.",
+    "wrongNext": "Prüf die Eingabe oder <reset>setz dein Passwort zurück</reset>.",
+    "inviteNeededTitle": "Einladung nötig"
   },
   "Admin": {
     "loadingPage": "Seite wird geladen…",
     "dashboard": "Rezepte",
     "lastBackup": "Letzte automatische Sicherung: {date} – {result}",
-    "noBackupYet": "Noch keine automatische Sicherung gelaufen. Sie läuft montags um 4 Uhr, sobald CRON_SECRET in Vercel gesetzt ist.",
+    "noBackupYet": "Die automatische Sicherung ist noch nicht gelaufen. Sobald sie eingerichtet ist, läuft sie jeden Montag um 4 Uhr.",
     "createNew": "Neues Rezept",
     "view": "Ansehen",
     "edit": "Bearbeiten",
     "delete": "Löschen",
     "deleting": "Wird gelöscht…",
+    "deleteNamed": "„{title}“ löschen?",
     "noRecipes": "Noch keine Rezepte.",
     "deleteFailed": "Das Rezept konnte nicht gelöscht werden.",
     "userManagement": "Menschen",
@@ -236,6 +250,8 @@
     "makeAdmin": "Zum Admin machen",
     "revokeAdmin": "Admin-Rechte entziehen",
     "loadingUsers": "Benutzer werden geladen…",
+    "passwordSignInOff": "Passwort-Anmeldung aus",
+    "passwordSignInBack": "Passwort wieder einschalten",
     "genericError": "Etwas ist schiefgegangen.",
     "noUsers": "Keine Benutzer gefunden.",
     "viewCount": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
@@ -272,7 +288,11 @@
     "backupCounts": "{recipes, plural, one {# Rezept} other {# Rezepte}}, {posts, plural, one {# Beitrag} other {# Beiträge}}, {cooks, plural, one {einmal gekocht} other {#-mal gekocht}}",
     "backupFailedWith": "fehlgeschlagen: {detail}",
     "openCount": "{count, plural, one {# offen} other {# offen}}",
-    "ingredients": "Zutaten"
+    "ingredients": "Zutaten",
+    "noUsersHint": "Neue Menschen kommen über eine Einladung dazu.",
+    "noBackupYetDetail": "Eingerichtet wird sie mit dem Geheimnis CRON_SECRET in den Vercel-Einstellungen.",
+    "technicalDetails": "Technische Einzelheiten",
+    "listSortLabel": "Sortieren"
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -286,7 +306,7 @@
     "altRemove": "Alternative zu Zutat {number} entfernen",
     "altLabel": "Alternative zu Zutat {number}",
     "altPlaceholder": "Andere Zutat, z. B. Hüfte",
-    "altAdd": "+ oder …",
+    "altAdd": "+ Alternative Zutat",
     "altWord": "oder",
     "mirrorUseName": "„{name}“ übernehmen",
     "mirrorOtherName": "Im Original „{source}“ – im Verzeichnis heißt das hier „{name}“",
@@ -311,7 +331,7 @@
     "mirrorNew": "Wie im Original: neue Zutat, wird mit dem Original angelegt",
     "mirrorOpen": "Wie im Original: oben noch zu klären",
     "mirrorKnown": "Wie im Original: {name}",
-    "hintChoose": "Auswählen …",
+    "hintChoose": "Auswählen…",
     "hintEnglishOf": "Oder die englische Version einer deutschen Zutat:",
     "hintGermanOf": "Oder die deutsche Version einer englischen Zutat:",
     "usAmount": "In Cups/oz: {amount}",
@@ -330,7 +350,7 @@
     "hintUnitQuestion": "{name} kennt {unit} noch nicht (Haupteinheit {main}). Neue Einheit?",
     "hintKnownUnitMain": "Im Verzeichnis: {name} · {unit} (Haupteinheit {main})",
     "hintNoAi": "Dafür braucht es eine angebundene KI (Verwaltung → KI).",
-    "hintAsking": "KI denkt …",
+    "hintAsking": "KI denkt…",
     "hintAi": "KI entscheiden lassen",
     "hintOverwriteUnit": "{unit} als Haupteinheit",
     "hintOverwriteName": "„{old}“ in „{name}“ umbenennen",
@@ -473,11 +493,14 @@
     "quantityPlaceholder": "Menge",
     "unitLabel": "Einheit für Zutat {number}",
     "unitNone": "–",
-    "unitCustom": "Eigene …",
+    "unitCustom": "Eigene…",
     "unitCustomPlaceholder": "z. B. Dose, Bund",
     "unitCustomLabel": "Eigene Einheit für Zutat {number}",
     "rowDrag": "Zeile {number} verschieben (ziehen oder Pfeiltasten)",
-    "rowDragHint": "Ziehen zum Verschieben"
+    "rowDragHint": "Ziehen zum Verschieben",
+    "translateEmpty": "Erst Titel und Zutaten eintragen, dann übersetzen.",
+    "slugHint": "Der letzte Teil der Adresse, unter der das Rezept zu finden ist. Er entsteht aus dem Titel.",
+    "rowsLegend": "Je Zeile: Menge, Einheit und Zutat; darunter Zubereitung (z. B. gehackt) und Zusatz (z. B. große Zehen)."
   },
   "QuickImport": {
     "heading": "Schnell befüllen",
@@ -485,6 +508,7 @@
     "tabLink": "Link importieren",
     "tabPhoto": "Foto",
     "pastePlaceholder": "Rezept hier eintippen oder einfügen…",
+    "pasteLabel": "Rezepttext",
     "apply": "Übernehmen",
     "reading": "Wird gelesen…",
     "useAi": "KI verwenden – genauer bei Fließtext",
@@ -509,7 +533,9 @@
     "formatIntro": "Das Beispiel unten ist nur eins von vielen. Überschriften sind optional, Aufzählungszeichen und Nummern werden abgeschnitten, Deutsch und Englisch gehen beide. Verstanden werden Brüche (½, 1/2, 1 1/2), Bereiche (2–3 EL), „ca.“ und rund neunzig Einheiten.",
     "formatExample": "Käsespätzle\n\nZutaten\n400 g Spätzle\n200 g Bergkäse\n2 Zwiebeln\nSalz\n\nZubereitung\nZwiebeln in Butter goldbraun braten.\nSpätzle kochen und abgießen.\nAlles schichten und servieren.",
     "applyNote": "Danach wird unten weitergearbeitet: die Felder sind das Rezept, dieser Kasten nur der Weg hinein.",
-    "formatCaveat": "Zwei Fälle gehen schief: Zutaten ganz ohne Mengen und ohne „Zutaten“-Überschrift (dann landen sie in der Zubereitung), und ein Rezept, das als ein einziger Fließtext-Absatz geschrieben ist. Für beide ist der KI-Knopf darunter da."
+    "formatCaveat": "Zwei Fälle gehen schief: Zutaten ganz ohne Mengen und ohne „Zutaten“-Überschrift (dann landen sie in der Zubereitung), und ein Rezept, das als ein einziger Fließtext-Absatz geschrieben ist. Für beide ist der KI-Knopf darunter da.",
+    "choosePhoto": "Foto wählen",
+    "noPhoto": "Noch kein Foto gewählt."
   },
   "Invites": {
     "title": "Einladungen",
@@ -531,7 +557,9 @@
     "firstTaken": "„{name}“ gibt es schon ({holders}). Nimm einen anderen Vornamen oder gib einen Nachnamen dazu.",
     "fullTaken": "„{name}“ gibt es schon. Bitte einen anderen Namen.",
     "nameFixed": "Der Name wird bei der Registrierung vorausgefüllt und kann dort nicht geändert werden.",
-    "firstTakenPlain": "„{name}“ gibt es schon. Nimm einen anderen Vornamen oder gib einen Nachnamen dazu."
+    "firstTakenPlain": "„{name}“ gibt es schon. Nimm einen anderen Vornamen oder gib einen Nachnamen dazu.",
+    "noneHint": "Oben einen Namen eintragen: Du bekommst einen Link, den du weitergibst.",
+    "firstNameMissing": "Gib einen Vornamen ein."
   },
   "Backup": {
     "title": "Sicherung",
@@ -543,11 +571,13 @@
     "result": "Fertig: {created} angelegt, {replaced} ersetzt, {skipped} übersprungen.",
     "notJson": "Diese Datei ist kein gültiges JSON.",
     "failed": "Das Archiv konnte nicht eingelesen werden.",
-    "offlineHint": "Diese Datei verweist auf die Bilder per URL. Für eine Kopie, die auch ohne den Bildspeicher funktioniert, führe npm run backup auf deinem Rechner aus – das lädt die Bilddateien mit herunter.",
+    "offlineHint": "Die Datei enthält die Bilder nur als Verweise. Eine Kopie mit allen Bildern legt das Sicherungsprogramm auf deinem Rechner an.",
     "confirmReplaceTitle": "Vorhandenes ersetzen?",
     "confirmReplaceBody": "Jedes Rezept und jeder Beitrag aus diesem Archiv überschreibt das gleichnamige hier. Was du seit der Sicherung bearbeitet hast, ist damit weg. Was nicht im Archiv steht, bleibt unberührt.",
     "confirmReplaceGo": "Ersetzen",
-    "someFailed": "{count, plural, one {# Eintrag konnte nicht wiederhergestellt werden} other {# Einträge konnten nicht wiederhergestellt werden}}"
+    "someFailed": "{count, plural, one {# Eintrag konnte nicht wiederhergestellt werden} other {# Einträge konnten nicht wiederhergestellt werden}}",
+    "offlineHintDetail": "Im Projektordner: npm run backup – lädt die Bilddateien mit herunter.",
+    "technicalDetails": "Technische Einzelheiten"
   },
   "Inbox": {
     "title": "Eingang",
@@ -602,7 +632,7 @@
     "pasteAdd": "Hinzufügen",
     "pasteFailed": "Das konnte nicht hinzugefügt werden. Ist es ein Link oder Text?",
     "searchPlaceholder": "Suchen",
-    "sortLabel": "Reihenfolge",
+    "sortLabel": "Sortieren",
     "sort": {
       "newest": "Neueste zuerst",
       "oldest": "Älteste zuerst",
@@ -673,7 +703,9 @@
     "loading": "Geräte werden geladen…",
     "devicesHeading": "Schlüssel",
     "noDevices": "Noch keine Geräte.",
+    "noDevicesHint": "Gib oben einen Namen ein und tipp auf „Neuer Schlüssel“. Den Schlüssel trägst du dann im Kurzbefehl des Geräts ein.",
     "labelPlaceholder": "z. B. mein iPhone",
+    "labelName": "Name des Geräts",
     "defaultLabel": "Handy",
     "create": "Neuer Schlüssel",
     "creating": "Wird erstellt…",
@@ -751,9 +783,9 @@
     "linkLabel": "Link zu diesem Rezept",
     "copyLink": "Link kopieren",
     "revoke": "Link zurückziehen",
-    "sharedNotice": "Ein Rezept aus mo'scookbook, mit dir geteilt.",
+    "sharedNotice": "Ein Rezept aus dem Cookbook, mit dir geteilt.",
     "sharedLogin": "Anmelden",
-    "sharedPostNotice": "Ein Beitrag aus mo'scookbook, mit dir geteilt.",
+    "sharedPostNotice": "Ein Beitrag aus dem Cookbook, mit dir geteilt.",
     "preparing": "Link wird erstellt…",
     "copyFailed": "Kopieren hat nicht geklappt – der Link steht im Feld darüber.",
     "whoCanSee": "Wer das sehen kann",
@@ -851,7 +883,8 @@
     "slugHint": "Der letzte Teil des Links zum Beitrag. Er entsteht aus dem Titel; ändere ihn nur, wenn du einen anderen Link willst, und nicht mehr, wenn der Beitrag schon geteilt wurde.",
     "readMore": "Weiterlesen",
     "unpublish": "Zurückziehen",
-    "unpublishQuestion": "Offline nehmen? Der Beitrag wird wieder ein Entwurf, sein geteilter Link hört auf zu funktionieren."
+    "unpublishQuestion": "Offline nehmen? Der Beitrag wird wieder ein Entwurf, sein geteilter Link hört auf zu funktionieren.",
+    "emptyHint": "Hier erscheinen Beiträge, sobald Mo etwas schreibt."
   },
   "Cooked": {
     "add": "Foto hinzufügen",
@@ -920,7 +953,7 @@
     "confirmDelete": "Diese Sammlung löschen? Die Rezepte selbst bleiben.",
     "newTitle": "Neue Sammlung",
     "editTitle": "Sammlung bearbeiten",
-    "sharedBy": "Eine Sammlung aus mo'scookbook",
+    "sharedBy": "Eine Sammlung aus dem Cookbook",
     "hiddenCount": "{count, plural, one {# weiteres, privat} other {# weitere, privat}}",
     "fieldImage": "Titelbild",
     "imageHint": "Ohne eigenes Bild wird das Bild des ersten Rezepts verwendet.",
@@ -930,7 +963,10 @@
     "adminEmpty": "Noch keine Sammlungen.",
     "isPublic": "Öffentlich",
     "isPrivate": "Nur Mitglieder",
-    "view": "Ansehen"
+    "view": "Ansehen",
+    "noneHint": "Sammlungen stellt Mo zusammen, zum Beispiel für einen Anlass. Bis dahin: Merk dir Rezepte mit ♥, sie stehen dann unter Favoriten.",
+    "noneHintAdmin": "Fass Rezepte zu einer Sammlung zusammen, zum Beispiel für einen Anlass oder eine Küche.",
+    "emptyHint": "Sobald ein Rezept in diese Sammlung kommt, steht es hier."
   },
   "Legal": {
     "imprintTitle": "Impressum",
@@ -948,18 +984,18 @@
     "controllerTitle": "Verantwortlich",
     "controllerBody": "Moritz Schumacher, Wien, erreichbar unter moscookbook@gmail.com. Anfragen zu deinen Daten beantworte ich an dieser Adresse.",
     "whatDataTitle": "Welche Daten",
-    "whatDataBody": "Bei einem Konto: Vor- und Nachname, E-Mail-Adresse und ein Passwort, das nur als bcrypt-Hash gespeichert wird. Richtest du einen Passkey ein, zusätzlich dessen öffentlicher Schlüssel und eine Gerätebezeichnung wie „iPhone · Safari“ – der private Schlüssel verlässt dein Gerät nie. Dazu, was du selbst einträgst – Bewertungen, Kochnotizen, hochgeladene Fotos. Ohne Konto: nur die technischen Daten, die beim Abruf einer Seite anfallen.",
+    "whatDataBody": "Bei einem Konto: Vor- und Nachname, E-Mail-Adresse und ein Passwort, das nur unumkehrbar verschlüsselt (als Hash) gespeichert wird. Richtest du einen Passkey ein, zusätzlich dessen öffentlicher Schlüssel und eine Gerätebezeichnung wie „iPhone · Safari“ – der private Schlüssel verlässt dein Gerät nie. Dazu, was du selbst einträgst – Bewertungen, Kochnotizen, hochgeladene Fotos. Ohne Konto: nur die technischen Daten, die beim Abruf einer Seite anfallen.",
     "whyTitle": "Wozu",
-    "whyBody": "Die Daten werden ausschließlich dafür verwendet, das Kochbuch zu betreiben: dich anzumelden, deine Beiträge den richtigen Personen zuzuordnen und dir bei Bedarf einen Link zum Zurücksetzen des Passworts zu schicken. Rechtsgrundlage ist Art. 6 Abs 1 lit b DSGVO, für das Führen der Konten und die Abwehr von Missbrauch auch lit f.",
+    "whyBody": "Die Daten werden ausschließlich dafür verwendet, das Kochbuch zu betreiben: dich anzumelden, deine Beiträge den richtigen Personen zuzuordnen und dir bei Bedarf einen Link zum Zurücksetzen des Passworts zu schicken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für das Führen der Konten und die Abwehr von Missbrauch auch lit. f.",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Genau eines: ein verschlüsseltes Sitzungscookie, das dich angemeldet hält. Es ist technisch notwendig, daher zustimmungsfrei, und es verfolgt dich nicht über diese Seite hinaus. Ein Einwilligungsbanner gibt es nicht, weil es nichts gibt, worin einzuwilligen wäre.",
     "processorsTitle": "Wer sonst Daten sieht",
-    "processorsBody": "Vercel (Hosting und Bildspeicher), Neon (Datenbank, Region Frankfurt) und Google (Versand der wenigen E-Mails über ein Gmail-Konto). Mehr sind es nicht.",
+    "processorsBody": "Vercel (Hosting und Bildspeicher), Neon (Datenbank, Region Frankfurt) und Google (Versand der wenigen E-Mails über ein Gmail-Konto). Für das Einlesen, Übersetzen und Bebildern von Rezepten bekommt eine KI – je nach Einstellung Anthropic, OpenAI oder Google – nur Rezeptinhalte: Text, Links und Fotos zum Einlesen, nie Konten, Namen oder E-Mail-Adressen. Eine Rezeptseite, die sich nicht direkt lesen lässt, holt der Lesedienst Jina AI; er sieht nur die Adresse dieser Seite.",
     "retentionTitle": "Wie lange",
     "retentionBody": "Konten und Beiträge bleiben, bis du sie löschen lässt. Links zum Zurücksetzen des Passworts verfallen nach einer Stunde. Zähler gegen zu viele Anfragen speichern eine IP-Adresse für wenige Minuten und werden danach gelöscht. Das Fehlerprotokoll speichert Pfad und Meldung, aber weder IP-Adresse noch Konto.",
     "rightsTitle": "Deine Rechte",
     "rightsBody": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib mir, das genügt. Wenn du dich beschweren möchtest, ist die Datenschutzbehörde in Wien zuständig.",
-    "privacyUpdated": "Stand: September 2026. Sollte sich an der Seite etwas ändern, das hier steht, ändert sich auch dieser Text."
+    "privacyUpdated": "Stand: Dezember 2026. Sollte sich an der Seite etwas ändern, das hier steht, ändert sich auch dieser Text."
   },
   "Reports": {
     "nav": "Meldungen",
@@ -1019,7 +1055,8 @@
     "doneCard": "Erledigt {date}",
     "thanksTask": "Es steht schon auf der Aufgabenliste zum Beheben.",
     "toAi": "Direkt an die KI",
-    "toAiExplain": "Kommt sofort auf die Aufgabenliste der KI. Ohne Haken landet es wie alle anderen Tickets erst bei dir."
+    "toAiExplain": "Kommt sofort auf die Aufgabenliste der KI. Ohne Haken landet es wie alle anderen Tickets erst bei dir.",
+    "bodyMissing": "Beschreib kurz, worum es geht."
   },
   "Account": {
     "devicesTitle": "Geräte",
@@ -1083,7 +1120,19 @@
     "wrongPassword": "Das Passwort stimmt nicht.",
     "addressTaken": "Diese E-Mail-Adresse gehört schon zu einem anderen Konto.",
     "tooMany": "Zu viele Versuche. Warte bitte ein paar Minuten.",
-    "passkeyRemoveFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal."
+    "passkeyRemoveFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
+    "passwordSignIn": "Mit Passwort anmelden",
+    "passwordSignInHelp": "Schaltest du das aus, öffnen nur noch deine Passkeys das Konto. Wieder einschalten kannst du es hier – oder, falls alle Passkeys weg sind, über Mo.",
+    "passwordSignInOff": "Passwort-Anmeldung ist aus. Dein Konto öffnen jetzt nur noch deine Passkeys.",
+    "passwordSignInOn": "Passwort-Anmeldung ist wieder an.",
+    "passwordSignInNeedsPasskey": "Leg zuerst einen Passkey an – sonst könnte niemand das Konto öffnen.",
+    "passkeyLastOne": "Das ist dein letzter Passkey. Schalte zuerst die Passwort-Anmeldung wieder ein.",
+    "deletePasswordMissing": "Gib dein Passwort ein, um das Konto zu löschen.",
+    "passkeyPasswordMissing": "Gib dein Passwort ein, um einen Passkey anzulegen.",
+    "noName": "Noch kein Name eingetragen.",
+    "passkeysLoading": "Passkeys werden geladen…",
+    "passkeysUnread": "Die Passkeys ließen sich nicht laden.",
+    "tryAgain": "Nochmal versuchen"
   },
   "Ai": {
     "nav": "KI",
@@ -1167,7 +1216,10 @@
     "proxyTitle": "Gesperrte Seiten über einen Lesedienst holen",
     "proxyExplain": "Manche Rezeptseiten (z. B. maangchi.com) lehnen jeden Server ab. Dann fragt das Kochbuch noch einmal über den Lesedienst r.jina.ai. Dabei geht die Adresse dieser Seite an diesen Dienst. Ausgeschaltet landet so eine Seite als „konnte nicht gelesen werden“ im Eingang.",
     "smallFirstTitle": "Rezepte aus Text zuerst mit dem kleinen Modell lesen",
-    "smallFirstExplain": "Ein kleines Modell (z. B. Claude Haiku) kostet pro Token einen Bruchteil und reicht für die meisten Rezepte. Ist seine Antwort unvollständig – Zutaten ohne Zubereitung, ein Titel ohne Rest –, liest das eingestellte Modell dasselbe noch einmal. Fotos liest immer das eingestellte Modell. Unter „Verbrauch“ siehst du, welches Modell wie oft gebraucht wurde."
+    "smallFirstExplain": "Ein kleines Modell (z. B. Claude Haiku) kostet pro Token einen Bruchteil und reicht für die meisten Rezepte. Ist seine Antwort unvollständig – Zutaten ohne Zubereitung, ein Titel ohne Rest –, liest das eingestellte Modell dasselbe noch einmal. Fotos liest immer das eingestellte Modell. Unter „Verbrauch“ siehst du, welches Modell wie oft gebraucht wurde.",
+    "nothingToSave": "Noch nichts geändert.",
+    "testNeedsKey": "Zum Testen erst einen Schlüssel speichern.",
+    "polishEmpty": "Erst Text eingeben, dann kann die KI ihn überarbeiten."
   },
   "SiteProfiles": {
     "title": "Gelernte Seiten",
@@ -1176,7 +1228,8 @@
     "learn": "Seite lernen",
     "learning": "Wird gelernt…",
     "failed": "Das hat nicht geklappt.",
-    "none": "Noch nichts gelernt. Das passiert beim nächsten Import von einer Webseite ohne Rezept-Markup, bei der die KI geholfen hat. Fotos aus einem Kochbuch erscheinen hier nie: Ein Foto hat keine Adresse, unter der sich ein Seitenlayout merken ließe – es wird jedes Mal neu gelesen.",
+    "none": "Noch nichts gelernt.",
+    "noneHint": "Das passiert beim nächsten Import von einer Webseite ohne Rezept-Markup, bei der die KI geholfen hat. Fotos aus einem Kochbuch erscheinen hier nie: Ein Foto hat keine Adresse, unter der sich ein Seitenlayout merken ließe – es wird jedes Mal neu gelesen.",
     "learnedOn": "gelernt am {date} von {by}",
     "stale": "Zurückgestellt: drei Importe hintereinander waren zu schlecht. Der nächste Import lernt die Seite neu.",
     "failures": "{count, plural, one {# Import} other {# Importe}} zuletzt unter der Schwelle.",
@@ -1214,7 +1267,9 @@
   "Drafts": {
     "title": "Entwürfe",
     "intro": "Rezepte, die importiert und aufgeräumt sind, aber noch nicht zu deinen zählen. Sie tauchen nirgends sonst auf – nicht in der Liste, nicht in der Suche, nicht als Vorschlag, nie öffentlich, und einen Beitrag gibt es dazu auch nicht. Koch es einmal, pass es an, und stell es dann fertig.",
-    "none": "Keine Entwürfe. Aus dem Eingang kannst du ein Rezept als Entwurf hierher legen, statt es direkt ins Kochbuch zu übernehmen.",
+    "none": "Keine Entwürfe.",
+    "noneHint": "Aus dem Eingang kannst du ein Rezept als Entwurf hierher legen, statt es direkt ins Kochbuch zu übernehmen.",
+    "toInbox": "Zum Eingang",
     "added": "seit {date}",
     "addedFrom": "seit {date}, von {host}",
     "edit": "Bearbeiten",
@@ -1230,7 +1285,8 @@
     "page": "Wird geladen…",
     "recipes": "Rezepte werden geladen…",
     "entries": "Einträge werden geladen…",
-    "collections": "Sammlungen werden geladen…"
+    "collections": "Sammlungen werden geladen…",
+    "searching": "Sucht…"
   },
   "Editor": {
     "write": "Schreiben",
@@ -1364,7 +1420,7 @@
     "inviteNoMatch": "Niemand mit diesem Namen.",
     "invitedNote": "{name} ist eingeladen.",
     "searchLabel": "Liste durchsuchen",
-    "searchPlaceholder": "Liste durchsuchen …",
+    "searchPlaceholder": "Liste durchsuchen…",
     "menu": "Mehr zu dieser Liste",
     "menuShare": "Teilen & Personen",
     "menuShareNone": "Nur du",
@@ -1383,7 +1439,7 @@
     "maxLists": "Höchstens {count} Listen",
     "cancelNewList": "Doch keine neue Liste",
     "addRecipeTitle": "Rezept hinzufügen",
-    "addRecipeSearch": "Rezept suchen …",
+    "addRecipeSearch": "Rezept suchen…",
     "addRecipeNone": "Kein Rezept mit diesem Namen.",
     "addRecipeOne": "Hinzufügen",
     "recipeAdded": "„{recipe}“ steht jetzt auf der Liste.",
@@ -1393,7 +1449,8 @@
     "simplified": "{count, plural, =0 {Nichts zusammenzufassen.} one {Eine Zeile zusammengefasst.} other {# Zeilen zusammengefasst.}}",
     "simplifyOpen": "Nicht umrechenbar: {names}. Die Umrechnung kann ein Admin unter Zutaten festlegen.",
     "addRecipeToList": "+ Rezept hinzufügen",
-    "listOptions": "Teilen, umbenennen und mehr …"
+    "listOptions": "Teilen, umbenennen und mehr…",
+    "removeOffline": "Kein Netz – die Zeile ist noch auf der Liste. Versuch es wieder, sobald Netz da ist."
   },
   "Tags": {
     "vegetarian": "Vegetarisch",
@@ -1431,7 +1488,10 @@
     "importing": "{done} von {total} werden importiert…",
     "failed": "Der Import wurde unterbrochen. Was schon angekommen ist, steht unter Entwürfe; wähle die Datei für den Rest noch einmal.",
     "result": "{created, plural, one {# Rezept} other {# Rezepte}} importiert{skipped, plural, =0 {} other {, # schon vorhanden}}.",
-    "toDrafts": "Entwürfe öffnen"
+    "toDrafts": "Entwürfe öffnen",
+    "chooseFile": "Datei wählen",
+    "noFile": "Noch keine Datei gewählt.",
+    "chooseSome": "Wähl mindestens ein Rezept aus."
   },
   "Menus": {
     "title": "Menüs",
@@ -1479,13 +1539,15 @@
     "removeDish": "Gericht entfernen",
     "addDish": "+ Gericht",
     "addCourse": "+ Gang",
-    "save": "Speichern",
+    "save": "Menü speichern",
     "saveFailed": "Das Menü konnte nicht gespeichert werden.",
     "delete": "Löschen",
     "confirmDelete": "Dieses Menü löschen?",
     "shareFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
     "deleteFailed": "Das Menü konnte nicht gelöscht werden.",
-    "dragCourse": "Gang verschieben (ziehen oder Pfeiltasten)"
+    "dragCourse": "Gang verschieben (ziehen oder Pfeiltasten)",
+    "emptyHint": "Menüs stellt Mo für einen Anlass zusammen, mit Gängen und Gästen.",
+    "emptyHintAdmin": "Stell Gänge für einen Anlass zusammen und teil das Menü per Link."
   },
   "Work": {
     "tab": "Aufgaben",
@@ -1817,7 +1879,7 @@
     "noConflicts": "Jede Zutat steht in einer Einheit – oder in denen, die du erlaubt hast.",
     "view_units": "Einheiten",
     "intro": "Jede Zutat des Kochbuchs einmal, auf Deutsch und Englisch. Rezepte zeigen auf sie, die Einkaufsliste führt über sie zusammen, und das Zutatenfeld schlägt sie vor. Neue Zutaten kommen beim Speichern eines Rezepts von selbst dazu; doppelte führst du hier zusammen.",
-    "loading": "Wird geladen …",
+    "loading": "Wird geladen…",
     "loadFailed": "Die Zutaten konnten nicht geladen werden.",
     "failed": "Das hat nicht geklappt.",
     "linkAll": "{count, plural, one {# Rezeptzutat zuordnen} other {# Rezeptzutaten zuordnen}}",
@@ -1882,6 +1944,16 @@
     "englishMissing": "Englisch fehlt",
     "usesShort": "{count, plural, =0 {ungenutzt} one {# Rezeptzeile} other {# Rezeptzeilen}}",
     "aisle": "Abteilung in der Einkaufsliste",
-    "aisleAuto": "Automatisch ({aisle})"
+    "aisleAuto": "Automatisch ({aisle})",
+    "nameNeeded": "Gib mindestens einen Namen ein, deutsch oder englisch."
+  },
+  "Field": {
+    "missing": "Bitte ausfüllen.",
+    "missingNamed": "Bitte „{label}“ ausfüllen.",
+    "email": "Das ist keine vollständige E-Mail-Adresse, z. B. name@example.com.",
+    "tooShort": "Mindestens {min} Zeichen.",
+    "tooLong": "Höchstens {max} Zeichen.",
+    "range": "Diese Zahl passt hier nicht.",
+    "format": "Das Format passt nicht."
   }
 }

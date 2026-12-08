@@ -9,6 +9,7 @@ import Logo from '@/components/brand/Logo';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { shareUrl } from '@/lib/shareToken';
 import { pageContainer, pageTop } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * A collection somebody was sent.
@@ -33,7 +34,7 @@ export async function generateMetadata({
     const { locale, token } = await params;
     const collection = await load(token);
 
-    if (!collection) return { title: "mo'scookbook", robots: { index: false, follow: false } };
+    if (!collection) return { title: APP_NAME, robots: { index: false, follow: false } };
 
     const t = await getTranslations({ locale, namespace: 'Collections' });
     const url = shareUrl(getSiteUrl(), locale, token, 'collection');

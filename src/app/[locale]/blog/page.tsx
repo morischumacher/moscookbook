@@ -9,6 +9,9 @@ import { excerptOf } from '@/lib/postSchema';
 import { buildTsQuery } from '@/lib/searchText';
 import { formatDate } from '@/lib/formatDate';
 import { otherLanguageExamples } from '@/lib/examples';
+import EmptyState from '@/components/ui/EmptyState';
+import { buttonSecondary, lead } from '@/lib/ui';
+import SearchField from '@/components/ui/SearchField';
 
 export const metadata: Metadata = {
     robots: { index: false, follow: false },
@@ -50,6 +53,7 @@ export default async function BlogIndex({
     const raw = (await searchParams).search;
     const search = typeof raw === 'string' ? raw.replace(/\u0000/g, '').trim().slice(0, 200) : '';
     const t = await getTranslations('Blog');
+    const tHome = await getTranslations('Home');
     const user = await getCurrentUser();
     const isAdmin = Boolean(user?.admin);
 
@@ -117,43 +121,26 @@ export default async function BlogIndex({
         <main className="container mx-auto max-w-2xl px-4 pb-32 sm:px-8">
             <header className="border-b border-line pb-6 pt-12 sm:pt-16">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
-                <p className="mt-3 font-serif text-lg leading-relaxed text-muted">{t('intro')}</p>
+                <p className={`mt-3 ${lead}`}>{t('intro')}</p>
 
-                <form action="" className="mt-6 flex items-center gap-3 border-b border-line pb-2">
-                    <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        aria-hidden="true"
-                        className="shrink-0 text-faint"
-                    >
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m20 20-3.6-3.6" />
-                    </svg>
-
-                    <label htmlFor="blog-search" className="sr-only">
-                        {t('searchLabel')}
-                    </label>
-                    {/* A plain GET form, so a search is a URL somebody can keep
-                        and the page needs no JavaScript to answer it. */}
-                    <input
-                        id="blog-search"
-                        name="search"
-                        type="search"
-                        defaultValue={search}
-                        placeholder={t('searchPlaceholder')}
-                        className="w-full bg-transparent py-1 text-base outline-none placeholder:text-faint"
-                    />
+                {/* A plain GET form, so a search is a URL somebody can keep and the page needs no JavaScript to answer it. */}
+                <form action="" className="mt-6">
+                    <SearchField id="blog-search" name="search" defaultValue={search} placeholder={t('searchPlaceholder')} aria-label={t('searchLabel')} />
                 </form>
             </header>
 
             {posts.length === 0 ? (
-                <p className="py-20 text-center text-muted">
-                    {search ? t('noResults', { search }) : t('empty')}
-                </p>
+                <EmptyState
+                    text={search ? t('noResults', { search }) : t('empty')}
+                    hint={search ? tHome('noResultsHint') : t('emptyHint')}
+                    action={
+                        search && (
+                            <Link href="/blog" className={buttonSecondary}>
+                                {tHome('resetAll')}
+                            </Link>
+                        )
+                    }
+                />
             ) : (
                 <ul className="divide-y divide-line">
                     {posts.map((post) => (

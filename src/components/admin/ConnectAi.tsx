@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { useConfirm } from '@/components/ui/useConfirm';
-import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { buttonSecondary } from '@/lib/ui';
 
 /*
  * Connecting an AI to the task list: the list's address, the brief, the key it
@@ -89,7 +89,7 @@ export default function ConnectAi() {
             <div className="border-t border-line p-4">
                 <p className="text-sm leading-relaxed text-muted">{t('explain')}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-surface px-3 py-2">
-                    <a href="/api/work" target="_blank" rel="noopener noreferrer" className="break-all font-mono text-xs underline underline-offset-4">
+                    <a href="/api/work" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all font-mono text-xs underline underline-offset-4">
                         {publicUrl}
                     </a>
                     <button type="button" onClick={() => void copy('link', async () => publicUrl)} className="min-h-11 text-sm text-muted underline underline-offset-4">
@@ -102,7 +102,7 @@ export default function ConnectAi() {
                     keeping: the brief, the list, or both in one paste.
                 */}
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                    <button type="button" onClick={() => void copy('both', async () => `${await prompt()}\n\n---\n\n${t('exportListHeading')}\n\n${asMarkdown(await list())}`)} className={buttonPrimarySmall}>
+                    <button type="button" onClick={() => void copy('both', async () => `${await prompt()}\n\n---\n\n${t('exportListHeading')}\n\n${asMarkdown(await list())}`)} className={buttonSecondary}>
                         {copied === 'both' ? t('copied') : t('copyBoth')}
                     </button>
                     <button type="button" onClick={() => void copy('prompt', prompt)} className={buttonSecondary}>

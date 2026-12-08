@@ -5,8 +5,9 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { useConfirm } from '@/components/ui/useConfirm';
 import InlineConfirm from '@/components/ui/InlineConfirm';
+import { logError } from '@/lib/log';
 
-export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
+export default function DeleteRecipeButton({ recipeId, title }: { recipeId: number; title: string }) {
     const t = useTranslations('Admin');
     const router = useRouter();
     const [isDeleting, setIsDeleting] = useState(false);
@@ -23,7 +24,7 @@ export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
                 await ask({ title: t('deleteFailed'), kind: 'alert' });
             }
         } catch (error) {
-            console.error(error);
+            logError('Deleting a recipe failed', error);
             await ask({ title: t('genericError'), kind: 'alert' });
         } finally {
             setIsDeleting(false);
@@ -34,11 +35,14 @@ export default function DeleteRecipeButton({ recipeId }: { recipeId: number }) {
         <>
             <InlineConfirm
                 label={isDeleting ? t('deleting') : t('delete')}
+                // The question names the recipe: in a list of rows, "Sure?" did not say which (D6 R1-12).
+                question={t('deleteNamed', { title })}
                 confirmLabel={t('delete')}
                 destructive
                 disabled={isDeleting}
                 onConfirm={handleDelete}
-                className="inline-flex min-h-11 items-center px-2 text-sm text-muted underline underline-offset-4 hover:text-danger disabled:opacity-50"
+                // In the danger colour, as "Empty list" is: it removes something (D2 B18).
+                className="inline-flex min-h-11 items-center px-2 text-sm text-danger underline underline-offset-4 disabled:text-faint"
             />
             {dialog}
         </>

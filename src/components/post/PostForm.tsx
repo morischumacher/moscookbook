@@ -12,6 +12,7 @@ import MarkdownEditor from '@/components/ui/MarkdownEditor';
 import PictureField from '@/components/ui/PictureField';
 import PickList, { type PickOption } from '@/components/ui/PickList';
 import InlineConfirm from '@/components/ui/InlineConfirm';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -60,6 +61,7 @@ export default function PostForm({
     collections: PickOption[];
 }) {
     const t = useTranslations('Blog');
+    const fields = useFieldCheck();
     const router = useRouter();
 
     const [title, setTitle] = useState(initial.title);
@@ -108,6 +110,7 @@ export default function PostForm({
     };
 
     const save = async (published: boolean) => {
+        if (!fields.check()) return;
         let left = false;
         setBusy(published ? 'publish' : 'draft');
         setError('');
@@ -155,7 +158,7 @@ export default function PostForm({
     };
 
     return (
-        <form
+        <form {...fields.formProps}
             onSubmit={(event) => {
                 event.preventDefault();
                 // Enter in a field means "save what I have", never "publish".
@@ -205,7 +208,9 @@ export default function PostForm({
                     }}
                     required
                     className={fieldClass}
+                    {...fields.field('title')}
                 />
+                {fields.message('title')}
             </div>
 
             <MarkdownEditor id="body" label={t('fieldBody')} value={body} onChange={setBody} rows={16} />

@@ -9,6 +9,8 @@ import { goAfterAuth } from '@/lib/afterAuth';
 import { buttonPrimary } from '@/lib/ui';
 import PasskeyLogin from '@/components/auth/PasskeyLogin';
 import { forgetOfflineCopies } from '@/lib/offlineCopies';
+import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -21,11 +23,16 @@ function LoginForm() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    // A wrong password comes with its way out (D2 B16): check, or reset it – a link in the message itself.
+    const [wrong, setWrong] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const fields = useFieldCheck();
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
+        setWrong(false);
         setIsLoading(true);
 
         try {
@@ -46,6 +53,7 @@ function LoginForm() {
             }
 
             // Said in the page's language: the server's words are English.
+            setWrong(res.status === 401);
             setError(res.status === 401 ? t('wrongCredentials') : res.status === 429 ? t('tooMany') : t('failed'));
         } catch {
             setError(t('error'));
@@ -56,10 +64,22 @@ function LoginForm() {
 
     return (
         <>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
                 {error && (
                     <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
                         {error}
+                        {wrong && (
+                            <>
+                                {' '}
+                                {t.rich('wrongNext', {
+                                    reset: (chunks) => (
+                                        <Link href="/forgot" className="font-medium underline underline-offset-4">
+                                            {chunks}
+                                        </Link>
+                                    ),
+                                })}
+                            </>
+                        )}
                     </p>
                 )}
 
@@ -75,7 +95,9 @@ function LoginForm() {
                         onChange={(event) => setEmail(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('email', { missing: t('emailMissing') })}
                     />
+                    {fields.message('email')}
                 </div>
 
                 <div>
@@ -88,7 +110,9 @@ function LoginForm() {
                         onChange={(event) => setPassword(event.target.value)}
                         required
                         className={fieldClass}
+                        {...fields.field('password', { missing: t('passwordMissing') })}
                     />
+                    {fields.message('password')}
                 </div>
 
                 <button
@@ -96,12 +120,15 @@ function LoginForm() {
                     disabled={isLoading}
                     className={buttonPrimary}
                 >
-                    {t('submitLogin')}
+                    <BusyLabel busy={isLoading} busyText={t('loggingIn')}>{t('submitLogin')}</BusyLabel>
                 </button>
 
                 <PasskeyLogin
                     onSignedIn={(admin) => goAfterAuth(locale, destinationFrom(next, admin ? '/admin' : '/'))}
-                    onError={setError}
+                    onError={(message) => {
+                        setWrong(false);
+                        setError(message);
+                    }}
                 />
 
                 <p className="text-center text-sm">

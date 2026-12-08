@@ -9,6 +9,7 @@ import { uploadPicture } from '@/lib/uploadClient';
 import { labelClass } from './formStyles';
 import { buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
+import Loading from '@/components/ui/Loading';
 
 /** As many as a recipe may have: see `imageUrls` in lib/recipeSchema. */
 const MAX_PICTURES = 12;
@@ -167,8 +168,9 @@ export default function GalleryField({
                                         type="button"
                                         onClick={() => move(index, index - 1)}
                                         disabled={index === 0}
+                                        // disabled-ok: the first picture cannot move earlier
                                         aria-label={t('moveImageEarlier', { number: index + 1 })}
-                                        className="px-2 py-1 text-muted disabled:opacity-30"
+                                        className="px-2 py-1 text-muted disabled:text-faint"
                                     >
                                         ←
                                     </button>
@@ -176,8 +178,9 @@ export default function GalleryField({
                                         type="button"
                                         onClick={() => move(index, index + 1)}
                                         disabled={index === imageUrls.length - 1}
+                                        // disabled-ok: the last picture cannot move later
                                         aria-label={t('moveImageLater', { number: index + 1 })}
-                                        className="px-2 py-1 text-muted disabled:opacity-30"
+                                        className="px-2 py-1 text-muted disabled:text-faint"
                                     >
                                         →
                                     </button>
@@ -223,9 +226,11 @@ export default function GalleryField({
                 className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${dragging ? 'border-ink bg-surface' : 'border-control'
                     }`}
             >
-                <p className="py-6 text-sm text-muted">
-                    {uploading > 0 ? t('imageUploading') : t('imageDropHint')}
-                </p>
+                {uploading > 0 ? (
+                    <Loading label={t('imageUploading')} className="justify-center py-5" />
+                ) : (
+                    <p className="py-6 text-sm text-muted">{t('imageDropHint')}</p>
+                )}
 
                 <input
                     ref={inputRef}
@@ -255,7 +260,6 @@ export default function GalleryField({
                         }}
                     />
                 </label>
-                {uploading > 0 && <span className="text-muted">{t('imageUploading')}</span>}
             </div>
 
             {ai && (

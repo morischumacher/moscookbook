@@ -174,15 +174,15 @@ export default function AddToShopping(
                     </ul>
                 )}
             </span>
-            <span role="status" className="text-muted">
+            {/* A line of its own under the button, its two ways on as text buttons of full height (D6 R1-15). */}
+            <span role="status" className="flex basis-full flex-wrap items-center gap-x-4 text-muted">
                 {(state === 'done' || state === 'undoing') && (
                     <>
-                        {t('addedRecipe')}{' '}
-                        <Link href={`/shopping${sentTo}`} className="font-medium text-ink underline underline-offset-4">
+                        <span>{t('addedRecipe')}</span>
+                        <Link href={`/shopping${sentTo}`} className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4">
                             {t('openList')}
                         </Link>
-                        {' · '}
-                        <button type="button" onClick={() => void undo()} disabled={state === 'undoing'} className="underline underline-offset-4 hover:text-danger">
+                        <button type="button" onClick={() => void undo()} disabled={state === 'undoing'} className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 disabled:text-faint">
                             <BusyLabel busy={state === 'undoing'}>{t('undoAdd')}</BusyLabel>
                         </button>
                     </>

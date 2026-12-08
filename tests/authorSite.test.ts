@@ -33,7 +33,7 @@ export default async function authorSiteTests() {
     suite('author site: reading the caption');
     equal('the site a caption names', sitesInText(CAPTION), ['pattyplates.com']);
     equal('not Instagram, link services or shops', sitesInText('Link in bio → linktr.ee/x, instagram.com/y, amzn.to/z, meinblog.de'), ['meinblog.de']);
-    equal('not an e-mail address', sitesInText('Fragen an hallo@kochblog.de'), []);
+    equal('not an e-mail address', sitesInText('Fragen an hallo@kochblog.example'), []);
     equal('the dish, without the call to action', dishName(CAPTION), 'Corn Kakiage');
     equal('emoji and hashtags gone', dishName('🔥 Spicy Vodka Pasta 🔥 #pasta'), 'Spicy Vodka Pasta');
     equal('nothing left, no dish', dishName('Comment PASTA for the recipe'), '');

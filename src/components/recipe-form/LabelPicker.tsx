@@ -64,7 +64,8 @@ export default function LabelPicker({
                             aria-pressed={on}
                             onClick={() => toggle(entry)}
                             disabled={!on && full}
-                            className={`min-h-9 rounded-full px-3 text-sm transition-colors disabled:opacity-40 ${
+                            // disabled-ok: the field below says the labels are full
+                            className={`min-h-11 rounded-full px-3 text-sm transition-colors disabled:text-faint ${
                                 on ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
                             }`}
                         >
@@ -87,10 +88,10 @@ export default function LabelPicker({
                     onBlur={add}
                     disabled={full}
                     placeholder={full ? t('labelsFull', { max: MAX_LABELS }) : t('labelsAdd')}
-                    // Named by the list it adds to; the placeholder goes as
-                    // soon as somebody types.
-                    aria-label={`${label}: ${t('labelsAdd')}`}
-                    className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 text-sm outline-none focus:border-ink disabled:opacity-50"
+                    // Named by the visible heading of the list it adds to; the
+                    // placeholder goes as soon as somebody types (D6 R1-7).
+                    aria-labelledby={`${id}-label`}
+                    className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 text-sm outline-none focus:border-ink disabled:text-faint"
                 />
             </div>
         </div>

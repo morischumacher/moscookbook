@@ -5,6 +5,7 @@ import { coursesOf } from '@/lib/menu';
 import { menuBy } from '@/lib/menuQuery';
 import MenuForm from '@/components/menu/MenuForm';
 import PageHeader from '@/components/admin/PageHeader';
+import BackLink from '@/components/ui/BackLink';
 import { pageContainer } from '@/lib/ui';
 
 export default async function EditMenuPage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,6 +22,10 @@ export default async function EditMenuPage({ params }: { params: Promise<{ id: s
 
     return (
         <main className={`${pageContainer} pb-32`}>
+            {/* The menus are not in the admin bar: the way back is here (D6 R2-3). */}
+            <div className="-mb-6 pt-6">
+                <BackLink href="/menus" label={t('title')} />
+            </div>
             <PageHeader title={t('editTitle')} />
             <MenuForm
                 recipes={recipes}

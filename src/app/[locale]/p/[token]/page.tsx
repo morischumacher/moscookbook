@@ -8,6 +8,7 @@ import PostArticle, { postAboutSelect, type PostRow } from '@/components/post/Po
 import { excerptOf } from '@/lib/postSchema';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { shareUrl } from '@/lib/shareToken';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * An entry someone was given a link to. The recipe side of this is
@@ -42,14 +43,14 @@ export async function generateMetadata({
     const post = await loadShared(token);
 
     if (!post || post.publishedAt === null) {
-        return { title: "mo'scookbook", robots: { index: false, follow: false } };
+        return { title: APP_NAME, robots: { index: false, follow: false } };
     }
 
     const image = post.imageUrl ?? '/og-default.png';
     const description = excerptOf(post.body, 160);
 
     return {
-        title: `${post.title} — mo'scookbook`,
+        title: `${post.title} — ${APP_NAME}`,
         description,
         // Secret link, so not something a search engine should hold. The
         // preview cards still work: messaging apps fetch the page when a link
@@ -57,7 +58,7 @@ export async function generateMetadata({
         robots: { index: false, follow: false, nocache: true },
         openGraph: {
             type: 'article',
-            siteName: "mo'scookbook",
+            siteName: APP_NAME,
             locale,
             title: post.title,
             description,

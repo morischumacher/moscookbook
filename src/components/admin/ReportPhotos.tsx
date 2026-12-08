@@ -67,7 +67,7 @@ export default function ReportPhotos({
                         type="button"
                         onClick={() => void remove(photo.id)}
                         aria-label={t('photoRemove')}
-                        className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-page text-xs shadow"
+                        className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-control bg-page text-xs shadow"
                     >
                         ×
                     </button>

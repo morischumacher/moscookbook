@@ -36,6 +36,11 @@ model User {
   /// using the old one until then.
   pendingEmail   String?
   passkeys       Passkey[]
+  /// Whether the password still signs in (PLAN L-7). Switched off by the
+  /// person once a passkey exists; then sign-in, "forgot password" and reset
+  /// refuse the password, and the last passkey cannot be removed. Only an
+  /// admin switches it back on – the recovery path when every passkey is lost.
+  passwordEnabled Boolean   @default(true)
 
   /// A round picture beside this person's contributions.
   ///
@@ -1185,6 +1190,8 @@ model IngredientItem {
 }
 
 
+/// UNUSED since loop 1 (D3): the ntfy push was removed (Moritz, 2026-12-07); dropping the table is a migration that
+/// deletes data, so it waits for Moritz (L4). It was:
 /// Something somebody else did in the cookbook, waiting to be pushed to the
 /// owner's phone (lib/activityPushDb.ts): a rating, a cooking, a note added to
 /// one, photographs, a ticket.

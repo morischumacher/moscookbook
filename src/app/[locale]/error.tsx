@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import ErrorReporter from '@/components/ErrorReporter';
-import { buttonPrimary } from '@/lib/ui';
+import { buttonPrimary, lead } from '@/lib/ui';
 
 /**
  * What a visitor sees when a page fails, and what tells us it did.
@@ -27,7 +27,7 @@ export default function LocaleError({
             <ErrorReporter error={error} />
 
             <h1 className="mb-4 text-3xl font-extrabold tracking-tight">{t('title')}</h1>
-            <p className="mb-8 font-serif text-muted">{t('explanation')}</p>
+            <p className={`mb-8 ${lead}`}>{t('explanation')}</p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
                 <button

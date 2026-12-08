@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { adminSectionFor } from '@/lib/navigation';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 /**
  * The admin's own tools, on the admin's own pages.
@@ -46,7 +46,9 @@ import { adminSectionFor } from '@/lib/navigation';
  *   - the current tab is scrolled into view, so opening "People" does not
  *     leave it cut off at the edge as "Peop";
  *   - the edge fades while there is more to the right, which is what says
- *     "this scrolls" without a scrollbar.
+ *     "this scrolls" without a scrollbar – and on a phone an arrow sits on that
+ *     edge, because the fade alone was missed (D2 B23). All three now live in
+ *     components/ui/ScrollRail, shared with the chip rows.
  */
 export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: { unresolvedReports?: number; /** Questions waiting on admin → Zutaten. */ ingredientTodo?: number }) {
     const t = useTranslations('Admin');
@@ -59,24 +61,6 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
     const tAi = useTranslations('Ai');
 
     const current = adminSectionFor(usePathname());
-
-    const strip = useRef<HTMLDivElement>(null);
-    const [moreRight, setMoreRight] = useState(false);
-    const measure = () => {
-        const el = strip.current;
-        if (el) setMoreRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-    };
-    useEffect(() => {
-        const el = strip.current;
-        const here = el?.querySelector<HTMLElement>('[aria-current="page"]');
-        // scrollLeft rather than scrollIntoView, which would also move the page.
-        if (el && here && el.scrollWidth > el.clientWidth) {
-            el.scrollLeft = Math.max(0, here.offsetLeft - (el.clientWidth - here.offsetWidth) / 2);
-        }
-        measure();
-        window.addEventListener('resize', measure);
-        return () => window.removeEventListener('resize', measure);
-    }, [current]);
 
     // Spelled out rather than built in a loop, so every key is visible to the
     // translation checker.
@@ -111,13 +95,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
             */}
             <div className="container mx-auto max-w-3xl px-4 md:px-8">
                 {/* See "A tab strip on a phone" above. */}
-                <div
-                    ref={strip}
-                    onScroll={measure}
-                    className={`-mx-4 flex touch-pan-x items-center gap-x-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 [scrollbar-width:none] md:mx-0 md:gap-x-0 md:px-0 [&::-webkit-scrollbar]:hidden ${
-                        moreRight ? '[mask-image:linear-gradient(to_right,black_85%,transparent)]' : ''
-                    }`}
-                >
+                <ScrollRail key={current} role={null} wrap={false} railClassName="touch-pan-x items-center gap-x-1 overflow-y-hidden md:mx-0 md:gap-x-0 md:px-0 md:[mask-image:none]">
                     {groups.map((group, index) => (
                         <div key={group[0].href} className="flex shrink-0 items-center">
                             {index > 0 && (
@@ -138,7 +116,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                                                 // Read out as the current page,
                                                 // not only drawn as one.
                                                 aria-current={here ? 'page' : undefined}
-                                                className={`inline-block whitespace-nowrap border-b-2 px-2 py-3 md:px-1.5 text-sm transition-colors ${
+                                                className={`inline-block min-w-11 whitespace-nowrap border-b-2 px-2 py-3 text-center md:px-1.5 text-sm transition-colors ${
                                                     here
                                                         ? 'border-ink font-semibold text-ink'
                                                         : 'border-transparent text-muted hover:text-ink'
@@ -166,7 +144,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                             </ul>
                         </div>
                     ))}
-                </div>
+                </ScrollRail>
             </div>
         </nav>
     );

@@ -55,7 +55,8 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
     // Kept on the page while it slides back up under the bar.
     const menu = usePresence(isOpen, 320);
 
-    const current = sectionFor(usePathname());
+    const pathname = usePathname();
+    const current = sectionFor(pathname);
 
     // Escape closes it and the focus goes back to the button that opened it,
     // or a keyboard user is left standing in a menu that is no longer there.
@@ -171,15 +172,13 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         </>
                     )}
 
-                    {/* Signed out, the language still needs somewhere to live:
-                        there is no profile menu to put it in. */}
-                    {!user && (
-                        // The same page in the other language, not the home page: from a
-                        // recipe, "In English lesen" means this recipe.
-                        <LanguageLink locale={otherLocale} className="text-sm font-medium text-muted transition-colors hover:text-ink">
-                            {otherLocale.toUpperCase()}
-                        </LanguageLink>
-                    )}
+                    {/* For everybody, signed in too: in the profile menu alone it was a
+                        thing nobody found (D2 B13). The same page in the other
+                        language, not the home page: from a recipe, "In English
+                        lesen" means this recipe. */}
+                    <LanguageLink locale={otherLocale} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition-colors hover:text-ink">
+                        {otherLocale.toUpperCase()}
+                    </LanguageLink>
                 </div>
 
                 <button
@@ -271,6 +270,16 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                                         </Link>
                                     ))}
 
+                                    {/* The account as a row of its own, as on the desktop's avatar menu; signing out set
+                                        apart below it (D6 R1-28). */}
+                                    <Link
+                                        href="/account"
+                                        onClick={close}
+                                        aria-current={pathname.endsWith('/account') ? 'page' : undefined}
+                                        className={`${row} mt-3 w-full border-t border-line pt-3 text-ink`}
+                                    >
+                                        {t('account')}
+                                    </Link>
                                     <LogoutButton className={`${row} text-muted`} />
                                 </>
                             )}

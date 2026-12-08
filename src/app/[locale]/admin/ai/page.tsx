@@ -26,7 +26,7 @@ export default async function AdminAiPage() {
                 unification was for. */}
             <PageHeader title={t('title')} intro={t('intro')} />
 
-            <Link href="/admin/ai/usage" className="mb-8 inline-block text-sm underline underline-offset-4">
+            <Link href="/admin/ai/usage" className="mb-8 inline-flex min-h-11 items-center text-sm underline underline-offset-4">
                 {tTokens('openDashboard')}
             </Link>
 

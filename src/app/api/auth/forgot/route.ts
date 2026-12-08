@@ -59,7 +59,9 @@ export async function POST(req: NextRequest) {
                     where: { email: { equals: email, mode: 'insensitive' } },
                 }));
 
-            if (user) {
+            // No reset link while password sign-in is off (PLAN L-7): a mailbox
+            // alone must not turn the password back on – only an admin does.
+            if (user?.passwordEnabled) {
                 await issueToken(user, 'reset', locale);
             }
         } catch (error) {

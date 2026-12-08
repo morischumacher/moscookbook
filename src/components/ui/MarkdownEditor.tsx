@@ -87,7 +87,7 @@ export default function MarkdownEditor({
         onChange(value.slice(0, at) + snippet + value.slice(at));
     };
 
-    const tool = 'flex h-9 min-w-9 items-center justify-center rounded-md px-2 text-sm hover:bg-surface disabled:opacity-40';
+    const tool = 'flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm hover:bg-surface disabled:text-faint';
 
     return (
         <div>

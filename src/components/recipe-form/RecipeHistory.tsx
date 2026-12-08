@@ -103,7 +103,7 @@ export default function RecipeHistory({ recipeId, entries }: { recipeId: number;
                                     type="button"
                                     onClick={() => void restore(entry)}
                                     disabled={busy !== null}
-                                    className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line px-4 font-medium hover:border-ink disabled:opacity-50"
+                                    className="mt-4 inline-flex min-h-11 items-center rounded-full border border-control px-4 font-medium hover:border-ink disabled:text-faint"
                                 >
                                     <BusyLabel busy={busy === entry.id}>{t('restore')}</BusyLabel>
                                 </button>

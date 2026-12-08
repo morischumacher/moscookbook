@@ -13,6 +13,7 @@ import { pageContainer, pageTop } from '@/lib/ui';
 import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
 import { formatDate } from '@/lib/formatDate';
+import BackLink from '@/components/ui/BackLink';
 
 export default async function CollectionPage({
     params,
@@ -65,6 +66,7 @@ export default async function CollectionPage({
     return (
         <main className={`${pageContainer} pb-32`}>
             <div className={pageTop}>
+                {user && <BackLink href="/collections" label={t('title')} />}
                 <CollectionIntro
                     title={collection.title}
                     description={collection.description}

@@ -118,7 +118,7 @@ export default function AvatarForm({
                             destructive
                             disabled={busy}
                             onConfirm={remove}
-                            className="text-sm text-muted underline underline-offset-4 hover:text-danger disabled:opacity-50"
+                            className="text-sm underline underline-offset-4 text-danger disabled:text-faint"
                         />
                     )}
                 </p>

@@ -1,0 +1,120 @@
+/*
+ * Mo’s Design-Tokens – Entwurf Loop 1 (D5).
+ * Geteilt als reine CSS-Variablen (Präfix --mos-), damit Next.js, SvelteKit und künftige Stacks sie gleich nutzen.
+ * Herkunft: Cookbook (Farben, --ease-fluid, Abstände) + Finances (Radien, Typo-Skala, Druck-Feedback).
+ * Kontrast-Paare werden von tools/check-contrast.mjs geprüft (WCAG 2.2 AA).
+ */
+:root {
+	color-scheme: light dark;
+	/* Marke – nur für Zeichen, Flächen, große Grafik (nicht für kleinen Text) */
+	--mos-orange: #ff4a0e;
+	--mos-cream: #fff8f0;
+
+	/* Hell */
+	--mos-bg: #fff8f0;
+	--mos-surface: #ffffff;
+	--mos-fg: #111111;
+	--mos-muted: #4b5563;
+	--mos-border: #e7dfd6;
+	--mos-control: #8d877f; /* Rahmen von Eingabefeldern: ≥ 3:1 */
+	--mos-accent: #c73500; /* Akzent als Text/Link */
+	--mos-accent-fill: #d93d00; /* Fläche primärer Knöpfe */
+	--mos-on-accent: #ffffff;
+	--mos-success: #15803d;
+	--mos-warning: #a15c07;
+	--mos-danger: #c81e1e;
+	--mos-focus: #c73500;
+
+	/* Schrift: Geist selbst gehostet (keine Anfrage an fremde Server), sonst System */
+	--mos-font:
+		'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--mos-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--mos-t-hero: 650 clamp(2.5rem, 9vw, 3.25rem) / 1.05 var(--mos-font);
+	--mos-t-title: 600 1.375rem / 1.2 var(--mos-font);
+	--mos-t-headline: 600 1.0625rem / 1.3 var(--mos-font);
+	--mos-t-body: 400 1.0625rem / 1.47 var(--mos-font);
+	--mos-t-callout: 400 0.9375rem / 1.4 var(--mos-font);
+	--mos-t-caption: 500 0.8125rem / 1.35 var(--mos-font);
+
+	/* Abstände: 4-px-Raster */
+	--mos-space-1: 0.25rem;
+	--mos-space-2: 0.5rem;
+	--mos-space-3: 0.75rem;
+	--mos-space-4: 1rem;
+	--mos-space-5: 1.5rem;
+	--mos-space-6: 2rem;
+	--mos-space-7: 3rem;
+	--mos-space-8: 4rem;
+
+	/* Radien */
+	--mos-radius-s: 10px;
+	--mos-radius-m: 14px;
+	--mos-radius-l: 22px;
+	--mos-radius-pill: 999px;
+
+	/* Bewegung */
+	--mos-ease: cubic-bezier(0.32, 0.72, 0, 1);
+	--mos-dur-1: 100ms;
+	--mos-dur-2: 200ms;
+	--mos-dur-3: 350ms;
+	--mos-press-scale: 0.97;
+	--mos-press-time: 100ms;
+	--mos-loader-delay: 300ms;
+	--mos-loader-min: 600ms;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--mos-bg: #000000;
+		--mos-surface: #1c1c1e;
+		--mos-fg: #eeeeee;
+		--mos-muted: #9ca3af;
+		--mos-border: #333333;
+		--mos-control: #7a7a7a;
+		--mos-accent: #ff6a36;
+		--mos-accent-fill: #ff4a0e;
+		--mos-on-accent: #000000;
+		--mos-success: #34d399;
+		--mos-warning: #fbbf24;
+		--mos-danger: #f87171;
+		--mos-focus: #ff6a36;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--mos-dur-1: 0ms;
+		--mos-dur-2: 0ms;
+		--mos-dur-3: 0ms;
+		--mos-press-scale: 1;
+	}
+}
+
+/* App-Farbe (Moritz, Loop 2): jede App hat ihre Farbe – --mos-app-fill färbt die Zeichen-Kachel (Creme-Form darauf),
+   --mos-app färbt Kennzeichnungen (Strich an der Kachel, Punkt, aktive Navigation). Orange bleibt Knopf-Farbe. */
+[data-mos-app='plantcare'] {
+	--mos-app: #276b41;
+	--mos-app-fill: #276b41;
+}
+[data-mos-app='finances'] {
+	--mos-app: #0a63d1;
+	--mos-app-fill: #0a63d1;
+}
+[data-mos-app='cookbook'] {
+	--mos-app: #c73500;
+	--mos-app-fill: #d93d00;
+}
+@media (prefers-color-scheme: dark) {
+	[data-mos-app='plantcare'] {
+		--mos-app: #82bb93;
+		--mos-app-fill: #2f8a55;
+	}
+	[data-mos-app='finances'] {
+		--mos-app: #5aa2ff;
+		--mos-app-fill: #1a73e8;
+	}
+	[data-mos-app='cookbook'] {
+		--mos-app: #ff6a36;
+		--mos-app-fill: #ff4a0e;
+	}
+}

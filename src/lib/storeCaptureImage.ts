@@ -1,5 +1,7 @@
 import { put } from '@vercel/blob';
 import { CONTENT_TYPE_OF, imageTypeOf } from './uploadImage';
+import { logError } from './log';
+import { stripImageMetadata } from './imageMetadata';
 
 /**
  * A screenshot that arrived with a share, put into our own store.
@@ -54,7 +56,8 @@ export async function storeCaptureImage(base64: string, mediaType: string): Prom
     const extension = actual === 'jpeg' ? 'jpg' : actual;
 
     try {
-        const blob = await put(`capture_${Date.now()}.${extension}`, buffer, {
+        // Without place, device and time (lib/imageMetadata); HEIC stays as it is for the model to read.
+        const blob = await put(`capture_${Date.now()}.${extension}`, stripImageMetadata(buffer), {
             access: 'public',
             contentType,
             // Not guessable from the time it was shared: a screenshot can show
@@ -64,7 +67,7 @@ export async function storeCaptureImage(base64: string, mediaType: string): Prom
 
         return { ok: true, url: blob.url };
     } catch (error) {
-        console.error('Storing a capture picture failed:', error);
+        logError('Storing a capture picture failed', error);
         return { ok: false, reason: 'store-failed' };
     }
 }

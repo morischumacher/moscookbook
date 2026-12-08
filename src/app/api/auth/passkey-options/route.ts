@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateAuthenticationOptions } from '@simplewebauthn/server';
 import { getSession } from '@/lib/auth';
 import { clientKey, rateLimitShared } from '@/lib/rateLimitShared';
-import { relyingParty } from '@/lib/passkeys';
+import { keepChallenge, relyingParty } from '@/lib/passkeys';
 
 /**
  * The first half of signing in with a passkey: a challenge, and no list of
@@ -19,7 +19,8 @@ export async function POST(req: NextRequest) {
     const options = await generateAuthenticationOptions({ rpID, userVerification: 'required' });
 
     const session = await getSession();
-    session.passkey = { challenge: options.challenge, purpose: 'login', at: Date.now() };
+    session.passkeys = keepChallenge(session.passkeys, 'login', options.challenge);
+    session.passkey = undefined;
     await session.save();
 
     return NextResponse.json(options);

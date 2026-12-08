@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { buttonPrimary } from '@/lib/ui';
+import { buttonPrimary, lead } from '@/lib/ui';
+import { BusyLabel } from '@/components/ui/Busy';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
@@ -17,6 +19,7 @@ const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-
  */
 export default function ForgotPage() {
     const t = useTranslations('Auth');
+    const fields = useFieldCheck();
     const locale = useLocale();
     const [email, setEmail] = useState('');
     const [sent, setSent] = useState(false);
@@ -25,6 +28,7 @@ export default function ForgotPage() {
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (!fields.check()) return;
         setError('');
         setIsLoading(true);
 
@@ -56,8 +60,8 @@ export default function ForgotPage() {
                     </Link>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                    <p className="text-sm leading-relaxed text-muted">{t('forgotIntro')}</p>
+                <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
+                    <p className={lead}>{t('forgotIntro')}</p>
 
                     {error && (
                         <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
@@ -75,7 +79,9 @@ export default function ForgotPage() {
                             onChange={(event) => setEmail(event.target.value)}
                             required
                             className={fieldClass}
+                            {...fields.field('email', { missing: t('emailMissing') })}
                         />
+                        {fields.message('email')}
                     </div>
 
                     <button
@@ -83,7 +89,7 @@ export default function ForgotPage() {
                         disabled={isLoading}
                         className={buttonPrimary}
                     >
-                        {t('forgotSubmit')}
+                        <BusyLabel busy={isLoading} busyText={t('forgotSending')}>{t('forgotSubmit')}</BusyLabel>
                     </button>
 
                     <Link href="/login" className="text-center text-sm underline underline-offset-4">

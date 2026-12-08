@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * What the site is when it is saved to a home screen.
@@ -21,17 +22,17 @@ import type { MetadataRoute } from 'next';
  */
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Mo'sCookbook",
+        name: APP_NAME,
         // What fits under the icon on a home screen, which is about twelve
         // characters before iOS truncates it.
-        short_name: "Mo'sCookbook",
+        short_name: APP_NAME,
         description: 'Rezepte, gesammelt und nachgekocht.',
         start_url: '/',
         display: 'standalone',
         background_color: '#FFF8F0',
         theme_color: '#FFF8F0',
         /*
-         * "Share to Mo'sCookbook" in Android's and desktop Chrome's share
+         * "Share to Cookbook" in Android's and desktop Chrome's share
          * sheet, once the site is installed. A link or a caption shared from
          * any app lands in the inbox, the same as the iOS Shortcut does. Plain
          * GET: what is shared is a title, a text and a link, and the page it

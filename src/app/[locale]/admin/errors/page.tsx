@@ -16,5 +16,5 @@ export default async function AdminErrorsMovedPage({
     params: Promise<{ locale: string }>;
 }) {
     const { locale } = await params;
-    redirect(`/${locale}/admin/reports`);
+    redirect(`/${locale}/admin/reports?side=errors`);
 }

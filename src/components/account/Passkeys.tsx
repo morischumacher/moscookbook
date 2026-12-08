@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Loading from '@/components/ui/Loading';
 import { useLocale, useTranslations } from 'next-intl';
 import { browserSupportsWebAuthn, startRegistration } from '@simplewebauthn/browser';
 import { messageFrom } from '@/lib/apiMessage';
@@ -8,6 +9,7 @@ import { formatDate } from '@/lib/formatDate';
 import { BusyLabel } from '@/components/ui/Busy';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { buttonPrimarySmall, buttonSecondary } from '@/lib/ui';
+import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 interface Passkey {
     id: number;
@@ -23,6 +25,7 @@ interface Passkey {
  */
 export default function Passkeys({ email }: { email: string }) {
     const t = useTranslations('Account');
+    const fields = useFieldCheck();
     const locale = useLocale();
     const [keys, setKeys] = useState<Passkey[] | null>(null);
     const [supported, setSupported] = useState(true);
@@ -30,10 +33,21 @@ export default function Passkeys({ email }: { email: string }) {
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [said, setSaid] = useState<{ good: boolean; text: string } | null>(null);
+    const [passwordOn, setPasswordOn] = useState(true);
+    // The list could not be read (D3 #10): said, with a way to try again, rather than an empty list that looks
+    // like "no passkeys".
+    const [unread, setUnread] = useState(false);
 
     const load = useCallback(async () => {
         const res = await fetch('/api/account/passkeys').catch(() => null);
-        if (res?.ok) setKeys((await res.json()).passkeys);
+        if (!res?.ok) {
+            setUnread(true);
+            return;
+        }
+        setUnread(false);
+        const body = await res.json();
+        setKeys(body.passkeys);
+        setPasswordOn(body.passwordEnabled !== false);
     }, []);
 
     useEffect(() => {
@@ -56,7 +70,7 @@ export default function Passkeys({ email }: { email: string }) {
             }
             // The device asks for Face ID, Touch ID or the password manager here.
             const answer = await startRegistration({ optionsJSON: await optionsRes.json() });
-            const res = await fetch('/api/account/passkeys', {
+            const res = await fetch(`/api/account/passkeys?locale=${locale}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(answer),
@@ -87,8 +101,31 @@ export default function Passkeys({ email }: { email: string }) {
         const res = await fetch(`/api/account/passkeys/${id}`, { method: 'DELETE' }).catch(() => null);
         setBusy(false);
         // It said "removed" whatever happened.
-        setSaid(res?.ok ? { good: true, text: t('passkeyRemoved') } : { good: false, text: t('passkeyRemoveFailed') });
+        setSaid(
+            res?.ok
+                ? { good: true, text: t('passkeyRemoved') }
+                : { good: false, text: res?.status === 409 ? t('passkeyLastOne') : t('passkeyRemoveFailed') }
+        );
         await load();
+    };
+
+    /** PLAN L-7: password sign-in off once a passkey exists; on again here, or by Mo. */
+    const togglePassword = async () => {
+        const next = !passwordOn;
+        setBusy(true);
+        setSaid(null);
+        const res = await fetch('/api/account/password-sign-in', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ enabled: next }),
+        }).catch(() => null);
+        setBusy(false);
+        if (res?.ok) {
+            setPasswordOn(next);
+            setSaid({ good: true, text: next ? t('passwordSignInOn') : t('passwordSignInOff') });
+        } else {
+            setSaid({ good: false, text: res?.status === 409 ? t('passwordSignInNeedsPasskey') : t('failed') });
+        }
     };
 
     return (
@@ -103,6 +140,15 @@ export default function Passkeys({ email }: { email: string }) {
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">{supported ? t('passkeysExplain') : t('passkeysUnsupported')}</p>
 
+            {keys === null && !unread && <Loading label={t('passkeysLoading')} size={22} className="mt-3" />}
+            {unread && (
+                <p role="alert" className="mt-3 text-sm text-danger">
+                    {t('passkeysUnread')}{' '}
+                    <button type="button" onClick={() => void load()} className="min-h-11 font-medium underline underline-offset-4">
+                        {t('tryAgain')}
+                    </button>
+                </p>
+            )}
             {keys && keys.length > 0 && (
                 <ul className="mt-3 divide-y divide-line rounded-lg border border-line">
                     {keys.map((key) => (
@@ -124,17 +170,40 @@ export default function Passkeys({ email }: { email: string }) {
                                 destructive
                                 disabled={busy}
                                 onConfirm={() => remove(key.id)}
-                                className="shrink-0 text-sm text-muted underline underline-offset-4 hover:text-danger"
+                                className="shrink-0 text-sm underline underline-offset-4 text-danger"
                             />
                         </li>
                     ))}
                 </ul>
             )}
 
+            {keys && keys.length > 0 && (
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={passwordOn}
+                    disabled={busy}
+                    onClick={() => void togglePassword()}
+                    className="mt-4 flex min-h-11 w-full items-start gap-3 text-left disabled:text-faint"
+                >
+                    <span
+                        aria-hidden
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${passwordOn ? 'border-transparent bg-ink text-page' : 'border-control'}`}
+                    >
+                        {passwordOn ? '✓' : ''}
+                    </span>
+                    <span>
+                        <span className="text-sm font-bold">{t('passwordSignIn')}</span>
+                        <span className="mt-1 block text-sm text-muted">{t('passwordSignInHelp')}</span>
+                    </span>
+                </button>
+            )}
+
             {adding && (
-                <form
+                <form {...fields.formProps}
                     onSubmit={(event) => {
                         event.preventDefault();
+                        if (!fields.check()) return;
                         void add();
                     }}
                     className="mt-4 flex flex-col gap-3"
@@ -150,9 +219,12 @@ export default function Passkeys({ email }: { email: string }) {
                         onChange={(event) => setPassword(event.target.value)}
                         autoComplete="current-password"
                         className="w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 text-base outline-none transition-colors focus:border-ink"
+                        required
+                        {...fields.field('passkey-password', { missing: t('passkeyPasswordMissing') })}
                     />
+                    {fields.message('passkey-password')}
                     <div className="flex flex-wrap items-center gap-3">
-                        <button type="submit" disabled={busy || !password} className={buttonPrimarySmall}>
+                        <button type="submit" disabled={busy} className={buttonPrimarySmall}>
                             <BusyLabel busy={busy}>{t('passkeyCreate')}</BusyLabel>
                         </button>
                         <button type="button" onClick={() => setAdding(false)} className={buttonSecondary}>
