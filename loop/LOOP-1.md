@@ -74,7 +74,7 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
   Cookbook `https://moscookbook.com` 200; `cookbook.momacher.com` 308 dorthin; `http://` ⇒ `https://`; Kachel Cookbook verlinkt (`live: true`).
 - [ ] C2 Header auf Vercel gemessen: Startseite CSP ohne `unsafe-*`, HSTS, keine Cookies, keine fremden Requests; Cookbook HSTS.
 - [ ] C3 R9: tägliche Prüfung (Homebase-CI), dass `finances.momacher.com` / `*.finances.momacher.com` keine A/AAAA/CNAME/HTTPS/SVCB haben; einmal rot gesehen (mit Testname). DNS bleibt bei Porkbun, kein Wildcard (R5).
-- [ ] C4 Frischer **UI-Prüfer** (nur Screenshots + Design-Vorgaben) und **Code-Prüfer** über die Startseite; 0 Blocker offen.
+- [x] C4 Frischer **UI-Prüfer** (nur Screenshots + Design-Vorgaben) und **Code-Prüfer** über die Startseite; 0 Blocker offen.
 - [ ] C5 `apps.json`: Cookbook `live: true` erst, nachdem C1 grün ist; Homebase `npm run check` + CI grün.
 - [ ] C6 DNS-/Vercel-/Registrar-Schritte als nummerierte Liste für Moritz' Gerät, von ihm ausgeführt; moscookbook.com verlängert (E8) – Ablaufdatum per RDAP belegt.
 

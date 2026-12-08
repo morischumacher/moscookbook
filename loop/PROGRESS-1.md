@@ -369,6 +369,20 @@
   Die Login-Fehleraufnahme wartet auf die Meldung im Inhalt (Nexts Routen-Ansager ist auch ein `alert`).
 - Offen für D7: mittlere/niedrige Befunde der Anordnung (Leiste, Chips, Fachbegriffe in Admin-Seiten).
 
+### It. 20 – Block B/C vorbereitet, soweit ohne Anbieter-Klicks möglich
+- **B4:** Fuß und alte Seiten hängen an einem Schalter (`src/lib/legal.ts`, Unit-Test); umgelegt wird er, sobald die
+  Live-Prüfung momacher.com mit gefüllten Seiten sieht. Der Datenschutz der Homebase hat den Cookbook-Abschnitt.
+  Dabei gefunden: Der Datenschutztext nannte die KI-Anbieter und den Lesedienst nicht (L2) – ergänzt (DE/EN).
+- **C3:** Tägliche R9-Prüfung im DNS (Homebase-CI, Gegenprobe beim Push). Der erste echte Lauf war rot – ein Befund
+  im DNS, nicht in der Prüfung; Behebung bei Moritz (Homebase `loop/PROGRESS-3.md`, Checkliste Schritt 1).
+- **C1/C2:** Live-Prüfung von außen (Homebase `tools/check-live.ts`, täglich). Heute rot, weil momacher.com noch
+  nicht online ist; außerdem gesehen: moscookbook.com leitet auf `www.` (Checkliste Schritt 6).
+  `vercel.json` der Homebase legt Ausgabe und Header fest.
+- **C4:** Frischer UI-Prüfer 11 Befunde / 0 Blocker, frischer Code-Prüfer 17 / 0 Blocker; die hohen behoben,
+  jede Korrektur mit Test (Homebase `docs/c4-ui.md`, `docs/c4-code.md`).
+- **C5/C6/B5/D7:** nummerierte Checkliste für Moritz (Homebase `loop/PROGRESS-3.md`). Nach seinem Schritt 9 setze
+  ich `live: true` und den B4-Schalter.
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -401,6 +415,8 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 | D2 UI (Ausgangsmessung, frischer Subagent, 100 Bilder) | 25 | 4 Blocker | Ehrliche Basis; B2/B3 sind Lücken der Matrix selbst (Suche ohne JS nicht ausgelöst, Ansichten fehlen) – vor D6 erweitern |
 | D6 Runde 1 (frischer Subagent, 64 Bilder) | 28 | 1 Blocker | Strenger als D2 (andere Augen); Blocker Kontrast der Ränder – systemisch behoben |
 | D6 Runde 2 (frischer Subagent, 76 Bilder) | 24 | 0 Blocker | Ziel erreicht; Rest Feinheiten der Anordnung → D7 |
+| C4 Startseite UI (28 Bilder) | 11 | 0 Blocker | hoch: Fußlinks – gemessen erfüllt, jetzt per E2E |
+| C4 Startseite Code | 17 | 0 Blocker | hoch: CSP-Lesen, Rechnername sensibler Apps – behoben |
 
 ## Restrisiko
 - Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).
