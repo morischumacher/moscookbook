@@ -986,7 +986,7 @@
     "whatDataTitle": "Welche Daten",
     "whatDataBody": "Bei einem Konto: Vor- und Nachname, E-Mail-Adresse und ein Passwort, das nur unumkehrbar verschlüsselt (als Hash) gespeichert wird. Richtest du einen Passkey ein, zusätzlich dessen öffentlicher Schlüssel und eine Gerätebezeichnung wie „iPhone · Safari“ – der private Schlüssel verlässt dein Gerät nie. Dazu, was du selbst einträgst – Bewertungen, Kochnotizen, hochgeladene Fotos. Ohne Konto: nur die technischen Daten, die beim Abruf einer Seite anfallen.",
     "whyTitle": "Wozu",
-    "whyBody": "Die Daten werden ausschließlich dafür verwendet, das Kochbuch zu betreiben: dich anzumelden, deine Beiträge den richtigen Personen zuzuordnen und dir bei Bedarf einen Link zum Zurücksetzen des Passworts zu schicken. Rechtsgrundlage ist Art. 6 Abs 1 lit b DSGVO, für das Führen der Konten und die Abwehr von Missbrauch auch lit f.",
+    "whyBody": "Die Daten werden ausschließlich dafür verwendet, das Kochbuch zu betreiben: dich anzumelden, deine Beiträge den richtigen Personen zuzuordnen und dir bei Bedarf einen Link zum Zurücksetzen des Passworts zu schicken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für das Führen der Konten und die Abwehr von Missbrauch auch lit. f.",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Genau eines: ein verschlüsseltes Sitzungscookie, das dich angemeldet hält. Es ist technisch notwendig, daher zustimmungsfrei, und es verfolgt dich nicht über diese Seite hinaus. Ein Einwilligungsbanner gibt es nicht, weil es nichts gibt, worin einzuwilligen wäre.",
     "processorsTitle": "Wer sonst Daten sieht",
