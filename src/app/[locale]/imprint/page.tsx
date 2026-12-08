@@ -1,3 +1,5 @@
+import { permanentRedirect } from 'next/navigation';
+import { LEGAL_ON_HOMEBASE, homebaseLegalUrl } from '@/lib/legal';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageContainer, pageTop, pageHeading } from '@/lib/ui';
@@ -35,7 +37,9 @@ export async function generateMetadata({
     return { title: `${t('imprintTitle')} — ${APP_NAME}` };
 }
 
-export default async function ImprintPage() {
+export default async function ImprintPage({ params }: { params: Promise<{ locale: string }> }) {
+    // Once the homebase holds it (B4), the old address forwards there, same language.
+    if (LEGAL_ON_HOMEBASE) permanentRedirect(homebaseLegalUrl('imprint', (await params).locale));
     const t = await getTranslations('Legal');
 
     return (

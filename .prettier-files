@@ -44,3 +44,5 @@ scripts/e2e-targets.mjs
 src/components/ui/SearchField.tsx
 src/components/ui/SortSelect.tsx
 src/components/ui/BackLink.tsx
+src/lib/legal.ts
+tests/legal.test.ts

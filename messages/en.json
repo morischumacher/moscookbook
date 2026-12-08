@@ -984,18 +984,18 @@
     "controllerTitle": "Who is responsible",
     "controllerBody": "Moritz Schumacher, Vienna, reachable at moscookbook@gmail.com. Questions about your data are answered at that address.",
     "whatDataTitle": "What is stored",
-    "whatDataBody": "With an account: a first and last name, an e-mail address, and a password kept only as a bcrypt hash. If you set up a passkey, also its public key and a device label such as “iPhone · Safari” – the private key never leaves your device. Plus whatever you enter yourself — ratings, cooking notes, photographs you upload. Without an account: only the technical data that fetching a page produces.",
+    "whatDataBody": "With an account: a first and last name, an e-mail address, and a password kept only in a form that cannot be turned back (a hash). If you set up a passkey, also its public key and a device label such as “iPhone · Safari” – the private key never leaves your device. Plus whatever you enter yourself — ratings, cooking notes, photographs you upload. Without an account: only the technical data that fetching a page produces.",
     "whyTitle": "What for",
     "whyBody": "Only to run the cookbook: to sign you in, to attribute your contributions to the right person, and to send you a link if you need to reset your password. The legal basis is Art. 6(1)(b) GDPR, and for keeping the accounts and preventing abuse also (f).",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Exactly one: an encrypted session cookie that keeps you signed in. It is strictly necessary, so it needs no consent, and it does not follow you beyond this site. There is no consent banner because there is nothing to consent to.",
     "processorsTitle": "Who else sees data",
-    "processorsBody": "Vercel (hosting and image storage), Neon (the database, in the Frankfurt region) and Google (sending the few e-mails, through a Gmail account). That is the whole list.",
+    "processorsBody": "Vercel (hosting and image storage), Neon (the database, in the Frankfurt region) and Google (sending the few e-mails, through a Gmail account). To read in, translate and illustrate recipes, an AI – Anthropic, OpenAI or Google, depending on the settings – receives recipe content only: text, links and photos to read in, never accounts, names or e-mail addresses. A recipe page that cannot be read directly is fetched by the reading service Jina AI, which sees only that page’s address.",
     "retentionTitle": "For how long",
     "retentionBody": "Accounts and contributions stay until you ask for them to go. Password reset links expire after an hour. Counters against too many requests hold an IP address for a few minutes and are then swept. The error log records a path and a message, and neither an IP address nor an account.",
     "rightsTitle": "Your rights",
     "rightsBody": "You may ask for access, correction, deletion, restriction and portability of your data, and you may object to its processing. Writing to me is enough. If you would like to complain, the Austrian Data Protection Authority in Vienna is the place.",
-    "privacyUpdated": "As of September 2026. If something on the site changes that is described here, this text changes with it."
+    "privacyUpdated": "As of December 2026. If something on the site changes that is described here, this text changes with it."
   },
   "Reports": {
     "nav": "Reports",

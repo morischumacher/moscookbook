@@ -12,6 +12,7 @@ import recipeParser from './recipeParser.test';
 import recipeFromHtml from './recipeFromHtml.test';
 import amount from './amount.test';
 import siteUrl from './siteUrl.test';
+import legal from './legal.test';
 import ingredientParts, { ingredientSectionTests } from './ingredientParts.test';
 import invite from './invite.test';
 import archive, { archiveCollectionsTests, archiveBackupNameTests } from './archive.test';
@@ -128,6 +129,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['recipeFromHtml', recipeFromHtml],
     ['amount', amount],
     ['siteUrl', siteUrl],
+    ['legal', legal],
     ['ingredientParts', ingredientParts],
     ['ingredientSectionTests', ingredientSectionTests],
     ['invite', invite],
