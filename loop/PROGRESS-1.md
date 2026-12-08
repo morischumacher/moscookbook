@@ -362,6 +362,13 @@
   Ellipse (`check:messages`), nackter Leer-Satz und Rand von Bedienelementen (`check:ui-rules`), Unit
   `fieldLabelName`. Neue Abhängigkeiten: keine.
 
+### It. 19 – D6 Nachmessung, Runde 2
+- Frischer Prüfer, gleicher Auftrag (76 Bilder): **24 Befunde, 0 Blocker** (`docs/homebase/d6-runde2.md`). Ziel der
+  Nachmessung erreicht; keine dritte Runde.
+- Danach behoben: R2-2, R2-3, R2-23 sowie aus Runde 1 noch R1-15, R1-21 (neue Regel in `check:ui-rules`), R1-27.
+  Die Login-Fehleraufnahme wartet auf die Meldung im Inhalt (Nexts Routen-Ansager ist auch ein `alert`).
+- Offen für D7: mittlere/niedrige Befunde der Anordnung (Leiste, Chips, Fachbegriffe in Admin-Seiten).
+
 ## Fragen an Moritz (mit Voreinstellung)
 Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - **7** *Beantwortet (2026-12-07): so lassen, keine Umschreibung.* Deine private Gmail-Adresse steht in alten Commits des Cookbook-Repos (Testdatei). Historie umschreiben (alle
@@ -393,6 +400,7 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 |---|---|---|---|
 | D2 UI (Ausgangsmessung, frischer Subagent, 100 Bilder) | 25 | 4 Blocker | Ehrliche Basis; B2/B3 sind Lücken der Matrix selbst (Suche ohne JS nicht ausgelöst, Ansichten fehlen) – vor D6 erweitern |
 | D6 Runde 1 (frischer Subagent, 64 Bilder) | 28 | 1 Blocker | Strenger als D2 (andere Augen); Blocker Kontrast der Ränder – systemisch behoben |
+| D6 Runde 2 (frischer Subagent, 76 Bilder) | 24 | 0 Blocker | Ziel erreicht; Rest Feinheiten der Anordnung → D7 |
 
 ## Restrisiko
 - Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).

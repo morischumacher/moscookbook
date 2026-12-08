@@ -217,7 +217,8 @@ export default async function AdminDashboard({
                                             : recipe.category
                                         : '—'}
                                     {' · '}
-                                    {t('viewCount', { count: recipe.views })}
+                                    {/* Number and word kept together (D6 R2-2). */}
+                                    <span className="whitespace-nowrap">{t('viewCount', { count: recipe.views })}</span>
                                     {/* Who can see it, here rather than beside the
                                         buttons (on a phone that made every row
                                         three lines long) — and only when it is

@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { coursesFromRecipes } from '@/lib/menu';
 import MenuForm from '@/components/menu/MenuForm';
 import PageHeader from '@/components/admin/PageHeader';
+import BackLink from '@/components/ui/BackLink';
 import { pageContainer } from '@/lib/ui';
 
 async function recipeChoices() {
@@ -41,6 +42,10 @@ export default async function NewMenuPage({
 
     return (
         <main className={`${pageContainer} pb-32`}>
+            {/* The menus are not in the admin bar: the way back is here (D6 R2-3). */}
+            <div className="-mb-6 pt-6">
+                <BackLink href="/menus" label={t('title')} />
+            </div>
             <PageHeader title={t('newTitle')} />
             <MenuForm
                 recipes={recipes}
