@@ -79,7 +79,7 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 - [ ] C6 DNS-/Vercel-/Registrar-Schritte als nummerierte Liste für Moritz' Gerät, von ihm ausgeführt; moscookbook.com verlängert (E8) – Ablaufdatum per RDAP belegt.
 
 **D – Frontend und Bestand auf Finances-Niveau** (Moritz, E15, M16)
-- [ ] D1 **Referenz-Checkliste:** ein frischer Subagent liest nur `my_finances` (nicht das Cookbook) und schreibt
+- [x] D1 **Referenz-Checkliste:** ein frischer Subagent liest nur `my_finances` (nicht das Cookbook) und schreibt
       `mos-homebase/standard/frontend.md`: prüfbare Regeln zu Usability, Interaktion, Rückmeldung, Optik, mit den
       Tests, die Finances dafür hat (Grundlage K1–K9). Regeln **aussehensneutral** (Frage 5): Qualität, nicht
       Finances' Look – „eine Typo-Skala, konsequent“ ja, „iOS-Blau“ nein; Prüfer-Frage: gilt die Regel für jede App? Commit **vor** der ersten Messung. **Moritz bestätigt** die
@@ -95,7 +95,7 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
 - [x] D5 **Lader L2 überall:** eine Lader-Komponente mit der Auster (300 ms Verzögerung, 600 ms Mindestzeit,
       `role="status"` mit Text, still bei reduzierter Bewegung); Prüfung im `check`: kein anderer Spinner/Lader,
       jedes `loading.tsx`/Suspense/Lädt-Knopf nutzt sie – Gegenprobe mit einem fremden Spinner; E2E für die Zeiten.
-- [ ] D6 **Nachmessung:** neuer UI-Prüfer je Runde (max. 3), Befundzahl sinkt, 0 Blocker; Optik-Befunde aus der
+- [x] D6 **Nachmessung:** neuer UI-Prüfer je Runde (max. 3), Befundzahl sinkt, 0 Blocker; Optik-Befunde aus der
       Checkliste behoben (der Umbau auf die Homebase-Tokens bleibt Schleife 5, Frage 5).
 - [ ] D7 **Abnahme Moritz** am iPhone mit der Checkliste: „gleichauf mit Finances“ – nur er hakt ab.
 
