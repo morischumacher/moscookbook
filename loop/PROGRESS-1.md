@@ -428,5 +428,8 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 - Offen: C6 – Ablaufdatum moscookbook.com laut RDAP weiter 2027-02-21 (IONOS verlängert automatisch zum Ablauf);
   nach dem Datum nachsehen.
 
-## Restrisiko
-- Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).
+## Restrisiko (Stand 2026-12-09)
+- C6 offen: Ablaufdatum moscookbook.com laut RDAP 2027-02-21; nach dem Datum nachsehen.
+- Passkeys (B5) und iPhone-Abnahme (D7) laut Moritz, nicht von außen messbar.
+- Fragen 12 (HEIC → JPEG) und 13 (`ActivityEvent` löschen) offen, Voreinstellung gilt.
+- Retro und Lektionen: im privaten Homebase-Repo (`loop/PROGRESS-3.md`) und im Skill loop-engineering v14.
