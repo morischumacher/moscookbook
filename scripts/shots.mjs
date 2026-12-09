@@ -25,7 +25,7 @@ rmSync(SHOTS, { recursive: true, force: true });
 mkdirSync(SHOTS, { recursive: true });
 
 const VIEWS = {
-    visitor: ['/de/login', '/en/login', '/de/register', '/de/forgot', '/de/imprint', '/de/privacy'],
+    visitor: ['/de/login', '/en/login', '/de/register', '/de/forgot'],
     member: [
         '/de',
         '/en',
