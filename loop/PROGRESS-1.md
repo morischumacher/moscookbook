@@ -418,5 +418,15 @@ Siehe `LOOP-1.md`, „Offene Fragen“. Neu:
 | C4 Startseite UI (28 Bilder) | 11 | 0 Blocker | hoch: Fußlinks – gemessen erfüllt, jetzt per E2E |
 | C4 Startseite Code | 17 | 0 Blocker | hoch: CSP-Lesen, Rechnername sensibler Apps – behoben |
 
+## Abschluss 2026-12-09
+- Live-Prüfung der Homebase von außen grün (C1, C2); R9 DNS grün (C3). Moritz: Checkliste erledigt, Passkeys (B5),
+  iPhone-Abnahme (D7).
+- B4: `LEGAL_ON_HOMEBASE = true`. Weil die Seiten vorgerendert sind, antwortete `permanentRedirect` mit 200 – die
+  Weiterleitung steht jetzt zusätzlich in `next.config.ts` (308, je Sprache); `scripts/e2e-hosts.mjs` prüft alle vier
+  Adressen (vorher rot gesehen). Die Bildmatrix besucht die alten Seiten nicht mehr.
+- C5: Kachel in der Homebase live (dort `apps.json`).
+- Offen: C6 – Ablaufdatum moscookbook.com laut RDAP weiter 2027-02-21 (IONOS verlängert automatisch zum Ablauf);
+  nach dem Datum nachsehen.
+
 ## Restrisiko
 - Inventar nur gelesen, nichts ausgeführt (`npm ci`/`verify` noch nicht gelaufen).

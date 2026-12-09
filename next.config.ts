@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import createNextIntlPlugin from 'next-intl/plugin';
+import { LEGAL_ON_HOMEBASE, HOMEBASE_URL } from './src/lib/legal';
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -86,6 +87,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/.well-known/change-password', destination: '/de/account', permanent: false },
+      /*
+       * B4: imprint and privacy live on the homebase. Here and not only in the pages: a prerendered page cannot
+       * answer with a redirect status (it answered 200), and a link that used to work should get a real 308.
+       */
+      ...(LEGAL_ON_HOMEBASE
+        ? [
+            { source: '/de/:page(imprint|privacy)', destination: `${HOMEBASE_URL}/de/:page`, permanent: true },
+            { source: '/en/:page(imprint|privacy)', destination: `${HOMEBASE_URL}/:page`, permanent: true },
+          ]
+        : []),
     ];
   },
 

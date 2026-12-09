@@ -7,7 +7,7 @@
  * https://momacher.com/imprint and /privacy answer, filled. Then the footer links there and the old addresses
  * forward (308), same language.
  */
-export const LEGAL_ON_HOMEBASE = false;
+export const LEGAL_ON_HOMEBASE = true;
 
 export const HOMEBASE_URL = 'https://momacher.com';
 

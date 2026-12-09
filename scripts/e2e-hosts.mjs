@@ -61,6 +61,19 @@ for (const [method, path, body] of cases) {
         problems.push(`${where}: answers with content`);
 }
 
+// B4: the cookbook's own imprint and privacy pages forward to the homebase, each language to its own page.
+const LEGAL = [
+    ['/de/imprint', 'https://momacher.com/de/imprint'],
+    ['/en/imprint', 'https://momacher.com/imprint'],
+    ['/de/privacy', 'https://momacher.com/de/privacy'],
+    ['/en/privacy', 'https://momacher.com/privacy'],
+];
+for (const [path, expected] of LEGAL) {
+    const res = await send(BASE.host, 'GET', path);
+    if (res.status !== 308 || res.headers.location !== expected)
+        problems.push(`legal ${path}: ${res.status} ${res.headers.location ?? 'nowhere'}, not 308 to ${expected}`);
+}
+
 // The own address, as a control.
 const own = await send(BASE.host, 'GET', '/de/login');
 if (own.status !== 200) problems.push(`control: the own address answered ${own.status} for /de/login`);
@@ -70,5 +83,6 @@ if (problems.length) {
     process.exit(1);
 }
 console.log(
-    `Old address (B2) — ${cases.length} requests to ${OLD}: 308 to moscookbook.com, same path and query, no cookie.`
+    `Old address (B2) — ${cases.length} requests to ${OLD}: 308 to moscookbook.com, same path and query, no cookie; ` +
+        `${LEGAL.length} legal pages forward to momacher.com (B4).`
 );

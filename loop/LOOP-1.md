@@ -63,19 +63,19 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
       Login, Cookie oder eine Antwort außer der Weiterleitung – Test.
 - [x] B3 M15-Ausnahme mit Begründung in `CLAUDE.md` (E8); moscookbook.com: Auto-Verlängerung + Registrar-Sperre an
       (Checkliste Moritz, RDAP-Beleg des neuen Ablaufdatums).
-- [ ] B4 Fuß verlinkt `https://momacher.com/imprint` und `/privacy`; die alten Cookbook-Seiten leiten dorthin weiter,
+- [x] B4 Fuß verlinkt `https://momacher.com/imprint` und `/privacy`; die alten Cookbook-Seiten leiten dorthin weiter,
       sobald die Startseite gefüllt ist (Frage 2).
-- [ ] B5 Moritz' Passkey-Checkliste (R5/E12): Vercel-, Neon-, Porkbun-, GitHub-Konto auf Passkey, zweiter Faktor in
+- [x] B5 Moritz' Passkey-Checkliste (R5/E12): Vercel-, Neon-, united-domains-, IONOS-, GitHub-Konto auf Passkey, zweiter Faktor in
       Apple Passwörter, nie 1Password – abgehakt von Moritz.
 
 **C – Online (momacher.com + Cookbook)**
-- [ ] C1 Von außen geprüft (Vorschlag bestätigt), je als Test (curl/Playwright gegen die echten Adressen):
+- [x] C1 Von außen geprüft (Vorschlag bestätigt), je als Test (curl/Playwright gegen die echten Adressen):
   `https://momacher.com/` und `/de` = Startseite 200; `/imprint`, `/privacy` gefüllt (keine Platzhalter); kanonische
   Cookbook `https://moscookbook.com` 200; `cookbook.momacher.com` 308 dorthin; `http://` ⇒ `https://`; Kachel Cookbook verlinkt (`live: true`).
-- [ ] C2 Header auf Vercel gemessen: Startseite CSP ohne `unsafe-*`, HSTS, keine Cookies, keine fremden Requests; Cookbook HSTS.
-- [ ] C3 R9: tägliche Prüfung (Homebase-CI), dass `finances.momacher.com` / `*.finances.momacher.com` keine A/AAAA/CNAME/HTTPS/SVCB haben; einmal rot gesehen (mit Testname). DNS bleibt bei Porkbun, kein Wildcard (R5).
+- [x] C2 Header auf Vercel gemessen: Startseite CSP ohne `unsafe-*`, HSTS, keine Cookies, keine fremden Requests; Cookbook HSTS.
+- [x] C3 R9: tägliche Prüfung (Homebase-CI), dass `finances.momacher.com` / `*.finances.momacher.com` keine A/AAAA/CNAME/HTTPS/SVCB haben; einmal rot gesehen (mit Testname). DNS bleibt beim Registrar (united-domains), kein Wildcard (R5).
 - [x] C4 Frischer **UI-Prüfer** (nur Screenshots + Design-Vorgaben) und **Code-Prüfer** über die Startseite; 0 Blocker offen.
-- [ ] C5 `apps.json`: Cookbook `live: true` erst, nachdem C1 grün ist; Homebase `npm run check` + CI grün.
+- [x] C5 `apps.json`: Cookbook `live: true` erst, nachdem C1 grün ist; Homebase `npm run check` + CI grün.
 - [ ] C6 DNS-/Vercel-/Registrar-Schritte als nummerierte Liste für Moritz' Gerät, von ihm ausgeführt; moscookbook.com verlängert (E8) – Ablaufdatum per RDAP belegt.
 
 **D – Frontend und Bestand auf Finances-Niveau** (Moritz, E15, M16)
@@ -97,11 +97,11 @@ Von Moritz bestätigt (2026-12-07), Block D auf seinen Wunsch ergänzt. Abgeleit
       jedes `loading.tsx`/Suspense/Lädt-Knopf nutzt sie – Gegenprobe mit einem fremden Spinner; E2E für die Zeiten.
 - [x] D6 **Nachmessung:** neuer UI-Prüfer je Runde (max. 3), Befundzahl sinkt, 0 Blocker; Optik-Befunde aus der
       Checkliste behoben (der Umbau auf die Homebase-Tokens bleibt Schleife 5, Frage 5).
-- [ ] D7 **Abnahme Moritz** am iPhone mit der Checkliste: „gleichauf mit Finances“ – nur er hakt ab.
+- [x] D7 **Abnahme Moritz** am iPhone mit der Checkliste: „gleichauf mit Finances“ – nur er hakt ab.
 
 ## Grenzen
 - **G1 – nur Moritz klickt** (Agent liefert Anleitung): neues Vercel-Projekt für die Startseite; Domains
-  `momacher.com` und `cookbook.momacher.com` in Vercel; DNS-Einträge bei Porkbun (keine Vercel-Nameserver, kein
+  `momacher.com` und `cookbook.momacher.com` in Vercel; DNS-Einträge bei united-domains (keine Vercel-Nameserver, kein
   Wildcard, R5); CAA; `NEXT_PUBLIC_SITE_URL` in Vercel; Verlängerung moscookbook.com; Branch-Schutz `main`.
 - Keine echten Daten ansehen, migrieren oder löschen; keine Migration, die Daten ändert, ohne Moritz. Tests nur mit
   Fake-Daten (`@example.test`).
