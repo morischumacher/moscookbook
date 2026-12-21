@@ -3,7 +3,7 @@
 Jede Iteration beginnt mit dieser Datei und `loop/PROGRESS-3.md`, nicht mit dem Chat. Methode: Skill
 `loop-engineering` (Art **software, UI**: zwei Prüfer).
 
-**Status:** Entwurf 2026-12-21, wartet auf Freigabe durch Moritz. Offene Fragen unten, jede mit Voreinstellung.
+**Status:** 2026-12-21: Antworten von Moritz eingearbeitet, Bau läuft (Code zuerst). Die Rezepte liefert Moritz nach.
 
 **Nummer:** Zwei andere Branches heißen schon „Loop 2“: `claude/wizardly-noether-z3pzag` (QR-Codes, nicht
 gestartet) und `claude/momacher-design` (Design momacher, läuft). Diese Schleife ist deshalb **Loop 3**. Sie nimmt
@@ -15,11 +15,26 @@ software / UI – zwei Prüfer (UI-Prüfer nur mit Bildern + Spec, Code-Prüfer 
 
 ## Ziel
 
-„Moritz hängt an jedes Weihnachtsglas (Crispy Chiliöl, Salz, Zitronen, Furikake) einen QR-Code. Wer ihn scannt,
+„Moritz hängt an jedes Weihnachtsglas (marokkanische Salzzitronen, Crispy Chiliöl, Furikake) einen QR-Code. Wer ihn scannt,
 sieht ohne Konto die Sammlung zu diesem Glas: das Rezept des Geschenks, kurz, wie man es verwendet, und Gerichte
 damit – jedes Rezept ganz lesbar, auch wenn es sonst privat ist. Die Sammlungen samt Texten und Gerichten entstehen
-mit einem Klick aus einer mitgelieferten Paket-Datei; Moritz muss danach nur noch seine vier Geschenk-Rezepte
+mit einem Klick aus einer mitgelieferten Paket-Datei; Moritz muss danach nur noch seine bestehenden Rezepte (z. B. Sesame Noodles)
 zuordnen, die Etiketten herunterladen und drucken.“
+
+## Die drei Geschenke (Moritz, 2026-12-21)
+
+| Glas | Sammlung | Herkunft der Rezepte |
+|---|---|---|
+| Marokkanische Salzzitronen | Salzzitronen-Rezept + Gerichte damit, u. a. ein Hühnchen | Moritz gibt die Rezepte (Salzzitronen, Hühnchen) |
+| Crispy Chiliöl | Chiliöl-Rezept + Sesame Noodles (schon im Cookbook) + ein Tipp im Rezept | Chiliöl-Rezept „online“ – Moritz sagt, ob es schon im Cookbook ist oder als Link/Text kommt |
+| Furikake | nur das Furikake-Rezept, mit Tipps, was man damit macht (über Reis …) | Moritz gibt Rezept und Tipps |
+
+- Tipps gehören ins Feld „Tipps“ des Rezepts. Neue Rezepte bringen sie aus dem Paket mit; bei Rezepten, die schon im
+  Cookbook sind, trägt Moritz den Tipp selbst ein (das Paket ändert bestehende Rezepte nie).
+- **Sammlung mit genau einem Rezept** (Furikake): `/q/<code>` führt direkt auf die Rezeptseite in der Sammlung
+  (`/c/<token>/r/<slug>`), ohne Umweg über eine Kachel-Seite mit einer Kachel.
+- Inhalt des Pakets = Moritz’ Rezepte, von mir nur in das Format gebracht, Mengen als Zahl + Maß, ins Englische
+  übersetzt (von Moritz gegengelesen). Ich erfinde keine Gerichte dazu.
 
 ## Begriffe
 
@@ -96,14 +111,12 @@ zuordnen, die Etiketten herunterladen und drucken.“
       - die Reihenfolge,
       - den Freigabe-Link,
       - den QR-Code.
-   4. Danach Liste mit den vier Sammlungen und je „Etikett herunterladen“.
+   4. Danach Liste mit den Sammlungen und je „Etikett herunterladen“.
    - Ein zweites Einspielen derselben Datei legt nichts doppelt an (Abgleich über Paketname und Schlüssel je Eintrag) und sagt das.
    - Bestehende Rezepte werden **nie** verändert, nur in die Sammlung gelegt.
-4. **Inhalt** `content/geschenke-2026.json`: vier Sammlungen, je mit:
-   - Beschreibung DE+EN: kurzer Gruß, was im Glas ist, Haltbarkeit/Lagerung als Platzhalter für Moritz, „So verwendest du es“ in 3–6 Punkten. Bei Furikake steht genau hier „über Reis“, ohne eigenes Rezept.
-   - 2–4 Gerichte damit als eigene, selbst geschriebene Rezepte (keine Kopien von Webseiten). Ganze Zutaten in Zahl + Maß (`lib/amount.ts`), Schritte, Zeiten, Portionen, DE und EN.
-   - Gerichte nur dort, wo es echte Gerichte sind.
-   - Vorschlag zur Abstimmung, siehe „Offene Fragen“.
+4. **Inhalt** `content/geschenke-2026.json`: drei Sammlungen (siehe „Die drei Geschenke“), je mit:
+   - Beschreibung DE+EN: kurzer Gruß, was im Glas ist, Haltbarkeit/Lagerung (Platzhalter, bis Moritz es sagt).
+   - den neuen Rezepten von Moritz (siehe oben), DE und EN, Mengen nach `lib/amount.ts`.
 
 ## Definition of Done (Prüfsignal)
 
@@ -134,7 +147,7 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
   - besteht G7-Parser und `check:messages`-artige Prüfung (DE+EN vollständig);
   - Mengen nach `lib/amount.ts` lesbar;
   - ich lese jedes Rezept einmal ganz gegen: Ist es kochbar, stimmen die Mengen zu den Portionen?
-  - Moritz bestätigt die Gericht-Auswahl.
+  - Moritz liest die englischen Fassungen gegen.
 - [ ] **G9 Oberfläche**:
   - Texte DE+EN;
   - axe 0 Verstöße;
@@ -144,7 +157,7 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
 - [ ] **G10 Logs** nur über `log.ts`: keine Codes, Tokens, Titel (Test mit Gegenprobe).
 - [ ] **G11** `npm run check` grün. Screenshots der Gast-Ansicht (Handy hell/dunkel), des Etiketts und der Paket-Seite selbst angesehen. UI-Prüfer und Code-Prüfer je max. 2 Runden.
   - Sicherheitsfrage: Kommt man über `/c/<token>/r/…` oder `/q/…` an ein Rezept außerhalb der Sammlung, an `onlyMe`/Entwürfe, oder erfährt man, dass ein privates Rezept existiert?
-- [ ] **G12 Moritz** spielt nach dem Deploy das Paket ein, ordnet seine vier Rezepte zu und scannt ein gedrucktes Etikett mit dem iPhone. Die Anleitung dafür (10 Schritte, eine Seite) liegt in `docs/geschenke-2026.md`.
+- [ ] **G12 Moritz** spielt nach dem Deploy das Paket ein, ordnet seine bestehenden Rezepte zu und scannt ein gedrucktes Etikett mit dem iPhone. Die Anleitung dafür (10 Schritte, eine Seite) liegt in `docs/geschenke-2026.md`.
 
 ## Grenzen
 
@@ -168,6 +181,7 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
 
 ## Abbruch
 
+- Inhalt (G8) wartet auf Moritz’ Rezepte; der Code (G1–G7) wird vorher fertig und mit der Fake-Paketdatei geprüft.
 - Fertig, wenn G1–G11 abgehakt sind; G12 ist Moritz’ Abnahme.
 - **Zeit:** Bis 22.12. abends gepusht, damit Moritz am 23.12. mergen, deployen, einspielen und drucken kann.
   - Wird es knapp, gilt diese Reihenfolge: G1 → G3–G5 → G6 → G8 → G7.
@@ -179,13 +193,11 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
 
 | Frage | Voreinstellung |
 |---|---|
-| Gibt es dein Chiliöl-Rezept schon im Cookbook? | Ja, du ordnest es beim Einspielen zu. Wenn nicht: Position 1 bleibt leer, du legst es an und ziehst es hinein. |
-| Gerichte je Glas? | **Chiliöl:** Nudeln mit Chiliöl und Knoblauch, Spiegelei/Rührei mit Chiliöl, Gurkensalat smashed, Dumplings-Dip. **Furikake:** keine Gerichte, nur „So verwenden“ (Reis, Ei, Avocado-Brot, Onigiri, Popcorn). **Salz:** (welches? Zitronen-, Kräuter-, Chilisalz?) 1–2 Gerichte passend zur Sorte. **Zitronen:** (eingelegt/Salzzitronen?) Hähnchen aus dem Ofen, Couscous-Salat, Joghurt-Dip. |
-| Was für ein Salz, was für Zitronen? | Salzzitronen und ein Kräutersalz – bitte kurz bestätigen, sonst bleiben die Salz-Gerichte offen. |
-| Ein QR pro Glas oder einer für alles? | Einer pro Glas (vier Sammlungen). |
-| Sprache der Seite für Gäste | Nach Browser (DE/EN), Inhalte gibt es in beiden. |
-| Haltbarkeit und Lagerung je Glas | Platzhalter in der Beschreibung, den du beim Einspielen oder danach ausfüllst. |
-| Bleiben die Gerichte nach Weihnachten privat in deinem Kochbuch? | Ja (fertig, privat). Du kannst sie löschen oder öffentlich machen. |
+| Chiliöl-Rezept: schon im Cookbook oder kommt es von außen? | Kommt mit den anderen Rezepten; ist es schon drin, wird es zugeordnet. |
+| Ein QR pro Glas | Ja, drei Sammlungen, drei Codes. |
+| Sprache der Seite für Gäste | Nach Browser (DE/EN). |
+| Haltbarkeit/Lagerung je Glas in der Beschreibung | Platzhalter, bis Moritz es sagt. |
+| Neue Rezepte nach Weihnachten | Bleiben fertig und privat in deinem Kochbuch. |
 
 ## Ablauf je Iteration
 1. LOOP + PROGRESS lesen.
