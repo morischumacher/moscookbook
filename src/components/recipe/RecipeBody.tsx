@@ -364,7 +364,7 @@ export default function RecipeBody({
                     // wider than a phone, and a row that cannot wrap made the
                     // whole page scroll sideways.
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-mono text-xs uppercase tracking-widest text-faint">
+                        <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                             {t('servings')}
                         </span>
                         <div className="flex items-center gap-2">
@@ -532,7 +532,7 @@ export default function RecipeBody({
                             return (
                                 <li key={index} className="border-b border-line pb-4">
                                     {heading && (
-                                        <h3 className="font-mono mb-2 mt-4 text-xs uppercase tracking-widest text-faint">
+                                        <h3 className="font-mono font-normal mb-2 mt-4 text-xs uppercase tracking-widest text-faint">
                                             {heading}
                                         </h3>
                                     )}

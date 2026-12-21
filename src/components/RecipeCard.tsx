@@ -123,7 +123,7 @@ export default function RecipeCard({
                     */
                     <span className="flex aspect-square w-full flex-col justify-end overflow-hidden rounded-xl bg-surface p-3">
                         {(categoryLabel || cuisineLabel) && (
-                            <span className="block font-mono text-xs uppercase tracking-widest text-faint">
+                            <span className="block font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                 {[categoryLabel, cuisineLabel].filter(Boolean).join(' · ')}
                             </span>
                         )}

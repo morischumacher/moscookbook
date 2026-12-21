@@ -919,7 +919,7 @@ function ItemRow({
                         { code: 'en', heading: t('english'), name: [en, setEn], also: [enAlso, setEnAlso, t('englishAlsoPlaceholder')], info: [infoEn, setInfoEn, t('infoEnPlaceholder')], about: [aboutEn, setAboutEn, t('aboutEnPlaceholder')] },
                     ] as const).map((side) => (
                         <fieldset key={side.code} className="flex min-w-0 flex-col gap-2">
-                            <legend className="font-mono mb-1 text-xs uppercase tracking-widest text-faint">{side.heading}</legend>
+                            <legend className="font-mono font-normal mb-1 text-xs uppercase tracking-widest text-faint">{side.heading}</legend>
                             <label className="text-xs text-muted">
                                 {t('fieldName')}
                                 <input value={side.name[0]} onChange={(event) => side.name[1](event.target.value)} className={`${field} mt-1 text-base text-ink`} placeholder={t('missing')} />

@@ -29,7 +29,9 @@ export default function Loading({
             <span className="text-sm leading-snug">
                 {label}
                 {model && (
-                    <span className="font-mono mt-0.5 block text-xs uppercase tracking-widest text-faint">{model}</span>
+                    <span className="font-mono font-normal mt-0.5 block text-xs uppercase tracking-widest text-faint">
+                        {model}
+                    </span>
                 )}
             </span>
         </div>

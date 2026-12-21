@@ -218,7 +218,7 @@ export default function CookMode({
                 <div ref={stepPageRef} className="mx-auto max-w-3xl">
                     {view === 'step' && steps.length > 0 && (
                         <>
-                            <p className="font-mono text-xs uppercase tracking-widest text-faint">
+                            <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                 {t('stepOf', { number: current + 1, total: steps.length })}
                                 {checkedSteps.has(current) && <span className="ml-2 text-ink">✓ {t('stepDone')}</span>}
                             </p>
@@ -249,7 +249,7 @@ export default function CookMode({
 
                             {forStep[current].length > 0 && (
                                 <section className="mt-8 rounded-2xl bg-surface p-4">
-                                    <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{t('needForStep')}</h2>
+                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('needForStep')}</h2>
                                     <ul className="mt-2 flex flex-col gap-1 text-lg">
                                         {forStep[current].map((index) => (
                                             <li key={index} className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
@@ -268,12 +268,12 @@ export default function CookMode({
                         <>
                             {ingredients.length > 0 && (
                                 <section>
-                                    <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{t('ingredients')}</h2>
+                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('ingredients')}</h2>
                                     <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
                                                 {row.section && row.section !== ingredients[index - 1]?.section && (
-                                                    <h3 className="font-mono pb-1 pt-5 text-xs uppercase tracking-widest text-faint">{row.section}</h3>
+                                                    <h3 className="font-mono font-normal pb-1 pt-5 text-xs uppercase tracking-widest text-faint">{row.section}</h3>
                                                 )}
                                                 <label className="flex min-h-14 cursor-pointer items-center gap-4 py-2">
                                                     <input
@@ -294,7 +294,7 @@ export default function CookMode({
 
                             {steps.length > 0 && (
                                 <section className="mt-10">
-                                    <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{t('instructions')}</h2>
+                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('instructions')}</h2>
                                     <ol className="mt-3 flex flex-col gap-3">
                                         {steps.map((step, index) => {
                                             const done = checkedSteps.has(index);

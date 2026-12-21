@@ -30,7 +30,7 @@ export default function CollectionIntro({
 
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
 
-            <p className="font-mono mt-3 text-xs uppercase tracking-widest text-faint">{meta}</p>
+            <p className="font-mono font-normal mt-3 text-xs uppercase tracking-widest text-faint">{meta}</p>
 
             {description && (
                 <div className="post-body mt-6 text-lg leading-relaxed">

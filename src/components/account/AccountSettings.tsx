@@ -270,7 +270,7 @@ export default function AccountSettings({
             className="sr-only"
         />
     );
-    const legend = 'font-mono text-xs uppercase tracking-widest text-faint';
+    const legend = 'font-mono font-normal text-xs uppercase tracking-widest text-faint';
     const row = 'flex flex-col gap-1.5';
 
     return (

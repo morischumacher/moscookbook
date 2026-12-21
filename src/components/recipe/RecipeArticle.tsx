@@ -275,7 +275,7 @@ export default async function RecipeArticle({
                 {/* A link holder has no list to go back to. */}
                 {mode === 'private' && <BackToList />}
 
-                <p className="font-mono mt-2 text-xs uppercase tracking-widest text-faint">
+                <p className="font-mono font-normal mt-2 text-xs uppercase tracking-widest text-faint">
                     {/* Every one: a "+1" that could not be opened hid what it counted (work #44). */}
                     {labels.join(' · ') || formatDate(recipe.createdAt, locale, 'short')}
                 </p>
@@ -315,7 +315,7 @@ export default async function RecipeArticle({
                     <div className="print:hidden mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2">
                         {times.map((entry) => (
                             <span key={entry.label} className="inline-flex items-baseline gap-2">
-                                <span className="font-mono text-xs uppercase tracking-widest text-faint">{entry.label}</span>
+                                <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{entry.label}</span>
                                 <span className="text-base text-ink">{entry.value}</span>
                             </span>
                         ))}

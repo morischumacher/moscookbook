@@ -132,7 +132,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         sections. Hidden once they are visible, since a marked
                         link says the same thing better. */}
                     {currentLabel && (
-                        <span className="truncate font-mono text-xs uppercase tracking-widest text-faint md:hidden">
+                        <span className="truncate font-mono font-normal text-xs uppercase tracking-widest text-faint md:hidden">
                             {currentLabel}
                         </span>
                     )}
@@ -239,7 +239,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                             <Link
                                 href="/account"
                                 onClick={close}
-                                className="font-mono w-full pb-2 text-xs uppercase tracking-widest text-faint underline-offset-4 hover:underline"
+                                className="font-mono font-normal w-full pb-2 text-xs uppercase tracking-widest text-faint underline-offset-4 hover:underline"
                             >
                                 {t('greeting', { name: user.name })}
                             </Link>

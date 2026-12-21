@@ -335,7 +335,7 @@ export default function AdminInboxPage() {
 
             {done.length > 0 && (
                 <section className="mt-12 border-t border-line pt-6">
-                    <h2 className="font-mono mb-4 text-xs uppercase tracking-widest text-faint">
+                    <h2 className="font-mono font-normal mb-4 text-xs uppercase tracking-widest text-faint">
                         {t('published', { count: done.length })}
                     </h2>
                     <ul className="flex flex-col divide-y divide-line text-sm">
@@ -473,7 +473,7 @@ function CaptureRow({
 
     return (
         <li className="py-5">
-            <div className="font-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-faint">
+            <div className="font-mono font-normal flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-faint">
                 <span>{t(`source.${capture.source}`)}</span>
                 <span aria-hidden="true">·</span>
                 <StatusBadge status={capture.status} />
@@ -531,7 +531,7 @@ function CaptureRow({
                             type="button"
                             onClick={() => setShowTokens((open) => !open)}
                             aria-expanded={showTokens}
-                            className="font-mono uppercase tracking-widest underline underline-offset-4"
+                            className="font-mono font-normal uppercase tracking-widest underline underline-offset-4"
                         >
                             {tTokens('chip', { tokens: shortTokens(capture.aiTokens, locale) })}
                         </button>

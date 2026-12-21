@@ -67,7 +67,7 @@ export default function AddRecipeSearch({ listId, onAdded }: { listId: number; o
 
     return (
         <div className="mt-5 border-t border-line pt-4">
-            <label htmlFor="add-recipe" className="font-mono text-xs uppercase tracking-widest text-faint">
+            <label htmlFor="add-recipe" className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                 {t('addRecipeTitle')}
             </label>
             <SearchField

@@ -67,7 +67,7 @@ export default async function AdminCollections() {
                                     >
                                         {collection.title}
                                     </Link>
-                                    <p className="font-mono mt-1 text-xs uppercase tracking-widest text-faint">
+                                    <p className="font-mono font-normal mt-1 text-xs uppercase tracking-widest text-faint">
                                         {t('recipeCount', { count: collection._count.recipes })} •{' '}
                                         {
                                             {

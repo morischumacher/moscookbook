@@ -86,7 +86,7 @@ export default async function SharedCollectionPage({
 
             <footer className="mt-16 flex flex-col items-start gap-3 border-t border-line pt-8">
                 <Logo height={32} />
-                <p className="font-mono text-xs uppercase tracking-widest text-faint">{t('sharedBy')}</p>
+                <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('sharedBy')}</p>
             </footer>
         </main>
     );

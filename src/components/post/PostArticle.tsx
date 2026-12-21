@@ -164,7 +164,7 @@ export default async function PostArticle({
                     {post.title}
                 </h1>
 
-                <div className="font-mono my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-xs uppercase tracking-widest text-faint">
+                <div className="font-mono font-normal my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-xs uppercase tracking-widest text-faint">
                     <span>{formatDate(shown, locale)}</span>
                     {post.author && <span>• {post.author.name}</span>}
                     {post.publishedAt === null && <span>• {t('draft')}</span>}
@@ -207,7 +207,7 @@ export default async function PostArticle({
                     not take a private recipe's name with it. */}
                 {about.length > 0 && (
                     <section className="print:hidden mt-12 border-t border-line pt-6 [font-family:var(--font-sans)]">
-                        <h2 className="font-mono mb-4 text-xs uppercase tracking-widest text-faint">
+                        <h2 className="font-mono font-normal mb-4 text-xs uppercase tracking-widest text-faint">
                             {t('aboutTitle')}
                         </h2>
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -215,7 +215,7 @@ export default async function PostArticle({
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="group flex items-center gap-3 rounded-xl border border-line p-2 pr-4 transition-colors hover:border-ink"
+                                        className="group flex items-center gap-3 border-b border-line py-2 transition-colors hover:border-ink"
                                     >
                                         <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface">
                                             {item.image && (
@@ -223,7 +223,7 @@ export default async function PostArticle({
                                             )}
                                         </span>
                                         <span className="min-w-0">
-                                            <span className="block font-mono text-xs uppercase tracking-widest text-faint">
+                                            <span className="block font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                                 {item.kind === 'recipe' ? t('aboutRecipe') : t('aboutCollection')}
                                             </span>
                                             <span className="block font-bold leading-tight group-hover:underline">

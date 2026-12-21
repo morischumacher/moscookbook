@@ -48,7 +48,7 @@ export default function PictureField({
 
     return (
         <div>
-            <label htmlFor={id} className="font-mono mb-2 block text-xs uppercase tracking-widest text-faint">
+            <label htmlFor={id} className="font-mono font-normal mb-2 block text-xs uppercase tracking-widest text-faint">
                 {label}
             </label>
 

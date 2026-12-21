@@ -61,7 +61,7 @@ export default async function AccountPage({
 
             {/* No rule of its own: the heading's rule is right above it, and two read as a gap (D6 R1-21). */}
             <section className="mt-6">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-faint">
+                <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                     {t('pictureTitle')}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t('pictureBody')}</p>

@@ -131,7 +131,7 @@ export default function Passkeys({ email }: { email: string }) {
     return (
         <section className="mt-8 border-t border-line pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{t('passkeysTitle')}</h2>
+                <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('passkeysTitle')}</h2>
                 {supported && !adding && (
                     <button type="button" onClick={() => { setAdding(true); setSaid(null); }} className="text-sm underline underline-offset-4">
                         {t('passkeyAdd')}

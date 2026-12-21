@@ -84,7 +84,7 @@ export default function ProfileMenu({
                     ref={panel}
                     className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-lg border border-line bg-page py-1 "
                 >
-                    <p className="font-mono truncate px-4 py-2 text-xs uppercase tracking-widest text-faint">
+                    <p className="font-mono font-normal truncate px-4 py-2 text-xs uppercase tracking-widest text-faint">
                         {user.name}
                     </p>
 

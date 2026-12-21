@@ -45,7 +45,7 @@ export default function LocaleError({
             {/* The digest is the one thing worth showing: it is what connects
                 what the visitor saw to a row in the error list. */}
             {error.digest && (
-                <p className="font-mono mt-10 text-xs uppercase tracking-widest text-faint">
+                <p className="font-mono font-normal mt-10 text-xs uppercase tracking-widest text-faint">
                     {t('reference', { digest: error.digest })}
                 </p>
             )}

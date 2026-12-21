@@ -50,8 +50,8 @@ export default function MenuShare({ id, initialToken }: { id: number; initialTok
     };
 
     return (
-        <section className="rounded-2xl border border-line p-4">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{t('share')}</h2>
+        <section className="border-t border-line pt-4">
+            <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('share')}</h2>
             <p className="mt-1 text-sm text-muted">{t('shareHint')}</p>
             {url && (
                 <p className="mt-3 break-all rounded-lg bg-surface px-3 py-2 font-mono text-xs">{url}</p>

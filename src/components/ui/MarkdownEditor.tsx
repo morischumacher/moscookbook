@@ -92,7 +92,7 @@ export default function MarkdownEditor({
     return (
         <div>
             <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
-                <label htmlFor={id} className="font-mono block text-xs uppercase tracking-widest text-faint">
+                <label htmlFor={id} className="font-mono font-normal block text-xs uppercase tracking-widest text-faint">
                     {label}
                 </label>
                 <div className="flex gap-1 text-sm">
