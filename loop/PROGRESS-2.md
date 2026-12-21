@@ -115,6 +115,12 @@
   tiefer, Platzhalter im Dialog „Neue Liste“ abgeschnitten.
 - `npm run check` grün. Keine dritte Prüfer-Runde nötig (0 Blocker); Rest = Abnahme Moritz (D4).
 
+### It. 7 – Kleinigkeiten (Moritz, 2026-12-21), Branch `claude/momacher-feinschliff`
+- „Wieder entfernen“ eingerückt: Ursache `BusyLabel` (reserviert Platz für den Lader und zentriert) → `align="start"`
+  für Text-Knöpfe in einer Zeile (4 Stellen). Dialog „Neue Liste“: Feld am Handy volle Breite, Platzhalter ganz.
+  Blog-Titel mit Haarlinie wie die anderen Übersichten; Bild der Sammlungsliste oben bündig.
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
