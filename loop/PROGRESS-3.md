@@ -31,6 +31,8 @@ Spec: `loop/LOOP-3.md`. Branch: `claude/eager-cray-qqr36t` (von `main`, `e39450c
 - `qrcode@1.5.4`: QR-Kodierung. Reed-Solomon und Masken selbst zu schreiben wären mehr Fehlerquellen als Nutzen.
 - `jsqr@1.4.0` (dev): Codes in `check:qr` zurücklesen.
 
+- **CI rot, lokal grün:** `tests/fixtures/` ist absichtlich gitignored (fremde Seiten); die Fake-Paketdatei lag dort und kam nie ins Repo. Jetzt `tests/packages/`. `check:tests` prüft neu, dass jede Datei, die ein Test oder eine E2E namentlich liest, existiert und nicht ignoriert ist (Gegenprobe: rot mit dem alten Pfad).
+
 ## Offene Punkte / Restrisiken
 
 - `npm audit` meldet 4 mittlere Funde (css-what, semver), die schon auf `main` bestehen – nicht von `qrcode`/`jsqr`.

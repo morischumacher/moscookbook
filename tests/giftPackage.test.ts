@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { suite, check, equal } from './harness';
 import { readPackage, amountReadable, pickKey } from '../src/lib/giftPackage';
 
-const fake = readFileSync('tests/fixtures/paket-fake.json', 'utf8');
+const fake = readFileSync('tests/packages/paket-fake.json', 'utf8');
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the tests break the file on purpose, field by field
 type Loose = any;
 const changed = (change: (json: Loose) => void) => {

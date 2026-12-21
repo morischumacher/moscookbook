@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "fake-thai",
+  "recipes": [
+    {
+      "key": "nam-jim",
+      "language": "de",
+      "title": "Nam Jim Jaew",
+      "description": "Ein rauchiger Dip aus dem Isaan.",
+      "category": "Sauce",
+      "nationality": "Thai",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 5,
+      "ingredients": [
+        { "amount": "3 EL", "item": "Fischsauce" },
+        { "amount": "2 EL", "item": "Limettensaft" },
+        { "amount": "1 TL", "item": "Chiliflocken" },
+        { "amount": "1 EL", "item": "geröstetes Reispulver" }
+      ],
+      "instructions": "1. Verrühre Fischsauce und Limettensaft.\n\n2. Rühre Chiliflocken und Reispulver unter.",
+      "tips": "Passt zu allem vom Grill.",
+      "translation": {
+        "locale": "en",
+        "title": "Nam Jim Jaew",
+        "description": "A smoky dip from Isan.",
+        "instructions": "1. Stir fish sauce and lime juice together.\n\n2. Stir in chilli flakes and rice powder.",
+        "tips": "Goes with anything from the grill.",
+        "ingredients": [
+          { "amount": "3 tbsp", "item": "fish sauce" },
+          { "amount": "2 tbsp", "item": "lime juice" },
+          { "amount": "1 tsp", "item": "chilli flakes" },
+          { "amount": "1 tbsp", "item": "toasted rice powder" }
+        ]
+      }
+    }
+  ],
+  "collections": [
+    {
+      "key": "isaan",
+      "title": "Isaan-Glas",
+      "description": "Ein Fake-Geschenk für die Tests.",
+      "entries": [{ "recipe": "nam-jim" }, { "pick": "Ein Salat dazu" }]
+    },
+    {
+      "key": "dip",
+      "title": "Nur der Dip",
+      "description": "Eine Sammlung mit genau einem Rezept.",
+      "entries": [{ "recipe": "nam-jim" }]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
 - [ ] **G6 Etikett-Dialog** in der Sammlung (nur Admin): SVG und PNG laden, G4 liest beide zurück. Die Druckseite misst die gewählte Größe ± 0,5 mm. Der Warnsatz steht im Dialog und bei „Link neu erzeugen“. Rechte: Nicht-Admin sieht den Knopf nicht, die API antwortet 401 (wie alle Admin-Routen, `requireAdmin`); Herkunft-Prüfung wie alle Schreibrouten.
 - [ ] **G7 Paket einspielen**:
   - Parser mit Schema-Prüfung (Unit-Tests: gültig, kaputt, fehlende Sprache, Menge ohne Maß).
-  - E2E mit einer **Fake-Paketdatei** (`tests/fixtures/paket-fake.json`, Thai-Themen, keine echten Geschenke): Vorschau ⇒ Zuordnen von Laab Gai ⇒ Anlegen ⇒ Sammlung, Rezepte, Reihenfolge, Freigabe-Link, QR vorhanden; zweites Einspielen legt nichts doppelt an; das zugeordnete Rezept bleibt Byte für Byte unverändert.
+  - E2E mit einer **Fake-Paketdatei** (`tests/packages/paket-fake.json`, Thai-Themen, keine echten Geschenke): Vorschau ⇒ Zuordnen von Laab Gai ⇒ Anlegen ⇒ Sammlung, Rezepte, Reihenfolge, Freigabe-Link, QR vorhanden; zweites Einspielen legt nichts doppelt an; das zugeordnete Rezept bleibt Byte für Byte unverändert.
 - [ ] **G8 Inhalt** `content/geschenke-2026.json`:
   - besteht G7-Parser und `check:messages`-artige Prüfung (DE+EN vollständig);
   - Mengen nach `lib/amount.ts` lesbar;

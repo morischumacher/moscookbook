@@ -326,7 +326,7 @@ await step('G7 a package lays collections, recipes, links and codes in; twice ch
     const { page } = admin;
     // After hydration, or the file arrives before the page listens for it.
     await page.goto(`${BASE}/de/admin/packages`, { waitUntil: 'networkidle' });
-    await page.locator('input[type="file"]').setInputFiles('tests/fixtures/paket-fake.json');
+    await page.locator('input[type="file"]').setInputFiles('tests/packages/paket-fake.json');
     await page.getByRole('combobox').selectOption({ label: 'Laab Gai' });
     await page.getByRole('button', { name: '2 Sammlungen anlegen' }).click();
     await page.getByText('Fertig. Ein neues Rezept.').waitFor({ timeout: 15_000 });
@@ -364,7 +364,7 @@ await step('G7 a package lays collections, recipes, links and codes in; twice ch
 
     // After hydration, or the file arrives before the page listens for it.
     await page.goto(`${BASE}/de/admin/packages`, { waitUntil: 'networkidle' });
-    await page.locator('input[type="file"]').setInputFiles('tests/fixtures/paket-fake.json');
+    await page.locator('input[type="file"]').setInputFiles('tests/packages/paket-fake.json');
     await page.getByRole('button', { name: '2 Sammlungen anlegen' }).click();
     await page.getByText('Fertig. Kein neues Rezept.').waitFor({ timeout: 15_000 });
     expect((await prisma.collection.count({ where: { title: 'Isaan-Glas' } })) === 1, 'collection made twice');
@@ -375,7 +375,7 @@ await step('G7 a member cannot lay a package', async () => {
     const res = await member.context.request.fetch(`${BASE}/api/packages`, {
         method: 'POST',
         headers: { origin: BASE },
-        data: { package: JSON.parse(readFileSync('tests/fixtures/paket-fake.json', 'utf8')), picks: {} },
+        data: { package: JSON.parse(readFileSync('tests/packages/paket-fake.json', 'utf8')), picks: {} },
     });
     expect(res.status() === 401, `member: ${res.status()}`);
 });
