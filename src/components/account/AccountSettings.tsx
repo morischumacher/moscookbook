@@ -535,7 +535,7 @@ export default function AccountSettings({
 
             {/* ─────────────────────────────────────────────── the devices */}
             <section className="mt-8 border-t border-line pt-6">
-                <h2 className={legend}>{t('devicesTitle')}</h2>
+                <h2 className="m-heading">{t('devicesTitle')}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t('devicesExplain')}</p>
                 <button
                     type="button"
@@ -550,7 +550,7 @@ export default function AccountSettings({
 
             {/* ───────────────────────────────────────────────── the exit */}
             <section className="mt-12 border-t border-danger-line pt-6">
-                <h2 className={legend}>{t('deleteTitle')}</h2>
+                <h2 className="m-heading">{t('deleteTitle')}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t('deleteExplain')}</p>
 
                 <form {...deleteFields.formProps}

@@ -3,7 +3,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
-import Rating from './Rating';
 import Oyster from './brand/Oyster';
 import FavoriteButton from './FavoriteButton';
 import { photoControl } from '@/lib/ui';
@@ -74,16 +73,12 @@ export default function RecipeCard({
     title,
     imageUrl,
     slug,
-    category,
     rating,
-    nationality,
     marks,
     isFavorited = false,
     isLoggedIn = false,
     priority = false,
 }: RecipeCardProps) {
-    const tCategory = useTranslations('Categories');
-    const tCuisine = useTranslations('Cuisines');
     const tRating = useTranslations('Rating');
     const locale = useLocale();
 
@@ -93,9 +88,6 @@ export default function RecipeCard({
         maximumFractionDigits: 1,
     }).format(rating);
 
-    // Both fields are free text, so only the known values get translated.
-    const categoryLabel = category && tCategory.has(category) ? tCategory(category) : category;
-    const cuisineLabel = nationality && tCuisine.has(nationality) ? tCuisine(nationality) : nationality;
 
     return (
         <div className="group relative">
@@ -113,29 +105,12 @@ export default function RecipeCard({
                     </span>
                 ) : (
                     /*
-                        The weak spot of a grid of pictures: a recipe that has
-                        none. Rather than a blank square with a caption stuck to
-                        the bottom, the title takes the whole tile and becomes
-                        the picture — which is what a tile without a photograph
-                        should look like, not like one that failed to load. The
-                        five oysters stay here, because on an empty tile there
-                        is room for them to be legible.
+                        A recipe without a photograph (Loop 2, UI-Prüfer R2): an empty picture area with the oyster
+                        in it, and the title under it like every other tile – the title inside a filled box read as a
+                        card, which the momacher system does not have.
                     */
-                    <span className="flex aspect-square w-full flex-col justify-end overflow-hidden rounded-xl bg-surface p-3">
-                        {(categoryLabel || cuisineLabel) && (
-                            <span className="block font-mono font-normal text-xs uppercase tracking-widest text-faint">
-                                {[categoryLabel, cuisineLabel].filter(Boolean).join(' · ')}
-                            </span>
-                        )}
-                        <h2 className="mt-1 text-lg font-bold leading-tight text-ink">
-                            {title}
-                        </h2>
-                        {marks && <span className="mt-1 block text-sm text-muted">{marks}</span>}
-                        {rating > 0 && (
-                            <span className="mt-2 block">
-                                <Rating value={rating} readonly size="sm" />
-                            </span>
-                        )}
+                    <span className="flex aspect-square w-full items-center justify-center overflow-hidden rounded border border-line text-control">
+                        <Oyster size={48} />
                     </span>
                 )}
 
@@ -149,7 +124,7 @@ export default function RecipeCard({
                     heading in every sense except the markup. h2 because the
                     grid sits right under the page's h1: there is no section
                     heading between them, and h3 skipped a level. */}
-                {imageUrl && (
+                {(
                     /*
                         Under the title, on a line of its own — which costs a
                         row of height and was still the right answer.

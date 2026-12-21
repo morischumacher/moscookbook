@@ -34,7 +34,9 @@
 | C5 | teils | It. 3: Feldbeschriftungen |
 | C6 | teils | It. 2: `.m-empty` |
 | D1 | erledigt | Bilder `loop/bilder-2/`, Moritz: „passt“ (2026-12-21) |
-| D2–D4 | offen | |
+| D2 | erledigt | R1 2/12/6 → R2 0/5/7 (Blocker/Mittel/Klein) |
+| D3 | erledigt | E2E axe 0 + Überlauf (Ersatzschrift) 390/1280 hell/dunkel grün |
+| D4 | offen | Abnahme Moritz am iPhone – Anleitung unten |
 
 ## Wochenkontingent
 | Zeitpunkt | seven_day |
@@ -104,6 +106,15 @@
   Desktop-Bedienzeile Rezept, Einheiten-Umschalter-Rahmen, Admin-Sicherung, Klein 16–20.
 - `npm run check` grün.
 
+### It. 6 – Runde 2 und Korrekturen
+- R2: 0 Blocker (Ziel „0 Blocker“ erreicht, D2). Behoben aus R2: Rand im Rezeptkopf und im Handymenü (20 px),
+  Kopf-Haarlinie immer sichtbar (vorher erst beim Rollen), Konto „Geräte“/„Konto löschen“ als `.m-heading`, Kachel
+  ohne Foto = leere Bildfläche mit Auster, Titel darunter wie bei Fotos (keine Karte mehr).
+- Offen (klein, bewusst nicht mehr angefasst): Austern-Abstand lesend vs. bewertbar (44-px-Ziele), Rückgängig-Link
+  eingerückt, Blog ohne Titellinie, Tinten-Linie über Listen (`.m-list` des Systems), Bild der Sammlungsliste 16 px
+  tiefer, Platzhalter im Dialog „Neue Liste“ abgeschnitten.
+- `npm run check` grün. Keine dritte Prüfer-Runde nötig (0 Blocker); Rest = Abnahme Moritz (D4).
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
@@ -114,6 +125,19 @@
 | Runde | Blocker | Mittel | Klein | Frage |
 |---|---|---|---|---|
 | 1 | 2 | 12 | 6 | alles (Verbotsliste, M16) auf 31 Bildern |
+| 2 | **0** | 5 | 7 | nur Blocker, Folgefehler, Widersprüche (31 Bilder, frischer Prüfer) |
 
 ## Restrisiko
-- (offen)
+- Echte Rezeptfotos nie gesehen (Fake-Daten ohne Bilder): Bewertungsabzeichen, Herz auf Fotos und Galerie nur im Code
+  geprüft (Kontrast-Rechnung, axe), nicht auf echten Bildern.
+- Admin-Seiten nur so weit umgestellt, wie die Prüfung anschlug (Auftrag).
+- Mail-Logo nur als Bild angesehen, keine echte Mail verschickt.
+- WebKit/echtes iPhone: Lader (SMIL) und Schriften nur in Chromium gesehen.
+
+## Abnahme am iPhone (D4) – für Moritz
+1. Den Vercel-Vorschau-Link des Branches `claude/momacher-design` öffnen (aus dem Pull Request, sobald du einen
+   möchtest, oder in Vercel unter Deployments) – oder nach dem Mergen moscookbook.com.
+2. Anschauen: Start, ein Rezept (Bewertung, Kochmodus), Einkaufsliste, Konto, abmelden und Login; einmal im
+   Dunkelmodus (Kontrollzentrum).
+3. Zum Home-Bildschirm hinzufügen: das neue Icon (weiße Kachel, Auster mit Dampf, oranges Quadrat).
+4. Erfolg: alles liest sich, nichts läuft seitlich über, die Austern in Bewertung und Lader sind ohne Dampf.

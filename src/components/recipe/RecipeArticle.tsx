@@ -264,7 +264,7 @@ export default async function RecipeArticle({
             )}
 
             <header
-                className={`relative z-10 mx-auto max-w-2xl bg-page px-4 sm:px-8 print:hidden ${
+                className={`relative z-10 mx-auto max-w-2xl bg-page px-5 sm:px-8 print:hidden ${
                     recipe.images.length > 0 ? '-mt-7 rounded-t-3xl pt-7 sm:-mt-10' : 'pt-8 sm:pt-12'
                 }`}
             >

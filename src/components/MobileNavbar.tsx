@@ -117,7 +117,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
         'py-2 text-base font-medium text-left hover:opacity-60 transition-opacity';
 
     return (
-        <nav className="bar-material scroll-edge sticky top-0 z-[100] border-b border-line py-2">
+        <nav className="bar-material sticky top-0 z-[100] border-b border-line py-2">
             <div className="container mx-auto flex min-h-11 items-center justify-between px-5 md:px-8">
                 <div className="flex min-w-0 items-center gap-3">
                     <Link
@@ -230,7 +230,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         id="mobile-menu"
                         data-state={menu.state}
                         inert={!isOpen}
-                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-4 py-4 md:hidden"
+                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-5 py-4 md:hidden"
                     >
                         {/* The greeting was a dead line of text at the top of
                             the menu. It is the obvious place to look for your
