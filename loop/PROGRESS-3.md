@@ -15,7 +15,7 @@ Spec: `loop/LOOP-3.md`. Branch: `claude/eager-cray-qqr36t` (von `main`, `e39450c
 4. **G6/G2** QR-Dialog in der Sammlung (SVG, PNG, Drucken; Größen 3/5/8 cm), Warnung vor dem Zurückziehen, Hinweis „per Link geteilt“.
 5. **G7** Paket einspielen (`/admin/packages`, `lib/giftPackage*.ts`), `content/geschenke-2026.json`. Gegenprobe Mengenregel ⇒ rot.
 6. **E2E** `scripts/e2e-gifts.mjs` (13 Abläufe: Gast ohne Konto, Entwurf/`onlyMe` unsichtbar, kein Session-Cookie, QR-Weiterleitung, Zurückziehen, Paket, Mitglied 401). `npm run check` grün bis auf den Audit (s. u.).
-7. **Inhalt** Moritz' Rezepte eingetragen: Hähnchen mit Salzzitronen (Keulen statt ganzem Huhn, Schritte als Vorschlag), Furikake, Onigiri mit Furikake und Umeboshi; Tipps zu Salzzitronen in der Sammlungsbeschreibung, Couscous-Tipp im Hähnchen. Unit-Test: das Paket ist gültig, jedes Rezept auch auf Englisch.
+7. **Inhalt** Moritz' Rezepte eingetragen: Hähnchen mit Salzzitronen (Keulen statt ganzem Huhn, Schritte nach Moritz' Methode), Furikake, Onigiri mit Furikake und Umeboshi; Tipps zu Salzzitronen in der Sammlungsbeschreibung, Couscous-Tipp im Hähnchen. Unit-Test: das Paket ist gültig, jedes Rezept auch auf Englisch.
 
 ## Entscheidungen und Abweichungen
 
@@ -34,7 +34,7 @@ Spec: `loop/LOOP-3.md`. Branch: `claude/eager-cray-qqr36t` (von `main`, `e39450c
 ## Offene Punkte / Restrisiken
 
 - `npm audit` meldet 4 mittlere Funde (css-what, semver), die schon auf `main` bestehen – nicht von `qrcode`/`jsqr`.
-- Noch offen von Moritz: das Salzzitronen-Rezept (bisher Auswahl beim Einspielen), Bestätigung der Hähnchen-Schritte und Furikake-Mengen.
-- UI- und Code-Prüfer (G11) noch nicht gelaufen.
+- Noch offen von Moritz: das Salzzitronen-Rezept (bisher Auswahl beim Einspielen), Bestätigung der Furikake-Mengen.
+- G11: Code-Prüfer gelaufen, keine wichtigen Funde. UI-Prüfer bewusst ausgelassen: das Design baut gerade eine andere Sitzung neu (`claude/momacher-design`); axe, Überlauf und Tipp-Größen prüft die E2E.
 
 - Inhalt: Agenten sehen die Produktion nicht. Die vier Geschenk-Rezepte ordnet Moritz beim Einspielen selbst zu (G7, G12).

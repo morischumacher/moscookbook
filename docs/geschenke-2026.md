@@ -31,7 +31,7 @@ Drei Gläser, drei Sammlungen, drei QR-Codes. Inhalt: `content/geschenke-2026.js
 
 - Das Salzzitronen-Rezept selbst: bisher wird es beim Einspielen gewählt. Steht es noch nicht im Cookbook, kann ich es
   ins Paket schreiben.
-- Hähnchen: die Schritte sind ein Vorschlag (geschmort, ca. 70 Min); bitte prüfen. Statt einem ganzen Huhn 4
-  Keulen (zusammen etwa 1,2 kg) für 3 Personen.
+- Hähnchen: nach Moritz' Methode (Bräter, scharf anbraten, 30 Min bei 180 °C mit Deckel, Soße mit Oliven und
+  Schale eindicken). Statt einem ganzen Huhn 4 Keulen (zusammen etwa 1,2 kg) für 3 Personen.
 - Furikake: die Mengen (je 3 EL Sesam, 5 Nori-Blätter, 15 g Bonito, 2 EL Sojasauce, 1 EL Zucker) sind ein
   Vorschlag für die „drei gleichen Teile“.
