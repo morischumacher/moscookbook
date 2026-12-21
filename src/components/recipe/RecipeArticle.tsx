@@ -298,7 +298,7 @@ export default async function RecipeArticle({
                 )}
 
                 {recipe.description && (
-                    <p className="mt-3 font-serif text-lg italic leading-relaxed text-muted sm:text-xl">
+                    <p className="mt-3 text-lg text-muted">
                         {recipe.description}
                     </p>
                 )}
@@ -424,7 +424,7 @@ export default async function RecipeArticle({
 
             <div className="h-10 w-full sm:h-14 print:hidden" aria-hidden="true" />
 
-            <div className="container mx-auto max-w-2xl px-4 font-serif sm:px-8 print:max-w-none print:px-0">
+            <div className="container mx-auto max-w-2xl px-4 sm:px-8 print:max-w-none print:px-0">
                 <RecipeBody
                     recipeId={recipe.id}
                     ingredients={recipe.ingredients}

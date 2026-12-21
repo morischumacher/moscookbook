@@ -33,7 +33,7 @@ export default function CollectionIntro({
             <p className="mt-3 text-xs uppercase tracking-widest text-faint">{meta}</p>
 
             {description && (
-                <div className="post-body mt-6 font-serif text-lg leading-relaxed">
+                <div className="post-body mt-6 text-lg leading-relaxed">
                     <ReactMarkdown components={{ img: InlinePicture }}>{description}</ReactMarkdown>
                 </div>
             )}

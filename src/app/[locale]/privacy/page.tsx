@@ -62,7 +62,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                         <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
                             {t(`${section}Title`)}
                         </h2>
-                        <p className="mt-2 font-serif leading-relaxed text-ink">
+                        <p className="mt-2 leading-relaxed text-ink">
                             {t(`${section}Body`)}
                         </p>
                     </section>

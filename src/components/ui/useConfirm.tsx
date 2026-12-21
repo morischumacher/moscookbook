@@ -177,7 +177,7 @@ export function useConfirm(): [(request: ConfirmRequest) => Promise<boolean>, Re
                 </h2>
 
                 {request.body && (
-                    <p id="confirm-body" className="mt-2 font-serif leading-relaxed text-muted">
+                    <p id="confirm-body" className="mt-2 leading-relaxed text-muted">
                         {request.body}
                     </p>
                 )}

@@ -327,11 +327,11 @@ export default function Cooked({
                                             }
                                         }}
                                         // 16px, or iOS Safari zooms the page in.
-                                        className="mt-1 w-full border-0 bg-transparent p-0 font-serif text-base leading-snug text-muted outline-none placeholder:text-faint focus:text-ink"
+                                        className="mt-1 w-full border-0 bg-transparent p-0 text-base leading-snug text-muted outline-none placeholder:text-faint focus:text-ink"
                                     />
                                 ) : (
                                     entry.note && (
-                                        <p className="mt-1 font-serif leading-snug text-muted">
+                                        <p className="mt-1 leading-snug text-muted">
                                             {entry.note}
                                         </p>
                                     )

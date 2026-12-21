@@ -110,7 +110,7 @@ export default async function RecipeNotes({
                                 used to fit here whole; a post with headings
                                 and pictures poured into the middle of a
                                 recipe, so the recipe shows where it starts. */}
-                            <p className="font-serif leading-relaxed text-muted">
+                            <p className="leading-relaxed text-muted">
                                 {excerptOf(note.body, 220)}{' '}
                                 <Link href={`/blog/${note.slug}`} className="whitespace-nowrap font-sans text-sm text-ink underline underline-offset-4">
                                     {t('readMore')}

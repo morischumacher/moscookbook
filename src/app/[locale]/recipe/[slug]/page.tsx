@@ -256,7 +256,7 @@ export default async function RecipePage({
     const banner = recipe.isDraft ? (
         <div className={`${pageContainer} ${pageTop}`}>
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-control p-4">
-                <p className="max-w-prose font-serif text-sm text-muted">{tDrafts('banner')}</p>
+                <p className="max-w-prose text-sm text-muted">{tDrafts('banner')}</p>
                 {user?.admin && <FinishDraft recipeId={recipe.id} />}
             </div>
         </div>

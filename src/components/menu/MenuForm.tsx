@@ -267,7 +267,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                                     maxLength={240}
                                                     onChange={(event) => setDish({ ...dish, description: event.target.value })}
                                                     placeholder={first ? t('dishDescriptionPlaceholder') : undefined}
-                                                    className={`${field} text-sm italic`}
+                                                    className={`${field} text-sm`}
                                                 />
                                             </label>
                                             {course.dishes.length > 1 && (

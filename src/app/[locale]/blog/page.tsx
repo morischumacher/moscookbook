@@ -160,7 +160,7 @@ export default async function BlogIndex({
                                         {post.title}
                                     </h2>
 
-                                    <p className="font-serif text-base leading-relaxed text-muted">
+                                    <p className="text-base leading-relaxed text-muted">
                                         {excerptOf(post.body)}
                                     </p>
                                 </div>

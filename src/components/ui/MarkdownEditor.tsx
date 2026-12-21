@@ -182,7 +182,7 @@ export default function MarkdownEditor({
                     />
                 </div>
             ) : (
-                <div className="post-body min-h-40 rounded-lg border border-line px-4 py-3 font-serif text-lg leading-relaxed">
+                <div className="post-body min-h-40 rounded-lg border border-line px-4 py-3 text-lg leading-relaxed">
                     {value.trim() ? (
                         <ReactMarkdown components={{ img: InlinePicture }}>{value}</ReactMarkdown>
                     ) : (

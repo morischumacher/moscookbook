@@ -9,7 +9,7 @@ import { lead, pageHeading, pageTop } from '@/lib/ui';
  * margin, a bare `<h1>` carrying `mb-2`, a bare `<h1>` carrying nothing — and
  * they differed in the things nobody writes down: whether the heading sat on
  * the same line as the button beside it, how much air was under it, whether
- * the explanation was a `font-serif` paragraph or a plain one. Four main views,
+ * the explanation was a `` paragraph or a plain one. Four main views,
  * four designs, which is what it looked like.
  *
  * One component, so those are decided once and cannot drift again. What a page

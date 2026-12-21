@@ -229,7 +229,7 @@ export default function SiteProfiles() {
                             {entry.profile && (
                                 <div className="mt-3">
                                     <Disclosure title={t('howItReads')}>
-                                    <ul className="flex flex-col gap-1 font-serif text-sm text-muted">
+                                    <ul className="flex flex-col gap-1 text-sm text-muted">
                                         {Object.entries(entry.profile).map(([field, strategy]) => (
                                             <li key={field}>{describe(field, strategy)}</li>
                                         ))}

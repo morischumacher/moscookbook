@@ -226,7 +226,7 @@ export default function CookMode({
                                 that the step had changed. */}
                             <div
                                 aria-live="polite"
-                                className={`markdown-step mt-4 font-serif text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
+                                className={`markdown-step mt-4 text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
                             >
                                 {steps[current]}
                             </div>
@@ -268,7 +268,7 @@ export default function CookMode({
                             {ingredients.length > 0 && (
                                 <section>
                                     <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('ingredients')}</h2>
-                                    <ul className="mt-2 flex flex-col divide-y divide-line font-serif text-xl">
+                                    <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
                                                 {row.section && row.section !== ingredients[index - 1]?.section && (
@@ -312,7 +312,7 @@ export default function CookMode({
                                                             {done ? '✓' : index + 1}
                                                         </button>
                                                         <div
-                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 font-serif text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
+                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
                                                             onClick={() => onToggleStep(index)}
                                                         >
                                                             {step}

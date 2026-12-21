@@ -115,7 +115,7 @@ export default async function CollectionsPage() {
                                     {/* The description can be pages long now;
                                         a list shows its opening words. */}
                                     {collection.description && (
-                                        <p className="mt-1 font-serif text-muted">{excerptOf(collection.description, 140)}</p>
+                                        <p className="mt-1 text-muted">{excerptOf(collection.description, 140)}</p>
                                     )}
 
                                     <p className="mt-2 text-xs uppercase tracking-widest text-faint">

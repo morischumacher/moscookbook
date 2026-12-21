@@ -51,28 +51,28 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('operator')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('operatorName')}</dd>
+                    <dd className="mt-1 text-ink">{t('operatorName')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('residence')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('residenceValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('residenceValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('contact')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('contactValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('contactValue')}</dd>
                 </div>
 
                 <div>
                     <dt className="text-xs font-bold uppercase tracking-widest text-muted">
                         {t('purpose')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('purposeValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('purposeValue')}</dd>
                 </div>
             </dl>
 

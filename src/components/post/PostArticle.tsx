@@ -194,7 +194,7 @@ export default async function PostArticle({
                 </div>
             )}
 
-            <div className="container mx-auto mt-10 max-w-2xl px-4 font-serif text-lg leading-relaxed sm:px-8">
+            <div className="container mx-auto mt-10 max-w-2xl px-4 text-lg leading-relaxed sm:px-8">
                 <div className="post-body">
                     <ReactMarkdown components={{ img: InlinePicture }}>{post.body}</ReactMarkdown>
                 </div>
