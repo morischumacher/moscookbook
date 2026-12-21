@@ -77,6 +77,8 @@ zuordnen, die Etiketten herunterladen und drucken.“
 | Token zurückgezogen/ersetzt | 404 | 404 |
 | Slug geändert | Link folgt dem neuen Slug | alter Slug 404 (kein Hinweis auf das Rezept) |
 
+„404“ heißt hier: die Seite „Rezept nicht gefunden“. Weil die Seiten unter `[locale]` streamen, kommt sie mit Status 200; die E2E prüft den Inhalt, nicht den Status.
+
 - Die Rezeptseite ist eine Lese-Seite wie das geteilte Einzelrezept (`/r/[token]`): Zutaten, Schritte, Bild,
   Tipps, Portionen umrechnen.
 - Nicht auf der Seite: Bewertungen, Koch-Tagebuch, Namen von Personen, Bearbeiten, Favoriten.
@@ -85,7 +87,7 @@ zuordnen, die Etiketten herunterladen und drucken.“
 - In der Sammlung (eingeloggt, Ansicht und Bearbeiten) steht ein Hinweis, solange ein Freigabe-Link besteht:
   „Per Link geteilt: Alle Rezepte darin sind über den Link lesbar.“
 - **Kurze Adresse `/q/<code>`**: Tabelle `QrLink` (code ≥ 8 Zeichen Base62, `kind = collection`, `targetId`,
-  `mode = share`, `shareTokenAtCreation`, `createdById`, `createdAt`).
+  `mode = share`, `shareTokenAtCreation`, `createdAt`).
   - `/q/<code>` antwortet mit 307 auf `/c/<shareTokenAtCreation>`, wenn der Token noch gilt, sonst kommt „Dieser Code gilt nicht mehr“ (404).
   - Ein **neuer** Token macht alte Codes nicht wieder gültig.
   - Kein Cookie. Sprache aus `Accept-Language`, sonst DE.
@@ -139,7 +141,7 @@ Jeder Punkt in PROGRESS abgehakt mit Beleg. Jeder neue Test einmal rot gesehen (
   - unbekannt ⇒ gleiche 404;
   - kein Cookie;
   - Ziel immer `moscookbook.com`.
-- [ ] **G6 Etikett-Dialog** in der Sammlung (nur Admin): SVG und PNG laden, G4 liest beide zurück. Die Druckseite misst die gewählte Größe ± 0,5 mm. Der Warnsatz steht im Dialog und bei „Link neu erzeugen“. Rechte: Nicht-Admin sieht den Knopf nicht, die API antwortet 403; Herkunft-Prüfung wie alle Schreibrouten.
+- [ ] **G6 Etikett-Dialog** in der Sammlung (nur Admin): SVG und PNG laden, G4 liest beide zurück. Die Druckseite misst die gewählte Größe ± 0,5 mm. Der Warnsatz steht im Dialog und bei „Link neu erzeugen“. Rechte: Nicht-Admin sieht den Knopf nicht, die API antwortet 401 (wie alle Admin-Routen, `requireAdmin`); Herkunft-Prüfung wie alle Schreibrouten.
 - [ ] **G7 Paket einspielen**:
   - Parser mit Schema-Prüfung (Unit-Tests: gültig, kaputt, fehlende Sprache, Menge ohne Maß).
   - E2E mit einer **Fake-Paketdatei** (`tests/fixtures/paket-fake.json`, Thai-Themen, keine echten Geschenke): Vorschau ⇒ Zuordnen von Laab Gai ⇒ Anlegen ⇒ Sammlung, Rezepte, Reihenfolge, Freigabe-Link, QR vorhanden; zweites Einspielen legt nichts doppelt an; das zugeordnete Rezept bleibt Byte für Byte unverändert.

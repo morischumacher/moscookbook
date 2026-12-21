@@ -156,7 +156,7 @@ export default function PackageImport({ recipes }: { recipes: { id: number; titl
                     <ul className="flex flex-col gap-2 text-sm">
                         {laid.collections.map((collection) => (
                             <li key={collection.key}>
-                                <Link href={`/collections/${collection.slug}`} className="font-medium underline underline-offset-4">
+                                <Link href={`/collections/${collection.slug}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
                                     {collection.title}
                                 </Link>{' '}
                                 <span className="text-muted">

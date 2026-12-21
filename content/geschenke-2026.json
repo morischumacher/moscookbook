@@ -1,25 +1,160 @@
 {
-  "version": 1,
-  "name": "geschenke-2026",
-  "recipes": [],
-  "collections": [
-    {
-      "key": "salzzitronen",
-      "title": "Marokkanische Salzzitronen",
-      "description": "Frohe Weihnachten! In deinem Glas sind marokkanische Salzzitronen. Hier steht, wie sie gemacht werden und was man damit kocht.\n\nMerry Christmas! Your jar holds Moroccan preserved lemons. Here is how they are made and what to cook with them.",
-      "entries": [{ "pick": "Salzzitronen" }, { "pick": "Hühnchen mit Salzzitronen" }]
-    },
-    {
-      "key": "chilioel",
-      "title": "Crispy Chiliöl",
-      "description": "Frohe Weihnachten! In deinem Glas ist Crispy Chiliöl. Hier steht, wie es gemacht wird und was man damit kocht.\n\nMerry Christmas! Your jar holds crispy chilli oil. Here is how it is made and what to cook with it.",
-      "entries": [{ "pick": "Crispy Chiliöl" }, { "pick": "Sesame Noodles" }]
-    },
-    {
-      "key": "furikake",
-      "title": "Furikake",
-      "description": "Frohe Weihnachten! In deinem Glas ist Furikake.\n\nMerry Christmas! Your jar holds furikake.",
-      "entries": [{ "pick": "Furikake" }]
-    }
-  ]
+    "version": 1,
+    "name": "geschenke-2026",
+    "recipes": [
+        {
+            "key": "huhn-salzzitrone",
+            "language": "de",
+            "title": "Hähnchen mit Salzzitronen und Oliven",
+            "description": "Marokkanisch geschmorte Hähnchenkeulen mit Safran, grünen Oliven und Salzzitrone. Dazu Couscous.",
+            "category": "Hauptgericht",
+            "nationality": "Marokkanisch",
+            "servings": 3,
+            "prepMinutes": 20,
+            "cookMinutes": 70,
+            "ingredients": [
+                { "amount": "4", "item": "Hähnchenkeulen (Schlegel, zusammen etwa 1,2 kg)" },
+                { "amount": "½", "item": "Salzzitrone" },
+                { "amount": "2", "item": "Zwiebeln" },
+                { "amount": "1", "item": "Knoblauchzehe" },
+                { "amount": "1 Handvoll", "item": "frischer Koriander" },
+                { "amount": "1 Handvoll", "item": "glatte Petersilie" },
+                { "amount": "100 g", "item": "grüne Oliven" },
+                { "amount": "1 Prise", "item": "Safran" },
+                { "amount": "1 TL", "item": "Kurkuma" },
+                { "amount": "1 TL", "item": "Paprika edelsüß" },
+                { "amount": "1 TL", "item": "Kreuzkümmel, gemahlen" },
+                { "amount": "1 TL", "item": "Koriander, gemahlen" },
+                { "amount": "", "item": "Salz" },
+                { "amount": "", "item": "Pfeffer" },
+                { "amount": "20–30 ml", "item": "Sonnenblumenöl zum Anbraten" },
+                { "amount": "20 ml", "item": "Olivenöl" },
+                { "amount": "200 ml", "item": "Wasser" }
+            ],
+            "instructions": "1. Zwiebeln fein würfeln, Knoblauch hacken. Koriander und Petersilie hacken. Von der Salzzitrone das Fruchtfleisch entfernen und die Schale in feine Streifen schneiden. Den Safran in 2 EL warmem Wasser einweichen.\n\n2. Die Keulen mit Kurkuma, Paprika, Kreuzkümmel, gemahlenem Koriander, Pfeffer und dem Olivenöl einreiben. Nur sparsam salzen – die Salzzitrone bringt viel Salz mit.\n\n3. Das Sonnenblumenöl in einem Schmortopf erhitzen und die Keulen darin rundum goldbraun anbraten, etwa 8 Minuten. Herausnehmen.\n\n4. Die Zwiebeln im selben Topf etwa 5 Minuten glasig dünsten, den Knoblauch 1 Minute mitbraten.\n\n5. Die Keulen zurück in den Topf geben, Safranwasser, Wasser und die Hälfte der Kräuter dazu. Zugedeckt bei kleiner Hitze etwa 45 Minuten schmoren, zwischendurch wenden.\n\n6. Oliven und Salzzitronenschale dazugeben und offen 10–15 Minuten weiterschmoren, bis die Sauce etwas eindickt. Abschmecken.\n\n7. Mit den übrigen Kräutern bestreuen und mit Couscous servieren.",
+            "tips": "Couscous passt perfekt dazu – und braucht keinen Herd: Couscous und kaltes Wasser im Verhältnis 1:1 (nach Volumen, z. B. eine Tasse auf eine Tasse) mischen, salzen, einen Schuss Olivenöl dazu, zugedeckt etwa 30 Minuten quellen lassen und mit der Gabel auflockern.",
+            "translation": {
+                "locale": "en",
+                "title": "Chicken with preserved lemon and olives",
+                "description": "Moroccan braised chicken legs with saffron, green olives and preserved lemon. Serve with couscous.",
+                "ingredients": [
+                    { "amount": "4", "item": "chicken legs (about 1.2 kg together)" },
+                    { "amount": "½", "item": "preserved lemon" },
+                    { "amount": "2", "item": "onions" },
+                    { "amount": "1", "item": "garlic clove" },
+                    { "amount": "1 handful", "item": "fresh coriander" },
+                    { "amount": "1 handful", "item": "flat-leaf parsley" },
+                    { "amount": "100 g", "item": "green olives" },
+                    { "amount": "1 pinch", "item": "saffron" },
+                    { "amount": "1 tsp", "item": "turmeric" },
+                    { "amount": "1 tsp", "item": "sweet paprika" },
+                    { "amount": "1 tsp", "item": "ground cumin" },
+                    { "amount": "1 tsp", "item": "ground coriander" },
+                    { "amount": "", "item": "salt" },
+                    { "amount": "", "item": "pepper" },
+                    { "amount": "20–30 ml", "item": "sunflower oil for searing" },
+                    { "amount": "20 ml", "item": "olive oil" },
+                    { "amount": "200 ml", "item": "water" }
+                ],
+                "instructions": "1. Finely dice the onions and chop the garlic. Chop the coriander and parsley. Scoop the flesh out of the preserved lemon and cut the peel into thin strips. Soak the saffron in 2 tbsp warm water.\n\n2. Rub the chicken legs with turmeric, paprika, cumin, ground coriander, pepper and the olive oil. Go easy on the salt – the preserved lemon brings plenty.\n\n3. Heat the sunflower oil in a casserole and brown the chicken legs on all sides, about 8 minutes. Take them out.\n\n4. Soften the onions in the same pot for about 5 minutes, then add the garlic for 1 minute.\n\n5. Return the chicken, add the saffron water, the water and half the herbs. Cover and braise on low heat for about 45 minutes, turning now and then.\n\n6. Add the olives and the lemon peel and braise uncovered for 10–15 minutes more, until the sauce thickens a little. Season to taste.\n\n7. Scatter over the remaining herbs and serve with couscous.",
+                "tips": "Couscous goes perfectly – and needs no stove: mix couscous and cold water 1:1 by volume (say one cup to one cup), add salt and a dash of olive oil, cover, leave for about 30 minutes and fluff with a fork."
+            }
+        },
+        {
+            "key": "furikake",
+            "language": "de",
+            "title": "Furikake",
+            "description": "Japanisches Reisgewürz aus drei gleichen Teilen: gerösteter Sesam, Nori-Staub und knusprig getrocknete Bonitoflocken.",
+            "category": "Gewürz",
+            "nationality": "Japanisch",
+            "servings": null,
+            "prepMinutes": 15,
+            "cookMinutes": 90,
+            "ingredients": [
+                { "amount": "3 EL", "item": "weißer Sesam" },
+                { "amount": "3 EL", "item": "schwarzer Sesam" },
+                { "amount": "5", "item": "Nori-Blätter" },
+                { "amount": "15 g", "item": "Bonitoflocken (Katsuobushi)" },
+                { "amount": "2 EL", "item": "Sojasauce" },
+                { "amount": "1 EL", "item": "Zucker" },
+                { "amount": "", "item": "Salz" },
+                { "amount": "", "item": "nach Wunsch: Nori in feinen Streifen" }
+            ],
+            "instructions": "1. Furikake besteht aus drei gleichen Teilen. Erster Teil: weißen und schwarzen Sesam in einer trockenen Pfanne rösten, bis er duftet, etwa 3–5 Minuten. Abkühlen lassen.\n\n2. Zweiter Teil: die Nori-Blätter grob zerreißen und im Mixer zu feinem Staub mahlen. Kleine Stückchen dürfen bleiben.\n\n3. Dritter Teil: die Bonitoflocken mit Sojasauce und Zucker in der Pfanne etwa 5 Minuten rösten, bis alles gut vermischt und angeröstet ist.\n\n4. Die Bonitoflocken auf einem Backblech verteilen und bei etwa 50 °C Umluft trocknen, bis sie wirklich knusprig sind und beim Anfassen zerbröseln – je nach Ofen 1 bis 2 Stunden. Ein Geschirrtuch in die Ofentür klemmen, damit die Feuchtigkeit entweichen kann.\n\n5. Die drei Teile mischen und mit Salz nach Geschmack würzen.\n\n6. Wer mehr Biss möchte, mischt ein paar fein geschnittene Nori-Streifen unter (gibt es auch fertig geschnitten). Luftdicht im Glas aufbewahren.",
+            "tips": "Das perfekte Reisgewürz: einfach über heißen Reis streuen. Passt auch auf Avocado-Toast, Rührei, Nudeln, Salat oder Popcorn.",
+            "translation": {
+                "locale": "en",
+                "title": "Furikake",
+                "description": "Japanese rice seasoning in three equal parts: toasted sesame, nori dust and crisp dried bonito flakes.",
+                "ingredients": [
+                    { "amount": "3 tbsp", "item": "white sesame seeds" },
+                    { "amount": "3 tbsp", "item": "black sesame seeds" },
+                    { "amount": "5", "item": "nori sheets" },
+                    { "amount": "15 g", "item": "bonito flakes (katsuobushi)" },
+                    { "amount": "2 tbsp", "item": "soy sauce" },
+                    { "amount": "1 tbsp", "item": "sugar" },
+                    { "amount": "", "item": "salt" },
+                    { "amount": "", "item": "optional: nori cut into fine strips" }
+                ],
+                "instructions": "1. Furikake is three equal parts. Part one: toast the white and black sesame seeds in a dry pan until fragrant, about 3–5 minutes. Let them cool.\n\n2. Part two: tear the nori sheets and blitz them in a blender to a fine dust. A few small pieces are fine.\n\n3. Part three: toast the bonito flakes with soy sauce and sugar in the pan for about 5 minutes, until everything is mixed and lightly toasted.\n\n4. Spread the bonito on a baking tray and dry at about 50 °C fan until truly crisp and crumbling when touched – 1 to 2 hours, depending on the oven. Wedge a tea towel in the oven door so the moisture can escape.\n\n5. Mix the three parts and season with salt to taste.\n\n6. For more bite, stir in some finely cut nori strips (also sold ready-cut). Keep airtight in a jar.",
+                "tips": "The perfect rice seasoning: just sprinkle it over hot rice. Also good on avocado toast, scrambled eggs, noodles, salad or popcorn."
+            }
+        },
+        {
+            "key": "onigiri-furikake",
+            "language": "de",
+            "title": "Onigiri mit Furikake und Umeboshi",
+            "description": "Reisbällchen mit Furikake, in der Mitte eine japanische Salzpflaume.",
+            "category": "Snack",
+            "nationality": "Japanisch",
+            "servings": 3,
+            "prepMinutes": 15,
+            "cookMinutes": 25,
+            "ingredients": [
+                { "amount": "300 g", "item": "Sushi-Reis" },
+                { "amount": "360 ml", "item": "Wasser" },
+                { "amount": "3 EL", "item": "Furikake" },
+                { "amount": "3", "item": "Umeboshi (japanische Salzpflaumen)" },
+                { "amount": "", "item": "Salz" },
+                { "amount": "", "item": "nach Wunsch: Nori-Streifen zum Umwickeln" }
+            ],
+            "instructions": "1. Den Reis waschen, bis das Wasser klar bleibt. Mit dem Wasser aufkochen, zugedeckt bei kleiner Hitze 12 Minuten garen und 10 Minuten zugedeckt ruhen lassen.\n\n2. Die Umeboshi entkernen und halbieren.\n\n3. Das Furikake unter den noch warmen Reis mischen.\n\n4. Die Hände anfeuchten und leicht salzen. Eine Handvoll Reis nehmen, eine Mulde drücken, ein Stück Umeboshi hineinlegen und mit etwas Reis bedecken.\n\n5. Den Reis mit beiden Händen fest zu einem Dreieck formen. Nach Wunsch mit einem Nori-Streifen umwickeln. Ergibt etwa 6 Onigiri.",
+            "tips": "Onigiri schmecken lauwarm oder kalt – gut für unterwegs. In Frischhaltefolie gewickelt halten sie einen Tag.",
+            "translation": {
+                "locale": "en",
+                "title": "Onigiri with furikake and umeboshi",
+                "description": "Rice balls with furikake and a Japanese salted plum in the middle.",
+                "ingredients": [
+                    { "amount": "300 g", "item": "sushi rice" },
+                    { "amount": "360 ml", "item": "water" },
+                    { "amount": "3 tbsp", "item": "furikake" },
+                    { "amount": "3", "item": "umeboshi (Japanese salted plums)" },
+                    { "amount": "", "item": "salt" },
+                    { "amount": "", "item": "optional: nori strips for wrapping" }
+                ],
+                "instructions": "1. Rinse the rice until the water runs clear. Bring it to the boil with the water, cover and cook on low heat for 12 minutes, then rest covered for 10 minutes.\n\n2. Stone and halve the umeboshi.\n\n3. Mix the furikake into the still warm rice.\n\n4. Wet your hands and rub them with a little salt. Take a handful of rice, press a hollow into it, put in a piece of umeboshi and cover with a little rice.\n\n5. Press the rice firmly into a triangle with both hands. Wrap with a nori strip if you like. Makes about 6 onigiri.",
+                "tips": "Onigiri are good warm or cold – great for the road. Wrapped in cling film they keep for a day."
+            }
+        }
+    ],
+    "collections": [
+        {
+            "key": "salzzitronen",
+            "title": "Marokkanische Salzzitronen",
+            "description": "Frohe Weihnachten! In deinem Glas sind marokkanische Salzzitronen. Hier steht, wie sie gemacht werden und was man damit kocht.\n\nNimm sie immer, wenn etwas zitronig und frisch schmecken soll – statt frischer Zitrone: in Nudeln, zu jedem Fischgericht, in Salaten und Dressings. Meist reicht die fein gehackte Schale; sie ist salzig, also sparsam nachsalzen.\n\nMerry Christmas! Your jar holds Moroccan preserved lemons. Here is how they are made and what to cook with them.\n\nUse them whenever something should taste lemony and fresh – instead of fresh lemon: in pasta, with any fish, in salads and dressings. Usually the finely chopped peel is enough; it is salty, so go easy on extra salt.",
+            "entries": [{ "pick": "Salzzitronen" }, { "recipe": "huhn-salzzitrone" }]
+        },
+        {
+            "key": "chilioel",
+            "title": "Crispy Chiliöl",
+            "description": "Frohe Weihnachten! In deinem Glas ist Crispy Chiliöl. Hier steht, wie es gemacht wird und was man damit kocht.\n\nMerry Christmas! Your jar holds crispy chilli oil. Here is how it is made and what to cook with it.",
+            "entries": [{ "pick": "Crispy Chiliöl" }, { "pick": "Sesame Noodles" }]
+        },
+        {
+            "key": "furikake",
+            "title": "Furikake",
+            "description": "Frohe Weihnachten! In deinem Glas ist Furikake – das perfekte Reisgewürz: einfach über heißen Reis streuen. Hier steht, wie es gemacht wird, und ein Rezept für Onigiri.\n\nMerry Christmas! Your jar holds furikake – the perfect rice seasoning: just sprinkle it over hot rice. Here is how it is made, and a recipe for onigiri.",
+            "entries": [{ "recipe": "furikake" }, { "recipe": "onigiri-furikake" }]
+        }
+    ]
 }

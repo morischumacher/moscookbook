@@ -32,7 +32,7 @@ export default async function QrGonePage({ params }: { params: Promise<{ locale:
                 <Logo height={32} />
                 <h1 className={pageHeading}>{t('goneTitle')}</h1>
                 <p className={`max-w-md ${lead}`}>{t('goneBody')}</p>
-                <Link href="/login" className="text-sm underline underline-offset-4">
+                <Link href="/login" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
                     {t('goneLogin')}
                 </Link>
             </div>

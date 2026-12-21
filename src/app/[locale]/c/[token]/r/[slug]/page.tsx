@@ -86,7 +86,7 @@ export default async function CollectionRecipePage({
     return (
         <>
             <p className="print:hidden border-b border-line px-4 py-3 text-center text-sm text-muted">
-                <Link href={`/c/${token}`} className="underline underline-offset-4">
+                <Link href={`/c/${token}`} className="inline-flex min-h-11 items-center underline underline-offset-4">
                     {tShare('backToCollection')}
                 </Link>
             </p>
