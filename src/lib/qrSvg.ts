@@ -1,4 +1,5 @@
 import { create } from 'qrcode/lib/core/qrcode';
+import { APP_NAME } from './brand';
 
 /**
  * A QR code in the cookbook's own look, as SVG text — pure, no DOM, no
@@ -179,8 +180,8 @@ export function labelHeight(options: LabelOptions): number {
 }
 
 /**
- * The label: a white card with a thin ink frame, the name of the cookbook
- * with the orange square on top, the code, and the name under it.
+ * The label: a white card with a thin ink frame, the app's name with the
+ * orange square on top, the code, and the name under it.
  *
  * The momacher rules (Homebase `design/marke/README.md`): orange is small —
  * the square, never an area; text in ink; the eyebrow in mono capitals.
@@ -200,6 +201,11 @@ export function qrLabelSvg(text: string, options: LabelOptions = {}): string {
     // Long names get smaller rather than wider than the card.
     const captionSize = Math.min(7.5, 84 / Math.max(caption.length * 0.56, 1));
 
+    // The app's name (PLAN E13) in mono capitals after the orange square,
+    // centred together; a mono character is about 0.6 em plus the spacing.
+    const eyebrow = APP_NAME.toUpperCase();
+    const eyebrowX = 50 - (5 + eyebrow.length * (4.4 * 0.6 + 0.7)) / 2;
+
     let y = 110;
     let lines = '';
     if (options.kind) {
@@ -214,8 +220,8 @@ export function qrLabelSvg(text: string, options: LabelOptions = {}): string {
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${num(height)}"${sized} role="img"` +
         `${options.title ? ` aria-label="${escapeXml(options.title)}"` : ''}>` +
         `<rect x="0.4" y="0.4" width="${width - 0.8}" height="${num(height - 0.8)}" rx="5" fill="${QR_COLORS.paper}" stroke="${QR_COLORS.rule}" stroke-width="0.8"/>` +
-        `<rect x="${num(50 - 21.5)}" y="6.2" width="3.2" height="3.2" fill="${QR_COLORS.mark}"/>` +
-        `<text x="${num(50 - 16.5)}" y="9.3" font-family="${mono}" font-size="4.4" letter-spacing="0.7" fill="${QR_COLORS.ink}">MO’S COOKBOOK</text>` +
+        `<rect x="${num(eyebrowX)}" y="6.2" width="3.2" height="3.2" fill="${QR_COLORS.mark}"/>` +
+        `<text x="${num(eyebrowX + 5)}" y="9.3" font-family="${mono}" font-size="4.4" letter-spacing="0.7" fill="${QR_COLORS.ink}">${escapeXml(eyebrow)}</text>` +
         codeGroup(text, (width - width * LABEL_CODE_SHARE) / 2, 13, width * LABEL_CODE_SHARE, options) +
         lines +
         `</svg>`

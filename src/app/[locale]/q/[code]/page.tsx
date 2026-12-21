@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { resolveQrCode } from '@/lib/qrLinkDb';
 import { Link } from '@/i18n/routing';
 import Logo from '@/components/brand/Logo';
-import { pageContainer, pageTop } from '@/lib/ui';
+import { lead, pageContainer, pageHeading, pageTop } from '@/lib/ui';
 
 /**
  * Where `/q/<code>` sends a code that opens nothing (LOOP-3).
@@ -30,8 +30,8 @@ export default async function QrGonePage({ params }: { params: Promise<{ locale:
         <main className={`${pageContainer} pb-32`}>
             <div className={`${pageTop} flex flex-col items-center gap-4 text-center`}>
                 <Logo height={32} />
-                <h1 className="text-2xl font-bold text-ink">{t('goneTitle')}</h1>
-                <p className="max-w-md text-muted">{t('goneBody')}</p>
+                <h1 className={pageHeading}>{t('goneTitle')}</h1>
+                <p className={`max-w-md ${lead}`}>{t('goneBody')}</p>
                 <Link href="/login" className="text-sm underline underline-offset-4">
                     {t('goneLogin')}
                 </Link>

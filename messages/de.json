@@ -1960,6 +1960,31 @@
   "Qr": {
     "goneTitle": "Dieser Code gilt nicht mehr",
     "goneBody": "Wer ihn ausgedruckt hat, hat den Link dahinter zurückgezogen oder erneuert. Frag am besten direkt nach dem Rezept.",
-    "goneLogin": "Anmelden"
+    "goneLogin": "Anmelden",
+    "button": "QR-Code",
+    "title": "QR-Code für diese Sammlung",
+    "warning": "Wer den Code hat, sieht die Sammlung mit allen Rezepten darin – auch die privaten, auch in einem Jahr. Stellst du die Sammlung zurück auf „Haushalt“, gelten alle gedruckten Codes nicht mehr.",
+    "failed": "Der Code ließ sich nicht erzeugen.",
+    "making": "Code wird erzeugt…",
+    "form": "Form",
+    "form_label": "Etikett",
+    "form_plain": "Nur der Code",
+    "caption": "Text darunter",
+    "captionHint": "Höchstens {max} Zeichen. Leer: kein Text.",
+    "showKind": "„Sammlung“ darüber zeigen",
+    "kind": "Sammlung",
+    "logo": "Auster in der Mitte",
+    "size": "Größe des Codes",
+    "sizeCm": "{cm} cm",
+    "sizeHint": "Seitenlänge des Codes; das Etikett ist etwas größer.",
+    "downloadSvg": "SVG herunterladen",
+    "downloadPng": "PNG herunterladen",
+    "print": "Drucken",
+    "printTitle": "QR-Code",
+    "sharedHint": "Per Link geteilt: Alle Rezepte in dieser Sammlung sind über den Link und seine QR-Codes lesbar – auch die privaten.",
+    "revokeTitle": "Den Link wirklich zurückziehen?",
+    "revokeBody": "Es gibt gedruckte QR-Codes für diesen Link. Sie gelten danach nicht mehr – auch nicht, wenn du später einen neuen Link anlegst.",
+    "revokeConfirm": "Zurückziehen",
+    "revokeCancel": "Abbrechen"
   }
 }
