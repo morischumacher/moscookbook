@@ -1956,5 +1956,10 @@
     "tooLong": "At most {max} characters.",
     "range": "That number does not fit here.",
     "format": "That format does not fit."
+  },
+  "Qr": {
+    "goneTitle": "This code is no longer valid",
+    "goneBody": "Whoever printed it has taken back or renewed the link behind it. Best ask them for the recipe directly.",
+    "goneLogin": "Sign in"
   }
 }

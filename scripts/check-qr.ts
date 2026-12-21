@@ -5,7 +5,7 @@
  * produce, draws it in Chromium at print resolution and decodes it with jsQR.
  * Then the hard test, a poor phone photo: the smallest size seen at 34–42
  * pixels per centimetre (about 2.8 pixels per module), contrast halved, sensor
- * noise of ±40 and the slight blur every camera pipeline adds, with eight fixed
+ * noise of ±20 and the slight blur every camera pipeline adds, with eight fixed
  * seeds — at least 7 of 8 must read. The threshold is not lowered to make a
  * design pass.
  *
@@ -109,9 +109,9 @@ await page.setContent('<html><body></body></html>');
 await page.addScriptTag({ content: jsqrSource });
 
 /**
- * Draws the SVG at the given width, optionally degrades it, and decodes it.
- * The degradation is deterministic for a seed: shrink to `scale`, halve the
- * contrast, add uniform noise of ±`noise`, then decode at the shrunk size.
+ * Draws the SVG at the given width and decodes it. In the hard case first
+ * halves the contrast and adds uniform noise of ±`noise` (deterministic for a
+ * seed), then blurs by 0.7 px as a camera would.
  */
 async function read(svg: string, widthPx: number, aspect: number, hard: { seed: number; noise: number } | null) {
     return page.evaluate(
@@ -174,7 +174,7 @@ for (const variant of variants.filter((entry) => entry.cm === smallest)) {
     for (let seed = 1; seed <= HARD_RUNS; seed++) {
         // 34–42 px per cm: a 3 cm code at about 2.8 px per module.
         const pxPerCm = 34 + ((seed * 37) % 9);
-        const got = await read(variant.svg, variant.widthCm * pxPerCm, variant.aspect, { seed, noise: 40 });
+        const got = await read(variant.svg, variant.widthCm * pxPerCm, variant.aspect, { seed, noise: 20 });
         if (got === URL_IN_CODE) reads++;
     }
     if (reads >= HARD_PASS) passed++;

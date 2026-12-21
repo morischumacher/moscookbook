@@ -65,13 +65,15 @@ const DECIDES_PATH = /^\/(?:en|de)\/(?:recipe|blog|collections)\/[^/]+\/?$/;
  * links — `r` for a recipe, `p` for a written entry — whose whole point is to
  * be openable by someone who has no account and is not going to make one, and
  * the imprint and privacy pages, which exist *for* the people who have no
- * account and would be a joke behind a sign-in form.
+ * account and would be a joke behind a sign-in form, and `q`, where a printed
+ * QR code that opens nothing any more says so (the code itself is `/q/<code>`,
+ * outside the localised pages and outside the proxy's matcher).
  *
  * Anchored at a path segment boundary on both ends. Without the `(?:\/|$)` a
  * page called `/en/registered-users` would be read as starting with `register`
  * and let through.
  */
-const OPEN_PATH = /^\/(?:en|de)\/(?:login|register|forgot|reset|verify|r|p|c|s|m|imprint|privacy)(?:\/|$)/;
+const OPEN_PATH = /^\/(?:en|de)\/(?:login|register|forgot|reset|verify|r|p|c|s|m|q|imprint|privacy)(?:\/|$)/;
 
 /**
  * Whether the proxy lets a request through without looking at the session.

@@ -113,6 +113,8 @@ import ingredientDoubles from './ingredientDoubles.test';
 import dataPath from './dataPath.test';
 import imageMetadata from './imageMetadata.test';
 import collectionShareRead from './collectionShareRead.test';
+import qrSvg from './qrSvg.test';
+import qrLink from './qrLink.test';
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so
 // they are run in order rather than fired off together.
@@ -242,6 +244,8 @@ const suites: [string, () => void | Promise<void>][] = [
     ['dataPath', dataPath],
     ['imageMetadata', imageMetadata],
     ['collectionShareRead', collectionShareRead],
+    ['qrSvg', qrSvg],
+    ['qrLink', qrLink],
 ];
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so
