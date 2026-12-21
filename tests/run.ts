@@ -115,6 +115,7 @@ import imageMetadata from './imageMetadata.test';
 import collectionShareRead from './collectionShareRead.test';
 import qrSvg from './qrSvg.test';
 import qrLink from './qrLink.test';
+import giftPackage from './giftPackage.test';
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so
 // they are run in order rather than fired off together.
@@ -246,6 +247,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['collectionShareRead', collectionShareRead],
     ['qrSvg', qrSvg],
     ['qrLink', qrLink],
+    ['giftPackage', giftPackage],
 ];
 
 // Suites may be async — the capture pipeline stubs fetch and awaits it — so

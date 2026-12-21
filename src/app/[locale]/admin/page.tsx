@@ -307,6 +307,12 @@ export default async function AdminDashboard({
             )}
             <BackupPanel />
             <ForeignImport />
+            {/* Collections with recipes, a share link and a QR code each, from one file (LOOP-3). */}
+            <p className="mt-6 text-sm">
+                <Link href="/admin/packages" className="underline underline-offset-4">
+                    {t('toPackages')}
+                </Link>
+            </p>
         </main>
     );
 }

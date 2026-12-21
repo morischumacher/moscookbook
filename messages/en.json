@@ -292,7 +292,8 @@
     "noUsersHint": "New people join through an invitation.",
     "noBackupYetDetail": "It is set up with the CRON_SECRET secret in the Vercel settings.",
     "technicalDetails": "Technical details",
-    "listSortLabel": "Sort"
+    "listSortLabel": "Sort",
+    "toPackages": "Lay in a package"
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -1986,5 +1987,23 @@
     "revokeBody": "There are printed QR codes for this link. They stop working – even if you make a new link later.",
     "revokeConfirm": "Take it back",
     "revokeCancel": "Cancel"
+  },
+  "Package": {
+    "title": "Lay in a package",
+    "intro": "Collections with their recipes from one file – each gets a share link and a QR code. Recipes already here are only placed, never changed.",
+    "chooseFile": "Choose file",
+    "noFile": "No file chosen",
+    "unreadable": "This file is not a package: {problem}",
+    "fromFile": "new from the file",
+    "pickNone": "– choose a recipe –",
+    "explainLay": "Up to {recipes} recipes are made (finished, private). A collection whose title already exists is left as it is.",
+    "lay": "{count, plural, one {Make one collection} other {Make # collections}}",
+    "laying": "Making…",
+    "failed": "The package could not be laid in.",
+    "done": "Done. {recipes, plural, =0 {No new recipe} one {One new recipe} other {# new recipes}}.",
+    "statusCreated": "made, with a share link and a QR code",
+    "statusExists": "already there, not changed",
+    "missing": "{count, plural, one {one place empty} other {# places empty}}",
+    "toLabels": "Print the labels from each collection’s page, under “QR code”."
   }
 }

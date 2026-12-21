@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "geschenke-2026",
+  "recipes": [],
+  "collections": [
+    {
+      "key": "salzzitronen",
+      "title": "Marokkanische Salzzitronen",
+      "description": "Frohe Weihnachten! In deinem Glas sind marokkanische Salzzitronen. Hier steht, wie sie gemacht werden und was man damit kocht.\n\nMerry Christmas! Your jar holds Moroccan preserved lemons. Here is how they are made and what to cook with them.",
+      "entries": [{ "pick": "Salzzitronen" }, { "pick": "Hühnchen mit Salzzitronen" }]
+    },
+    {
+      "key": "chilioel",
+      "title": "Crispy Chiliöl",
+      "description": "Frohe Weihnachten! In deinem Glas ist Crispy Chiliöl. Hier steht, wie es gemacht wird und was man damit kocht.\n\nMerry Christmas! Your jar holds crispy chilli oil. Here is how it is made and what to cook with it.",
+      "entries": [{ "pick": "Crispy Chiliöl" }, { "pick": "Sesame Noodles" }]
+    },
+    {
+      "key": "furikake",
+      "title": "Furikake",
+      "description": "Frohe Weihnachten! In deinem Glas ist Furikake.\n\nMerry Christmas! Your jar holds furikake.",
+      "entries": [{ "pick": "Furikake" }]
+    }
+  ]
+}

@@ -292,7 +292,8 @@
     "noUsersHint": "Neue Menschen kommen über eine Einladung dazu.",
     "noBackupYetDetail": "Eingerichtet wird sie mit dem Geheimnis CRON_SECRET in den Vercel-Einstellungen.",
     "technicalDetails": "Technische Einzelheiten",
-    "listSortLabel": "Sortieren"
+    "listSortLabel": "Sortieren",
+    "toPackages": "Paket einspielen"
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -1986,5 +1987,23 @@
     "revokeBody": "Es gibt gedruckte QR-Codes für diesen Link. Sie gelten danach nicht mehr – auch nicht, wenn du später einen neuen Link anlegst.",
     "revokeConfirm": "Zurückziehen",
     "revokeCancel": "Abbrechen"
+  },
+  "Package": {
+    "title": "Paket einspielen",
+    "intro": "Sammlungen mit ihren Rezepten aus einer Datei – jede bekommt einen Freigabe-Link und einen QR-Code. Rezepte, die schon da sind, werden nur hineingelegt, nie verändert.",
+    "chooseFile": "Datei wählen",
+    "noFile": "Keine Datei gewählt",
+    "unreadable": "Diese Datei ist kein Paket: {problem}",
+    "fromFile": "neu aus der Datei",
+    "pickNone": "– Rezept wählen –",
+    "explainLay": "Neu angelegt werden bis zu {recipes} Rezepte (fertig, privat). Eine Sammlung, deren Titel es schon gibt, bleibt, wie sie ist.",
+    "lay": "{count, plural, one {Eine Sammlung anlegen} other {# Sammlungen anlegen}}",
+    "laying": "Wird angelegt…",
+    "failed": "Das Paket ließ sich nicht einspielen.",
+    "done": "Fertig. {recipes, plural, =0 {Kein neues Rezept} one {Ein neues Rezept} other {# neue Rezepte}}.",
+    "statusCreated": "angelegt, mit Freigabe-Link und QR-Code",
+    "statusExists": "gab es schon, nicht verändert",
+    "missing": "{count, plural, one {ein Platz leer} other {# Plätze leer}}",
+    "toLabels": "Die Etiketten druckst du auf der Seite jeder Sammlung unter „QR-Code“."
   }
 }
