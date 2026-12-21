@@ -55,3 +55,5 @@ src/components/ui/LoaderMark.tsx
 scripts/make-icons.mjs
 tests/oysterMark.test.ts
 src/components/brand/Oyster.tsx
+src/lib/recipeAutoLink.ts
+tests/recipeAutoLink.test.ts

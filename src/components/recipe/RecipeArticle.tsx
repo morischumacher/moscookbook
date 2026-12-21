@@ -12,6 +12,7 @@ import RecipeBody from '@/components/recipe/RecipeBody';
 import { splitSteps } from '@/lib/steps';
 import { withCelsius } from '@/lib/units';
 import { KNOWN_TAGS } from '@/lib/tags';
+import { autoLinks } from '@/lib/recipeAutoLink';
 import Gallery from '@/components/recipe/Gallery';
 import BackToList from '@/components/recipe/BackToList';
 import RecipeNotes, { type RecipeNote } from '@/components/recipe/RecipeNotes';
@@ -179,7 +180,10 @@ export default async function RecipeArticle({
     const altCards = new Map(
         (altIds.length ? await prisma.ingredientItem.findMany({ where: { id: { in: altIds } }, select: { id: true, de: true, en: true, infoDe: true, infoEn: true, aboutDe: true, aboutEn: true } }) : []).map((card) => [card.id, card])
     );
-    const extras = recipe.translated && recipe.stale ? undefined : rowExtras(written.ingredients, recipe.ingredients.length, locale, mode === 'private', isAdmin, altCards);
+    // A row that names another recipe of ours links to it, even if nobody linked it by hand (Loop 3, lib/recipeAutoLink).
+    // Only inside the cookbook, like the hand-made link, and only for rows without one – the hand-made link wins.
+    const rows = mode === 'private' ? await withAutoLinks(written.ingredients, written.id, written.language ?? 'de', isAdmin) : written.ingredients;
+    const extras = recipe.translated && recipe.stale ? undefined : rowExtras(rows, recipe.ingredients.length, locale, mode === 'private', isAdmin, altCards);
     const t = await getTranslations('Recipe');
     const tTags = await getTranslations('Tags');
     const tagLabel = (tag: string) => (KNOWN_TAGS.includes(tag) ? tTags(tag as 'vegan') : `#${tag}`);
@@ -492,6 +496,23 @@ export default async function RecipeArticle({
         </article>
         </main>
     );
+}
+
+/** The rows, each without a hand-made link given the recipe its name is, if there is exactly one (lib/recipeAutoLink). */
+async function withAutoLinks<T extends { name: string; linkedRecipe?: IngredientExtras['linkedRecipe'] }>(rows: T[], self: number, language: string, isAdmin: boolean): Promise<T[]> {
+    if (rows.every((row) => row.linkedRecipe)) return rows;
+    const candidates = await prisma.recipe.findMany({
+        where: { isDraft: false, ...(isAdmin ? {} : { onlyMe: false }) },
+        select: { id: true, slug: true, title: true, language: true, isDraft: true, onlyMe: true, translations: { select: { locale: true, title: true } } },
+    });
+    const hits = autoLinks(rows.map((row) => row.name), candidates, self, language, isAdmin);
+    return rows.map((row, index) => {
+        const hit = hits[index];
+        if (row.linkedRecipe || !hit) return row;
+        const { id: _id, ...linked } = hit;
+        void _id;
+        return { ...row, linkedRecipe: linked };
+    });
 }
 
 interface IngredientExtras {
