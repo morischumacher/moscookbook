@@ -14,7 +14,8 @@
  * import check, since the named export would be unused otherwise and lint
  * would refuse it.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const runner = readFileSync(join('tests', 'run.ts'), 'utf8');
@@ -39,10 +40,34 @@ for (const file of files) {
     }
 }
 
+/*
+ * Every file a test or an E2E reads by name is in git. A file in an ignored
+ * folder (tests/fixtures is someone else's pages, gitignored on purpose) is
+ * there on the machine that wrote the test and missing everywhere else: green
+ * here, red in CI (LOOP-3, tests/fixtures/paket-fake.json).
+ */
+const readers = [
+    ...files.map((name) => join('tests', name)),
+    ...readdirSync('scripts')
+        .filter((name) => /\.(mjs|ts)$/.test(name))
+        .map((name) => join('scripts', name)),
+];
+const named = /['"`]((?:tests|content)\/[\w./-]+\.(?:json|html|txt|csv))['"`]/g;
+let referenced = 0;
+for (const reader of readers) {
+    for (const [, path] of readFileSync(reader, 'utf8').matchAll(named)) {
+        referenced += 1;
+        if (!existsSync(path)) problems.push(`${reader} reads ${path}, which does not exist.`);
+        else if (spawnSync('git', ['check-ignore', '-q', path]).status === 0) {
+            problems.push(`${reader} reads ${path}, which git ignores — it is missing in CI. Move it out of the ignored folder.`);
+        }
+    }
+}
+
 if (problems.length > 0) {
-    console.error('\x1b[31mTests that never run:\x1b[0m\n');
+    console.error('\x1b[31mTests that never run, or read files CI does not have:\x1b[0m\n');
     for (const problem of problems) console.error(`  • ${problem}`);
     process.exit(1);
 }
 
-console.log(`\x1b[32mcheck:tests — ${files.length} test files, all registered.\x1b[0m`);
+console.log(`\x1b[32mcheck:tests — ${files.length} test files, all registered; ${referenced} files read by name, all in git.\x1b[0m`);

@@ -25,11 +25,13 @@ export default async function CollectionGrid({
 }: {
     recipes: CollectionEntry[];
     /**
-     * Where a tile goes. The private page links to the recipe; the shared page
-     * has nowhere to send somebody without an account, so its tiles link
-     * nowhere rather than to a sign-in form.
+     * Where a tile goes. The private page links to the recipe's own address;
+     * the shared page links to the recipe *inside* the shared collection
+     * (`/c/<token>/r/<slug>`, lib/collectionShareRead), which is readable
+     * without an account — never to the recipe's own address, which would be a
+     * sign-in form.
      */
-    linkTo: 'recipe' | null;
+    linkTo: 'recipe' | { sharedToken: string };
 }) {
     const t = await getTranslations('Collections');
 
@@ -74,13 +76,16 @@ export default async function CollectionGrid({
 
                 return (
                     <li key={recipe.id}>
-                        {linkTo === 'recipe' ? (
-                            <Link href={`/recipe/${recipe.slug}`} className="group block">
-                                {tile}
-                            </Link>
-                        ) : (
-                            <span className="block">{tile}</span>
-                        )}
+                        <Link
+                            href={
+                                linkTo === 'recipe'
+                                    ? `/recipe/${recipe.slug}`
+                                    : `/c/${linkTo.sharedToken}/r/${recipe.slug}`
+                            }
+                            className="group block"
+                        >
+                            {tile}
+                        </Link>
                     </li>
                 );
             })}

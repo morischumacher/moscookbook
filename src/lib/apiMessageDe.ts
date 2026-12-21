@@ -54,6 +54,7 @@ const EXACT: Record<string, string> = {
     'Collection not found': 'Diese Sammlung gibt es nicht (mehr).',
     'That collection is gone.': 'Diese Sammlung gibt es nicht mehr.',
     'That collection no longer exists.': 'Diese Sammlung gibt es nicht mehr.',
+    'Make a share link first.': 'Leg zuerst einen Freigabe-Link an.',
     'That menu is gone.': 'Dieses Menü gibt es nicht mehr.',
     'A post cannot be written about a recipe only you can see.': 'Ein Beitrag kann nicht über ein Rezept gehen, das nur du sehen kannst.',
     'A post cannot be written about a draft. Finish the recipe first.': 'Ein Beitrag kann nicht über einen Entwurf gehen. Stell das Rezept zuerst fertig.',

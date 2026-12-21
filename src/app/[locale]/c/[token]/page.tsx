@@ -14,10 +14,11 @@ import { APP_NAME } from '@/lib/brand';
 /**
  * A collection somebody was sent.
  *
- * The recipes are shown by name and picture and go nowhere: the link was to a
- * menu, not to a way into a private cookbook. That is the same rule the shared
- * recipe page follows in the other direction — there you get the whole recipe,
- * because the whole recipe is what was shared.
+ * The link is a permission to read what is in the collection: every recipe in
+ * it opens in full at `/c/<token>/r/<slug>`, without an account — a jar given
+ * away with a QR code on it is the reason. It is not a way into the rest of a
+ * private cookbook: a recipe that is not in this collection is not found
+ * through it, and the recipes' own addresses stay as private as they were.
  *
  * Deliberately plain. Whoever opens this has no account and may never want one;
  * the page's job is to be readable and to say where it came from.
@@ -78,10 +79,9 @@ export default async function SharedCollectionPage({
             </div>
 
             <div className="mt-8">
-                {/* linkTo null: there is nowhere to send somebody who has no
-                    account, and a tile leading to a sign-in form is a tile
-                    that lied. */}
-                <CollectionGrid recipes={collection.recipes} linkTo={null} />
+                {/* Each tile opens the recipe inside this link, not at its own
+                    address: the link is the permission (lib/collectionShareRead). */}
+                <CollectionGrid recipes={collection.recipes} linkTo={{ sharedToken: token }} />
             </div>
 
             <footer className="mt-16 flex flex-col items-center gap-3 border-t border-line pt-8">

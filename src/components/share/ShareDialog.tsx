@@ -7,7 +7,7 @@ import { useRouter } from '@/i18n/routing';
 import { messageFrom } from '@/lib/apiMessage';
 import { useCopy } from '@/components/ui/useCopy';
 import { sharePayload } from '@/lib/sharePayload';
-import { buttonPrimarySmall } from '@/lib/ui';
+import { buttonDanger, buttonPrimarySmall } from '@/lib/ui';
 import ShareIcon from '@/components/ui/ShareIcon';
 import {
     planFor,
@@ -50,6 +50,7 @@ export default function ShareDialog({
     linkUrl,
     onlyMe = false,
     ownUrl,
+    qrCodes = 0,
     onClose,
 }: {
     id: number;
@@ -63,9 +64,17 @@ export default function ShareDialog({
     onlyMe?: boolean;
     /** The thing's own address, which works for anybody once it is public. */
     ownUrl: string;
+    /**
+     * Printed QR codes that open the current link (collections, LOOP-3).
+     * Taking the link back makes every one of them invalid for good, so that
+     * step asks first.
+     */
+    qrCodes?: number;
     onClose: () => void;
 }) {
     const t = useTranslations('Share');
+    const tQr = useTranslations('Qr');
+    const [askRevoke, setAskRevoke] = useState<ShareStage | null>(null);
     const router = useRouter();
     const { copy, copied, failed: copyRefused } = useCopy();
 
@@ -96,9 +105,16 @@ export default function ShareDialog({
         },
     }[kind];
 
-    const choose = async (wanted: ShareStage) => {
+    const choose = async (wanted: ShareStage, revokeConfirmed = false) => {
         const plan = planFor(state, wanted);
         if (isNoop(plan)) return;
+
+        // Paper cannot be taken back: printed codes stop working for good.
+        if (plan.revokeLink && qrCodes > 0 && !revokeConfirmed) {
+            setAskRevoke(wanted);
+            return;
+        }
+        setAskRevoke(null);
 
         setBusy(true);
         setError('');
@@ -239,6 +255,21 @@ export default function ShareDialog({
                         );
                     })}
                 </div>
+
+                {askRevoke && (
+                    <div role="alert" className="mt-4 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                        <p className="font-semibold">{tQr('revokeTitle')}</p>
+                        <p className="mt-1">{tQr('revokeBody')}</p>
+                        <div className="mt-3 flex flex-wrap items-center gap-4">
+                            <button type="button" disabled={busy} onClick={() => void choose(askRevoke, true)} className={buttonDanger}>
+                                {tQr('revokeConfirm')}
+                            </button>
+                            <button type="button" onClick={() => setAskRevoke(null)} className="text-sm underline underline-offset-4">
+                                {tQr('revokeCancel')}
+                            </button>
+                        </div>
+                    </div>
+                )}
 
                 {error && (
                     <p role="alert" className="mt-4 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">

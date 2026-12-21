@@ -57,6 +57,13 @@ const SUBJECTS = [
  */
 const ALLOWED = new Map([
     [
+        'recipe scripts/e2e-gifts.mjs',
+        {
+            why: 'writes E2E fixtures into the local e2e database and removes them again in the same run; nobody searches them',
+            marker: /await cleanup\(\);\s*$/m,
+        },
+    ],
+    [
         'recipe src/app/api/recipes/[id]/draft/route.ts',
         {
             why: 'only ever clears the flag that keeps a recipe out of the list; the text is untouched, so the index it was written with still describes it',
@@ -136,6 +143,8 @@ function walk(dir) {
  * than made to call it for nothing.
  */
 const FACET_NEUTRAL = new Set([
+    // E2E fixtures in the local e2e database, removed again in the same run.
+    'scripts/e2e-gifts.mjs',
     'src/app/api/recipes/[id]/view/route.ts',
     'src/app/api/recipes/[id]/share/route.ts',
     // Publishing changes who may read a recipe, never which category it is

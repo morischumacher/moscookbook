@@ -3,7 +3,7 @@
 Read from the source by `scripts/interaction-map.ts`. Do not edit; run `npm run map`.
 The analysis lives in [interaction-map.md](./interaction-map.md).
 
-48 screens · 98 endpoints · 104 link edges · 101 call edges
+51 screens · 99 endpoints · 113 link edges · 102 call edges
 
 ## Screens
 
@@ -25,7 +25,8 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/admin/invites` | admin | requires admin | — | `/[locale]/admin/users` |
 | `/[locale]/admin/menus/[id]` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/admin/menus/new` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
-| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/upload`<br>`DELETE /api/recipes/[id]`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin/packages` | admin | requires admin | `POST /api/packages` | `/[locale]/collections/[id]` |
+| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/upload`<br>`DELETE /api/recipes/[id]`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/packages`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/posts/[id]` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts/new` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/posts/[id]`<br>`POST /api/examples` | `/[locale]/admin/posts/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
@@ -34,8 +35,9 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/admin/users` | admin | requires admin | `DELETE /api/invites/[id]`<br>`DELETE /api/users/[id]`<br>`GET /api/invites`<br>`GET /api/invites/name`<br>`GET /api/users`<br>`PATCH /api/users/[id]`<br>`PATCH /api/users/[id]/role`<br>`POST /api/invites` | — |
 | `/[locale]/blog/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/collections/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/blog` | account | requires session | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
-| `/[locale]/c/[token]` | open | steps aside | — | `/[locale]/recipe/[id]` |
-| `/[locale]/collections/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`GET /api/shopping/lists`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]/admin/collections/[id]`<br>`/[locale]/admin/menus/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
+| `/[locale]/c/[token]` | open | steps aside | — | — |
+| `/[locale]/c/[token]/r/[slug]` | open | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/favorite`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/recipes/[id]/cooked`<br>`DELETE /api/recipes/[id]/cooked/photos`<br>`GET /api/shopping/lists`<br>`PATCH /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked/photos`<br>`POST /api/recipes/[id]/rate`<br>`POST /api/recipes/[id]/translation`<br>`POST /api/recipes/[id]/view`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/c/[id]`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
+| `/[locale]/collections/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`GET /api/shopping/lists`<br>`POST /api/collections/[id]/qr`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]/admin/collections/[id]`<br>`/[locale]/admin/menus/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections`<br>`/[locale]/login`<br>`/[locale]/shopping` |
 | `/[locale]/collections` | account | requires session | — | `/[locale]`<br>`/[locale]/admin/collections/new`<br>`/[locale]/collections/[id]` |
 | `/[locale]/drafts` | account | requires session | — | `/[locale]/admin/drafts` |
 | `/[locale]/forgot` | open | steps aside | `POST /api/auth/forgot` | `/[locale]/login` |
@@ -47,6 +49,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/p/[token]` | open | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/collections/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]` |
 | `/[locale]` | account | requires session | `* /api/recipes/[id]/favorite`<br>`GET /api/favorites`<br>`POST /api/recipes/[id]/rate` | `/[locale]`<br>`/[locale]/blog`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/privacy` | open | steps aside | — | — |
+| `/[locale]/q/[code]` | open | steps aside | — | `/[locale]/[id]`<br>`/[locale]/login` |
 | `/[locale]/r/[token]` | open | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/favorite`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/recipes/[id]/cooked`<br>`DELETE /api/recipes/[id]/cooked/photos`<br>`GET /api/shopping/lists`<br>`PATCH /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked/photos`<br>`POST /api/recipes/[id]/rate`<br>`POST /api/recipes/[id]/translation`<br>`POST /api/recipes/[id]/view`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
 | `/[locale]/recipe/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/favorite`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/recipes/[id]/cooked`<br>`DELETE /api/recipes/[id]/cooked/photos`<br>`GET /api/shopping/lists`<br>`PATCH /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked/photos`<br>`POST /api/recipes/[id]/draft`<br>`POST /api/recipes/[id]/rate`<br>`POST /api/recipes/[id]/translation`<br>`POST /api/recipes/[id]/view`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
 | `/[locale]/register` | open | steps aside | `POST /api/auth/register` | `/[locale]/login` |
@@ -103,6 +106,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | GET | `/api/capture/[id]/tokens` | admin | — | — | `admin/TokenCompare` |
 | POST | `/api/capture` | device token | zod | yes | *(nothing in the UI)* |
 | GET | `/api/capture` | admin | zod | yes | `src/app/[locale]/admin/inbox/page.tsx` |
+| POST | `/api/collections/[id]/qr` | admin | — | — | `collection/CollectionQr` |
 | PUT | `/api/collections/[id]` | admin | zod | — | `collection/CollectionForm` |
 | DELETE | `/api/collections/[id]` | admin | zod | — | `collection/CollectionForm` |
 | POST | `/api/collections/[id]/share` | admin | — | — | `share/ShareDialog` |
@@ -202,6 +206,7 @@ Calls the map could not match to an endpoint (a URL built elsewhere, or a path t
 - `POST /api/examples  (from admin/ExampleButton)`
 - `POST /api/import/recipes  (from admin/ForeignImport)`
 - `POST /api/ingredients  (from recipe-form/IngredientEditor)`
+- `POST /api/packages  (from admin/PackageImport)`
 - `POST /api/recipes/[id]/cooked  (from recipe/Cooked)`
 - `POST /api/recipes/[id]/revisions/[id]  (from recipe-form/RecipeHistory)`
 - `POST /api/recipes/[id]/translation  (from recipe/TranslationFresh)`
@@ -261,6 +266,7 @@ flowchart LR
     n__locale__admin_invites["/[locale]/admin/invites"]
     n__locale__admin_menus__id_["/[locale]/admin/menus/[id]"]
     n__locale__admin_menus_new["/[locale]/admin/menus/new"]
+    n__locale__admin_packages["/[locale]/admin/packages"]
     n__locale__admin["/[locale]/admin"]
     n__locale__admin_posts__id_["/[locale]/admin/posts/[id]"]
     n__locale__admin_posts_new["/[locale]/admin/posts/new"]
@@ -276,12 +282,14 @@ flowchart LR
   end
   subgraph open
     n__locale__c__token_["/[locale]/c/[token]"]
+    n__locale__c__token__r__slug_["/[locale]/c/[token]/r/[slug]"]
     n__locale__forgot["/[locale]/forgot"]
     n__locale__imprint["/[locale]/imprint"]
     n__locale__login["/[locale]/login"]
     n__locale__m__token_["/[locale]/m/[token]"]
     n__locale__p__token_["/[locale]/p/[token]"]
     n__locale__privacy["/[locale]/privacy"]
+    n__locale__q__code_["/[locale]/q/[code]"]
     n__locale__r__token_["/[locale]/r/[token]"]
     n__locale__register["/[locale]/register"]
     n__locale__reset["/[locale]/reset"]
@@ -316,9 +324,11 @@ flowchart LR
   n__locale__admin_menus__id_ --> n__locale__menus__slug_
   n__locale__admin_menus_new --> n__locale__menus
   n__locale__admin_menus_new --> n__locale__menus__slug_
+  n__locale__admin_packages --> n__locale__collections__slug_
   n__locale__admin --> n__locale__admin_create
   n__locale__admin --> n__locale__admin_drafts
   n__locale__admin --> n__locale__admin_edit__id_
+  n__locale__admin --> n__locale__admin_packages
   n__locale__admin --> n__locale__recipe__slug_
   n__locale__admin_posts__id_ --> n__locale__admin_posts
   n__locale__admin_posts_new --> n__locale__admin_posts
@@ -337,13 +347,18 @@ flowchart LR
   n__locale__blog --> n__locale__blog__slug_
   n__locale__blog --> n__locale__collections__slug_
   n__locale__blog --> n__locale__recipe__slug_
-  n__locale__c__token_ --> n__locale__recipe__slug_
+  n__locale__c__token__r__slug_ --> n__locale_
+  n__locale__c__token__r__slug_ --> n__locale__admin_edit__id_
+  n__locale__c__token__r__slug_ --> n__locale__admin_posts_new
+  n__locale__c__token__r__slug_ --> n__locale__blog__slug_
+  n__locale__c__token__r__slug_ --> n__locale__c__token_
+  n__locale__c__token__r__slug_ --> n__locale__recipe__slug_
+  n__locale__c__token__r__slug_ --> n__locale__shopping
   n__locale__collections__slug_ --> n__locale__admin_collections__id_
   n__locale__collections__slug_ --> n__locale__admin_menus_new
   n__locale__collections__slug_ --> n__locale__blog__slug_
   n__locale__collections__slug_ --> n__locale__collections
   n__locale__collections__slug_ --> n__locale__login
-  n__locale__collections__slug_ --> n__locale__recipe__slug_
   n__locale__collections__slug_ --> n__locale__shopping
   n__locale__collections --> n__locale_
   n__locale__collections --> n__locale__admin_collections_new
@@ -364,6 +379,7 @@ flowchart LR
   n__locale__p__token_ --> n__locale__recipe__slug_
   n__locale_ --> n__locale__blog
   n__locale_ --> n__locale__recipe__slug_
+  n__locale__q__code_ --> n__locale__login
   n__locale__r__token_ --> n__locale_
   n__locale__r__token_ --> n__locale__admin_edit__id_
   n__locale__r__token_ --> n__locale__admin_posts_new
@@ -494,6 +510,9 @@ flowchart LR
   cadmin_TokenCompare --> eGET_api_capture__id__tokens
   eGET_api_capture(["GET /api/capture"])
   csrc_app__locale__admin_inbox_page_tsx --> eGET_api_capture
+  ePOST_api_collections__id__qr(["POST /api/collections/[id]/qr"])
+  ccollection_CollectionQr["collection/CollectionQr"]
+  ccollection_CollectionQr --> ePOST_api_collections__id__qr
   ePUT_api_collections__id_(["PUT /api/collections/[id]"])
   ccollection_CollectionForm["collection/CollectionForm"]
   ccollection_CollectionForm --> ePUT_api_collections__id_
