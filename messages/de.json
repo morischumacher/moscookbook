@@ -799,7 +799,8 @@
     "done": "Fertig",
     "failed": "Das hat nicht geklappt.",
     "stageAdmins": "Nur Admins",
-    "stageAdminsBody": "Nur wer Admin ist, liest es. Der Haushalt sieht es nicht – nicht in der Liste, nicht in der Suche, nicht in Sammlungen –, es gibt keinen Link und es ist nicht öffentlich."
+    "stageAdminsBody": "Nur wer Admin ist, liest es. Der Haushalt sieht es nicht – nicht in der Liste, nicht in der Suche, nicht in Sammlungen –, es gibt keinen Link und es ist nicht öffentlich.",
+    "backToCollection": "Zurück zur Sammlung"
   },
   "Errors": {
     "title": "Fehler",

@@ -799,7 +799,8 @@
     "done": "Done",
     "failed": "That did not work.",
     "stageAdmins": "Admins only",
-    "stageAdminsBody": "Only admins read it. The household does not see it – not in the list, not in search, not in collections – there is no link and it is not public."
+    "stageAdminsBody": "Only admins read it. The household does not see it – not in the list, not in search, not in collections – there is no link and it is not public.",
+    "backToCollection": "Back to the collection"
   },
   "Errors": {
     "title": "Errors",
