@@ -34,7 +34,7 @@ Spec: `loop/LOOP-3.md`. Branch: `claude/eager-cray-qqr36t` (von `main`, `e39450c
 ## Offene Punkte / Restrisiken
 
 - `npm audit` meldet 4 mittlere Funde (css-what, semver), die schon auf `main` bestehen – nicht von `qrcode`/`jsqr`.
-- Noch offen von Moritz: das Salzzitronen-Rezept (bisher Auswahl beim Einspielen), Bestätigung der Furikake-Mengen.
+- Inhalt komplett: Salzzitronen-Rezept nach Moritz' Angaben (Reifezeit ~4 Wochen aus gängigen Rezepten), Chiliöl-Tipp in der Sammlungsbeschreibung, Furikake-Mengen bestätigt.
 - G11: Code-Prüfer gelaufen, keine wichtigen Funde. UI-Prüfer bewusst ausgelassen: das Design baut gerade eine andere Sitzung neu (`claude/momacher-design`); axe, Überlauf und Tipp-Größen prüft die E2E.
 
 - Inhalt: Agenten sehen die Produktion nicht. Die vier Geschenk-Rezepte ordnet Moritz beim Einspielen selbst zu (G7, G12).
