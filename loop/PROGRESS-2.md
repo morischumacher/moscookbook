@@ -22,7 +22,7 @@
 | A2 | erledigt | It. 1: `public/fonts` + OFL-Lizenzen, `@font-face` in `globals.css`, `next/font/google` entfernt |
 | A3 | erledigt | It. 1: Rollen → `--m-…`, Tailwind-Skala ersetzt (Größen/Ecken/Schatten/Schrift/Laufweite/Gewicht), Test `tailwindScale` |
 | A4 | erledigt | It. 1: `momacher.css` im Layout, `body.m-page` + `data-m-tone="luftig"` |
-| A5 | teils | Zeichen im Kopf (`AppMark` aus `momacher-marks.js`), Wortmarke im Fuß. **Offen:** Favicon/App-Icon, Render 192/32/16 |
+| A5 | erledigt | It. 2: Kopf, Fuß, Icons (`scripts/make-icons.mjs`, `check:icons` mit oranger Quadrat-Probe, rot gesehen), Mail-Logo; 192/32/16 angesehen |
 | A6 | erledigt | It. 1: `check:contrast` löst über `momacher.css` auf, neue Paare; rot gesehen (ink-3 auf band 4,49) |
 | B1 | erledigt | It. 1: `tools/check-look.ts` unverändert + `scripts/check-look.mjs` (Klassen, Selbstprobe); rot gesehen |
 | B2 | erledigt | It. 1: `npm run check` grün inkl. aller E2E |
@@ -63,6 +63,15 @@
   Form (Reihenfolge Tailwind/Modul) → Anzeige nur noch aus dem Modul.
 - `npm audit` hatte 4 neue mittlere Meldungen (css-what, semver, seit dem letzten Lauf veröffentlicht) →
   `npm audit fix` (nur Lockfile, keine neue Abhängigkeit).
+- `npm run check` grün.
+
+### It. 2 – eine Auster (Wunsch Moritz, 2026-12-21: „die gleiche Auster wie im Logo – bei Bewertungen, Ladesymbol, Nutzerinfo“)
+- `Oyster` zeichnet jetzt den Pfad aus `momacher-marks.js` (ohne Kachel/Quadrat): Bewertung, Rezeptkarte, 404.
+  `solid` = Schale gefüllt, Ringe ausgespart. Altes `lib/oysterMark` + Vorschau-Skript gelöscht.
+- Test `oysterMark`: Glyphe = Zeichen (Teilpfade), keine handgezeichnete zweite Auster in `src` – beide Gegenproben rot.
+- App-Icons (Tab, Home-Bildschirm, Manifest) und Mail-Logo aus dem Zeichen erzeugt; Manifest-Farben = Papier.
+- Bilder für Moritz: `loop/bilder-2/`. Kleinkorrekturen vorher: Kochmodus-Kopf (Reiter eigene Zeile am Handy),
+  Leitsatz Start kleiner, Leer-Zustände linksbündig (`.m-empty`), Kursiv/Serif raus.
 - `npm run check` grün.
 
 ## Vorschläge für die Homebase

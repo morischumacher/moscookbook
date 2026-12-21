@@ -52,7 +52,7 @@ function wrap(heading: string, body: string, action: string, url: string, footer
         // Half its natural width, so it is sharp on a phone. `alt` carries the
         // name for anyone whose client draws no images at all, and the block
         // display stops clients adding a stray baseline gap underneath.
-        `<img src="cid:${BRAND_MARK_CID}" alt="mo'scookbook" width="${BRAND_MARK_WIDTH / 2}" height="${BRAND_MARK_HEIGHT / 2}" style="display:block;width:${BRAND_MARK_WIDTH / 2}px;height:auto;margin:0 0 24px;border:0">`,
+        `<img src="cid:${BRAND_MARK_CID}" alt="Cookbook" width="${BRAND_MARK_WIDTH / 2}" height="${BRAND_MARK_HEIGHT / 2}" style="display:block;width:${BRAND_MARK_WIDTH / 2}px;height:auto;margin:0 0 24px;border:0">`,
         `<h1 style="font-size:20px;margin:0 0 16px">${escape(heading)}</h1>`,
         `<p style="margin:0 0 20px">${escape(body)}</p>`,
         `<p style="margin:0 0 20px"><a href="${escape(url)}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px">${escape(action)}</a></p>`,
@@ -110,7 +110,7 @@ function wrapPlain(heading: string, body: string, footer: string): string {
 
     return [
         '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a;max-width:34rem;margin:0 auto;padding:24px">',
-        `<img src="cid:${BRAND_MARK_CID}" alt="mo'scookbook" width="${BRAND_MARK_WIDTH / 2}" height="${BRAND_MARK_HEIGHT / 2}" style="display:block;width:${BRAND_MARK_WIDTH / 2}px;height:auto;margin:0 0 24px;border:0">`,
+        `<img src="cid:${BRAND_MARK_CID}" alt="Cookbook" width="${BRAND_MARK_WIDTH / 2}" height="${BRAND_MARK_HEIGHT / 2}" style="display:block;width:${BRAND_MARK_WIDTH / 2}px;height:auto;margin:0 0 24px;border:0">`,
         `<h1 style="font-size:20px;margin:0 0 16px">${escape(heading)}</h1>`,
         `<p style="margin:0 0 20px">${escape(body)}</p>`,
         `<p style="margin:0;font-size:13px;color:#4B5563">${escape(footer)}</p>`,

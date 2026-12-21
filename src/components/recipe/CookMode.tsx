@@ -143,7 +143,7 @@ export default function CookMode({
         >
             {/* Top: where you are. */}
             <header className="border-b border-line px-4 pb-2 pt-3">
-                <div className="mx-auto flex max-w-3xl items-center gap-3">
+                <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3">
                     <button
                         type="button"
                         onClick={onClose}
@@ -156,7 +156,8 @@ export default function CookMode({
                         <p className="truncate font-bold">{title}</p>
                         <p className="text-xs text-muted">{wakeLockActive ? t('screenStaysOn') : t('screenMayDim')}</p>
                     </div>
-                    <div role="group" aria-label={t('cookView')} className="flex shrink-0 gap-1">
+                    {/* Own row on a phone: beside the title the two tabs left it one word a line (Loop 2, wider type). */}
+                    <div role="group" aria-label={t('cookView')} className="flex w-full shrink-0 gap-1 sm:w-auto">
                         {tab('list', t('cookViewList'))}
                         {steps.length > 0 && tab('step', t('cookViewSteps'))}
                     </div>
@@ -167,7 +168,7 @@ export default function CookMode({
                             <span
                                 key={index}
                                 className={`h-1.5 flex-1 rounded-full ${
-                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-surface'
+                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-line'
                                 }`}
                             />
                         ))}
@@ -342,7 +343,7 @@ export default function CookMode({
                             {allDone && <p className="mt-10 text-xl font-bold">{t('allStepsDone')}</p>}
 
                             {/* The end of a cooking: ticks cleared for next time. */}
-                            <div className="mt-10 flex flex-col items-center gap-3 pb-6">
+                            <div className="mt-10 flex flex-col items-start gap-3 pb-6">
                                 <button type="button" onClick={onFinish} className={`${buttonPrimaryLarge} w-full sm:w-auto sm:px-12`}>
                                     {t('cookFinish')}
                                 </button>

@@ -22,10 +22,11 @@ export default function EmptyState({
     className?: string;
 }) {
     return (
-        <div className={`py-16 ${className}`}>
+        // The system's empty state (.m-empty): left, one sentence what is next, no confetti.
+        <div className={`m-empty ${className}`}>
             <p className="font-medium">{text}</p>
-            <p className="mx-auto mt-2 max-w-prose text-sm leading-relaxed text-muted">{hint}</p>
-            {action && <div className="mt-5 flex flex-wrap justify-center gap-3">{action}</div>}
+            <p className="m-empty__text">{hint}</p>
+            {action && <div className="m-actions">{action}</div>}
         </div>
     );
 }

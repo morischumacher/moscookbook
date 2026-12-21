@@ -29,7 +29,7 @@ export default function LocaleError({
             <h1 className="mb-4 text-3xl font-extrabold tracking-tight">{t('title')}</h1>
             <p className={`mb-8 ${lead}`}>{t('explanation')}</p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
                 <button
                     type="button"
                     onClick={reset}

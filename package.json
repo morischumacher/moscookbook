@@ -41,7 +41,6 @@
     "verify": "npm run check:messages && npm run check:search && npm run check:contrast && npm run check:ui-rules && npm run check:mos-design && npm run check:tokens && npm run check:icons && npm run check:blobs && npm run check:ai-keys && npm run check:leaks && npm run check:backup && npm run check:prisma && npm run check:tests && npm run check:map && npm run lint && npm test && npm run typecheck",
     "fixtures": "node scripts/collect-import-fixtures.mjs",
     "diagnose": "ts-node --transpile-only --project tests/tsconfig.json scripts/diagnose-import.ts",
-    "mark:preview": "ts-node --transpile-only --project tests/tsconfig.json scripts/preview-mark.ts",
     "reindex": "ts-node --transpile-only --project tests/tsconfig.json scripts/reindex-search.ts",
     "verify:search": "ts-node --transpile-only --project tests/tsconfig.json scripts/verify-search.ts",
     "test": "ts-node --transpile-only --project tests/tsconfig.json tests/run.ts",

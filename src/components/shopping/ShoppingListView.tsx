@@ -644,8 +644,8 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                 <div className="py-10 text-muted">
                     <p>{t('empty')}</p>
                     {mode.kind === 'account' && (
-                        <div className="mt-5 flex flex-col items-center gap-3">
-                            <span className="flex flex-wrap justify-center gap-2">
+                        <div className="mt-5 flex flex-col items-start gap-3">
+                            <span className="flex flex-wrap gap-2">
                                 <button type="button" onClick={() => setSheet('recipes')} className={buttonSecondary}>
                                     {t('addRecipeToList')}
                                 </button>

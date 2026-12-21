@@ -174,7 +174,7 @@ export default function RecipeCard({
                         {marks && <p className="mt-0.5 text-sm text-muted">{marks}</p>}
 
                         {rating > 0 && (
-                            <span className="mt-1 flex items-center gap-1 text-accent-text">
+                            <span className="mt-1 flex items-center gap-1 text-ink">
                                 {/*
                                     Twenty-two, which is not a taste: it is the
                                     first rung of `detail()` that gives the shell

@@ -537,7 +537,7 @@ export default async function HomePage({
                 "mo'scookbook" used to be.
             */}
             <header className="pb-6 pt-10 sm:pt-14">
-                <h1 className="text-3xl font-semibold tracking-tight text-ink">
+                <h1 className="text-2xl font-semibold tracking-tight text-ink">
                     {tSite('description')}
                 </h1>
             </header>
