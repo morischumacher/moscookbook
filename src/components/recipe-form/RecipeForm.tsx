@@ -424,13 +424,13 @@ export default function RecipeForm({
     };
 
     return (
-        <main className="container mx-auto max-w-3xl px-4 py-10 sm:px-8">
+        <main className="container mx-auto max-w-3xl px-5 py-10 sm:px-8">
             <h1 className="mb-8 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 {mode === 'create' ? t('newRecipe') : t('editRecipe', { title: initial?.title ?? '' })}
             </h1>
 
             {draftFound && (
-                <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-black/[0.03] p-3 text-sm dark:bg-white/[0.05]">
+                <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-3 text-sm">
                     <span>{t(draftStale ? 'draftFoundStale' : 'draftFound')}</span>
                     <button type="button" onClick={restoreDraft} className="underline underline-offset-4">
                         {t('restoreDraft')}
@@ -704,7 +704,7 @@ export default function RecipeForm({
 
                 {/* Sticks to the bottom while the form is on screen (D2 B9): on a phone the form is some 4600 px
                     long, and "Create recipe" was only at its very end, out of the thumb's reach. */}
-                <div className="sticky bottom-0 z-20 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-4 pb-[max(var(--m-s3),env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
+                <div className="sticky bottom-0 z-20 -mx-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-5 pb-[max(var(--m-s3),env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
                     <button
                         type="submit"
                         disabled={saving}

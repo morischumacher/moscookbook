@@ -110,7 +110,7 @@ export default async function EditRecipePage({
                 translation: translationOf(recipe.translations[0]),
             }}
         />
-        <div className="container mx-auto max-w-3xl px-4 pb-24 md:px-8">
+        <div className="container mx-auto max-w-3xl px-5 pb-24 md:px-8">
             <RecipeHistory recipeId={recipe.id} entries={history} />
         </div>
         </>

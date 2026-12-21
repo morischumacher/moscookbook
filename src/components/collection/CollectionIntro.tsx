@@ -23,7 +23,7 @@ export default function CollectionIntro({
     return (
         <div>
             {imageUrl && (
-                <div className="relative -mx-4 mb-8 aspect-[3/2] overflow-hidden bg-surface sm:mx-0 sm:rounded-2xl">
+                <div className="relative -mx-5 mb-8 aspect-[3/2] overflow-hidden bg-surface sm:mx-0 sm:rounded-2xl">
                     <Image src={imageUrl} alt="" fill priority sizes="(max-width: 640px) 100vw, 672px" className="object-cover" />
                 </div>
             )}

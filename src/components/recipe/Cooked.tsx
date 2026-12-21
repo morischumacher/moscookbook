@@ -218,7 +218,7 @@ export default function Cooked({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
+                <h2 className="m-heading">
                     {since ? t(`since.${since.key}`, { count: since.count }) : t('neverCooked')}
                 </h2>
 

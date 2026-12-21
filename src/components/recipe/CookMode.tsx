@@ -168,7 +168,7 @@ export default function CookMode({
                             <span
                                 key={index}
                                 className={`h-1.5 flex-1 rounded-full ${
-                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-line'
+                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-control'
                                 }`}
                             />
                         ))}
@@ -249,7 +249,7 @@ export default function CookMode({
 
                             {forStep[current].length > 0 && (
                                 <section className="mt-8 rounded-2xl bg-surface p-4">
-                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('needForStep')}</h2>
+                                    <h2 className="m-heading">{t('needForStep')}</h2>
                                     <ul className="mt-2 flex flex-col gap-1 text-lg">
                                         {forStep[current].map((index) => (
                                             <li key={index} className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
@@ -268,7 +268,7 @@ export default function CookMode({
                         <>
                             {ingredients.length > 0 && (
                                 <section>
-                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('ingredients')}</h2>
+                                    <h2 className="m-heading">{t('ingredients')}</h2>
                                     <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
@@ -280,7 +280,7 @@ export default function CookMode({
                                                         type="checkbox"
                                                         checked={checkedIngredients.has(index)}
                                                         onChange={() => onToggleIngredient(index)}
-                                                        className="h-7 w-7 shrink-0 accent-black"
+                                                        className="h-7 w-7 shrink-0 accent-ink"
                                                     />
                                                     <span className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
                                                         <span className="font-bold">{row.amount}</span> {row.item}
@@ -294,7 +294,7 @@ export default function CookMode({
 
                             {steps.length > 0 && (
                                 <section className="mt-10">
-                                    <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('instructions')}</h2>
+                                    <h2 className="m-heading">{t('instructions')}</h2>
                                     <ol className="mt-3 flex flex-col gap-3">
                                         {steps.map((step, index) => {
                                             const done = checkedSteps.has(index);

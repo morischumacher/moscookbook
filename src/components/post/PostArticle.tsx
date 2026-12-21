@@ -147,7 +147,7 @@ export default async function PostArticle({
 
     return (
         <article className="min-h-screen w-full bg-page pb-32">
-            <header className="container mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-16">
+            <header className="container mx-auto max-w-2xl px-5 pt-8 sm:px-8 sm:pt-16">
                 {mode === 'private' && (
                     <div className="mb-4">
                         <BackLink href="/blog" label={t('title')} />
@@ -182,7 +182,7 @@ export default async function PostArticle({
 
             {post.imageUrl && (
                 <div className="container mx-auto max-w-2xl px-0 sm:px-8">
-                    <div className="relative aspect-[3/2] w-full overflow-hidden border-y border-line bg-black/[0.04] dark:bg-white/[0.06] sm:rounded-lg sm:border">
+                    <div className="relative aspect-[3/2] w-full overflow-hidden border-y border-line bg-surface sm:rounded-lg sm:border">
                         <Image
                             src={post.imageUrl}
                             alt={post.title}
@@ -194,7 +194,7 @@ export default async function PostArticle({
                 </div>
             )}
 
-            <div className="container mx-auto mt-10 max-w-2xl px-4 text-lg leading-relaxed sm:px-8">
+            <div className="container mx-auto mt-10 max-w-2xl px-5 text-lg leading-relaxed sm:px-8">
                 <div className="post-body">
                     <ReactMarkdown components={{ img: InlinePicture }}>{post.body}</ReactMarkdown>
                 </div>
@@ -207,7 +207,7 @@ export default async function PostArticle({
                     not take a private recipe's name with it. */}
                 {about.length > 0 && (
                     <section className="print:hidden mt-12 border-t border-line pt-6 [font-family:var(--font-sans)]">
-                        <h2 className="font-mono font-normal mb-4 text-xs uppercase tracking-widest text-faint">
+                        <h2 className="m-heading mb-4">
                             {t('aboutTitle')}
                         </h2>
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -7,7 +7,7 @@
  * prefers-reduced-motion, so the still oyster is drawn next to it and Loading.module.css shows one or the other.
  */
 import { STROKE } from '../../../vendor/mos-design/momacher-marks.js';
-import Oyster, { BOWL, RINGS } from '@/components/brand/Oyster';
+import Oyster, { BOWL, GLYPH_VIEWBOX, RINGS } from '@/components/brand/Oyster';
 
 /** The homebase ease (`--m-ease`, cubic-bezier(0.32, 0.72, 0, 1)) as a SMIL spline. */
 const EASE = '0.32 0.72 0 1';
@@ -20,7 +20,14 @@ export function MarkStill({ size = 28 }: { size?: number }) {
 
 export default function MarkGrow({ size = 28 }: { size?: number }) {
     return (
-        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" data-loader-anim="">
+        <svg
+            viewBox={GLYPH_VIEWBOX}
+            width={size}
+            height={size}
+            aria-hidden="true"
+            focusable="false"
+            data-loader-anim=""
+        >
             <path
                 d={`${BOWL}${RINGS}`}
                 fill="none"

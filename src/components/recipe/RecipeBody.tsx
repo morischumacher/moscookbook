@@ -537,10 +537,12 @@ export default function RecipeBody({
                                         </h3>
                                     )}
                                     <div className="flex items-baseline gap-3 py-1.5">
-                                        <span className="w-24 shrink-0 font-sans font-bold text-ink sm:w-32">
+                                        <span className="w-20 shrink-0 font-sans font-bold text-ink sm:w-32">
                                             {ingredient.amount}
                                         </span>
-                                        <span>
+                                        {/* min-w-0 + hyphens: a long German word ("Hähnchenoberschenkel") ran 2 px past a
+                                            390 px screen with the wider fallback face (Loop 2, 20 px gutter). */}
+                                        <span className="min-w-0 hyphens-auto break-words">
                                             {extras?.[index]?.link ? (
                                                 // Our own recipe: read it from here.
                                                 <Link href={`/recipe/${extras[index].link!.slug}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">

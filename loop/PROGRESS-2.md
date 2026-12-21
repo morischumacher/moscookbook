@@ -89,6 +89,21 @@
   Schrittnummern in Mono ohne Kreis, Feldbeschriftungen wie `.m-field label` (klein, halbfett, nicht versal).
 - `npm run check` grün.
 
+### It. 4–5 – UI-Prüfer Runde 1 und Korrekturen
+- Kontingent vor dem Prüfer 0.38. Prüfer (frisch, nur 31 Bilder + Regeln): **Blocker 2 / Mittel 12 / Klein 6**.
+- Blocker 1 (Filterleiste): Rand der Rollleiste 16 statt 20 px → **ein Rand überall** (`px-5`/`-mx-5`), neue Regel in
+  `check-look` (Container/Bleed mit 4er-Rand), Selbstprobe rot. Der Pfeil über dem Chip ist das bekannte Roll-Zeichen
+  mit Ausblendung – bleibt.
+- Blocker 2 (Bewertungszeile): Auster-Glyphe auf ihren eigenen Ausschnitt (größer), Text bricht als Ganzes unter die
+  Austern; 44-px-Ziele blieben (E2E Ziele grün).
+- Mittel: Positions-Abzeichen weg (Mono-Ziffer am Titel), aktiver Menüpunkt am Handy orange, Seitenkopf-Linie Haarlinie,
+  17 Abschnittsköpfe (h2) als `.m-heading`, Sammlungen als `.m-list`, Blog-Doppellinie weg.
+- Tailwind-Standardpalette aus der Konfiguration entfernt; `check-look` meldet Palettenklassen (5 Stellen gefunden).
+- E2E-Fund: „Hähnchenoberschenkel“ 2 px über 390 px mit Ersatzschrift → Mengenspalte schmaler + Silbentrennung.
+- Offen aus R1 (bewusst/klein): Foto-Platzhalter als Fläche (Fake-Daten ohne Fotos), Kennung im Kopf auf Konto/Login,
+  Desktop-Bedienzeile Rezept, Einheiten-Umschalter-Rahmen, Admin-Sicherung, Klein 16–20.
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
@@ -98,6 +113,7 @@
 ## Prüfer-Runden
 | Runde | Blocker | Mittel | Klein | Frage |
 |---|---|---|---|---|
+| 1 | 2 | 12 | 6 | alles (Verbotsliste, M16) auf 31 Bildern |
 
 ## Restrisiko
 - (offen)

@@ -93,7 +93,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                 another, one centred and one not, was the visual answer to
                 "am I in the admin?" being "look closely".
             */}
-            <div className="container mx-auto max-w-3xl px-4 md:px-8">
+            <div className="container mx-auto max-w-3xl px-5 md:px-8">
                 {/* See "A tab strip on a phone" above. */}
                 <ScrollRail key={current} role={null} wrap={false} railClassName="touch-pan-x items-center gap-x-1 overflow-y-hidden md:mx-0 md:gap-x-0 md:px-0 md:[mask-image:none]">
                     {groups.map((group, index) => (

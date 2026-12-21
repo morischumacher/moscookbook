@@ -91,7 +91,7 @@ export default async function CollectionsPage() {
                     }
                 />
             ) : (
-                <ul className="mt-8 divide-y divide-line">
+                <ul className="m-list mt-8">
                     {collections.map((collection) => (
                         <li key={collection.id}>
                             <Link

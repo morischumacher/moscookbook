@@ -262,7 +262,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                                             }
                                             className={`${row} ${
                                                 entry.section === current
-                                                    ? 'font-bold text-ink underline underline-offset-4'
+                                                    ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4'
                                                     : 'text-ink'
                                             }`}
                                         >

@@ -21,7 +21,7 @@ export default async function NotFound() {
     const t = await getTranslations('NotFound');
 
     return (
-        <main className="container mx-auto flex max-w-lg flex-col items-start px-4 pb-32 pt-24">
+        <main className="container mx-auto flex max-w-lg flex-col items-start px-5 pb-32 pt-24">
             {/* The oyster on its own, as a mark rather than an error sign. The
                 shell is empty, which is the joke and also the state. */}
             <span className="mb-8 text-faint">

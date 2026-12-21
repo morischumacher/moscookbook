@@ -167,8 +167,12 @@ export default {
     boxShadow: {
       none: 'none',
     },
-    extend: {
-      colors: {
+    // Only the roles (Loop 2): Tailwind's own palette (black, white, gray-500 …) is replaced, not extended, so a
+    // colour class can only name a role that resolves to --m-… – check:tokens fails on a class that yields nothing.
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      inherit: 'inherit',
         page: token('--color-bg'),
         ink: token('--color-fg'),
         muted: token('--color-muted'),
@@ -191,7 +195,6 @@ export default {
           surface: token('--color-danger-surface'),
           line: token('--color-danger-line'),
         },
-      },
     },
   },
   plugins: [],

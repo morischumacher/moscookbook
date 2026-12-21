@@ -77,7 +77,7 @@ export default async function RecipeNotes({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
+                <h2 className="m-heading">
                     {t('notesTitle')}
                 </h2>
 

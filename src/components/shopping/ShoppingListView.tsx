@@ -676,7 +676,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         if (here.length === 0) return null;
                         return (
                             <section key={aisle} className="mt-6">
-                                <h2 className="font-mono font-normal mb-1 text-xs uppercase tracking-widest text-faint">{aisleName(aisle)}</h2>
+                                <h2 className="m-heading mb-1">{aisleName(aisle)}</h2>
                                 <ul className="divide-y divide-line">{here.map(line)}</ul>
                             </section>
                         );

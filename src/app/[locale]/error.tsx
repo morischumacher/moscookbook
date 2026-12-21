@@ -23,7 +23,7 @@ export default function LocaleError({
     const t = useTranslations('ErrorPage');
 
     return (
-        <main className="container mx-auto max-w-lg px-4 pb-32 pt-20">
+        <main className="container mx-auto max-w-lg px-5 pb-32 pt-20">
             <ErrorReporter error={error} />
 
             <h1 className="mb-4 text-3xl font-extrabold tracking-tight">{t('title')}</h1>

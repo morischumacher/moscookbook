@@ -423,7 +423,7 @@ export default async function RecipeArticle({
 
             <div className="h-10 w-full sm:h-14 print:hidden" aria-hidden="true" />
 
-            <div className="container mx-auto max-w-2xl px-4 sm:px-8 print:max-w-none print:px-0">
+            <div className="container mx-auto max-w-2xl px-5 sm:px-8 print:max-w-none print:px-0">
                 <RecipeBody
                     recipeId={recipe.id}
                     ingredients={recipe.ingredients}

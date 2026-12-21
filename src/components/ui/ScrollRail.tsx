@@ -81,7 +81,7 @@ export default function ScrollRail({
                 role={Tag === 'nav' || role === null ? undefined : role}
                 aria-label={label}
                 onScroll={measure}
-                className={`-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                className={`-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
                     wrap ? 'md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]' : ''
                 } ${fade} ${railClassName}`}
             >

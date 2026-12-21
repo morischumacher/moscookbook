@@ -144,7 +144,7 @@ export default function ForeignImport() {
                                                 return next;
                                             })
                                         }
-                                        className="h-5 w-5 accent-black"
+                                        className="h-5 w-5 accent-ink"
                                     />
                                     <span className="min-w-0 flex-1 truncate">{recipe.title}</span>
                                     <span className="shrink-0 text-xs text-faint">

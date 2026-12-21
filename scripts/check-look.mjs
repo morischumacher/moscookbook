@@ -49,6 +49,8 @@ const COLOR_PREFIX =
     /^(text|bg|border(-[trblxy])?|fill|stroke|outline|ring|decoration|from|via|to|caret|accent|divide)$/;
 const SPACE_PREFIX =
     /^-?(p[xytrblse]?|m[xytrblse]?|gap(-[xy])?|space-[xy]|inset(-[xy])?|top|right|bottom|left|scroll-[mp][xytrbl]?)$/;
+const PALETTE =
+    /^(bg|text|border(-[trblxy])?|ring|divide|outline|decoration|fill|stroke|from|via|to|placeholder|caret|accent)-(black|white|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-\d+)?(\/[\d.[\]]+)?$/;
 const RADIUS_PREFIX = /^rounded(-([trbl]|tl|tr|bl|br|[se]|ss|se|es|ee))?$/;
 
 /** Findings for one line of .ts/.tsx (exported for the unit test). */
@@ -67,11 +69,16 @@ export function checkLine(code) {
         if (/gradient/.test(value)) hits.push('verlauf');
         if (/^(shadow|drop-shadow)$/.test(prefix)) hits.push('schatten');
     }
-    for (const m of code.matchAll(/(?<=[\s"'`])((?:[a-z0-9-]+:)*)([a-z][a-z0-9-]*)(?=[\s"'`])/g)) {
+    // One gutter (--m-gutter, 1.25 rem = px-5): a page container or a full-bleed row with px-4/-mx-4 is 4 px off.
+    if (/\bcontainer mx-auto\b/.test(code) && /(?<![\w:-])px-4(?![\w-])/.test(code)) hits.push('abstand');
+    if (/(?<![\w:-])-mx-4(?![\w-])/.test(code)) hits.push('abstand');
+    for (const m of code.matchAll(/(?<=[\s"'`])((?:[a-z0-9-]+:)*)([a-z][a-z0-9-/.[\]]*)(?=[\s"'`])/g)) {
         const cls = m[2];
         if (/^(drop-)?shadow(-(sm|md|lg|xl|2xl|inner))?$/.test(cls)) hits.push('schatten');
         if (/^bg-gradient-/.test(cls)) hits.push('verlauf');
         if (cls === 'text-center') hits.push('zentriert');
+        // Tailwind's own palette is not in the config any more; a class naming it yields no colour at all.
+        if (PALETTE.test(cls)) hits.push('farbe');
     }
     // Inline styles: a literal where a variable belongs.
     for (const m of code.matchAll(
@@ -127,6 +134,9 @@ export const SELF_TEST = [
     ['style={{ padding: 8 }}', 'abstand'],
     ["style={{ boxShadow: '0 1px 2px black' }}", 'schatten'],
     ['<p className="font-[Georgia]">', 'schrift'],
+    ['<main className="container mx-auto max-w-2xl px-4 pb-32">', 'abstand'],
+    ['<div className="-mx-4 flex gap-2">', 'abstand'],
+    ['<div className="bg-black/[0.04] text-gray-500">', 'farbe'],
 ];
 export const SELF_GOOD = [
     '<p className="text-sm text-muted rounded shadow-none">',

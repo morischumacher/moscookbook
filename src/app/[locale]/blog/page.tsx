@@ -118,8 +118,8 @@ export default async function BlogIndex({
 
 
     return (
-        <main className="container mx-auto max-w-2xl px-4 pb-32 sm:px-8">
-            <header className="border-b border-line pb-6 pt-12 sm:pt-16">
+        <main className="container mx-auto max-w-2xl px-5 pb-32 sm:px-8">
+            <header className="pb-6 pt-12 sm:pt-16">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
                 <p className={`mt-3 ${lead}`}>{t('intro')}</p>
 
@@ -166,7 +166,7 @@ export default async function BlogIndex({
                                 </div>
 
                                 {post.imageUrl && (
-                                    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-black/[0.04] transition-transform duration-200 group-hover:scale-[1.02] dark:bg-white/[0.06] sm:w-32">
+                                    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-surface transition-transform duration-200 group-hover:scale-[1.02] sm:w-32">
                                         <Image
                                             src={post.imageUrl}
                                             alt=""

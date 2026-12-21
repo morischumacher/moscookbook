@@ -24,7 +24,7 @@ export default async function NewPost({
     const valid = recipes.some((recipe) => recipe.id === preselected) ? preselected : null;
 
     return (
-        <main className="container mx-auto max-w-2xl px-4 pb-32 md:px-8">
+        <main className="container mx-auto max-w-2xl px-5 pb-32 md:px-8">
             <h1 className="border-b border-line pb-6 pt-12 text-3xl font-extrabold tracking-tight sm:pt-16 sm:text-4xl">
                 {t('newPost')}
             </h1>

@@ -1,7 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
-import { photoBadge } from '@/lib/ui';
 import EmptyState from '@/components/ui/EmptyState';
 
 export interface CollectionEntry {
@@ -52,21 +51,12 @@ export default async function CollectionGrid({
                                     className="object-cover"
                                 />
                             )}
-
-                            {/* The position, on the picture.
-                                
-                                This used to be "the same badge the rating uses
-                                on the front page". The rating has since come
-                                off the photograph, because the oyster does not
-                                read at the size a badge can be. A digit does —
-                                that is the whole difference, and it is why this
-                                one stays where it is rather than following. */}
-                            <span className={`${photoBadge} h-7 min-w-7 justify-center px-2 text-xs font-semibold`}>
-                                {index + 1}
-                            </span>
                         </span>
 
-                        <span className="mt-2 block text-base font-semibold leading-tight text-ink">
+                        {/* Loop 2 (UI-Prüfer R1): the position as a mono label beside the title, not a badge on
+                            the photograph – the system has no badges. */}
+                        <span className="mt-2 flex items-baseline gap-2 text-base font-semibold leading-tight text-ink">
+                            <span className="font-mono text-xs font-normal tabular-nums text-faint">{index + 1}</span>
                             {recipe.title}
                         </span>
                     </>

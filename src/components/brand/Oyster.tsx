@@ -26,6 +26,13 @@ const startY = (p: string) => Number(/^M\s*[\d.]+[ ,]([\d.]+)/.exec(p)?.[1] ?? 0
 export const RINGS = others.filter((p) => startY(p) >= 11.5).join('');
 export const STEAM = others.filter((p) => startY(p) < 11.5).join('');
 
+/**
+ * Without the steam the oyster fills only the lower half of the mark's 24 × 24 grid, so at 24 px it was drawn about
+ * ten pixels high (UI-Prüfer Runde 1). The glyph's box is the oyster's own: x 3.5–20.5, centred on the bowl
+ * (y 11.5–19 plus the stroke), square so a row of them keeps its rhythm.
+ */
+export const GLYPH_VIEWBOX = '3.5 6.75 17 17';
+
 export default function Oyster({
     variant = 'outline',
     size = 24,
@@ -35,7 +42,7 @@ export default function Oyster({
     const solid = variant === 'solid';
     return (
         <svg
-            viewBox="0 0 24 24"
+            viewBox={GLYPH_VIEWBOX}
             width={size}
             height={size}
             className={className}

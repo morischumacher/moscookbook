@@ -66,7 +66,7 @@ export const pageTop = 'pt-8 sm:pt-12';
 
 /** A page heading, with the rule under it that most of them had. */
 export const pageHeading =
-    'border-b border-ink pb-5 text-3xl font-semibold tracking-tight';
+    'border-b border-line pb-5 text-3xl font-semibold tracking-tight';
 
 /**
  * A small thing sitting on a photograph: the rating on a tile, the position in

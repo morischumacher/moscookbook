@@ -63,7 +63,7 @@ export default function RecipeHistory({ recipeId, entries }: { recipeId: number;
     return (
         <section className="mt-16 border-t border-line pt-8">
             {dialog}
-            <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('historyTitle')}</h2>
+            <h2 className="m-heading">{t('historyTitle')}</h2>
             <p className="mt-1 text-sm text-muted">{t('historyExplain')}</p>
             {failed && <p role="alert" className="mt-2 text-sm text-danger">{failed}</p>}
 
