@@ -21,6 +21,9 @@ export default function oysterMarkTests() {
     );
     check('it has rings inside the bowl', RINGS.length > 0, RINGS);
     check('and steam above it', STEAM.length > 0, STEAM);
+    const glyph = readFileSync('src/components/brand/Oyster.tsx', 'utf8');
+    // Moritz, 2026-12-21: rating and loader show the oyster only – the steam belongs to the logo.
+    check('the glyph does not draw the steam', !/d=\{STEAM\}/.test(glyph));
 
     suite('no second oyster drawn anywhere');
     const files: string[] = [];

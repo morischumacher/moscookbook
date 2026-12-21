@@ -51,7 +51,7 @@ export default function InboxPaste({ onAdded }: { onAdded: () => void }) {
             }}
             className="mb-6"
         >
-            <label htmlFor="inbox-paste" className="mb-2 block text-sm font-bold uppercase tracking-widest text-muted">
+            <label htmlFor="inbox-paste" className="font-mono mb-2 block text-xs uppercase tracking-widest text-faint">
                 {t('pasteLabel')}
             </label>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start">

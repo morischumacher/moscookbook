@@ -127,7 +127,7 @@ export default function UserList() {
 
     return (
         <section>
-            <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">
+            <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">
                 {t('userManagement')}
             </h2>
 

@@ -44,7 +44,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
                 {menu.recipes.length > 0 && (
                     <section className="mt-10 border-t border-line pt-6">
-                        <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('recipesTitle')}</h2>
+                        <h2 className="font-mono mb-3 text-xs uppercase tracking-widest text-faint">{t('recipesTitle')}</h2>
                         <ul className="flex flex-col gap-2">
                             {menu.recipes.map((recipe) => (
                                 <li key={recipe.slug}>

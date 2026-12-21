@@ -145,7 +145,7 @@ export default function ShoppingSharing({
 
     const row = 'flex min-h-12 items-center justify-between gap-3';
     const quiet = 'min-h-11 shrink-0 px-2 text-sm underline underline-offset-4 text-danger disabled:text-faint';
-    const heading = 'text-xs font-bold uppercase tracking-widest text-muted';
+    const heading = 'font-mono text-xs uppercase tracking-widest text-faint';
     const onList = household ? household.members.length + household.invited.length : 0;
 
     return (

@@ -74,7 +74,7 @@ export default async function AdminPosts({
                                     {post.title}
                                 </Link>
 
-                                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                                <p className="font-mono mt-1 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                     <span>{formatDate(post.publishedAt ?? post.createdAt, locale, 'short')}</span>
                                     <span>• {post.publishedAt ? t('published') : t('draft')}</span>
                                     {aboutTitles(post) && <span>• {aboutTitles(post)}</span>}

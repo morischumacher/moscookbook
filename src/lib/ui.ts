@@ -149,4 +149,4 @@ export const lead = 'text-lg text-muted';
 export const hint = 'text-sm text-muted';
 
 /** How many there are, over or under a list. */
-export const countLine = 'text-xs uppercase tracking-widest text-faint';
+export const countLine = 'font-mono text-xs uppercase tracking-widest text-faint';

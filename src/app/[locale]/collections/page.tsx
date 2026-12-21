@@ -118,7 +118,7 @@ export default async function CollectionsPage() {
                                         <p className="mt-1 text-muted">{excerptOf(collection.description, 140)}</p>
                                     )}
 
-                                    <p className="mt-2 text-xs uppercase tracking-widest text-faint">
+                                    <p className="font-mono mt-2 text-xs uppercase tracking-widest text-faint">
                                         {t('recipeCount', { count: collection._count.recipes })}
                                     </p>
                                 </span>

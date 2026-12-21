@@ -91,7 +91,7 @@ export default function PolishPanel({
     return (
         <div className="mt-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="text-xs uppercase tracking-widest text-faint">
+                <span className="font-mono text-xs uppercase tracking-widest text-faint">
                     {t('polishHeading')}
                 </span>
 

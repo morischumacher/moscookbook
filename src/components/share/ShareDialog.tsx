@@ -209,7 +209,7 @@ export default function ShareDialog({
                 aria-label={t('share')}
                 className="dialog-enter w-full max-w-md rounded-xl border border-line bg-page p-5 "
             >
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-faint">
                     {t('whoCanSee')}
                 </h2>
 

@@ -218,7 +218,7 @@ export default function Cooked({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-muted">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-faint">
                     {since ? t(`since.${since.key}`, { count: since.count }) : t('neverCooked')}
                 </h2>
 
@@ -299,7 +299,7 @@ export default function Cooked({
                                         url={entry.user?.avatarUrl ?? null}
                                         size={32}
                                     />
-                                    <span className="text-xs uppercase tracking-widest text-faint">
+                                    <span className="font-mono text-xs uppercase tracking-widest text-faint">
                                         {entry.user?.name ?? t('someone')} ·{' '}
                                         {formatDate(entry.cookedAt, locale, 'short')}
                                     </span>

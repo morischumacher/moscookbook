@@ -77,7 +77,7 @@ export default async function RecipeNotes({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-muted">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-faint">
                     {t('notesTitle')}
                 </h2>
 
@@ -94,7 +94,7 @@ export default async function RecipeNotes({
             <ol className="flex flex-col gap-8">
                     {notes.map((note) => (
                         <li key={note.id}>
-                            <p className="mb-1 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                            <p className="font-mono mb-1 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                 <span>{formatDate(note.publishedAt ?? note.createdAt, locale)}</span>
                                 {note.author && <span>• {note.author.name}</span>}
                                 {note.publishedAt === null && <span>• {t('draft')}</span>}

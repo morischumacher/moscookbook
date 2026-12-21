@@ -164,7 +164,7 @@ export default async function PostArticle({
                     {post.title}
                 </h1>
 
-                <div className="my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-sm font-medium uppercase tracking-widest text-muted">
+                <div className="font-mono my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-xs uppercase tracking-widest text-faint">
                     <span>{formatDate(shown, locale)}</span>
                     {post.author && <span>• {post.author.name}</span>}
                     {post.publishedAt === null && <span>• {t('draft')}</span>}
@@ -207,7 +207,7 @@ export default async function PostArticle({
                     not take a private recipe's name with it. */}
                 {about.length > 0 && (
                     <section className="print:hidden mt-12 border-t border-line pt-6 [font-family:var(--font-sans)]">
-                        <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted">
+                        <h2 className="font-mono mb-4 text-xs uppercase tracking-widest text-faint">
                             {t('aboutTitle')}
                         </h2>
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -59,7 +59,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             <div className="mt-10 flex flex-col gap-8">
                 {SECTIONS.map((section) => (
                     <section key={section}>
-                        <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
+                        <h2 className="font-mono text-xs uppercase tracking-widest text-faint">
                             {t(`${section}Title`)}
                         </h2>
                         <p className="mt-2 leading-relaxed text-ink">

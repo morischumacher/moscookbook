@@ -1,12 +1,12 @@
 /**
- * The oyster as a glyph – in a rating, on a tile, on the 404 page. Since Loop 2 it is the same drawing as the mark
- * in the header and the loader (Moritz, 2026-12-21: "die gleiche Auster wie im Logo"): the path comes from
- * vendor/mos-design/momacher-marks.js, unchanged, only without the tile and the orange square, so a row of five
- * does not read as five logos.
+ * The oyster as a glyph – in a rating, on a tile, on the 404 page, in the loader. It is the oyster of the mark in the
+ * header (Moritz, 2026-12-21: "die gleiche Auster wie im Logo … ohne Dampf"): bowl and rings from the path in
+ * vendor/mos-design/momacher-marks.js, unchanged – without the steam, the tile and the orange square, which belong
+ * to the logo only.
  *
  * - `outline`: the drawing as it is – a shell that is empty.
  * - `solid`: the bowl filled, its inner rings cut out of the fill in `cutColor` (whatever is behind it), the steam
- *   still a line. A filled shell next to an empty one is how a rating reads.
+ *   is not drawn here at all. A filled shell next to an empty one is how a rating reads.
  */
 import { MARKS, STROKE } from '../../../vendor/mos-design/momacher-marks.js';
 
@@ -46,7 +46,6 @@ export default function Oyster({
             <g fill="none" stroke="currentColor" strokeWidth={STROKE} strokeLinecap="square">
                 <path d={BOWL} fill={solid ? 'currentColor' : 'none'} />
                 <path d={RINGS} stroke={solid ? cutColor : 'currentColor'} />
-                <path d={STEAM} />
             </g>
         </svg>
     );

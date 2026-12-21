@@ -210,7 +210,7 @@ export default async function AdminDashboard({
                                 >
                                     {recipe.title}
                                 </Link>
-                                <p className="text-xs uppercase tracking-widest text-muted">
+                                <p className="font-mono text-xs uppercase tracking-widest text-faint">
                                     {recipe.category
                                         ? tCategory.has(recipe.category)
                                             ? tCategory(recipe.category)

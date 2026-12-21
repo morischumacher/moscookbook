@@ -1,6 +1,7 @@
 # Fortschritt Loop 2 – Design momacher
 
-## Fragen an Moritz (mit Voreinstellung – die Schleife läuft damit weiter)
+## Fragen an Moritz – beantwortet 2026-12-21: „passt alles voreinstellungsmäßig“, ZIEL gilt; dazu: Lader und
+## Bewertung zeigen nur die Auster des Logos **ohne Dampf** (umgesetzt It. 3). Stufe 2 freigegeben.
 1. **Ziel** wie in LOOP-2 vorgeschlagen? – Voreinstellung: gilt.
 2. **Ecken:** Knöpfe, Felder und Chips werden eckig (4 px) statt rund. Rund bleiben nur Profilbild und der
    Herz-Knopf auf Fotos. – Voreinstellung: so.
@@ -27,8 +28,13 @@
 | B1 | erledigt | It. 1: `tools/check-look.ts` unverändert + `scripts/check-look.mjs` (Klassen, Selbstprobe); rot gesehen |
 | B2 | erledigt | It. 1: `npm run check` grün inkl. aller E2E |
 | C1 | teils | Kopf (Zeichen + Name, aktiver Reiter orange, Ecken), Fuß (Wortmarke). Mobiles Menü noch alt |
-| C2–C6 | offen | Stufe 2 nach Bildern für Moritz |
-| D1–D4 | offen | |
+| C2 | offen | |
+| C3 | teils | It. 3: Überschriften, Zeiten, Schritte |
+| C4 | offen | |
+| C5 | teils | It. 3: Feldbeschriftungen |
+| C6 | teils | It. 2: `.m-empty` |
+| D1 | erledigt | Bilder `loop/bilder-2/`, Moritz: „passt“ (2026-12-21) |
+| D2–D4 | offen | |
 
 ## Wochenkontingent
 | Zeitpunkt | seven_day |
@@ -72,6 +78,15 @@
 - App-Icons (Tab, Home-Bildschirm, Manifest) und Mail-Logo aus dem Zeichen erzeugt; Manifest-Farben = Papier.
 - Bilder für Moritz: `loop/bilder-2/`. Kleinkorrekturen vorher: Kochmodus-Kopf (Reiter eigene Zeile am Handy),
   Leitsatz Start kleiner, Leer-Zustände linksbündig (`.m-empty`), Kursiv/Serif raus.
+- `npm run check` grün.
+
+### It. 3 – Auster ohne Dampf, Stufe 2 Beginn
+- Kontingent vorher 0.32.
+- Lader (`MarkGrow`/`MarkStill`) und Bewertung (`Oyster`) zeigen nur Schale + Ringe des Logos, kein Dampf, kein
+  Quadrat; Logo/Kopf/Icons unverändert. Tests: Lader ohne `STEAM`, Glyphe ohne Dampf – Gegenprobe rot.
+- Kennungen systemweit wie `.m-label` (Mono, klein, ohne Fett; 87 Stellen), Abschnittsüberschriften der
+  Rezeptseite wie `.m-heading` (statt unterstrichener Großbuchstaben), Zeiten als Wertezeile statt Kästchen,
+  Schrittnummern in Mono ohne Kreis, Feldbeschriftungen wie `.m-field label` (klein, halbfett, nicht versal).
 - `npm run check` grün.
 
 ## Vorschläge für die Homebase

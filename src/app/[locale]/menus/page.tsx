@@ -73,7 +73,7 @@ export default async function MenusPage({ params }: { params: Promise<{ locale: 
                     {menus.map((menu) => (
                         <li key={menu.id} className="group relative flex flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink">
                             <Link href={`/menus/${menu.slug}`} className="flex flex-1 flex-col">
-                                <span className="text-xs font-semibold uppercase tracking-widest text-faint">
+                                <span className="font-mono text-xs uppercase tracking-widest text-faint">
                                     {[menu.occasion, menu.date ? formatDate.format(menu.date) : null].filter(Boolean).join(' · ') ||
                                         t(`style_${menuStyle(menu.style)}`)}
                                 </span>

@@ -27,11 +27,9 @@ export default function loaderTests() {
     const grow = readFileSync('src/components/brand/MarkGrow.tsx', 'utf8');
     const mark = readFileSync('src/components/brand/AppMark.tsx', 'utf8');
     check('the vendor copy has a cookbook mark', !!cookbook);
-    for (const [name, text] of [
-        ['loader', grow],
-        ['tile', mark],
-    ] as const) {
-        check(`${name}: the path is read from the vendor copy`, /MARKS\.cookbook\b/.test(text));
-        check(`${name}: no second drawing written down`, !/\bd="M/.test(text) && !/SHELL/.test(text));
-    }
+    check('tile: the path is read from the vendor copy', /MARKS\.cookbook\b/.test(mark));
+    // Moritz, 2026-12-21: the loader draws the oyster of the mark without the steam – the rating's glyph.
+    check('loader: draws the oyster glyph (bowl + rings)', /BOWL/.test(grow) && /RINGS/.test(grow));
+    check('loader: no steam', !/STEAM/.test(grow));
+    check('loader: no second drawing written down', !/\bd="M/.test(grow));
 }

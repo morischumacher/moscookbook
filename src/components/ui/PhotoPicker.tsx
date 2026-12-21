@@ -42,7 +42,7 @@ export default function PhotoPicker({
 
     return (
         <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">{t('photosLabel')}</p>
+            <p className="font-mono mb-2 text-xs uppercase tracking-widest text-faint">{t('photosLabel')}</p>
             <p className="mb-3 text-sm text-muted">{t('photosHint')}</p>
             <div className="flex flex-wrap items-center gap-3">
                 {photos.map((url) => (

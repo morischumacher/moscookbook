@@ -150,7 +150,7 @@ export default async function BlogIndex({
                                 className="group flex flex-row items-start justify-between gap-5 py-7 sm:py-8"
                             >
                                 <div className="flex min-w-0 flex-1 flex-col">
-                                    <p className="mb-2 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                                    <p className="font-mono mb-2 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                         <span>{formatDate(post.publishedAt ?? post.createdAt, locale)}</span>
                                         {post.publishedAt === null && <span>• {t('draft')}</span>}
                                         {aboutTitles(post) && <span>• {aboutTitles(post)}</span>}

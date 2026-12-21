@@ -239,7 +239,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                             <Link
                                 href="/account"
                                 onClick={close}
-                                className="w-full pb-2 text-xs uppercase tracking-widest text-faint underline-offset-4 hover:underline"
+                                className="font-mono w-full pb-2 text-xs uppercase tracking-widest text-faint underline-offset-4 hover:underline"
                             >
                                 {t('greeting', { name: user.name })}
                             </Link>

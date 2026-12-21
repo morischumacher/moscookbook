@@ -9,7 +9,7 @@ import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
-const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+const labelClass = 'mb-2 block text-xs font-semibold text-ink';
 
 /**
  * Choosing the new password.

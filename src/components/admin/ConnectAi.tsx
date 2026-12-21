@@ -163,7 +163,7 @@ function TaskKey() {
     return (
         <section className="mt-6 rounded-lg border border-line px-3 py-3 text-sm">
             {dialog}
-            <h3 className="text-xs font-bold uppercase tracking-widest text-muted">{t('tokenHeading')}</h3>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-faint">{t('tokenHeading')}</h3>
             <p className="mt-1 text-muted">{t('tokenExplain')}</p>
             {shown && (
                 <p className="mt-2">

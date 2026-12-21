@@ -75,21 +75,21 @@ export default async function TokenUsagePage() {
             {/* The three numbers first: how much, how often, and which way. */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-line p-4">
-                    <p className="text-xs uppercase tracking-widest text-muted">{t('tileTokens', { days: DAYS })}</p>
+                    <p className="font-mono text-xs uppercase tracking-widest text-faint">{t('tileTokens', { days: DAYS })}</p>
                     <p className="mt-1 text-3xl font-extrabold tracking-tight">{shortTokens(tokens, locale)}</p>
                     {change !== null && (
                         <p className="mt-1 text-sm text-muted">{t('change', { change: `${change > 0 ? '+' : ''}${change}` })}</p>
                     )}
                 </div>
                 <div className="rounded-xl border border-line p-4">
-                    <p className="text-xs uppercase tracking-widest text-muted">{t('tileCalls')}</p>
+                    <p className="font-mono text-xs uppercase tracking-widest text-faint">{t('tileCalls')}</p>
                     <p className="mt-1 text-3xl font-extrabold tracking-tight">{number(data.total.calls)}</p>
                     {data.total.calls > 0 && (
                         <p className="mt-1 text-sm text-muted">{t('perCall', { tokens: number(Math.round(tokens / data.total.calls)) })}</p>
                     )}
                 </div>
                 <div className="col-span-2 rounded-xl border border-line p-4 sm:col-span-1">
-                    <p className="text-xs uppercase tracking-widest text-muted">{t('tileSplit')}</p>
+                    <p className="font-mono text-xs uppercase tracking-widest text-faint">{t('tileSplit')}</p>
                     <p className="mt-1 text-lg font-bold">
                         {t('split', { input: shortTokens(data.total.input, locale), output: shortTokens(data.total.output, locale) })}
                     </p>
@@ -99,7 +99,7 @@ export default async function TokenUsagePage() {
 
             {/* What to do about it. Only what the numbers show, biggest first. */}
             <section className="mt-10">
-                <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('adviceTitle')}</h2>
+                <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('adviceTitle')}</h2>
                 {data.total.calls === 0 ? (
                     <p /* empty-ok: a remark inside the advice section */ className="py-6 text-muted">{t('empty')}</p>
                 ) : (
@@ -149,7 +149,7 @@ export default async function TokenUsagePage() {
                 <>
                     {/* Per day. A bar each; hover says the day and the number. */}
                     <section className="mt-10">
-                        <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('perDay')}</h2>
+                        <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('perDay')}</h2>
                         <svg viewBox="0 0 300 80" className="mt-4 h-24 w-full" role="img" aria-label={t('perDayLabel', { days: DAYS })} preserveAspectRatio="none">
                             <line x1={0} x2={300} y1={79.5} y2={79.5} className="stroke-current text-line" strokeWidth={1} />
                             {data.days.map((day, index) => {
@@ -178,7 +178,7 @@ export default async function TokenUsagePage() {
 
                     {/* What for: one bar per purpose, labelled directly. */}
                     <section className="mt-10">
-                        <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('byPurpose')}</h2>
+                        <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('byPurpose')}</h2>
                         <ul className="mt-4 space-y-3">
                             {data.byPurpose.map((row) => (
                                 <li key={row.purpose} title={t('purposeTooltip', { calls: row.calls, median: number(row.medianPerCall) })}>
@@ -197,7 +197,7 @@ export default async function TokenUsagePage() {
                     </section>
 
                     <section className="mt-10">
-                        <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('bySource')}</h2>
+                        <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('bySource')}</h2>
                         <table className="mt-2 w-full text-sm">
                             <thead>
                                 <tr className="text-left text-xs text-muted">
@@ -221,7 +221,7 @@ export default async function TokenUsagePage() {
                     </section>
 
                     <section className="mt-10">
-                        <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('byModel')}</h2>
+                        <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('byModel')}</h2>
                         <ul className="divide-y divide-line text-sm">
                             {data.byModel.map((row) => (
                                 <li key={`${row.provider}/${row.model}`} className="flex justify-between gap-3 py-2">
@@ -236,7 +236,7 @@ export default async function TokenUsagePage() {
 
                     {data.topItems.length > 0 && (
                         <section className="mt-10">
-                            <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('topItems')}</h2>
+                            <h2 className="font-mono border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">{t('topItems')}</h2>
                             <ul className="divide-y divide-line text-sm">
                                 {data.topItems.map((item) => (
                                     <li key={item.captureId} className="flex justify-between gap-3 py-2">
