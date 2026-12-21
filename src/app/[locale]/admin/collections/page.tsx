@@ -47,7 +47,7 @@ export default async function AdminCollections() {
             </PageHeader>
 
             {collections.length === 0 ? (
-                <div className="py-16 text-center">
+                <div className="py-16">
                     <p className="text-muted">{t('adminEmpty')}</p>
                     <ExampleButton kind="collection" />
                 </div>

@@ -1,0 +1,739 @@
+/*
+ * momacher – Designsystem (Loop 4, Phase B). Marke und Regeln: design/marke/README.md, PLAN §9 E19.
+ * Nur Variablen (--m-…) tragen Werte. Bausteine (.m-…) verwenden ausschließlich Variablen – geprüft von
+ * tools/check-look.ts (Verbotsliste „Claude-Look“) und tools/check-contrast.ts (Paare unten).
+ * Schriften: Instrument Sans + IBM Plex Mono, beide OFL, lädt die App selbst (keine fremden Requests).
+ * Hell ist gestaltet; Dunkel ist technisch korrekt (Kontrast), nicht eigens gestaltet (LOOP-4, Frage 3).
+ */
+:root {
+	color-scheme: light dark;
+
+	/* Farbe – hell */
+	--m-paper: #fbfbf9; /* Seite */
+	--m-surface: #ffffff; /* Kachel, Feld */
+	--m-ink: #141414; /* Text, Linie der Zeichen, Daten */
+	--m-ink-2: #5e5e59; /* Zweittext */
+	--m-ink-3: #6b6b66; /* Kennungen in Monospace */
+	--m-rule: #e4e3de; /* Haarlinie */
+	--m-rule-strong: #141414; /* Abschnitts-Linie */
+	--m-control: #8a8984; /* Rand von Feldern, >= 3:1 */
+	--m-tile-border: #cfcfc9; /* Rand weißer Kacheln (Zeichen) */
+	--m-orange: #ff4a0e; /* Marke: Quadrat, Signal – nur Grafik, nie Text */
+	--m-orange-text: #c73500; /* Orange als Text (Kennung des Agenten, Links) */
+	--m-on-orange: #141414; /* Text auf orangem Knopf */
+	--m-coach-tint: #fff1ea; /* Fläche: der App-Agent spricht */
+	--m-band: #ecebe6; /* Zielband, Wochenraster */
+	--m-danger: #b42318; /* Fehler – immer mit Text */
+	--m-sensitive: #141414; /* Kachel sensibler Apps */
+	--m-sensitive-edge: #141414; /* Rand dieser Kachel, >= 3:1 zum Grund */
+	--m-on-sensitive: #ffffff; /* Linie des Zeichens auf sensibler Kachel, in beiden Modi */
+	--m-focus: #c73500;
+
+	/* Graphen (dataviz-Prüfer hell/dunkel bestanden). Orange zuletzt: Orange heißt sonst Marke und „jetzt“. */
+	--m-chart-1: #2f5fa8;
+	--m-chart-2: #3c8a5a;
+	--m-chart-3: #8a5ab0;
+	--m-chart-4: #d93d00;
+	--m-chart-main: #141414; /* eine Reihe: Tinte */
+	--m-chart-compare: #7a7a74; /* Vergleichsreihe: gestrichelt + Legende */
+	--m-chart-grid: #e4e3de;
+
+	/* Schrift */
+	--m-font:
+		'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--m-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--m-t-hero: 500 3.5rem / 1 var(--m-font);
+	--m-t-title: 600 2.125rem / 1.1 var(--m-font);
+	--m-t-head: 600 1.25rem / 1.25 var(--m-font);
+	--m-t-metric: 600 1.375rem / 1.2 var(--m-font);
+	--m-t-body: 400 1.0625rem / 1.5 var(--m-font);
+	--m-t-callout: 400 0.9375rem / 1.45 var(--m-font);
+	--m-t-small: 400 0.8125rem / 1.4 var(--m-font);
+	--m-t-label: 400 0.75rem / 1.3 var(--m-mono);
+	--m-track-label: 0.04em;
+	--m-track-tight: -0.02em;
+
+	/* Abstand: 4-px-Raster */
+	--m-s1: 0.25rem;
+	--m-s2: 0.5rem;
+	--m-s3: 0.75rem;
+	--m-s4: 1rem;
+	--m-s5: 1.25rem;
+	--m-s6: 1.5rem;
+	--m-s7: 2rem;
+	--m-s8: 3rem;
+	--m-gutter: 1.25rem; /* Seitenrand am iPhone */
+	--m-row: 0.75rem; /* Zeilenabstand in Listen (dicht) */
+
+	/* Linie, Ecken, Größen */
+	--m-hair: 1px;
+	--m-line: 2px;
+	--m-r-0: 0;
+	--m-r-control: 4px;
+	--m-r-tile: 22.5%;
+	--m-dot: 7px; /* oranges Quadrat in Kennungen */
+	--m-dot-em: 0.22em; /* Quadrat der Wortmarke, relativ zur Schrift */
+	--m-target: 44px; /* Mindestgröße Bedienelement */
+	--m-tile-s: 28px; /* Zeichen im Kopf */
+	--m-tile-m: 44px; /* Zeichen in Listen */
+	--m-tile-l: 72px; /* Zeichen groß */
+	--m-r-round: 50%; /* Kreis (Legende, Punkte) */
+	--m-max: 40rem; /* Lesebreite */
+	--m-col-value: 4rem; /* Werte-Spalte (Zahl rechtsbündig), für alle Werte-Zeilen gleich */
+	--m-col-unit: 2.5rem; /* Einheit links neben der Zahl */
+	--m-col-status: 6.75rem; /* Status-Spalte */
+
+	/* Bewegung */
+	--m-ease: cubic-bezier(0.32, 0.72, 0, 1);
+	--m-dur-1: 120ms;
+	--m-dur-2: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--m-paper: #121212;
+		--m-surface: #1b1b1a;
+		--m-ink: #f2f2ef;
+		--m-ink-2: #a8a8a2;
+		--m-ink-3: #9a9a94;
+		--m-rule: #2c2c2a;
+		--m-rule-strong: #f2f2ef;
+		--m-control: #7a7a75;
+		--m-tile-border: #3a3a38;
+		--m-orange-text: #ff7a4a;
+		--m-coach-tint: #2a1a12;
+		--m-band: #2a2a28;
+		--m-danger: #ff8a7a;
+		--m-sensitive: #000000;
+		--m-sensitive-edge: #6a6a66;
+		--m-focus: #ff7a4a;
+		--m-chart-1: #6a93da;
+		--m-chart-2: #4faa70;
+		--m-chart-3: #a27ccb;
+		--m-chart-4: #f2642e;
+		--m-chart-main: #f2f2ef;
+		--m-chart-compare: #8e8e88;
+		--m-chart-grid: #2c2c2a;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--m-dur-1: 0ms;
+		--m-dur-2: 0ms;
+	}
+}
+
+/* Ausrichtung je App (apps.json `tone`): dicht = datenintensiv (Standard), luftig = wenig Daten (mehr Luft, größerer Text) */
+[data-m-tone='luftig'] {
+	--m-row: 1rem;
+	--m-t-body: 400 1.125rem / 1.55 var(--m-font);
+	--m-t-callout: 400 1rem / 1.5 var(--m-font);
+}
+
+/* ---------- Grundlage ---------- */
+.m-page {
+	background: var(--m-paper);
+	color: var(--m-ink);
+	font: var(--m-t-body);
+	font-variant-numeric: tabular-nums;
+	padding: 0 var(--m-gutter);
+}
+.m-page :focus-visible {
+	outline: var(--m-line) solid var(--m-focus);
+	outline-offset: var(--m-line);
+}
+
+.m-page figure {
+	margin: 0;
+}
+body.m-page {
+	margin: 0;
+}
+
+/* Überschrift eines Abschnitts in Textform (luftig); dicht nimmt .m-label */
+.m-heading {
+	font: var(--m-t-head);
+	margin: 0;
+}
+
+/* Kennung: Monospace, Großbuchstaben, optional mit orangem Quadrat */
+.m-label {
+	margin: 0;
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	text-transform: uppercase;
+	color: var(--m-ink-3);
+	display: flex;
+	justify-content: space-between;
+	gap: var(--m-s3);
+}
+.m-label--plain {
+	text-transform: none;
+}
+.m-dot {
+	display: inline-block;
+	width: var(--m-dot);
+	height: var(--m-dot);
+	background: var(--m-orange);
+	flex: none;
+}
+
+/* Kennung „jetzt/heute“: oranges Quadrat + Text in Orange */
+.m-now {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--m-s2);
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	text-transform: uppercase;
+	color: var(--m-orange-text);
+}
+.m-now::before {
+	content: '';
+	width: var(--m-dot);
+	height: var(--m-dot);
+	background: var(--m-orange);
+}
+
+/* Kopf einer App: Zeichen, Name, Stand */
+.m-head {
+	display: flex;
+	align-items: center;
+	gap: var(--m-s3);
+	min-height: calc(var(--m-target) + var(--m-s4));
+	border-bottom: var(--m-hair) solid var(--m-rule);
+}
+.m-head__name {
+	font: var(--m-t-head);
+}
+.m-head__meta {
+	margin-left: auto;
+}
+
+/* Navigation: Reiter mit orangem Strich */
+.m-nav {
+	display: flex;
+	gap: var(--m-s5);
+	overflow-x: auto;
+	border-bottom: var(--m-hair) solid var(--m-rule);
+	scrollbar-width: none;
+}
+.m-nav a {
+	color: var(--m-ink-2);
+	text-decoration: none;
+	font: var(--m-t-callout);
+	padding: var(--m-s3) 0;
+	min-height: var(--m-target);
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+	border-bottom: var(--m-line) solid transparent;
+}
+.m-nav a[aria-current='page'] {
+	color: var(--m-ink);
+	font-weight: 600;
+	border-bottom-color: var(--m-orange);
+}
+
+/* Abschnitt: getrennt durch Haarlinien, keine Kästen */
+.m-section {
+	padding: var(--m-s5) 0;
+	border-bottom: var(--m-hair) solid var(--m-rule);
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s3);
+}
+.m-section--strong {
+	border-bottom-color: var(--m-rule-strong);
+}
+
+/* Überschriften */
+.m-hero {
+	font: var(--m-t-hero);
+	letter-spacing: var(--m-track-tight);
+	margin: 0;
+}
+.m-title {
+	font: var(--m-t-title);
+	letter-spacing: var(--m-track-tight);
+	margin: 0;
+}
+.m-sub {
+	font: var(--m-t-callout);
+	color: var(--m-ink-2);
+	margin: 0;
+}
+
+/* Kennzahl: groß, Einheit klein, Status daneben */
+.m-metric {
+	display: flex;
+	align-items: baseline;
+	gap: var(--m-s2);
+}
+.m-metric__value {
+	font: var(--m-t-title);
+	letter-spacing: var(--m-track-tight);
+}
+.m-metric__unit,
+.m-metric__note {
+	font: var(--m-t-callout);
+	color: var(--m-ink-2);
+}
+
+/* Werte-Zeile: Name · Wert · Status */
+.m-rows {
+	display: flex;
+	flex-direction: column;
+}
+.m-rows--money {
+	--m-col-value: 6.5rem; /* Geld mit Cent, z. B. 8.912,40 */
+}
+.m-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--m-col-value) var(--m-col-unit) var(--m-col-status);
+	column-gap: var(--m-s2);
+	gap: var(--m-s3);
+	align-items: baseline;
+	padding: var(--m-row) 0;
+	border-bottom: var(--m-hair) solid var(--m-rule);
+}
+.m-row:last-child {
+	border-bottom: 0;
+}
+.m-row__name {
+	font: var(--m-t-callout);
+}
+.m-row__value {
+	font: var(--m-t-metric);
+	justify-self: end;
+	white-space: nowrap;
+}
+.m-row__unit {
+	font: var(--m-t-small);
+	color: var(--m-ink-2);
+}
+.m-row__status {
+	font: var(--m-t-small);
+	color: var(--m-ink-2);
+	justify-self: end;
+}
+.m-row__status--warn {
+	color: var(--m-ink);
+	font-weight: 600;
+}
+
+/* Der App-Agent spricht – getönt, immer diese Form */
+.m-agent {
+	background: var(--m-coach-tint);
+	margin: 0 calc(var(--m-gutter) * -1);
+	padding: var(--m-s4) var(--m-gutter);
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s2);
+}
+.m-agent--inline {
+	margin-block: var(--m-s3);
+}
+.m-agent__who {
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	text-transform: uppercase;
+	color: var(--m-orange-text);
+	display: flex;
+	align-items: center;
+	gap: var(--m-s2);
+}
+.m-agent__text {
+	font: var(--m-t-body);
+	margin: 0;
+}
+
+/* Band: Skala mit Zielbereich und Marke */
+.m-band {
+	position: relative;
+	height: var(--m-s6);
+}
+.m-band__track {
+	position: absolute;
+	inset: calc(50% - var(--m-hair) / 2) 0 auto;
+	height: var(--m-hair);
+	background: var(--m-control);
+}
+.m-band__zone {
+	position: absolute;
+	top: var(--m-s2);
+	bottom: var(--m-s2);
+	background: var(--m-band);
+}
+.m-band__mark {
+	position: absolute;
+	top: var(--m-s1);
+	bottom: var(--m-s1);
+	width: var(--m-s1);
+	margin-left: calc(var(--m-s1) / -2);
+	background: var(--m-orange);
+}
+.m-band__scale {
+	font: var(--m-t-label);
+	color: var(--m-ink-3);
+	position: relative;
+	height: var(--m-s4);
+}
+/* Beschriftung steht an ihrem Wert: style="left: …%" (Mitte); Anfang und Ende bündig */
+.m-band__tick {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+}
+.m-band__tick--start {
+	transform: none;
+}
+.m-band__tick--end {
+	transform: translateX(-100%);
+}
+
+/* Graph-Rahmen: Graph + Legende; Textfassung (Tabelle) liegt daneben, M16 F6 */
+.m-chart {
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s2);
+}
+.m-chart svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.m-chart__axis {
+	font: var(--m-t-label);
+	fill: var(--m-ink-3);
+}
+.m-chart__grid {
+	stroke: var(--m-chart-grid);
+}
+.m-chart__zone {
+	fill: var(--m-band);
+}
+.m-chart__line {
+	fill: none;
+	stroke: var(--m-chart-main);
+}
+.m-chart__compare {
+	fill: none;
+	stroke: var(--m-chart-compare);
+}
+.m-chart__now {
+	fill: var(--m-orange);
+}
+/* Punkte: Kreis/Quadrat nach Kategorie, gefüllt = abgeschlossen, --open = läuft/geplant */
+.m-chart__point {
+	fill: var(--m-chart-main);
+	stroke: var(--m-chart-main);
+}
+.m-chart__point--open {
+	fill: var(--m-paper);
+}
+/* Kennbuchstabe am Linienende */
+.m-chart__label {
+	font: var(--m-t-label);
+	fill: var(--m-ink);
+}
+.m-legend {
+	font: var(--m-t-small);
+	color: var(--m-ink-2);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--m-s4);
+}
+.m-legend__key--round {
+	border-radius: var(--m-r-round);
+}
+.m-legend__key {
+	display: inline-block;
+	width: var(--m-s3);
+	height: var(--m-s3);
+	margin-right: var(--m-s1);
+	vertical-align: baseline;
+}
+
+/* Formel aufklappbar (Coach PLAN §6: jede Kachel zeigt ihre Formel) */
+.m-formula summary {
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	text-transform: uppercase;
+	color: var(--m-ink-2);
+	cursor: pointer;
+	min-height: var(--m-target);
+	display: flex;
+	align-items: center;
+}
+.m-formula summary::before {
+	content: '+';
+	width: var(--m-s4);
+	color: var(--m-ink);
+}
+.m-formula[open] summary::before {
+	content: '−';
+}
+.m-formula summary::-webkit-details-marker {
+	display: none;
+}
+.m-formula summary {
+	list-style: none;
+}
+.m-formula p {
+	font: var(--m-t-small);
+	color: var(--m-ink-2);
+	margin: 0 0 var(--m-s2);
+}
+
+/* Liste von Einträgen (Apps, Rezepte, Einheiten) */
+.m-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: var(--m-hair) solid var(--m-rule-strong);
+}
+.m-list > li {
+	border-bottom: var(--m-hair) solid var(--m-rule);
+}
+.m-item {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: var(--m-s4);
+	align-items: center;
+	padding: var(--m-s4) 0;
+	min-height: var(--m-target);
+	color: inherit;
+	text-decoration: none;
+}
+.m-item--text {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+.m-item__title {
+	font: var(--m-t-head);
+	display: block;
+}
+.m-item__text {
+	font: var(--m-t-callout);
+	color: var(--m-ink-2);
+	display: block;
+}
+.m-item__go {
+	font: var(--m-t-head);
+	color: var(--m-ink-2);
+}
+.m-item__end {
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	color: var(--m-ink-2);
+}
+
+/* App-Zeichen als Kachel (SVG aus momacher-marks.js) */
+.m-tile {
+	display: block;
+	flex: none;
+	width: var(--m-tile-m);
+	height: var(--m-tile-m);
+}
+.m-tile--s {
+	width: var(--m-tile-s);
+	height: var(--m-tile-s);
+}
+.m-tile--l {
+	width: var(--m-tile-l);
+	height: var(--m-tile-l);
+}
+.m-tile__bg {
+	fill: var(--m-surface);
+	stroke: var(--m-tile-border);
+}
+.m-tile__line {
+	fill: none;
+	stroke: var(--m-ink);
+}
+.m-tile--sensitive .m-tile__bg {
+	fill: var(--m-sensitive);
+	stroke: var(--m-sensitive-edge);
+}
+.m-tile--sensitive .m-tile__line {
+	stroke: var(--m-on-sensitive);
+}
+.m-tile__dot {
+	fill: var(--m-orange);
+}
+
+/* Knöpfe: eckig, ruhig; primär orange mit schwarzer Schrift */
+.m-btn {
+	font: var(--m-t-callout);
+	font-weight: 600;
+	min-height: var(--m-target);
+	padding: 0 var(--m-s5);
+	border-radius: var(--m-r-control);
+	border: var(--m-hair) solid var(--m-ink);
+	background: var(--m-surface);
+	color: var(--m-ink);
+	cursor: pointer;
+	transition: transform var(--m-dur-1) var(--m-ease);
+}
+.m-btn:active {
+	transform: scale(0.98);
+}
+.m-btn--primary {
+	background: var(--m-orange);
+	border-color: var(--m-orange);
+	color: var(--m-on-orange);
+}
+.m-btn:disabled {
+	cursor: not-allowed;
+	color: var(--m-ink-2);
+	border-color: var(--m-control);
+	background: var(--m-paper);
+}
+
+/* Reihe von Knöpfen: so breit wie ihr Inhalt, umbrechend */
+.m-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--m-s3);
+	align-items: center;
+}
+
+/* Feld mit Beschriftung und Fehler */
+.m-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s2);
+}
+.m-field label {
+	font: var(--m-t-small);
+	font-weight: 600;
+}
+.m-field input,
+.m-field select,
+.m-field textarea {
+	font: var(--m-t-body);
+	color: var(--m-ink);
+	background: var(--m-surface);
+	border: var(--m-hair) solid var(--m-control);
+	border-radius: var(--m-r-control);
+	min-height: var(--m-target);
+	padding: 0 var(--m-s3);
+	box-sizing: border-box;
+}
+.m-field textarea {
+	padding: var(--m-s2) var(--m-s3);
+}
+.m-field [aria-invalid='true'] {
+	border-color: var(--m-danger);
+	border-width: var(--m-line);
+}
+.m-field__error {
+	font: var(--m-t-small);
+	color: var(--m-danger);
+	margin: 0;
+}
+.m-field__hint {
+	font: var(--m-t-small);
+	color: var(--m-ink-2);
+	margin: 0;
+}
+
+/* Leer-Zustand: ein Satz, was als Nächstes geht – links, kein Konfetti */
+.m-empty {
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s3);
+	padding: var(--m-s6) 0;
+	align-items: flex-start;
+}
+.m-empty__text {
+	font: var(--m-t-body);
+	color: var(--m-ink-2);
+	margin: 0;
+	max-width: var(--m-max);
+}
+
+/* Lader: Text + oranges Quadrat, das pulsiert (steht bei reduzierter Bewegung) */
+.m-loading {
+	display: flex;
+	align-items: center;
+	gap: var(--m-s2);
+	font: var(--m-t-label);
+	letter-spacing: var(--m-track-label);
+	text-transform: uppercase;
+	color: var(--m-ink-3);
+}
+.m-loading .m-dot {
+	animation: m-pulse calc(var(--m-dur-2) * 4) var(--m-ease) infinite alternate;
+}
+@keyframes m-pulse {
+	from {
+		opacity: 0.25;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.m-loading .m-dot {
+		animation: none;
+	}
+}
+
+/* Fehler am Ort */
+.m-alert {
+	border-top: var(--m-line) solid var(--m-danger);
+	padding: var(--m-s3) 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--m-s1);
+}
+.m-alert__title {
+	font: var(--m-t-callout);
+	font-weight: 600;
+	color: var(--m-danger);
+	margin: 0;
+}
+.m-alert__text {
+	font: var(--m-t-callout);
+	margin: 0;
+}
+.m-alert .m-actions {
+	margin-top: var(--m-s2);
+}
+
+/* Wortmarke */
+.m-wordmark {
+	display: inline-flex;
+	align-items: flex-end;
+	font: var(--m-t-head);
+	letter-spacing: var(--m-track-tight);
+	color: var(--m-ink);
+	gap: var(--m-hair);
+}
+.m-wordmark .m-dot {
+	width: var(--m-dot-em);
+	height: var(--m-dot-em);
+	margin-bottom: var(--m-dot-em);
+}
+
+/* Nur für Screenreader */
+.m-sr {
+	position: absolute;
+	top: 0;
+	left: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	max-width: var(--m-hair);
+	width: var(--m-hair);
+	height: var(--m-hair);
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+table.m-sr {
+	display: block;
+}

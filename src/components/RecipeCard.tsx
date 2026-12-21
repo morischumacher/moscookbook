@@ -18,10 +18,8 @@ interface RecipeCardProps {
     rating: number;
     createdAt?: Date;
     nationality?: string;
-    /** Diet, meat or fish and chillies as icons, e.g. "🌱 🌶️🌶️". */
+    /** Diet, meat or fish and how hot, in words, e.g. "Vegan · Scharf". */
     marks?: string;
-    /** The marks in words, since the icons are hidden from screen readers. */
-    marksLabel?: string;
     isFavorited?: boolean;
     isLoggedIn?: boolean;
     /**
@@ -80,7 +78,6 @@ export default function RecipeCard({
     rating,
     nationality,
     marks,
-    marksLabel,
     isFavorited = false,
     isLoggedIn = false,
     priority = false,
@@ -126,15 +123,14 @@ export default function RecipeCard({
                     */
                     <span className="flex aspect-square w-full flex-col justify-end overflow-hidden rounded-xl bg-surface p-3">
                         {(categoryLabel || cuisineLabel) && (
-                            <span className="block text-[11px] font-semibold uppercase tracking-widest text-faint">
+                            <span className="block font-mono text-xs uppercase tracking-widest text-faint">
                                 {[categoryLabel, cuisineLabel].filter(Boolean).join(' · ')}
                             </span>
                         )}
                         <h2 className="mt-1 text-lg font-bold leading-tight text-ink">
                             {title}
                         </h2>
-                        {marks && <span className="mt-1 block text-sm" aria-hidden="true">{marks}</span>}
-                        {marksLabel && <span className="sr-only">{marksLabel}</span>}
+                        {marks && <span className="mt-1 block text-sm text-muted">{marks}</span>}
                         {rating > 0 && (
                             <span className="mt-2 block">
                                 <Rating value={rating} readonly size="sm" />
@@ -172,11 +168,10 @@ export default function RecipeCard({
                         looks the same either way; the fourth is why.
                     */
                     <div className="mt-2">
-                        <h2 className="text-[15px] font-bold leading-tight text-ink">
+                        <h2 className="text-base font-semibold leading-tight text-ink">
                             {title}
                         </h2>
-                        {marks && <p className="mt-0.5 text-sm" aria-hidden="true">{marks}</p>}
-                        {marksLabel && <p className="sr-only">{marksLabel}</p>}
+                        {marks && <p className="mt-0.5 text-sm text-muted">{marks}</p>}
 
                         {rating > 0 && (
                             <span className="mt-1 flex items-center gap-1 text-accent-text">
@@ -196,7 +191,7 @@ export default function RecipeCard({
                                     photograph is that on a photograph it was not.
                                 */}
                                 <Oyster variant="solid" size={22} />
-                                <span className="text-[13px] font-semibold leading-none">
+                                <span className="text-xs font-semibold leading-none">
                                     {averageLabel}
                                 </span>
                                 <span className="sr-only">

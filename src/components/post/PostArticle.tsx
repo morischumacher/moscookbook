@@ -223,7 +223,7 @@ export default async function PostArticle({
                                             )}
                                         </span>
                                         <span className="min-w-0">
-                                            <span className="block text-[11px] font-semibold uppercase tracking-widest text-faint">
+                                            <span className="block font-mono text-xs uppercase tracking-widest text-faint">
                                                 {item.kind === 'recipe' ? t('aboutRecipe') : t('aboutCollection')}
                                             </span>
                                             <span className="block font-bold leading-tight group-hover:underline">

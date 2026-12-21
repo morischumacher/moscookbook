@@ -380,6 +380,7 @@ export default function RecipeBody({
                             >
                                 −
                             </button>
+                            {/* look-ok: a number centred in a box of fixed width */}
                             <span className="w-8 text-center text-lg font-bold tabular-nums" aria-live="polite">
                                 {servings}
                                 {/* "4" alone, announced, says nothing. */}

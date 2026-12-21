@@ -72,7 +72,7 @@ export default function ScrollRail({
                 ? '[mask-image:linear-gradient(to_right,transparent,black_3rem)]'
                 : '';
     const arrow =
-        'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-page text-lg text-ink shadow-sm md:hidden';
+        'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-page text-lg text-ink md:hidden';
 
     return (
         <div className={`relative ${className}`}>

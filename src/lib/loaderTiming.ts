@@ -1,7 +1,7 @@
 /**
  * When the loader shows (PLAN §5 L2, checklist E1): not for a wait under 300 ms – a flash is worse than nothing –
- * and once it shows, for at least 600 ms, so it is never a flicker. The numbers are the homebase's
- * (`--mos-loader-delay`, `--mos-loader-min` in vendor/mos-design/tokens.css; tests/loader.test.ts compares them).
+ * and once it shows, for at least 600 ms, so it is never a flicker. The numbers are M16
+ * (standard/frontend.md E1; tests/loader.test.ts holds them).
  */
 export const LOADER_DELAY_MS = 300;
 export const LOADER_MIN_MS = 600;

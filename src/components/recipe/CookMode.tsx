@@ -259,7 +259,7 @@ export default function CookMode({
                                 </section>
                             )}
 
-                            {allDone && <p className="mt-10 text-center text-xl font-bold">{t('allStepsDone')}</p>}
+                            {allDone && <p className="mt-10 text-xl font-bold">{t('allStepsDone')}</p>}
                         </>
                     )}
 
@@ -339,7 +339,7 @@ export default function CookMode({
                                 </section>
                             )}
 
-                            {allDone && <p className="mt-10 text-center text-xl font-bold">{t('allStepsDone')}</p>}
+                            {allDone && <p className="mt-10 text-xl font-bold">{t('allStepsDone')}</p>}
 
                             {/* The end of a cooking: ticks cleared for next time. */}
                             <div className="mt-10 flex flex-col items-center gap-3 pb-6">
@@ -357,7 +357,7 @@ export default function CookMode({
 
             {/* Bottom: the two things you do with a wooden spoon in the other hand. */}
             {view === 'step' && steps.length > 0 && (
-                <footer className="border-t border-line px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+                <footer className="border-t border-line px-4 pb-[max(var(--m-s4),env(safe-area-inset-bottom))] pt-3">
                     <div className="mx-auto flex max-w-3xl gap-3">
                         <button
                             type="button"

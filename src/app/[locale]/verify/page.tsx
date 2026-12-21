@@ -62,7 +62,7 @@ function Verifier() {
                 <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
                     {state === 'moved' ? t('emailMoved') : t('verifyDone')}
                 </p>
-                <Link href="/" className="text-center text-sm underline underline-offset-4">
+                <Link href="/" className="text-sm underline underline-offset-4">
                     {t('toCookbook')}
                 </Link>
             </div>
@@ -74,7 +74,7 @@ function Verifier() {
             <p className="rounded-lg border border-danger-line bg-danger-surface p-4 text-sm text-danger">
                 {state === 'missing' ? t('linkMissing') : state === 'expired' ? t('linkExpired') : t('error')}
             </p>
-            <Link href="/" className="text-center text-sm underline underline-offset-4">
+            <Link href="/" className="text-sm underline underline-offset-4">
                 {t('toCookbook')}
             </Link>
         </div>

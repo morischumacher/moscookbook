@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Where the copy came from: mos-homebase, the last commit that changed vendor/. */
-export const SOURCE = 'mos-homebase@d0eed84';
+export const SOURCE = 'mos-homebase@7377be2';
 const DIR = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? 'vendor/mos-design';
 const LOCK = join(DIR, 'mos-design.lock');
 

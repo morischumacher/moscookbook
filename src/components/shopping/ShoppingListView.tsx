@@ -641,7 +641,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             )}
 
             {items.length === 0 ? (
-                <div className="py-10 text-center text-muted">
+                <div className="py-10 text-muted">
                     <p>{t('empty')}</p>
                     {mode.kind === 'account' && (
                         <div className="mt-5 flex flex-col items-center gap-3">
@@ -682,10 +682,10 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         );
                     })}
 
-                    {visible.length === 0 && <p className="mt-10 text-center text-muted">{t('nothingMatches')}</p>}
+                    {visible.length === 0 && <p className="mt-10 text-muted">{t('nothingMatches')}</p>}
 
                     {open.length === 0 && (
-                        <div className="mt-10 flex flex-col items-center gap-3 text-center text-muted">
+                        <div className="mt-10 flex flex-col items-start gap-3 text-muted">
                             <p>{t('allDone')}</p>
                             {mode.kind === 'account' && (
                                 <button type="button" onClick={() => void clear('checked')} className={buttonSecondary}>

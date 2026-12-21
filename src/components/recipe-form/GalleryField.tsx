@@ -223,7 +223,7 @@ export default function GalleryField({
                     setDragging(false);
                     upload(Array.from(event.dataTransfer.files ?? []));
                 }}
-                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 text-center transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${dragging ? 'border-ink bg-surface' : 'border-control'
+                className={`block cursor-pointer rounded-xl border-2 border-dashed p-4 transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/20 ${dragging ? 'border-ink bg-surface' : 'border-control'
                     }`}
             >
                 {uploading > 0 ? (

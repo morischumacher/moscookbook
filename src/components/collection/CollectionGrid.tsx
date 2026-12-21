@@ -66,7 +66,7 @@ export default async function CollectionGrid({
                             </span>
                         </span>
 
-                        <span className="mt-2 block text-[15px] font-bold leading-tight text-ink">
+                        <span className="mt-2 block text-base font-semibold leading-tight text-ink">
                             {recipe.title}
                         </span>
                     </>

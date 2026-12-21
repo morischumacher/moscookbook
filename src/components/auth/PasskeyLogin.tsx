@@ -133,7 +133,7 @@ export default function PasskeyLogin({ onSignedIn, onError }: { onSignedIn: (adm
             className={`${buttonSecondary} w-full`}
         >
             <BusyLabel busy={busy}>
-                <span aria-hidden="true">🔑 </span>
+                
                 {t('passkeyLogin')}
             </BusyLabel>
         </button>

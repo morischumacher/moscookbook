@@ -31,7 +31,7 @@ export default async function VerifyBanner() {
         // The neutral surface rather than the danger one: nothing has gone
         // wrong, and dressing a reminder up as an error trains people to
         // ignore the colour that does mean something.
-        <div className="print:hidden border-b border-line bg-surface px-4 py-3 text-center text-sm text-ink">
+        <div className="print:hidden border-b border-line bg-surface px-4 py-3 text-sm text-ink">
             {t('verifyBanner')} <ResendVerification />
         </div>
     );

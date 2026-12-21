@@ -1,35 +1,27 @@
-import Image from 'next/image';
+import AppMark from '@/components/brand/AppMark';
+import { APP_NAME } from '@/lib/brand';
 
 /**
- * The wordmark, in one place.
- *
- * It was inlined in the navigation and nowhere else, which is why a printed
- * recipe came out unbranded: the print stylesheet hides `nav`, and the logo
- * went with it. One component means the masthead on a printed page is the same
- * mark as the one on screen, and stays that way.
- *
- * The oyster inside it is the same shape as the rating's — see brand/Oyster.
+ * The app's sign in the momacher system (Loop 2): its mark – "Auster mit Dampf" on a white tile – and its name,
+ * like `.m-head` (skill momacher-design §1: in an app, the mark and the name stand at the top; the wordmark
+ * "momacher" goes small in the footer). Replaces the old picture logo. `height` is kept for the callers and picks
+ * the size of the tile.
  */
 export default function Logo({
-    height = 48,
+    height = 28,
     className,
-    priority = false,
+    inherit = false,
 }: {
     height?: number;
     className?: string;
     priority?: boolean;
+    /** On paper with its own ink (the menu card): take that colour instead of the page's. */
+    inherit?: boolean;
 }) {
     return (
-        <Image
-            src="/logo.png"
-            alt="mo'scookbook"
-            // The source is 640×360; the height prop drives the rendered size
-            // and next/image serves the right one.
-            width={640}
-            height={360}
-            className={className}
-            style={{ height, width: 'auto' }}
-            priority={priority}
-        />
+        <span className={`inline-flex items-center gap-3 ${inherit ? '' : 'text-ink'} ${className ?? ''}`}>
+            <AppMark size={height >= 56 ? 'm' : 's'} />
+            <span className="text-xl font-semibold tracking-tight">{APP_NAME}</span>
+        </span>
     );
 }

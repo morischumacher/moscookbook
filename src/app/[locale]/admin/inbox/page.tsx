@@ -288,7 +288,7 @@ export default function AdminInboxPage() {
             {loading ? (
                 <Loading label={t('loading')} />
             ) : open.length === 0 ? (
-                <p className="border-t border-line py-16 text-center text-muted">
+                <p className="border-t border-line py-16 text-muted">
                     {filtered ? (
                         <>
                             {t('noMatches')}{' '}
@@ -594,7 +594,7 @@ function CaptureRow({
                     }`}
                 >
                     <p className="text-sm font-bold">
-                        <span aria-hidden="true">{capture.status === 'failed' ? '⚠︎ ' : '✋ '}</span>
+                        
                         {t(`decision.${decision.situation}`)}
                     </p>
                     {why && <p className="mt-1 text-sm leading-relaxed text-muted">{why}</p>}
@@ -712,7 +712,7 @@ function CaptureRow({
                         and starting to scroll counted as tapping elsewhere and
                         closed it. The backdrop is what "elsewhere" is now. */}
                     <div aria-hidden="true" onPointerDown={closeMenu} className="fixed inset-0 z-40 bg-scrim/40 sm:hidden" />
-                    <div className="fixed inset-x-2 bottom-2 z-50 flex max-h-[80dvh] flex-col overflow-y-auto overscroll-contain rounded-xl border border-line bg-page p-1 text-sm shadow-lg sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:z-10 sm:mt-1 sm:max-h-none sm:w-72 sm:overflow-visible">
+                    <div className="fixed inset-x-2 bottom-2 z-50 flex max-h-[80dvh] flex-col overflow-y-auto overscroll-contain rounded-xl border border-line bg-page p-1 text-sm sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:z-10 sm:mt-1 sm:max-h-none sm:w-72 sm:overflow-visible">
                         <button
                             type="button"
                             onClick={fromMenu(onRetry)}

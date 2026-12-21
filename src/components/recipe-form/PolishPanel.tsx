@@ -127,7 +127,7 @@ export default function PolishPanel({
                     {/* The suggestion as text, not in a box that looks like an
                         input: nothing here is editable, and a field somebody
                         can type into implies the typing goes somewhere. */}
-                    <p className="whitespace-pre-wrap font-serif text-[15px] leading-relaxed">
+                    <p className="whitespace-pre-wrap text-sm">
                         {suggestion}
                     </p>
 

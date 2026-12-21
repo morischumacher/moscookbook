@@ -60,7 +60,7 @@ export default async function ResetPage({
                         {state === 'missing' ? t('linkMissing') : t('linkExpired')}
                     </p>
 
-                    <Link href="/forgot" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/forgot" className="text-sm underline underline-offset-4">
                         {t('forgotTitle')}
                     </Link>
                 </div>

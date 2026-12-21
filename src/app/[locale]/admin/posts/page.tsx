@@ -58,7 +58,7 @@ export default async function AdminPosts({
             </PageHeader>
 
             {posts.length === 0 ? (
-                <div className="py-16 text-center">
+                <div className="py-16">
                     <p className="text-muted">{t('empty')}</p>
                     <ExampleButton kind="post" />
                 </div>

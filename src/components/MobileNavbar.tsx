@@ -101,7 +101,8 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                     hidden and said in words instead. */}
                 <span
                     aria-hidden
-                    className="ml-1.5 inline-block min-w-[1.25rem] rounded-full bg-danger-surface px-1.5 text-center text-xs font-semibold text-danger"
+                    // look-ok: a number centred in a box of fixed width
+                    className="ml-1.5 inline-block min-w-[1.25rem] rounded border border-control px-1.5 text-center font-mono text-xs text-ink"
                 >
                     {invitations}
                 </span>
@@ -116,22 +117,22 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
         'py-2 text-base font-medium text-left hover:opacity-60 transition-opacity';
 
     return (
-        <nav className="bar-material scroll-edge sticky top-0 z-[100] border-b border-line py-4">
-            <div className="container mx-auto flex items-center justify-between px-4 md:px-8">
+        <nav className="bar-material scroll-edge sticky top-0 z-[100] border-b border-line py-2">
+            <div className="container mx-auto flex min-h-11 items-center justify-between px-5 md:px-8">
                 <div className="flex min-w-0 items-center gap-3">
                     <Link
                         href="/"
                         onClick={close}
-                        className="flex shrink-0 items-center transition-opacity hover:opacity-70"
+                        className="flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-70"
                     >
-                        <Logo height={44} priority />
+                        <Logo />
                     </Link>
 
                     {/* Where you are, on the screen too narrow to show the
                         sections. Hidden once they are visible, since a marked
                         link says the same thing better. */}
                     {currentLabel && (
-                        <span className="truncate text-xs font-semibold uppercase tracking-widest text-faint md:hidden">
+                        <span className="truncate font-mono text-xs uppercase tracking-widest text-faint md:hidden">
                             {currentLabel}
                         </span>
                     )}
@@ -149,9 +150,9 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                                     key={entry.href}
                                     href={entry.href}
                                     aria-current={entry.section === current ? 'page' : undefined}
-                                    className={`border-b-2 pb-0.5 text-sm transition-colors ${
+                                    className={`inline-flex min-h-11 items-center border-b-2 text-sm transition-colors ${
                                         entry.section === current
-                                            ? 'border-ink font-semibold text-ink'
+                                            ? 'border-accent font-semibold text-ink'
                                             : 'border-transparent text-muted hover:text-ink'
                                     }`}
                                 >
@@ -191,7 +192,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                     aria-controls="mobile-menu"
                 >
                     {invitations > 0 && !isOpen && (
-                        <span className="absolute right-1 top-1.5 h-2.5 w-2.5 rounded-full bg-danger" aria-hidden />
+                        <span className="m-dot absolute right-1 top-1.5" aria-hidden />
                     )}
                     {/* Three bars that become a cross when the menu is open:
                         greying them out did not say "press to close". */}
@@ -220,7 +221,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         onClick={close}
                         data-state={menu.state}
                         tabIndex={isOpen ? undefined : -1}
-                        className={`fade-layer fixed inset-0 top-[77px] z-40 bg-page/80 backdrop-blur-sm md:hidden ${isOpen ? '' : 'pointer-events-none'}`}
+                        className={`fade-layer fixed inset-0 top-[calc(var(--m-target)+var(--m-s4)+var(--m-hair))] z-40 bg-page/80 backdrop-blur-sm md:hidden ${isOpen ? '' : 'pointer-events-none'}`}
                     />
 
                     {/* Drops from under the bar and goes back up into it. While
@@ -229,7 +230,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         id="mobile-menu"
                         data-state={menu.state}
                         inert={!isOpen}
-                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-4 py-4 shadow-lg md:hidden"
+                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-4 py-4 md:hidden"
                     >
                         {/* The greeting was a dead line of text at the top of
                             the menu. It is the obvious place to look for your

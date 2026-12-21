@@ -7,20 +7,34 @@
 3. **Rezeptfotos** in Liste und Rezept: ohne runde Ecken (eckig wie das System). – Voreinstellung: eckig.
 4. **Serifenschrift** (kursive Beschreibungen) fällt weg, das System kennt nur Instrument Sans + Plex Mono. –
    Voreinstellung: fällt weg.
-5. **Ladeanimation L2** (wachsende Auster) bleibt wie sie ist, nur in den neuen Farben. – Voreinstellung: bleibt.
+5. **Ladeanimation L2:** Sie zeichnet jetzt das neue Zeichen (Auster mit Dampf zeichnet sich in einem Strich, das
+   orange Quadrat bleibt stehen) – gleiche Zeiten wie bisher. – Voreinstellung: so (das alte Zeichen gibt es in der
+   Homebase nicht mehr).
+6. **Menükarte** („Sommerabend“) bleibt ein gestaltetes Papier mit ihren drei Stilen (eigene Farben, Schatten,
+   mittig) und ist von der Look-Prüfung ausgenommen. – Voreinstellung: so.
+7. **Bewertung** mit Austern: gefüllt in Tinte statt Orange (Orange ist nur Marke/„jetzt“). – Voreinstellung: so.
+8. **Ernährung und Schärfe** stehen als Wörter („Vegan · Scharf“) statt Emojis (🌱 🌶️) – Verbotsliste. – Voreinstellung: so.
 
 ## Status DoD
 | Punkt | Status | Verweis |
 |---|---|---|
-| A1–A6 | offen | |
-| B1–B2 | offen | |
-| C1–C6 | offen | |
+| A1 | erledigt | It. 1: Kopie `7377be2`, `check:mos-design` (Quelle angepasst) |
+| A2 | erledigt | It. 1: `public/fonts` + OFL-Lizenzen, `@font-face` in `globals.css`, `next/font/google` entfernt |
+| A3 | erledigt | It. 1: Rollen → `--m-…`, Tailwind-Skala ersetzt (Größen/Ecken/Schatten/Schrift/Laufweite/Gewicht), Test `tailwindScale` |
+| A4 | erledigt | It. 1: `momacher.css` im Layout, `body.m-page` + `data-m-tone="luftig"` |
+| A5 | teils | Zeichen im Kopf (`AppMark` aus `momacher-marks.js`), Wortmarke im Fuß. **Offen:** Favicon/App-Icon, Render 192/32/16 |
+| A6 | erledigt | It. 1: `check:contrast` löst über `momacher.css` auf, neue Paare; rot gesehen (ink-3 auf band 4,49) |
+| B1 | erledigt | It. 1: `tools/check-look.ts` unverändert + `scripts/check-look.mjs` (Klassen, Selbstprobe); rot gesehen |
+| B2 | erledigt | It. 1: `npm run check` grün inkl. aller E2E |
+| C1 | teils | Kopf (Zeichen + Name, aktiver Reiter orange, Ecken), Fuß (Wortmarke). Mobiles Menü noch alt |
+| C2–C6 | offen | Stufe 2 nach Bildern für Moritz |
 | D1–D4 | offen | |
 
 ## Wochenkontingent
 | Zeitpunkt | seven_day |
 |---|---|
 | Start 2026-12-21 | 0.24 |
+| vor It. 1 E2E | 0.27 |
 
 ## Iterationen
 
@@ -30,8 +44,32 @@
   `.tsx` (≈ 280× `rounded-`, 17× `shadow`, 36× `text-center`, 775 Schriftgrößen-Klassen). Plan: die Tailwind-Skala
   selbst auf die Stufen legen (wirkt überall), check-look unverändert für CSS, eine kleine Zusatzprüfung für Klassen.
 
+### It. 1 – Stufe 1 Grundlage
+- Kontingent vorher 0.27.
+- Vendor-Kopie getauscht (`tokens.css`/`marks.js` raus), Schriften selbst gehostet, Rollen-Farben auf `--m-…`
+  (`globals.css`), Tailwind-Skala **ersetzt** statt erweitert: jede Klasse landet auf einer Stufe des Systems
+  (`text-xs` = small, `sm` = callout dicht, `base` = callout luftig, `lg` = body luftig, `xl` = head, `2xl` = metric,
+  `3xl/4xl` = title, `5xl` = hero; alle Ecken `--m-r-control`, Kreis nur `rounded-round`; kein Schatten; Serif → Text).
+- Knöpfe nach System: primär orange mit schwarzer Schrift, sekundär Rahmen Tinte, Gefahr rot umrandet, eckig.
+- Druck-CSS nach `src/app/print.css` (Papier, ausgenommen).
+- Emojis raus (Ernährung/Schärfe als Wörter, Schlüssel-/Kamera-Symbole), Avatar ohne bunte Farbe, Zähler-Abzeichen
+  in Tinte, Bewertung in Tinte, 37× `text-center` → linksbündig (5 Zahlen in fester Box mit `look-ok`).
+- Lader L2 zeichnet das neue Zeichen (`MarkGrow`/`MarkStill`), Zeiten 300/600 ms jetzt im Test fest (M16 E1).
+- Kopf: Zeichen + „Cookbook“ (`Logo` neu, ersetzt das Bild-Logo überall), Höhe aus Systemwerten.
+- Gegenproben: check-look Klassen (Selbstprobe + echte Datei) rot, Tailwind-Test rot bei `0.8rem`, Kontrast rot bei
+  `--m-band` als Fläche (deshalb Fläche = `--m-surface`).
+- E2E-Funde unterwegs: Herz auf der Rezeptseite 6 px über den Rand (Rand 20 statt 16 px) → Abstand kleiner;
+  Menükarten-Logo im Dunkeln hell auf Papier (axe) → `inherit`; Lader zeigte bei reduzierter Bewegung die bewegte
+  Form (Reihenfolge Tailwind/Modul) → Anzeige nur noch aus dem Modul.
+- `npm audit` hatte 4 neue mittlere Meldungen (css-what, semver, seit dem letzten Lauf veröffentlicht) →
+  `npm audit fix` (nur Lockfile, keine neue Abhängigkeit).
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
-- check-look kennt keine Tailwind-/JSX-Klassen (siehe It. 0).
+- check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
+- `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
+- Kein Token für Lader-Zeiten (300/600 ms, M16 E1), für Abdunklung über Fotos (Scrim) und für Zustände
+  „erledigt/entscheiden/neu“ (Cookbook: Tinte bzw. Orange-Text + Worte).
 
 ## Prüfer-Runden
 | Runde | Blocker | Mittel | Klein | Frage |

@@ -22,7 +22,7 @@ export default function EmptyState({
     className?: string;
 }) {
     return (
-        <div className={`py-16 text-center ${className}`}>
+        <div className={`py-16 ${className}`}>
             <p className="font-medium">{text}</p>
             <p className="mx-auto mt-2 max-w-prose text-sm leading-relaxed text-muted">{hint}</p>
             {action && <div className="mt-5 flex flex-wrap justify-center gap-3">{action}</div>}

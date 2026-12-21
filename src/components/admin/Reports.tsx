@@ -79,7 +79,8 @@ export default function Reports({
                 {label}
                 {count > 0 && (
                     <span
-                        className="inline-block min-w-[1.25rem] rounded-full bg-danger-surface px-1.5 text-center text-xs font-semibold text-danger"
+                        // look-ok: a number centred in a box of fixed width
+                        className="inline-block min-w-[1.25rem] rounded border border-control px-1.5 text-center font-mono text-xs text-ink"
                         aria-label={tAdmin('openCount', { count })}
                     >
                         {count > 99 ? '99+' : count}

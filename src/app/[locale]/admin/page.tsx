@@ -174,7 +174,7 @@ export default async function AdminDashboard({
             )}
 
             {recipes.length === 0 ? (
-                <p className="py-20 text-center text-muted">
+                <p className="py-20 text-muted">
                     {all === 0 ? t('noRecipes') : t('listNothingFound')}
                     {all > 0 && (
                         <>

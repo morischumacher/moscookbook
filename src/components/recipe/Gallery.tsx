@@ -54,7 +54,7 @@ export default function Gallery({
                 className={
                     hero
                         ? 'relative h-[280px] w-full overflow-hidden bg-surface sm:h-[380px] sm:rounded-2xl'
-                        : 'relative aspect-[4/3] w-full overflow-hidden bg-surface shadow-sm sm:aspect-[16/9] sm:rounded-xl'
+                        : 'relative aspect-[4/3] w-full overflow-hidden bg-surface sm:aspect-[16/9] sm:rounded-xl'
                 }
             >
                 {current ? (

@@ -131,7 +131,7 @@ function LoginForm() {
                     }}
                 />
 
-                <p className="text-center text-sm">
+                <p className="text-sm">
                     <Link href="/forgot" className="text-muted underline underline-offset-4">
                         {t('forgotLink')}
                     </Link>
@@ -147,7 +147,7 @@ function LoginForm() {
                     Saying it here means the answer arrives before the detour
                     instead of after it.
                 */}
-                <p className="text-center text-sm text-muted">
+                <p className="text-sm text-muted">
                     {t('inviteRequired')}
                 </p>
             </form>

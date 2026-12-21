@@ -11,7 +11,7 @@ import { StorePicture } from '@/components/ui/InlinePicture';
 import RecipeBody from '@/components/recipe/RecipeBody';
 import { splitSteps } from '@/lib/steps';
 import { withCelsius } from '@/lib/units';
-import { KNOWN_TAGS, TAG_ICONS, chillies } from '@/lib/tags';
+import { KNOWN_TAGS } from '@/lib/tags';
 import Gallery from '@/components/recipe/Gallery';
 import BackToList from '@/components/recipe/BackToList';
 import RecipeNotes, { type RecipeNote } from '@/components/recipe/RecipeNotes';
@@ -330,15 +330,10 @@ export default async function RecipeArticle({
                         {recipe.tags
                             .filter((tag) => KNOWN_TAGS.includes(tag))
                             .map((tag) => (
-                                <span key={tag}>
-                                    <span aria-hidden="true">{TAG_ICONS[tag]}</span> {tagLabel(tag)}
-                                </span>
+                                <span key={tag}>{tagLabel(tag)}</span>
                             ))}
                         {recipe.spiciness > 0 && (
-                            <span title={tTags('spicinessLevel', { level: recipe.spiciness })}>
-                                <span aria-hidden="true">{chillies(recipe.spiciness)}</span>{' '}
-                                {tTags('spicinessLevel', { level: recipe.spiciness })}
-                            </span>
+                            <span>{tTags('spicinessLevel', { level: recipe.spiciness })}</span>
                         )}
                     </p>
                 )}
@@ -369,7 +364,7 @@ export default async function RecipeArticle({
                     its own: they are the same gesture — what you thought of it —
                     and stacked they cost three lines between the facts above and
                     the recipe below. */}
-                <div className="print:hidden mt-5 flex items-start justify-between gap-4">
+                <div className="print:hidden mt-5 flex items-start justify-between gap-2">
                     <RatingDisplay
                         recipeId={recipe.id}
                         initialAverage={averageRating}

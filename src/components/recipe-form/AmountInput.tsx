@@ -62,6 +62,7 @@ export default function AmountInput({
                 onChange={(event) => change({ quantity: event.target.value })}
                 placeholder={t('quantityPlaceholder')}
                 aria-label={t('amountLabel', { number })}
+                // look-ok: a number centred in a box of fixed width
                 className={fieldBase + ' w-20 shrink-0 px-2 text-center'}
             />
             <select
@@ -83,7 +84,7 @@ export default function AmountInput({
             {fields.choice === 'custom' && (
                 // Its own line under the row, under the unit: the row has no
                 // room left on a phone.
-                <div className="order-last basis-full pl-[5.5rem]">
+                <div className="order-last basis-full pl-[calc(var(--m-s8)+var(--m-s7)+var(--m-s2))]">
                     <input
                         type="text"
                         value={fields.custom}

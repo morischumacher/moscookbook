@@ -75,7 +75,7 @@ export function useDragReorder(container: RefObject<HTMLElement | null>, onMove:
     const rowStyle = (index: number) => {
         if (!drag) return undefined;
         // Opaque, lifted: what is under it does not show through.
-        if (index === drag.from) return { transform: `translateY(${drag.dy}px)`, position: 'relative' as const, zIndex: 10, boxShadow: '0 8px 24px rgb(0 0 0 / 0.18)' };
+        if (index === drag.from) return { transform: `translateY(${drag.dy}px)`, position: 'relative' as const, zIndex: 10, outline: 'var(--m-hair) solid var(--m-ink)', background: 'var(--m-surface)' };
         const height = start.current?.height ?? 0;
         const shift = drag.to > drag.from && index > drag.from && index <= drag.to ? -height : drag.to < drag.from && index >= drag.to && index < drag.from ? height : 0;
         return { transform: `translateY(${shift}px)`, transition: 'transform 120ms ease' };

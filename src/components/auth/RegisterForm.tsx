@@ -189,7 +189,7 @@ export default function RegisterForm({
                     <BusyLabel busy={isLoading} busyText={t('creatingAccount')}>{t('submitRegister')}</BusyLabel>
                 </button>
 
-                <p className="text-center text-sm text-muted">
+                <p className="text-sm text-muted">
                     {t('haveAccount')}{' '}
                     <Link href="/login" className="underline underline-offset-4">
                         {t('loginLink')}

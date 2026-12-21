@@ -155,7 +155,7 @@ export default function Passkeys({ email }: { email: string }) {
                         <li key={key.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
                             <span className="min-w-0">
                                 <span className="block truncate font-medium">
-                                    🔑 {key.name}
+                                    {key.name}
                                     {key.backedUp && <span className="ml-2 text-xs font-normal text-faint">{t('passkeySynced')}</span>}
                                 </span>
                                 <span className="block text-xs text-faint">

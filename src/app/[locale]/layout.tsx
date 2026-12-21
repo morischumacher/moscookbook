@@ -6,28 +6,17 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { publicClientMessages } from '@/i18n/clientMessages';
 import { getSiteUrl } from '@/lib/siteUrl';
-import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VerifyBanner from "@/components/auth/VerifyBanner";
 import ServiceWorker from "@/components/ServiceWorker";
 import NavigationProgress from "@/components/ui/NavigationProgress";
 import GlobalErrorReporter from "@/components/GlobalErrorReporter";
+// The momacher system first (unchanged homebase copy, vendor/mos-design), then the app's own layer on its variables.
+import "../../../vendor/mos-design/momacher.css";
 import "../globals.css";
+import "../print.css";
 import { APP_NAME } from '@/lib/brand';
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-    // Only the admin form uses it; preloading it would cost every visitor a
-    // font fetch they never see the result of.
-    preload: false,
-});
 
 /**
  * No maximum-scale and no user-scalable=no: pinching to zoom is how people
@@ -39,8 +28,9 @@ export const viewport: Viewport = {
     initialScale: 1,
     viewportFit: 'cover',
     themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#FFF8F0' },
-        { media: '(prefers-color-scheme: dark)', color: '#000000' },
+        // --m-paper, light and dark (vendor/mos-design/momacher.css). look-ok: a meta tag takes a colour, not a variable
+        { media: '(prefers-color-scheme: light)', color: '#fbfbf9' },
+        { media: '(prefers-color-scheme: dark)', color: '#121212' },
     ],
 };
 
@@ -124,7 +114,11 @@ export default async function LocaleLayout({
 
     return (
         <html lang={locale}>
-            <body className={`${geistSans.variable} ${geistMono.variable}`}>
+            <body
+                className="m-page"
+                // apps.json `tone` for the Cookbook: little data, more air (skill momacher-design §3).
+                data-m-tone="luftig"
+            >
                 <NextIntlClientProvider messages={messages}>
                     {/* Makes an already-opened recipe readable with no signal.
                         Registers after load, never blocks anything, and is
@@ -133,7 +127,7 @@ export default async function LocaleLayout({
                         Hidden until focused. */}
                     <a
                         href="#content"
-                        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-page focus:px-4 focus:py-2 focus:shadow-lg"
+                        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded focus:border focus:border-ink focus:bg-page focus:px-4 focus:py-2"
                     >
                         {tSite('skipToContent')}
                     </a>

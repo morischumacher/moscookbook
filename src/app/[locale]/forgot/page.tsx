@@ -55,7 +55,7 @@ export default function ForgotPage() {
                     <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
                         {t('forgotSent')}
                     </p>
-                    <Link href="/login" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/login" className="text-sm underline underline-offset-4">
                         {t('backToLogin')}
                     </Link>
                 </div>
@@ -92,7 +92,7 @@ export default function ForgotPage() {
                         <BusyLabel busy={isLoading} busyText={t('forgotSending')}>{t('forgotSubmit')}</BusyLabel>
                     </button>
 
-                    <Link href="/login" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/login" className="text-sm underline underline-offset-4">
                         {t('backToLogin')}
                     </Link>
                 </form>

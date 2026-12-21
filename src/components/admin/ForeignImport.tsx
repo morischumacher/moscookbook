@@ -149,7 +149,7 @@ export default function ForeignImport() {
                                     <span className="min-w-0 flex-1 truncate">{recipe.title}</span>
                                     <span className="shrink-0 text-xs text-faint">
                                         {t('summary', { ingredients: recipe.ingredients.length, from: recipe.from })}
-                                        {recipe.image ? ' · 📷' : ''}
+                                        
                                     </span>
                                 </label>
                             </li>

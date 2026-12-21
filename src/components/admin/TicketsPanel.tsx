@@ -199,7 +199,7 @@ export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () 
             {todoOpen && (
                 <>
 {lists.todo.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{t('noneTodo')}</p>
+                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-muted">{t('noneTodo')}</p>
             ) : (
                 <ul className="flex flex-col gap-3">
                     {lists.todo.map((entry) => (

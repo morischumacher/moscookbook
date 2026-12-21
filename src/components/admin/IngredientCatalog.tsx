@@ -545,7 +545,7 @@ export default function IngredientCatalog() {
             </section>
 
             {selected.size > 1 && (
-                <div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-full border border-line bg-page px-4 py-2 shadow-lg">
+                <div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-full border border-line bg-page px-4 py-2 ">
                     <span className="text-sm">{t('selected', { count: selected.size })}</span>
                     <span className="flex gap-2">
                         <button type="button" onClick={() => setSelected(new Set())} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">

@@ -2,124 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Minimal binary palette & neutral */
-  --color-bg: #FFF8F0;
-  /* Page background */
-  --color-fg: #111111;
-  /* Body text and headings */
-  --color-muted: #4B5563;
-  /* Secondary text: meta lines, hints, captions. 7.2:1 on the page. */
-  --color-faint: #636A76;
-  /* Tertiary: eyebrows, counts, placeholder icons. 5.2:1 on the page and
-     4.7:1 on the surface fill (#6B7280 was 4.2:1 there, under AA). Was #9CA3AF at
-     2.4:1, which fails even the 3:1 asked of a graphic, and that colour was
-     carrying every uppercase label on the site. npm run check:contrast now
-     refuses to let it drift back. */
-  --color-border: #EAEAEE;
-  /* Hairline rules between rows. Decorative, deliberately almost invisible. */
-  --color-control: #8D877F;
-  /* The outline of something you can operate: a chip, a select, a field.
-     WCAG asks 3:1 for the boundary of a control, and --color-border is 1.1:1 —
-     which is why the filter chips read as loose words with one black pill
-     among them rather than as a row of buttons. */
-  --color-surface: rgba(0, 0, 0, 0.04);
-  /* Subtle fills: thumbnails, panels */
-  --color-danger: #C81E1E;
-  /* Destructive actions only. 5.0:1 on the surface fill, where #DC2626 was 4.2:1. */
-  --color-danger-surface: #FEF2F2;
-  --color-danger-line: #FCA5A5;
-
-  /* The brand orange, taken from the logo (#ff4a0e). It is 3.2:1 on the page —
-     enough for a shape, not for words — so text and links use the darker
-     --color-accent-text, and the two are separate tokens precisely so that
-     nobody has to remember the difference. */
-  --color-accent: #ff4a0e;
-  --color-accent-text: #C73500;
-
-  /* Confirmations. Paired with --color-danger so the two readable states of a
-     form have tokens rather than one having a token and the other a literal. */
-  --color-success: #15803D;
-
-  /* Two more states, for the ingredient rows of the recipe form: something to
-     decide (a similar ingredient, another unit) and something new (it will be
-     added to the list). Readable as text, 4.5:1 like the others. */
-  --color-warning: #A15C07;
-  --color-info: #1D4ED8;
-
-  /* A darkening laid over a photograph, and what stays legible on top of it.
-     These two are deliberately absent from the dark-mode block below, and that
-     is the whole idea: **a photograph has no dark mode.**
-
-     The rating badge used to be `bg-ink/75 text-page`, which follows the
-     scheme like everything else does, and following the scheme is exactly
-     wrong here. In dark mode it inverts to a near-white pill with black
-     writing sitting on somebody's dinner — an interface element behaving as
-     though the picture underneath had turned dark along with the page. It has
-     not. It is the same photograph of the same green curry either way.
-
-     So: a scrim is dark, always, and what sits on it is white, always, and
-     neither has anything to do with the time of day. The same applies to the
-     lightbox controls, the favourite button's backing and the backdrop behind
-     a dialog — every surface whose backdrop is a picture rather than the page.
-
-     Plain black rather than the ink: #111111 is a considered near-black for
-     *text on paper*, and none of that reasoning survives being laid over a
-     photograph at 70%. */
-  --color-scrim: #000000;
-  --color-on-scrim: #FFFFFF;
-
-  --color-neutral: var(--color-muted);
-  /* Legacy alias, kept for the plain-CSS classes below */
-
-  /* Typography */
-  /* The fallback inside var() is not decoration. --font-geist-sans is set by a
-     class on <body>; anywhere that class is missing — an error page, a document
-     rendered outside the layout, a font that fails to load — the whole
-     font-family declaration would be invalid without it, and the entire site
-     would fall back to Times. Building a static preview of these pages is how
-     that turned up. */
-  --font-sans: var(--font-geist-sans, ui-sans-serif), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-  /* Spacing Scale (Base 8px) */
-  --space-xs: 0.5rem;
-  /* 8px */
-  --space-sm: 1rem;
-  /* 16px */
-  --space-md: 2rem;
-  /* 32px */
-  --space-lg: 4rem;
-  /* 64px */
-  --space-xl: 8rem;
-  /* 128px */
-  --space-xxl: 12rem;
-  /* 192px */
+/* Instrument Sans + IBM Plex Mono, both OFL (licences next to the files), served from public/fonts – no request to
+   anyone else (skill momacher-design §1). Same faces as the homebase (src/site.css). */
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/instrument-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark mode keeps the same roles; only the values change, so no component
-       needs a dark: variant for colour. */
-    --color-bg: #000000;
-    --color-fg: #EEEEEE;
-    --color-muted: #9CA3AF;
-    --color-faint: #767E8C;
-    --color-border: #333333;
-    --color-control: #616161;
-    --color-surface: rgba(255, 255, 255, 0.06);
-    --color-danger: #F87171;
-    --color-danger-surface: rgba(127, 29, 29, 0.35);
-    --color-danger-line: #7F1D1D;
-    /* On black the brand orange is 6.2:1, so one token does both jobs. */
-    --color-accent: #ff4a0e;
-    --color-accent-text: #ff4a0e;
-    --color-success: #34D399;
-    --color-warning: #FBBF24;
-    --color-info: #60A5FA;
-    /* --color-scrim and --color-on-scrim are not redefined here on purpose.
-       See the note beside them above: what they sit on is a photograph, and a
-       photograph does not change with the colour scheme. */
-  }
+:root {
+  /* Loop 2: every role is a variable of the momacher system (vendor/mos-design/momacher.css, loaded in the layout).
+     The roles stay – tailwind.config.ts and the module stylesheets name them – but none of them holds a value of
+     its own any more, so light and dark both come from the system. npm run check:contrast resolves them there. */
+  --color-bg: var(--m-paper);
+  --color-fg: var(--m-ink);
+  --color-muted: var(--m-ink-2);
+  --color-faint: var(--m-ink-3);
+  --color-border: var(--m-rule);
+  --color-control: var(--m-control);
+  /* Subtle fills (a thumbnail without a picture, a field): the system's surface – white on the paper, a step up in
+     the dark. Not the band grey: --m-ink-3 on --m-band is 4.49:1, a hair under what the counts and labels on it
+     need (check:contrast; proposal for the homebase in PROGRESS-2). */
+  --color-surface: var(--m-surface);
+  --color-danger: var(--m-danger);
+  /* The system marks an error with a line and words, not a tinted box (.m-alert): no fill, a red rule. */
+  --color-danger-surface: var(--m-paper);
+  --color-danger-line: var(--m-danger);
+  --color-accent: var(--m-orange);
+  --color-accent-text: var(--m-orange-text);
+  --color-on-accent: var(--m-on-orange);
+  /* The system has no colours for "done", "decide" and "new" – meaning goes in words (M16 F5). Confirmations and
+     new things are ink; something to decide is the orange text. Proposal for the homebase: PROGRESS-2. */
+  --color-success: var(--m-ink);
+  --color-warning: var(--m-orange-text);
+  --color-info: var(--m-ink);
+  /* A darkening laid over a photograph, and what stays legible on top of it. Deliberately not following the
+     scheme: a photograph has no dark mode. The system has no token for it (proposal: PROGRESS-2). */
+  --color-scrim: #000000;
+  --color-on-scrim: #ffffff;
+  --color-neutral: var(--color-muted);
+
+  --font-sans: var(--m-font);
+  --font-mono: var(--m-mono);
+
+  /* The old 8-px spacing names, now on the system's 4-px steps. */
+  --space-xs: var(--m-s2);
+  --space-sm: var(--m-s4);
+  --space-md: var(--m-s7);
+  --space-lg: var(--m-s8);
+  --space-xl: var(--m-s8);
+  --space-xxl: var(--m-s8);
 }
 
 * {
@@ -137,8 +116,8 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-fg);
-  line-height: 1.6;
-  font-size: 16px;
+  font: var(--m-t-body);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -166,54 +145,32 @@ textarea::placeholder {
   opacity: 1;
 }
 
-/* Typography Scale */
+/* Headings on the system's steps (Loop 2): a page has one title, everything under it is a head. No oversized
+   headings without content (skill momacher-design §7). Headings that carry utility classes override these. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
-  line-height: 1.1;
   color: var(--color-fg);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--m-track-tight);
 }
 
 h1 {
-  font-size: 2.5rem;
-  letter-spacing: -0.04em;
+  font: var(--m-t-title);
 }
 
-@media (min-width: 768px) {
-  h1 {
-    font-size: 4rem;
-  }
-}
-
-/* One step between each level, so a markdown heading reads as a hierarchy.
-   Headings that carry utility classes override these. */
-h2 {
-  font-size: 1.75rem;
-}
-
-@media (min-width: 768px) {
-  h2 {
-    font-size: 2.25rem;
-  }
-}
-
+h2,
 h3 {
-  font-size: 1.375rem;
+  font: var(--m-t-head);
 }
 
-@media (min-width: 768px) {
-  h3 {
-    font-size: 1.5rem;
-  }
-}
-
-h4 {
-  font-size: 1.125rem;
+h4,
+h5,
+h6 {
+  font: var(--m-t-callout);
+  font-weight: 600;
 }
 
 a {
@@ -250,15 +207,15 @@ img {
   input,
   textarea,
   select {
-    font-size: 16px;
+    font-size: 16px; /* look-ok: iOS zooms into a field under 16 px – a platform rule, not a step */
   }
 }
 
 /* Comfortable target around a 24px star without changing how it looks. */
 @media (pointer: coarse) {
   .starTouch {
-    padding: 6px;
-    margin: -6px;
+    padding: var(--m-s2);
+    margin: calc(var(--m-s2) * -1);
   }
 }
 
@@ -267,11 +224,17 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* The system puts the gutter on .m-page; here every page container carries its own (lib/ui.ts pageContainer), so
+   the body itself has none – otherwise full-bleed photographs and the navigation would stop short of the edge. */
+body.m-page {
+  padding-inline: 0;
+}
+
 /* ---------------------------------------------------------------- recipe */
 
 /* Markdown inside a single cooking step: tight, since each step is its own list item. */
 .markdown-step p {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--m-s3);
 }
 
 .markdown-step p:last-child {
@@ -280,8 +243,8 @@ body {
 
 .markdown-step ul,
 .markdown-step ol {
-  margin: 0.5rem 0 0.75rem;
-  padding-left: 1.25rem;
+  margin: var(--m-s2) 0 var(--m-s3);
+  padding-left: var(--m-s5);
 }
 
 .markdown-step strong {
@@ -301,7 +264,7 @@ body {
 }
 
 .post-body p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--m-s5);
 }
 
 .post-body h2,
@@ -309,13 +272,13 @@ body {
   /* Sans, against the serif body: a heading inside an entry should read as a
      label for what follows, not as a smaller version of the title. */
   font-family: var(--font-sans);
-  margin: 2.5rem 0 0.75rem;
+  margin: var(--m-s7) 0 var(--m-s3);
 }
 
 .post-body ul,
 .post-body ol {
-  margin: 0 0 1.25rem;
-  padding-left: 1.5rem;
+  margin: 0 0 var(--m-s5);
+  padding-left: var(--m-s6);
 }
 
 /* The markers themselves. `list-style: revert` on the items was not enough:
@@ -333,26 +296,26 @@ body {
 }
 
 .post-body li {
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--m-s2);
   list-style: revert;
 }
 
 .post-body blockquote {
-  margin: 0 0 1.25rem;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--color-border);
+  margin: 0 0 var(--m-s5);
+  padding-left: var(--m-s5);
+  border-left: var(--m-line) solid var(--color-border);
   color: var(--color-muted);
 }
 
 .post-body img {
-  border-radius: 0.5rem;
-  margin: 0 0 1.25rem;
+  border-radius: var(--m-r-control);
+  margin: 0 0 var(--m-s5);
 }
 
 .post-body hr {
-  margin: 2.5rem 0;
+  margin: var(--m-s7) 0;
   border: 0;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--m-hair) solid var(--color-border);
 }
 
 /* Cook mode: bigger touch targets for hands that are busy. */
@@ -384,325 +347,17 @@ body {
  * alone by being more specific than this.
  */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-fg);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: var(--m-line) solid var(--m-focus);
+  outline-offset: var(--m-line);
 }
 
 /* A label whose control is visually hidden — a file picker — shows the ring on
    the label instead, since that is the thing on screen. */
 :where(label):has(> input.sr-only:focus-visible) {
-  outline: 2px solid var(--color-fg);
-  outline-offset: 2px;
+  outline: var(--m-line) solid var(--m-focus);
+  outline-offset: var(--m-line);
 }
 
-/*
- * Paper.
- *
- * The rule this block keeps: the paper decides the width, never the screen.
- *
- * A browser prints by laying the page out and then fitting the result onto
- * the sheet. Desktop Chrome lays it out at the paper's width. iOS Safari lays
- * it out at the page's own width, and if anything in the document is wider
- * than that, or the document is capped at the phone's width, the whole
- * layout is scaled down to fit and lands on one side of the sheet: the tiny,
- * shifted recipe that came off an iPhone (work #40). So, in print:
- *
- * - html and body lose every screen width. `max-width: 100vw` (set above for
- *   the screen) can mean the *phone's* width while printing on iOS; it is
- *   undone here, along with the overflow clipping that went with it.
- * - A page that has a sheet to print (`.print-root`: the recipe sheet, the
- *   menu card) prints that and nothing else. Everything around it is taken
- *   out of the layout, not just hidden, and the wrappers it sits in lose
- *   their padding, negative margins, minimum heights and transforms, so
- *   nothing is left that could be wider than the paper or push the sheet
- *   sideways.
- * - The sheet itself has a width in millimetres that fits the printable area
- *   (A4: 210mm less the margins of @page), centred, with `max-width: 100%`
- *   so a smaller paper size shrinks it rather than cutting it off.
- *
- * Do not set the sheet to `width: 100%` or `@page { size: auto }`: that hands
- * the width back to whatever the browser thinks the page is, which is how
- * this broke before.
- */
-@media print {
-  @page {
-    size: A4;
-    margin: 14mm 15mm;
-  }
-
-  html,
-  body {
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: auto !important;
-    overflow: visible !important;
-    background: #fff !important;
-    color: #000 !important;
-    font-size: 12pt;
-  }
-
-  /* The layout's wrapper around every page holds a screen's height open. */
-  #content {
-    display: block !important;
-    min-height: 0 !important;
-  }
-
-  nav,
-  footer,
-  .print\:hidden {
-    display: none !important;
-  }
-
-  /* Only the sheet, when there is one. A browser without :has() drops these
-     two rules and falls back to the print:hidden markup, which still works. */
-  body:has(.print-root) :not(.print-root, .print-root *, :has(.print-root)) {
-    display: none !important;
-  }
-
-  body:has(.print-root) :has(.print-root) {
-    display: block !important;
-    position: static !important;
-    transform: none !important;
-    float: none !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    overflow: visible !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .print-root {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    overflow-wrap: break-word;
-  }
-
-  /* No picture on paper may be wider than the sheet. */
-  .print-root img,
-  .print-root svg,
-  .print-root video {
-    max-width: 100% !important;
-  }
-
-  article {
-    background: #fff !important;
-  }
-
-  /* A recipe should not break across pages mid-step. */
-  li,
-  section {
-    break-inside: avoid;
-  }
-
-  h1 {
-    font-size: 24pt;
-  }
-
-  h2 {
-    font-size: 14pt;
-  }
-
-  a[href]::after {
-    content: '';
-  }
-
-  /* ─── The recipe sheet (components/recipe/PrintSheet) ─────────────────── */
-
-  /* The page around the sheet: no tint, no height, no padding to push it. */
-  main {
-    min-height: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-  }
-
-  .print-sheet {
-    /* Paper width, not screen width: 210mm less 2 × 15mm of @page margin.
-       See the comment at the top of this block, and the component. */
-    width: 180mm;
-    max-width: 100%;
-    margin: 0 auto;
-    color: #000;
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.45;
-  }
-
-  .print-masthead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6mm;
-    padding-bottom: 4mm;
-    border-bottom: 0.4pt solid #000;
-    margin-bottom: 6mm;
-  }
-
-  .print-url {
-    min-width: 0;
-    font-size: 8.5pt;
-    color: #444;
-    overflow-wrap: anywhere;
-  }
-
-  .print-eyebrow {
-    font-size: 8.5pt;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #444;
-    margin: 0 0 1.5mm;
-  }
-
-  .print-sheet .print-title {
-    font-size: 22pt;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  .print-description {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
-    font-size: 10.5pt;
-    color: #333;
-    margin: 2.5mm 0 0;
-    max-width: 150mm;
-  }
-
-  .print-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2mm 8mm;
-    margin: 4mm 0 0;
-    padding: 2.5mm 0;
-    border-top: 0.4pt solid #bbb;
-    border-bottom: 0.4pt solid #bbb;
-  }
-
-  .print-facts dt {
-    font-size: 7pt;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #555;
-  }
-
-  .print-facts dd {
-    margin: 0;
-    font-size: 10.5pt;
-    font-weight: 700;
-  }
-
-  .print-columns {
-    display: grid;
-    /* minmax(0, …): a long word or link in a step wraps instead of widening
-       the column past the sheet. */
-    grid-template-columns: 62mm minmax(0, 1fr);
-    gap: 9mm;
-    margin-top: 6mm;
-  }
-
-  /* The two columns may run onto the next page; their rows and steps may
-     not. Kept whole, a long method jumped to page two and left the first
-     page with nothing but a title. */
-  .print-columns > section {
-    break-inside: auto;
-  }
-
-  .print-sheet h2 {
-    font-size: 8.5pt;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin: 0 0 2.5mm;
-    padding-bottom: 1mm;
-    border-bottom: 1.2pt solid #000;
-  }
-
-  .print-ingredients table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .print-ingredients td {
-    padding: 1mm 0;
-    vertical-align: top;
-    border-bottom: 0.3pt solid #ddd;
-  }
-
-  .print-ingredients .print-amount {
-    width: 19mm;
-    padding-right: 2mm;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .print-section td {
-    padding-top: 2.5mm;
-    font-size: 8pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    border-bottom: none;
-  }
-
-  .print-note {
-    margin: 2mm 0 0;
-    font-size: 8pt;
-    color: #555;
-  }
-
-  .print-method ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-serif), Georgia, serif;
-    font-size: 10.5pt;
-  }
-
-  .print-method li {
-    display: flex;
-    gap: 3mm;
-    margin-bottom: 2.5mm;
-    break-inside: avoid;
-  }
-
-  .print-method li > div {
-    min-width: 0;
-  }
-
-  .print-method li p {
-    margin: 0;
-  }
-
-  /* A picture inside a step: the column's width at most, and never a page. */
-  .print-method img {
-    display: block;
-    width: auto !important;
-    height: auto !important;
-    max-height: 60mm;
-    margin: 1.5mm 0;
-    object-fit: contain;
-  }
-
-  .print-step-number {
-    flex: none;
-    width: 5mm;
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 9pt;
-    font-weight: 800;
-    color: #555;
-  }
-}
 
 /*
  * iPhone.
@@ -717,7 +372,7 @@ body {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea {
-    font-size: 16px;
+    font-size: 16px; /* look-ok: iOS zooms into a field under 16 px – a platform rule, not a step */
   }
 }
 
@@ -734,7 +389,7 @@ html {
  * so a button, a menu and a sheet all move alike.
  */
 :root {
-  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-fluid: var(--m-ease);
 }
 
 /* No double-tap-to-zoom wait before a tap counts. */
@@ -768,7 +423,7 @@ textarea {
  */
 .press {
   transition-property: transform, opacity, background-color, border-color, color;
-  transition-duration: 220ms;
+  transition-duration: var(--m-dur-2);
   transition-timing-function: var(--ease-fluid);
 }
 
@@ -779,7 +434,7 @@ textarea {
 
 .press-row {
   transition-property: background-color, opacity;
-  transition-duration: 220ms;
+  transition-duration: var(--m-dur-2);
   transition-timing-function: var(--ease-fluid);
 }
 

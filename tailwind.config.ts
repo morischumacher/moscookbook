@@ -102,6 +102,71 @@ export default {
     './src/lib/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
+    /*
+     * Loop 2 – the momacher system (vendor/mos-design/momacher.css). The scales below are not extended but
+     * replaced, so a class can only name a step of the system: every size is one of the --m-t-… steps (luftig,
+     * apps.json `tone`), every corner is --m-r-control (a circle only where asked for: `rounded-round`), there are
+     * no shadows, and there are two typefaces. tests/tailwindScale.test.ts reads momacher.css and fails if a size
+     * here stops being one of its steps.
+     */
+    fontSize: {
+      // --m-t-small
+      xs: ['0.8125rem', { lineHeight: '1.4' }],
+      // --m-t-callout (dicht) – the most used size; luftig's 1 rem made rows of controls wrap at 390 px
+      sm: ['0.9375rem', { lineHeight: '1.45' }],
+      // --m-t-callout (luftig)
+      base: ['1rem', { lineHeight: '1.5' }],
+      // --m-t-body (luftig)
+      lg: ['1.125rem', { lineHeight: '1.55' }],
+      // --m-t-head
+      xl: ['1.25rem', { lineHeight: '1.25' }],
+      // --m-t-metric
+      '2xl': ['1.375rem', { lineHeight: '1.2' }],
+      // --m-t-title
+      '3xl': ['2.125rem', { lineHeight: '1.1' }],
+      '4xl': ['2.125rem', { lineHeight: '1.1' }],
+      // --m-t-hero
+      '5xl': ['3.5rem', { lineHeight: '1' }],
+    },
+    fontFamily: {
+      sans: 'var(--m-font)',
+      // There is no serif in the system; what was set in one is set in the text face.
+      serif: 'var(--m-font)',
+      mono: 'var(--m-mono)',
+    },
+    fontWeight: {
+      normal: '400',
+      medium: '500',
+      semibold: '600',
+      // The system's heaviest weight is 600.
+      bold: '600',
+      extrabold: '600',
+      black: '600',
+    },
+    letterSpacing: {
+      tighter: 'var(--m-track-tight)',
+      tight: 'var(--m-track-tight)',
+      normal: '0',
+      wide: 'var(--m-track-label)',
+      wider: 'var(--m-track-label)',
+      widest: 'var(--m-track-label)',
+    },
+    borderRadius: {
+      none: '0',
+      sm: 'var(--m-r-control)',
+      DEFAULT: 'var(--m-r-control)',
+      md: 'var(--m-r-control)',
+      lg: 'var(--m-r-control)',
+      xl: 'var(--m-r-control)',
+      '2xl': 'var(--m-r-control)',
+      '3xl': 'var(--m-r-control)',
+      full: 'var(--m-r-control)',
+      // A real circle: the profile picture and the round controls on a photograph.
+      round: 'var(--m-r-round)',
+    },
+    boxShadow: {
+      none: 'none',
+    },
     extend: {
       colors: {
         page: token('--color-bg'),
@@ -116,6 +181,7 @@ export default {
         info: token('--color-info'),
         scrim: token('--color-scrim'),
         'on-scrim': token('--color-on-scrim'),
+        'on-accent': token('--color-on-accent'),
         accent: {
           DEFAULT: token('--color-accent'),
           text: token('--color-accent-text'),
