@@ -44,6 +44,7 @@ export default function ShareButton({
     label,
     className,
     icon = true,
+    qrCodes = 0,
 }: {
     id: number;
     kind: ShareKind;
@@ -60,6 +61,8 @@ export default function ShareButton({
     className?: string;
     /** The share symbol before the word; off where the button is about who can see, not about sending. */
     icon?: boolean;
+    /** Printed QR codes for the current link: taking it back asks first (see ShareDialog). */
+    qrCodes?: number;
 }) {
     const t = useTranslations('Share');
     const [open, setOpen] = useState(false);
@@ -99,6 +102,7 @@ export default function ShareButton({
                     linkUrl={linkUrl}
                     onlyMe={onlyMe}
                     ownUrl={ownUrl}
+                    qrCodes={qrCodes}
                     onClose={() => setOpen(false)}
                 />
             )}

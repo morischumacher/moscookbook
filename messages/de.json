@@ -292,7 +292,8 @@
     "noUsersHint": "Neue Menschen kommen über eine Einladung dazu.",
     "noBackupYetDetail": "Eingerichtet wird sie mit dem Geheimnis CRON_SECRET in den Vercel-Einstellungen.",
     "technicalDetails": "Technische Einzelheiten",
-    "listSortLabel": "Sortieren"
+    "listSortLabel": "Sortieren",
+    "toPackages": "Paket einspielen"
   },
   "RecipeForm": {
     "altNew": "Neue Zutat – wird beim Speichern angelegt",
@@ -799,7 +800,8 @@
     "done": "Fertig",
     "failed": "Das hat nicht geklappt.",
     "stageAdmins": "Nur Admins",
-    "stageAdminsBody": "Nur wer Admin ist, liest es. Der Haushalt sieht es nicht – nicht in der Liste, nicht in der Suche, nicht in Sammlungen –, es gibt keinen Link und es ist nicht öffentlich."
+    "stageAdminsBody": "Nur wer Admin ist, liest es. Der Haushalt sieht es nicht – nicht in der Liste, nicht in der Suche, nicht in Sammlungen –, es gibt keinen Link und es ist nicht öffentlich.",
+    "backToCollection": "Zurück zur Sammlung"
   },
   "Errors": {
     "title": "Fehler",
@@ -1955,5 +1957,53 @@
     "tooLong": "Höchstens {max} Zeichen.",
     "range": "Diese Zahl passt hier nicht.",
     "format": "Das Format passt nicht."
+  },
+  "Qr": {
+    "goneTitle": "Dieser Code gilt nicht mehr",
+    "goneBody": "Wer ihn ausgedruckt hat, hat den Link dahinter zurückgezogen oder erneuert. Frag am besten direkt nach dem Rezept.",
+    "goneLogin": "Anmelden",
+    "button": "QR-Code",
+    "title": "QR-Code für diese Sammlung",
+    "warning": "Wer den Code hat, sieht die Sammlung mit allen Rezepten darin – auch die privaten, auch in einem Jahr. Stellst du die Sammlung zurück auf „Haushalt“, gelten alle gedruckten Codes nicht mehr.",
+    "failed": "Der Code ließ sich nicht erzeugen.",
+    "making": "Code wird erzeugt…",
+    "form": "Form",
+    "form_label": "Etikett",
+    "form_plain": "Nur der Code",
+    "caption": "Text darunter",
+    "captionHint": "Höchstens {max} Zeichen. Leer: kein Text.",
+    "showKind": "„Sammlung“ darüber zeigen",
+    "kind": "Sammlung",
+    "logo": "Auster in der Mitte",
+    "size": "Größe des Codes",
+    "sizeCm": "{cm} cm",
+    "sizeHint": "Seitenlänge des Codes; das Etikett ist etwas größer.",
+    "downloadSvg": "SVG herunterladen",
+    "downloadPng": "PNG herunterladen",
+    "print": "Drucken",
+    "printTitle": "QR-Code",
+    "sharedHint": "Per Link geteilt: Alle Rezepte in dieser Sammlung sind über den Link und seine QR-Codes lesbar – auch die privaten.",
+    "revokeTitle": "Den Link wirklich zurückziehen?",
+    "revokeBody": "Es gibt gedruckte QR-Codes für diesen Link. Sie gelten danach nicht mehr – auch nicht, wenn du später einen neuen Link anlegst.",
+    "revokeConfirm": "Zurückziehen",
+    "revokeCancel": "Abbrechen"
+  },
+  "Package": {
+    "title": "Paket einspielen",
+    "intro": "Sammlungen mit ihren Rezepten aus einer Datei – jede bekommt einen Freigabe-Link und einen QR-Code. Rezepte, die schon da sind, werden nur hineingelegt, nie verändert.",
+    "chooseFile": "Datei wählen",
+    "noFile": "Keine Datei gewählt",
+    "unreadable": "Diese Datei ist kein Paket: {problem}",
+    "fromFile": "neu aus der Datei",
+    "pickNone": "– Rezept wählen –",
+    "explainLay": "Neu angelegt werden bis zu {recipes} Rezepte (fertig, privat). Eine Sammlung, deren Titel es schon gibt, bleibt, wie sie ist.",
+    "lay": "{count, plural, one {Eine Sammlung anlegen} other {# Sammlungen anlegen}}",
+    "laying": "Wird angelegt…",
+    "failed": "Das Paket ließ sich nicht einspielen.",
+    "done": "Fertig. {recipes, plural, =0 {Kein neues Rezept} one {Ein neues Rezept} other {# neue Rezepte}}.",
+    "statusCreated": "angelegt, mit Freigabe-Link und QR-Code",
+    "statusExists": "gab es schon, nicht verändert",
+    "missing": "{count, plural, one {ein Platz leer} other {# Plätze leer}}",
+    "toLabels": "Die Etiketten druckst du auf der Seite jeder Sammlung unter „QR-Code“."
   }
 }

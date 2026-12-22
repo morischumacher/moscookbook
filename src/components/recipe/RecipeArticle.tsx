@@ -180,7 +180,7 @@ export default async function RecipeArticle({
     const altCards = new Map(
         (altIds.length ? await prisma.ingredientItem.findMany({ where: { id: { in: altIds } }, select: { id: true, de: true, en: true, infoDe: true, infoEn: true, aboutDe: true, aboutEn: true } }) : []).map((card) => [card.id, card])
     );
-    // A row that names another recipe of ours links to it, even if nobody linked it by hand (Loop 3, lib/recipeAutoLink).
+    // A row that names another recipe of ours links to it, even if nobody linked it by hand (Loop 4, lib/recipeAutoLink).
     // Only inside the cookbook, like the hand-made link, and only for rows without one – the hand-made link wins.
     const rows = mode === 'private' ? await withAutoLinks(written.ingredients, written.id, written.language ?? 'de', isAdmin) : written.ingredients;
     const extras = recipe.translated && recipe.stale ? undefined : rowExtras(rows, recipe.ingredients.length, locale, mode === 'private', isAdmin, altCards);

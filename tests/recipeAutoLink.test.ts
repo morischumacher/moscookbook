@@ -2,8 +2,8 @@ import { suite, equal } from './harness';
 import { autoLinks, type LinkCandidate } from '../src/lib/recipeAutoLink';
 
 /**
- * Loop 3 (Moritz, 2026-12-21): an ingredient that is the name of a recipe in the cookbook links to it. Written
- * before the code; the cases are the rules in loop/LOOP-3.md T1.
+ * Loop 4 (Moritz, 2026-12-21): an ingredient that is the name of a recipe in the cookbook links to it. Written
+ * before the code; the cases are the rules in loop/LOOP-4.md T1.
  */
 export default function recipeAutoLinkTests() {
     const c = (

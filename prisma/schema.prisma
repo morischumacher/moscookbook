@@ -9,22 +9,22 @@ datasource db {
 }
 
 model User {
-  id             Int        @id @default(autoincrement())
-  email          String     @unique
+  id              Int       @id @default(autoincrement())
+  email           String    @unique
   /// Written from firstName and lastName by fullName(); the display name
   /// everything else reads. Kept as its own column so that no read site has
   /// to know how the two parts join.
-  name           String
-  firstName      String     @default("")
-  lastName       String     @default("")
-  password       String
-  admin          Boolean    @default(false)
+  name            String
+  firstName       String    @default("")
+  lastName        String    @default("")
+  password        String
+  admin           Boolean   @default(false)
   /// Sealed into the session cookie at sign-in and compared on every request.
   /// Raising it ends every session this person has: a password change or
   /// reset, a demotion, "sign out everywhere". The cookie is stateless, so
   /// without this a stolen or left-behind one stayed valid for its full
   /// fourteen days whatever happened to the account.
-  sessionVersion Int        @default(0)
+  sessionVersion  Int       @default(0)
   /// Set once the address has been confirmed by following a mailed link.
   /// Null means unconfirmed, which is allowed — registration is by invitation,
   /// so the address is an identifier before it is a credential. It only
@@ -34,8 +34,8 @@ model User {
   /// `email` only when the link mailed to it is followed, so a typo never
   /// takes the account's address away — sign-in and "forgot password" keep
   /// using the old one until then.
-  pendingEmail   String?
-  passkeys       Passkey[]
+  pendingEmail    String?
+  passkeys        Passkey[]
   /// Whether the password still signs in (PLAN L-7). Switched off by the
   /// person once a passkey exists; then sign-in, "forgot password" and reset
   /// refuse the password, and the last passkey cannot be removed. Only an
@@ -60,14 +60,14 @@ model User {
   tokens         AuthToken[]
   shoppingLists  ShoppingList[]
   shoppingShares ShoppingListMember[]
-  shoppingBuys   ShoppingItem[] @relation("ShoppingBuyer")
+  shoppingBuys   ShoppingItem[]       @relation("ShoppingBuyer")
   posts          Post[]
   cookEntries    CookEntry[]
   tickets        Ticket[]
   ratings        Rating[]
   favorites      Favorite[]
-  invitesCreated Invite[]   @relation("InviteCreatedBy")
-  invitesUsed    Invite[]   @relation("InviteUsedBy")
+  invitesCreated Invite[]             @relation("InviteCreatedBy")
+  invitesUsed    Invite[]             @relation("InviteUsedBy")
 }
 
 /// A single-use registration link.
@@ -122,22 +122,22 @@ model AuthToken {
 /// decides whether it becomes a recipe. See src/lib/capture.ts for why the
 /// collecting, the parsing and the deciding are kept apart.
 model Capture {
-  id     Int     @id @default(autoincrement())
+  id     Int    @id @default(autoincrement())
   /// url | text | image
   kind   String
   /// youtube | instagram | tiktok | web | note | photo
   source String
 
-  sourceUrl String?
+  sourceUrl     String?
   /// Whatever was shared, kept verbatim so a capture survives a parser that
   /// cannot yet read it and can be retried once the parser improves.
-  rawText   String?
-  imageUrl  String?
+  rawText       String?
+  imageUrl      String?
   /// Further screenshots of the same share (a post and its comments),
   /// read together with the first in one AI call. In our picture store.
   moreImageUrls String[] @default([])
   /// What the sender typed alongside the share.
-  note      String?
+  note          String?
 
   /// new | ready | needsWork | failed | published
   /// rules | rules+ai | ai — how this draft came to exist.
@@ -166,7 +166,6 @@ model Capture {
   processedAt DateTime?
 
   @@index([status, createdAt])
-
   /// Postgres does not index the referencing side of a foreign key, so
   /// deleting a recipe scanned this table to find the captures pointing at it.
   @@index([recipeId])
@@ -187,21 +186,21 @@ model CaptureToken {
 /// bug are one row with a count. See src/lib/errorReport.ts for why this is in
 /// the database rather than in a monitoring service.
 model ErrorLog {
-  id          Int      @id @default(autoincrement())
+  id          Int           @id @default(autoincrement())
   /// Same problem, same fingerprint.
-  fingerprint String   @unique
+  fingerprint String        @unique
   /// client | server
   source      String
   message     String
   stack       String?
   /// The path it happened on, without the query string.
   path        String?
-  count       Int      @default(1)
+  count       Int           @default(1)
   /// Seen by the server, or reported by somebody signed in. Only these are
   /// tasks by themselves (lib/workAuto): anybody can post a client report.
-  trusted     Boolean  @default(false)
-  firstSeenAt DateTime @default(now())
-  lastSeenAt  DateTime @default(now())
+  trusted     Boolean       @default(false)
+  firstSeenAt DateTime      @default(now())
+  lastSeenAt  DateTime      @default(now())
   /// Set when it has been dealt with; the list hides these.
   resolvedAt  DateTime?
   /// Screenshots the admin attached to show what it looked like.
@@ -221,12 +220,12 @@ model ErrorLog {
 /// Writing a post never requires a recipe, and never requires the AI import
 /// either: it is a title and some Markdown.
 model Post {
-  id          Int       @id @default(autoincrement())
-  title       String
-  slug        String    @unique
+  id       Int     @id @default(autoincrement())
+  title    String
+  slug     String  @unique
   /// Markdown, same as a recipe's method.
-  body        String
-  imageUrl    String?
+  body     String
+  imageUrl String?
 
   /// Null while it is a draft. A draft is visible to its author in the admin
   /// area and nowhere else.
@@ -237,7 +236,7 @@ model Post {
   /// A different question from `publishedAt`, which says whether the entry is
   /// finished and shows in the blog at all. This one is the third stage of
   /// sharing: private, secret link, open web.
-  isPublic    Boolean   @default(false)
+  isPublic Boolean @default(false)
 
   /// The recipes and collections this entry is about, in the order they
   /// were listed. An entry used to belong to at most one recipe; writing about
@@ -246,20 +245,20 @@ model Post {
   recipes     PostRecipe[]
   collections PostCollection[]
 
-  authorId    Int?
-  author      User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorId Int?
+  author   User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
 
   /// The public link, exactly as on a recipe. See Recipe.shareToken.
-  shareToken  String?   @unique
+  shareToken String? @unique
 
   /// Search columns, the same shape as a recipe's. Written by searchFields()
   /// in src/lib/searchText.ts, never by hand.
-  searchTitle String    @default("")
-  searchBody  String    @default("")
+  searchTitle  String                   @default("")
+  searchBody   String                   @default("")
   searchVector Unsupported("tsvector")?
 
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([publishedAt])
   @@index([isPublic])
@@ -295,10 +294,10 @@ model Post {
 /// one tap with nothing in front of it — because the fact is the part that
 /// otherwise does not get recorded.
 model CookEntry {
-  id        Int      @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-  recipeId  Int
-  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  recipeId Int
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
 
   /// Nullable, and set to null rather than cascading when an account goes.
   ///
@@ -307,20 +306,19 @@ model CookEntry {
   /// every entry, notes included — and that false premise was quietly deleting
   /// real contributions from a shared page. An entry is a contribution, like
   /// the photograph always was, and it outlives the account as "Someone".
-  userId    Int?
-  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
-  cookedAt  DateTime @default(now())
+  cookedAt DateTime @default(now())
 
   /// Short on purpose. A paragraph about a recipe is an entry on the blog.
-  note      String?
+  note String?
 
-  photos    CookEntryPhoto[]
+  photos CookEntryPhoto[]
 
   /// "When was this last cooked", newest first — and the home page's
   /// "not made in a while" order.
   @@index([recipeId, cookedAt])
-
   /// One person's own cooking, newest first; also what stops a deleted account
   /// from scanning the whole table to null its rows.
   @@index([userId, cookedAt])
@@ -333,39 +331,39 @@ model CookEntry {
 /// three to be three separate evenings — which is the duplication this whole
 /// merge exists to remove.
 model CookEntryPhoto {
-  id        Int       @id @default(autoincrement())
-  url       String
+  id  Int    @id @default(autoincrement())
+  url String
 
   /// The order somebody arranged them in, not the order they uploaded.
-  position  Int       @default(0)
+  position Int @default(0)
 
-  entryId   Int
-  entry     CookEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  entryId Int
+  entry   CookEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
 
-  createdAt DateTime  @default(now())
+  createdAt DateTime @default(now())
 
   @@index([entryId, position])
 }
 
 model Recipe {
-  id           Int        @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   title        String
-  slug         String     @unique
+  slug         String   @unique
   /// Free words, lower case, plus the diet tags "vegetarian" and "vegan".
   /// See lib/tags.ts.
-  tags         String[]   @default([])
+  tags         String[] @default([])
   description  String?
-  instructions String     // Markdown content
+  instructions String // Markdown content
   /// Tips & notes, markdown like the method; "" when there are none.
-  tips         String     @default("")
-  views        Int        @default(0)
+  tips         String   @default("")
+  views        Int      @default(0)
   nationality  String?
   category     String?
   servings     Int?
   prepMinutes  Int?
   cookMinutes  Int?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   /// Whether this recipe's own address works for somebody with no account.
   ///
@@ -385,7 +383,7 @@ model Recipe {
   /// Default false, which is the only safe default: a recipe added next month
   /// is private until somebody decides otherwise, rather than public until
   /// somebody notices.
-  isPublic     Boolean    @default(false)
+  isPublic Boolean @default(false)
 
   /// Imported and tidied up, but not yet one of this cookbook's own recipes.
   ///
@@ -400,18 +398,18 @@ model Recipe {
   /// having to un-publish itself, revoke its share link and disappear from
   /// collections other people can see — a lot of machinery for an act nobody
   /// asked for. Making one again from the source is the honest alternative.
-  isDraft      Boolean    @default(false)
+  isDraft Boolean @default(false)
 
   /// A finished recipe only the admins see — not the household, no share
   /// link, never public. Set in the recipe form; see lib/recipeVisibility.ts
   /// for every place it is filtered out.
-  onlyMe       Boolean    @default(false)
+  onlyMe Boolean @default(false)
 
   /// The public link, or null when the recipe is only for people who are
   /// logged in. Unguessable rather than a flag on the normal address: a secret
   /// URL can be handed to one person and withdrawn again without renaming the
   /// recipe, and revoking is setting this back to null.
-  shareToken   String?    @unique
+  shareToken String? @unique
 
   /// Search columns. Written by searchFields() in src/lib/searchText.ts, never
   /// by hand: they hold the recipe's own wording plus an ae/oe/ue spelling of
@@ -419,35 +417,35 @@ model Recipe {
   /// Every category and cuisine the recipe belongs to, the first one being
   /// `category` / `nationality` above. A trigger (migration 0041) keeps the
   /// single columns and these lists in step, whichever a writer touches.
-  categories   String[]   @default([])
-  cuisines     String[]   @default([])
+  categories String[] @default([])
+  cuisines   String[] @default([])
   /// How hot: 0 not at all, 1–3 chillies.
-  spiciness    Int        @default(0)
+  spiciness  Int      @default(0)
   /// The language it was written in, "de" or "en"; null for a recipe from
   /// before anybody asked. See lib/recipeTranslation.ts.
-  language     String?
+  language   String?
 
-  searchTitle  String     @default("")
-  searchBody   String     @default("")
+  searchTitle String @default("")
+  searchBody  String @default("")
 
   /// Maintained by Postgres from the two columns above. Prisma has no tsvector
   /// type, so it is declared Unsupported and queried through raw SQL; nothing
   /// writes to it.
   searchVector Unsupported("tsvector")?
 
-  images         Image[]
-  ratings        Rating[]
-  favorites      Favorite[]
-  ingredients    Ingredient[] @relation("RecipeRows")
+  images       Image[]
+  ratings      Rating[]
+  favorites    Favorite[]
+  ingredients  Ingredient[]        @relation("RecipeRows")
   /// Rows of other recipes that use this one as an ingredient ("Kimchi" in Kimchi-Pfannkuchen).
-  usedIn         Ingredient[] @relation("LinkedRecipe")
-  captures       Capture[]
-  menuItems      MenuItem[]
-  revisions      RecipeRevision[]
-  posts          PostRecipe[]
-  cookEntries    CookEntry[]
-  collections    CollectionRecipe[]
-  translations   RecipeTranslation[]
+  usedIn       Ingredient[]        @relation("LinkedRecipe")
+  captures     Capture[]
+  menuItems    MenuItem[]
+  revisions    RecipeRevision[]
+  posts        PostRecipe[]
+  cookEntries  CookEntry[]
+  collections  CollectionRecipe[]
+  translations RecipeTranslation[]
 
   /// This table had no index at all beyond the two unique columns and the
   /// search vector, while being the table everything sorts and groups by.
@@ -478,35 +476,34 @@ model Recipe {
 /// parser reads a line differently than intended; the structured columns are
 /// what make scaling, a shopping list and searching by ingredient possible.
 model Ingredient {
-  id          Int     @id @default(autoincrement())
-  recipeId    Int
-  recipe      Recipe  @relation("RecipeRows", fields: [recipeId], references: [id], onDelete: Cascade)
-  position    Int
+  id             Int             @id @default(autoincrement())
+  recipeId       Int
+  recipe         Recipe          @relation("RecipeRows", fields: [recipeId], references: [id], onDelete: Cascade)
+  position       Int
   /// 200 for "200 g"; 0.5 for "1/2"; null for "Salz"
-  quantity    Float?
+  quantity       Float?
   /// Upper bound of a range: "2-3 EL" is quantity 2, quantityMax 3
-  quantityMax Float?
+  quantityMax    Float?
   /// "g", "EL", "cups" — null when the line has no unit
-  unit        String?
+  unit           String?
   /// The ingredient itself, without quantity or unit
-  name        String
+  name           String
   /// Exactly what the author typed in the amount field
-  raw         String  @default("")
+  raw            String          @default("")
   /// The heading this ingredient is listed under ("Für den Teig"), or null
   /// for a recipe with one list. Ingredients of one section are consecutive.
-  section     String?
+  section        String?
   /// Which ingredient of the cookbook's catalogue this is (lib/ingredientCatalog).
-  itemId      Int?
-  item        IngredientItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemId         Int?
+  item           IngredientItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
   /// The cards of its alternatives ("Rinderfilet oder Hüfte": Hüfte's), each an ingredient of its own.
-  altItemIds  Int[]   @default([])
+  altItemIds     Int[]           @default([])
   /// Another recipe of the cookbook this row is: "Kimchi" in a Kimchi-Pfannkuchen.
   linkedRecipeId Int?
-  linkedRecipe   Recipe? @relation("LinkedRecipe", fields: [linkedRecipeId], references: [id], onDelete: SetNull)
+  linkedRecipe   Recipe?         @relation("LinkedRecipe", fields: [linkedRecipeId], references: [id], onDelete: SetNull)
 
   @@unique([recipeId, position])
   @@index([itemId])
-
   /// A B-tree on the name, for exact and prefix lookups.
   ///
   /// It cannot serve "what can I make with what I have", which asks
@@ -521,11 +518,11 @@ model Ingredient {
 }
 
 model Image {
-  id  Int    @id @default(autoincrement())
-  url String
+  id       Int    @id @default(autoincrement())
+  url      String
   /// The order the author arranged them in. Reading by id instead would
   /// reshuffle a gallery every time one picture was replaced.
-  position Int @default(0)
+  position Int    @default(0)
 
   recipeId Int
   recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
@@ -543,7 +540,6 @@ model Rating {
   createdAt DateTime @default(now())
 
   @@unique([userId, recipeId])
-
   /// The unique index above leads with userId, so it cannot serve a lookup by
   /// recipe — and every rating-sorted page, every average, and the cascade
   /// behind every recipe deletion is a lookup by recipe.
@@ -559,7 +555,6 @@ model Favorite {
   createdAt DateTime @default(now())
 
   @@unique([userId, recipeId])
-
   /// Same reason as Rating: deleting a recipe cascades through this table, and
   /// without recipeId leading, that is a sequential scan every time.
   @@index([recipeId])
@@ -602,31 +597,31 @@ model RateLimit {
 /// sentence with no referent. The same reasoning exempts the capture inbox and
 /// the error log; scripts/check-backup.mjs holds all three with their reasons.
 model Ticket {
-  id         Int       @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
   /// idea | problem | other. A short vocabulary rather than free text, so the
   /// list can be read at a glance, and only three of them because a chooser
   /// with eight options is a form.
-  kind       String
+  kind String
 
-  body       String
+  body String
 
   /// Where they were when they wrote it, as a path. Sent by the page rather
   /// than guessed from a header, and worth more than any amount of "on the
   /// recipe screen, I think" — it is the difference between reproducing a
   /// problem and asking about it.
-  path       String?
+  path String?
 
   /// Who wrote it. Nulled rather than cascaded when an account goes: the
   /// sentence stays useful without the name, and deleting somebody's account
   /// should not delete the reason the tool got better.
-  userId     Int?
-  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   /// Screenshots sent with it.
-  photos     ReportPhoto[]
+  photos ReportPhoto[]
 
-  createdAt  DateTime  @default(now())
+  createdAt DateTime @default(now())
 
   /// Set when it has been dealt with; the list hides these by default, the
   /// same way the error log does.
@@ -648,9 +643,9 @@ model Ticket {
 /// which is most of why it is worth building: "here is the Christmas menu" is a
 /// thing people actually want to send.
 model Collection {
-  id          Int      @id @default(autoincrement())
+  id          Int     @id @default(autoincrement())
   title       String
-  slug        String   @unique
+  slug        String  @unique
   /// Shown under the title. Markdown, as long as it needs to be; the first
   /// paragraph is what a tile shows.
   description String?
@@ -660,17 +655,17 @@ model Collection {
 
   /// Whether this collection's own address answers without a session.
   /// The third stage of sharing, as on a recipe and an entry.
-  isPublic    Boolean  @default(false)
+  isPublic Boolean @default(false)
 
   /// The public link, or null. Same mechanism as a recipe's, deliberately:
   /// one way of making something public is one way of taking it back.
-  shareToken  String?  @unique
+  shareToken String? @unique
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  recipes     CollectionRecipe[]
-  posts       PostCollection[]
+  recipes CollectionRecipe[]
+  posts   PostCollection[]
 
   @@index([createdAt])
   @@index([isPublic])
@@ -684,10 +679,10 @@ model CollectionRecipe {
   collectionId Int
   collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-  recipeId     Int
-  recipe       Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  recipeId Int
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
 
-  position     Int
+  position Int
 
   @@id([collectionId, recipeId])
   @@index([collectionId, position])
@@ -717,20 +712,20 @@ model CollectionRecipe {
 model AiCredential {
   /// anthropic | openai | google. The provider *is* the identity: one key per
   /// provider, and an upsert rather than a second row nobody meant to make.
-  provider   String    @id
+  provider String @id
 
-  secret     String
-  hint       String
+  secret String
+  hint   String
 
   /// Overrides the provider's default model. Null means the default, which is
   /// the only sensible behaviour when model names change faster than releases.
-  model      String?
+  model String?
 
-  enabled    Boolean   @default(true)
+  enabled Boolean @default(true)
 
   /// Ascending, and it is the fallback order: the first enabled provider is
   /// asked, and the next one only if that call fails. Zero is "primary".
-  priority   Int       @default(10)
+  priority Int @default(10)
 
   /// What the last "test" button said. Kept because the useful question is not
   /// whether a key is set but whether it worked, and the answer is worth more
@@ -760,8 +755,8 @@ model AiCredential {
   /// re-open.
   verifiedAt DateTime?
 
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([enabled, priority])
 }
@@ -797,13 +792,13 @@ model AppSetting {
 model SiteProfile {
   /// The hostname, lowercased and without `www.`, so that
   /// `www.example.com/recipes/x` and `example.com/x` share what was learned.
-  host        String   @id
+  host String @id
 
   /// The strategies, validated against `profileSchema` before being written
   /// and again after being read. Stored as text rather than Json because it is
   /// only ever handled as a whole and this keeps the Prisma client's typing
   /// out of the way of a zod schema that is already the source of truth.
-  profile     String
+  profile String
 
   /// The page it was learned from, and by which model. Both are for the
   /// person reading this table later and wondering whether to trust a row.
@@ -813,31 +808,31 @@ model SiteProfile {
 
   /// When it was last used successfully. A profile nobody has used in a year
   /// is a candidate for re-learning even if it has never failed.
-  usedAt      DateTime?
+  usedAt DateTime?
 
   /// Consecutive imports where the profile produced a draft the scoring
   /// refused. Reset to zero on every success, because a site that returns a
   /// bad page once is not a site that has been redesigned.
-  failures    Int      @default(0)
+  failures Int @default(0)
 
   /// Set once `failures` passes the threshold. A stale profile is not deleted
   /// — the next import re-learns and overwrites it, and until then the row is
   /// the record of what the site used to look like.
-  stale       Boolean  @default(false)
+  stale Boolean @default(false)
 
   /// Why it was last refused, for the diagnose script and for anyone asking
   /// why a site suddenly costs a model call again.
-  lastError   String?
+  lastError String?
 
-  updatedAt   DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
   @@index([stale, usedAt])
 }
 
 /// A recipe an entry is about. See `Post.recipes`.
 model PostRecipe {
-  postId   Int
-  post     Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId Int
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   recipeId Int
   recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
@@ -850,13 +845,13 @@ model PostRecipe {
 
 /// A collection an entry is about. See `Post.collections`.
 model PostCollection {
-  postId       Int
-  post         Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId Int
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   collectionId Int
   collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
 
-  position     Int
+  position Int
 
   @@id([postId, collectionId])
   @@index([collectionId])
@@ -872,21 +867,21 @@ model PostCollection {
 /// Prisma cannot express: a generated migration that drops
 /// "ShoppingList_one_main" must have that line taken out).
 model ShoppingList {
-  id         Int            @id @default(autoincrement())
-  userId     Int
-  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name       String?
-  createdAt  DateTime       @default(now())
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String?
+  createdAt DateTime @default(now())
 
   /// A link that lets somebody without an account see the list and tick
   /// things off — the person who is actually in the shop. Null when not shared.
-  shareToken String?        @unique
+  shareToken  String? @unique
   /// Whether the link may add lines as well as tick them.
-  shareCanAdd Boolean       @default(true)
+  shareCanAdd Boolean @default(true)
 
-  items      ShoppingItem[]
-  members    ShoppingListMember[]
-  updatedAt  DateTime       @updatedAt
+  items     ShoppingItem[]
+  members   ShoppingListMember[]
+  updatedAt DateTime             @updatedAt
 
   @@index([userId])
 }
@@ -907,34 +902,34 @@ model ShoppingListMember {
 }
 
 model ShoppingItem {
-  id         Int          @id @default(autoincrement())
-  listId     Int
-  list       ShoppingList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  id     Int          @id @default(autoincrement())
+  listId Int
+  list   ShoppingList @relation(fields: [listId], references: [id], onDelete: Cascade)
 
   /// As it is shown: "Zwiebeln".
-  name       String
+  name      String
   /// What lines are merged on: the name folded to lower case and singular.
-  key        String
+  key       String
   /// 'mass' (g), 'volume' (ml), 'spoon' (ml), 'count:<unit>', or null for an
   /// ingredient with no amount ("Salz"). Lines only merge when this matches.
-  measure    String?
-  amount     Float?
+  measure   String?
+  amount    Float?
   /// Which shelf it is on, for grouping. See lib/shopping.ts.
-  aisle      String
+  aisle     String
   /// The recipes it is for, as titles — shown under the line.
-  sources    String[]     @default([])
-  checked    Boolean      @default(false)
+  sources   String[]        @default([])
+  checked   Boolean         @default(false)
   /// Who on the list is buying it, when the people on it split the shop.
   /// Only the owner or somebody who joined; cleared when they leave.
-  buyerId    Int?
-  buyer      User?        @relation("ShoppingBuyer", fields: [buyerId], references: [id], onDelete: SetNull)
+  buyerId   Int?
+  buyer     User?           @relation("ShoppingBuyer", fields: [buyerId], references: [id], onDelete: SetNull)
   /// The catalogue's ingredient, when the line is one: merged on, and named in the reader's language.
-  itemId     Int?
-  item       IngredientItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemId    Int?
+  item      IngredientItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
   /// How much of it is for which recipe, in the line's unit: [{ s, a }]
   /// (lib/shoppingParts). Empty for a line from before they were kept.
-  parts      Json         @default("[]")
-  createdAt  DateTime     @default(now())
+  parts     Json            @default("[]")
+  createdAt DateTime        @default(now())
 
   @@index([listId, checked])
 }
@@ -1001,7 +996,6 @@ model MenuItem {
   @@index([recipeId])
 }
 
-
 /// A device that may sign in to an account without a password: the public
 /// half of a key pair whose private half never leaves the phone, the laptop
 /// or the password manager. Nothing here is a secret.
@@ -1033,35 +1027,35 @@ model Passkey {
 /// /api/work while open. Not in any backup: it is a to-do list about this
 /// installation, and every snapshot can be made again from its source.
 model WorkItem {
-  id        Int       @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   /// capture | error | ticket
-  kind      String
+  kind         String
   /// The id of the row it was made from — not a relation, because the
   /// snapshot outlives the row.
-  refId     Int
+  refId        Int
   /// What the admin wants looked at, in their words.
-  note      String?
-  data      Json
-  createdAt DateTime  @default(now())
-  closedAt  DateTime?
+  note         String?
+  data         Json
+  createdAt    DateTime  @default(now())
+  closedAt     DateTime?
   /// Why it closed: done | resolved | published | ready | removed.
   closedReason String?
   /// Added by the application (an obvious failure), not by the admin.
-  auto      Boolean   @default(false)
+  auto         Boolean   @default(false)
   /// Taken off the list by the admin. Kept rather than deleted, so an
   /// automatic item that was not wanted does not come straight back.
-  dismissedAt DateTime?
+  dismissedAt  DateTime?
   /// The admin chose to publish the item's photos with it. Off by default:
   /// a screenshot can show more than its sender meant to.
-  withPhotos Boolean   @default(false)
+  withPhotos   Boolean   @default(false)
   /// Reported done by whoever worked on it (an assistant, with the task
   /// key), waiting for the admin to confirm. Cleared when the admin says it
   /// is not done, or when the problem comes back.
-  doneAt    DateTime?
+  doneAt       DateTime?
   /// What was done, in the worker's words.
-  doneNote  String?
+  doneNote     String?
   /// Where: a pull request or commit address.
-  doneRef   String?
+  doneRef      String?
 
   @@unique([kind, refId])
   @@index([closedAt, createdAt])
@@ -1144,21 +1138,21 @@ model AccountSite {
 /// the recipes' rows point at, what the shopping list merges on, what the
 /// ingredient field suggests. See lib/ingredientCatalog and admin → Zutaten.
 model IngredientItem {
-  id          Int          @id @default(autoincrement())
-  de          String       @default("")
-  en          String       @default("")
+  id          Int            @id @default(autoincrement())
+  de          String         @default("")
+  en          String         @default("")
   /// Further German names: "Lauchzwiebel".
-  aliases     String[]     @default([])
+  aliases     String[]       @default([])
   /// Further English names: "Scallion".
-  enAliases   String[]     @default([])
+  enAliases   String[]       @default([])
   /// The folded names (lib/shopping shoppingKey) of de, en and the aliases:
   /// what a new name is matched against.
-  keys        String[]     @default([])
+  keys        String[]       @default([])
   /// The shopping measure it is bought in ("count:bund", "mass" …), and what
   /// one of each other measure is in it ({ "count:": 0.14 }). Null/empty: the
   /// defaults in lib/shoppingParts, or the AI asked once.
   buyMeasure  String?
-  factors     Json         @default("{}")
+  factors     Json           @default("{}")
   /// The shop aisle, set by hand on admin → Zutaten; null: by the rules (lib/shopping aisleOf).
   aisle       String?
   /// The unit it is written in, as the editor's choice ('g', 'tbsp', 'bunch',
@@ -1167,7 +1161,7 @@ model IngredientItem {
   unit        String?
   /// Further kinds of unit it may be written in ("mass", "count:" …), so a
   /// row in one is no conflict.
-  moreUnits   String[]     @default([])
+  moreUnits   String[]       @default([])
   /// Last seen in a recipe or on a shopping list (the daily tidy-up, lib/ingredientDecideDb).
   lastUsedAt  DateTime?
   /// What it is in a few words, for a cook who may not know it ("Gesalzene,
@@ -1180,15 +1174,14 @@ model IngredientItem {
   aboutDe     String?
   aboutEn     String?
   /// Changed by the admin by hand: never tidied away.
-  handEdited  Boolean      @default(false)
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  handEdited  Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
   ingredients Ingredient[]
   shopping    ShoppingItem[]
 
   @@index([keys], type: Gin)
 }
-
 
 /// UNUSED since loop 1 (D3): the ntfy push was removed (Moritz, 2026-12-07); dropping the table is a migration that
 /// deletes data, so it waits for Moritz (L4). It was:
@@ -1219,4 +1212,31 @@ model ActivityEvent {
   sentAt      DateTime?
 
   @@index([sentAt, createdAt])
+}
+
+/// A printed QR code: the short address `/q/<code>` it carries, and what it
+/// opens. LOOP-3.
+///
+/// The code never holds the page or the share token itself, so a printed
+/// label survives a renamed collection, and taking a link back works at once.
+/// It remembers the share token that was current when it was made: a link
+/// taken back and made again is a new token, and old labels stay invalid —
+/// otherwise "revoke" would not mean anything for paper already handed out.
+///
+/// One per (kind, target, mode, token): asking again gives the same code, so
+/// the same collection never ends up on two different labels.
+model QrLink {
+  id         Int      @id @default(autoincrement())
+  /// Random base62, 8 characters: unguessable, short enough to keep the code small.
+  code       String   @unique
+  /// What it points at. Only "collection" for now; recipes and ingredients follow.
+  kind       String
+  targetId   Int
+  /// "share": opens the share link that was current when the code was made.
+  mode       String
+  /// The share token at creation. Null for a mode that does not use one.
+  shareToken String?
+  createdAt  DateTime @default(now())
+
+  @@unique([kind, targetId, mode, shareToken])
 }

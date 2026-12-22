@@ -26,6 +26,8 @@ const PAGES = {
         '/de/blog',
         '/de/account',
         '/de/tickets',
+        // the "no longer valid" page of a QR code (LOOP-3)
+        '/de/q/zzzzzzzz',
     ],
     admin: [
         '/de/admin',
@@ -38,6 +40,7 @@ const PAGES = {
         '/de/admin/ai',
         '/de/admin/menus/new',
         '/de/admin/collections/new',
+        '/de/admin/packages',
     ],
 };
 

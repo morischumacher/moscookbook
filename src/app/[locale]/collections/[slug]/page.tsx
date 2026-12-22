@@ -14,6 +14,8 @@ import { Link } from '@/i18n/routing';
 import prisma from '@/lib/prisma';
 import { formatDate } from '@/lib/formatDate';
 import BackLink from '@/components/ui/BackLink';
+import CollectionQr from '@/components/collection/CollectionQr';
+import { qrCodesForCollection } from '@/lib/qrLinkDb';
 
 export default async function CollectionPage({
     params,
@@ -46,7 +48,17 @@ export default async function CollectionPage({
     // `publicOnly`: publishing a menu must not publish what is on it.
     const shown = user ? { ...collection, hidden: 0 } : publicOnly(collection);
 
-    const [t, tBlog, tMenus] = await Promise.all([getTranslations('Collections'), getTranslations('Blog'), getTranslations('Menus')]);
+    const [t, tBlog, tMenus, tQr] = await Promise.all([
+        getTranslations('Collections'),
+        getTranslations('Blog'),
+        getTranslations('Menus'),
+        getTranslations('Qr'),
+    ]);
+
+    // Only an admin sees the link, so only an admin is told what it opens and
+    // how many printed codes depend on it.
+    const sharedByLink = Boolean(user?.admin && collection.shareToken);
+    const qrCodes = sharedByLink ? await qrCodesForCollection(collection.id, collection.shareToken) : 0;
 
     // Entries written about this collection, for people with an account — the
     // same "From the blog" a recipe page has, and the other end of an entry's
@@ -81,6 +93,12 @@ export default async function CollectionPage({
                     }
                 />
             </div>
+
+            {sharedByLink && (
+                <p role="note" className="mt-6 rounded-lg border border-line p-3 text-sm text-ink" data-testid="shared-by-link">
+                    {tQr('sharedHint')}
+                </p>
+            )}
 
             <div className="mt-8">
                 <CollectionGrid recipes={shown.recipes} linkTo="recipe" />
@@ -133,8 +151,12 @@ export default async function CollectionPage({
                     }
                     ownUrl={`${getSiteUrl()}/${locale}/collections/${collection.slug}`}
                     mayChange={Boolean(user?.admin)}
+                    qrCodes={qrCodes}
                     className="text-sm text-muted underline underline-offset-4 hover:text-ink"
                 />
+
+                {/* A printed code opens the share link, so it exists only while there is one. */}
+                {sharedByLink && <CollectionQr id={collection.id} title={collection.title} />}
 
                 {user?.admin && (
                     <Link

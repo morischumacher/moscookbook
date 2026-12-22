@@ -121,6 +121,16 @@
   Blog-Titel mit Haarlinie wie die anderen Übersichten; Bild der Sammlungsliste oben bündig.
 - `npm run check` grün.
 
+### It. 8 – `main` hereingemergt (Konflikte in #108)
+- `main` hatte 12 neue Commits (Loop 3 Weihnachtsgeschenke/QR). Konflikte: erzeugte Interaktionskarte (neu erzeugt),
+  `loop/LOOP-3.md` doppelt ⇒ die Rezept-Verlinkung heißt jetzt **Loop 4** (`loop/LOOP-4.md`).
+- Neuer Code von `main` an die Design-Regeln angepasst: `bg-white` am QR (Klasse gibt es nicht mehr ⇒ wäre im Dunkeln
+  nicht weiß gewesen) → `bg-on-scrim`; zwei zentrierte Texte; Druckfenster mit `look-ok`.
+- Test „keine zweite Auster“ fand den abgeschriebenen Pfad in `src/lib/qrSvg.ts` → liest jetzt `momacher-marks.js`.
+- **Bestehende QR-Codes bleiben gültig** (Moritz): Kurzadresse, Weiterleitung, Datenbank unverändert; QR-Bild und
+  Matrix in 12 Vergleichen byte-gleich mit `main`; `check:qr` (30 Varianten) und e2e-gifts (13) grün.
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.

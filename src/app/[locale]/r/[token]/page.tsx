@@ -114,7 +114,7 @@ export default async function SharedRecipePage({
 
     return (
         <>
-            <p className="print:hidden border-b border-line px-4 py-3 text-sm text-muted">
+            <p className="print:hidden border-b border-line px-5 py-3 text-sm text-muted">
                 {tShare('sharedNotice')}{' '}
                 <Link href="/login" className="underline underline-offset-4">
                     {tShare('sharedLogin')}

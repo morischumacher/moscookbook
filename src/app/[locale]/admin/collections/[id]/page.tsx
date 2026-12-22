@@ -14,7 +14,7 @@ export default async function EditCollectionPage({
     const id = Number.parseInt(raw, 10);
     if (!Number.isInteger(id)) notFound();
 
-    const t = await getTranslations('Collections');
+    const [t, tQr] = await Promise.all([getTranslations('Collections'), getTranslations('Qr')]);
 
     const collection: {
         id: number;
@@ -22,6 +22,7 @@ export default async function EditCollectionPage({
         slug: string;
         description: string | null;
         imageUrl: string | null;
+        shareToken: string | null;
         recipes: { recipeId: number }[];
     } | null = await prisma.collection.findUnique({
         where: { id },
@@ -31,6 +32,7 @@ export default async function EditCollectionPage({
             slug: true,
             description: true,
             imageUrl: true,
+            shareToken: true,
             recipes: { orderBy: { position: 'asc' }, select: { recipeId: true } },
         },
     });
@@ -42,6 +44,13 @@ export default async function EditCollectionPage({
     return (
         <main className={`${pageContainer} pb-32`}>
             <h1 className={`${pageTop} ${pageHeading} mb-8`}>{t('editTitle')}</h1>
+
+            {/* Whatever is added here is readable through the link at once (lib/collectionShareRead). */}
+            {collection.shareToken && (
+                <p role="note" className="mb-6 rounded-lg border border-line p-3 text-sm text-ink" data-testid="shared-by-link">
+                    {tQr('sharedHint')}
+                </p>
+            )}
 
             <CollectionForm
                 initial={{

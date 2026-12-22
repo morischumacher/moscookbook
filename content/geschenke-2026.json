@@ -1,0 +1,431 @@
+{
+    "version": 1,
+    "name": "geschenke-2026",
+    "recipes": [
+        {
+            "key": "salzzitronen",
+            "language": "de",
+            "title": "Marokkanische Salzzitronen",
+            "description": "Zitronen in Salz eingelegt: nach ein paar Wochen weich, mild und sehr zitronig. Eine Grundzutat der marokkanischen Küche.",
+            "category": "Vorrat",
+            "nationality": "Marokkanisch",
+            "servings": null,
+            "prepMinutes": 20,
+            "cookMinutes": null,
+            "ingredients": [
+                {
+                    "amount": "6",
+                    "item": "unbehandelte Bio-Zitronen"
+                },
+                {
+                    "amount": "6–12 EL",
+                    "item": "grobes oder feines Meersalz (1–2 EL pro Zitrone)"
+                },
+                {
+                    "amount": "3 EL",
+                    "item": "Meersalz für das Glas (½ EL pro Zitrone)"
+                },
+                {
+                    "amount": "2–3",
+                    "item": "Zitronen für den Saft"
+                }
+            ],
+            "instructions": "1. Ein großes Glas (etwa 1 l) mit kochendem Wasser ausspülen und trocknen lassen. Die Zitronen heiß waschen und trocken reiben.\n\n2. Jede Zitrone von der Spitze her über Kreuz einschneiden, aber nicht ganz durch: unten hält sie zusammen.\n\n3. Die Schnitte aufdrücken und pro Zitrone 1–2 EL Salz hineinfüllen.\n\n4. Die Zitronen fest ins Glas drücken, sodass Saft austritt. Pro Zitrone noch ½ EL Salz dazwischen streuen.\n\n5. Mit dem Saft der übrigen Zitronen auffüllen, bis alles bedeckt ist. Das Glas schließen.\n\n6. Dunkel und kühl etwa 4 Wochen ziehen lassen, in der ersten Woche jeden Tag einmal kurz schütteln oder umdrehen. Fertig sind sie, wenn die Schale weich ist.\n\n7. Angebrochen im Kühlschrank aufbewahren; mit Saft bedeckt halten sie viele Monate.",
+            "tips": "Meist nimmt man nur die Schale: Fruchtfleisch herauslösen, Schale kurz abspülen und fein hacken. Das Mark gibt Schmorgerichten Würze.\n\nIm Glas sind die Zitronen schon fertig gereift.",
+            "translation": {
+                "locale": "en",
+                "title": "Moroccan preserved lemons",
+                "description": "Lemons cured in salt: after a few weeks soft, mellow and intensely lemony. A staple of Moroccan cooking.",
+                "ingredients": [
+                    {
+                        "amount": "6",
+                        "item": "unwaxed organic lemons"
+                    },
+                    {
+                        "amount": "6–12 tbsp",
+                        "item": "coarse or fine sea salt (1–2 tbsp per lemon)"
+                    },
+                    {
+                        "amount": "3 tbsp",
+                        "item": "sea salt for the jar (½ tbsp per lemon)"
+                    },
+                    {
+                        "amount": "2–3",
+                        "item": "lemons for juice"
+                    }
+                ],
+                "instructions": "1. Rinse a large jar (about 1 l) with boiling water and let it dry. Wash the lemons in hot water and rub them dry.\n\n2. Cut each lemon crosswise from the tip, but not all the way through: it stays joined at the bottom.\n\n3. Open the cuts and fill each lemon with 1–2 tbsp salt.\n\n4. Press the lemons firmly into the jar so the juice runs out. Scatter another ½ tbsp salt per lemon between them.\n\n5. Top up with the juice of the other lemons until everything is covered. Close the jar.\n\n6. Leave somewhere dark and cool for about 4 weeks; in the first week shake or turn the jar once a day. They are ready when the peel is soft.\n\n7. Once opened, keep in the fridge; covered in juice they last for many months.",
+                "tips": "Usually only the peel is used: scoop out the flesh, rinse the peel briefly and chop it finely. The flesh adds depth to stews.\n\nThe lemons in your jar are already fully cured."
+            }
+        },
+        {
+            "key": "huhn-salzzitrone",
+            "language": "de",
+            "title": "Hähnchen mit Salzzitronen und Oliven",
+            "description": "Marokkanisch geschmorte Hähnchenkeulen mit Safran, grünen Oliven und Salzzitrone. Dazu Couscous.",
+            "category": "Hauptgericht",
+            "nationality": "Marokkanisch",
+            "servings": 3,
+            "prepMinutes": 20,
+            "cookMinutes": 55,
+            "ingredients": [
+                {
+                    "amount": "4",
+                    "item": "Hähnchenkeulen (Schlegel, zusammen etwa 1,2 kg)"
+                },
+                {
+                    "amount": "½",
+                    "item": "Salzzitrone"
+                },
+                {
+                    "amount": "2",
+                    "item": "Zwiebeln"
+                },
+                {
+                    "amount": "1",
+                    "item": "Knoblauchzehe"
+                },
+                {
+                    "amount": "1 Handvoll",
+                    "item": "frischer Koriander"
+                },
+                {
+                    "amount": "1 Handvoll",
+                    "item": "glatte Petersilie"
+                },
+                {
+                    "amount": "100 g",
+                    "item": "grüne Oliven"
+                },
+                {
+                    "amount": "1 Prise",
+                    "item": "Safran"
+                },
+                {
+                    "amount": "1 TL",
+                    "item": "Kurkuma"
+                },
+                {
+                    "amount": "1 TL",
+                    "item": "Paprika edelsüß"
+                },
+                {
+                    "amount": "1 TL",
+                    "item": "Kreuzkümmel, gemahlen"
+                },
+                {
+                    "amount": "1 TL",
+                    "item": "Koriander, gemahlen"
+                },
+                {
+                    "amount": "",
+                    "item": "Salz"
+                },
+                {
+                    "amount": "",
+                    "item": "Pfeffer"
+                },
+                {
+                    "amount": "20–30 ml",
+                    "item": "Sonnenblumenöl zum Anbraten"
+                },
+                {
+                    "amount": "20 ml",
+                    "item": "Olivenöl"
+                },
+                {
+                    "amount": "50 ml",
+                    "item": "warmes Wasser für den Safran"
+                },
+                {
+                    "amount": "100 ml",
+                    "item": "Wasser zum Ausspülen"
+                }
+            ],
+            "instructions": "1. Den Ofen auf 180 °C vorheizen. Den Safran im warmen Wasser einweichen. Zwiebeln fein würfeln, Knoblauch hacken, Koriander und Petersilie hacken. Die Salzzitrone teilen: das Mark herauslösen, die Schale in feine Streifen schneiden.\n\n2. Die Keulen leicht pfeffern und im Bräter im Sonnenblumenöl von beiden Seiten sehr scharf anbraten. Herausnehmen.\n\n3. Das Olivenöl in den Bräter geben, Knoblauch und Zwiebeln darin anschwitzen. Kurkuma, Paprika, Kreuzkümmel, gemahlenen Koriander und die Hälfte der Kräuter dazugeben und kurz mitrösten.\n\n4. Das Mark der Salzzitrone und das Safranwasser dazugeben. Das Safrangefäß mit dem übrigen Wasser ausspülen und das auch dazugießen. Die Keulen zurück in den Bräter legen und in der Soße schwenken.\n\n5. Mit Deckel bei 180 °C eine halbe Stunde in den Ofen schieben.\n\n6. Den Bräter herausnehmen, die Keulen aus der Soße heben. Oliven, Salzzitronenschale und die übrigen Kräuter in die Soße geben und offen ordentlich aufkochen, bis sie etwas eindickt.\n\n7. Die Keulen zurück in die Soße legen – fertig. Erst jetzt abschmecken und vorsichtig salzen: die Salzzitrone ist salzig.",
+            "tips": "Couscous passt perfekt dazu. Wie auf der Packung angegeben – sonst gilt: Couscous und Wasser oder Brühe im Verhältnis 1:1, salzen, einen Schuss Olivenöl dazu, quellen lassen und mit der Gabel auflockern. Soll er warm auf den Tisch, heißes Wasser oder heiße Brühe nehmen; isst man ihn lieber kalt, kaltes Wasser (dann zugedeckt etwa 30 Minuten quellen lassen).\n\nVorsicht mit Salz: die Salzzitrone ist salzig.",
+            "translation": {
+                "locale": "en",
+                "title": "Chicken with preserved lemon and olives",
+                "description": "Moroccan braised chicken legs with saffron, green olives and preserved lemon. Serve with couscous.",
+                "ingredients": [
+                    {
+                        "amount": "4",
+                        "item": "chicken legs (about 1.2 kg together)"
+                    },
+                    {
+                        "amount": "½",
+                        "item": "preserved lemon"
+                    },
+                    {
+                        "amount": "2",
+                        "item": "onions"
+                    },
+                    {
+                        "amount": "1",
+                        "item": "garlic clove"
+                    },
+                    {
+                        "amount": "1 handful",
+                        "item": "fresh coriander"
+                    },
+                    {
+                        "amount": "1 handful",
+                        "item": "flat-leaf parsley"
+                    },
+                    {
+                        "amount": "100 g",
+                        "item": "green olives"
+                    },
+                    {
+                        "amount": "1 pinch",
+                        "item": "saffron"
+                    },
+                    {
+                        "amount": "1 tsp",
+                        "item": "turmeric"
+                    },
+                    {
+                        "amount": "1 tsp",
+                        "item": "sweet paprika"
+                    },
+                    {
+                        "amount": "1 tsp",
+                        "item": "ground cumin"
+                    },
+                    {
+                        "amount": "1 tsp",
+                        "item": "ground coriander"
+                    },
+                    {
+                        "amount": "",
+                        "item": "salt"
+                    },
+                    {
+                        "amount": "",
+                        "item": "pepper"
+                    },
+                    {
+                        "amount": "20–30 ml",
+                        "item": "sunflower oil for searing"
+                    },
+                    {
+                        "amount": "20 ml",
+                        "item": "olive oil"
+                    },
+                    {
+                        "amount": "50 ml",
+                        "item": "warm water for the saffron"
+                    },
+                    {
+                        "amount": "100 ml",
+                        "item": "water for rinsing"
+                    }
+                ],
+                "instructions": "1. Heat the oven to 180 °C. Soak the saffron in the warm water. Finely dice the onions, chop the garlic, chop the coriander and parsley. Split the preserved lemon: scoop out the flesh and cut the peel into thin strips.\n\n2. Season the chicken legs lightly with pepper and sear them hard on both sides in the sunflower oil in a casserole. Take them out.\n\n3. Add the olive oil to the casserole and soften the garlic and onions. Add turmeric, paprika, cumin, ground coriander and half the herbs and toast briefly.\n\n4. Add the preserved lemon flesh and the saffron water. Rinse the saffron cup with the rest of the water and pour that in too. Put the chicken legs back and turn them in the sauce.\n\n5. Cover and put in the oven at 180 °C for half an hour.\n\n6. Take the casserole out and lift the chicken out of the sauce. Add the olives, the lemon peel and the rest of the herbs and bring the sauce to a good boil, uncovered, until it thickens a little.\n\n7. Return the chicken to the sauce – done. Only now taste and salt carefully: the preserved lemon is salty.",
+                "tips": "Couscous goes perfectly. Follow the packet – otherwise: couscous and water or stock 1:1, add salt and a dash of olive oil, let it swell and fluff with a fork. To serve it warm, use hot water or hot stock; if you would rather eat it cold, use cold water (then cover and leave for about 30 minutes).\n\nGo easy on the salt: the preserved lemon is salty."
+            }
+        },
+        {
+            "key": "furikake",
+            "language": "de",
+            "title": "Furikake",
+            "description": "Japanisches Reisgewürz aus drei gleichen Teilen: gerösteter Sesam, Nori-Staub und knusprig getrocknete Bonitoflocken.",
+            "category": "Gewürz",
+            "nationality": "Japanisch",
+            "servings": null,
+            "prepMinutes": 15,
+            "cookMinutes": 90,
+            "ingredients": [
+                {
+                    "amount": "3 EL",
+                    "item": "weißer Sesam"
+                },
+                {
+                    "amount": "3 EL",
+                    "item": "schwarzer Sesam"
+                },
+                {
+                    "amount": "5",
+                    "item": "Nori-Blätter"
+                },
+                {
+                    "amount": "15 g",
+                    "item": "Bonitoflocken (Katsuobushi)"
+                },
+                {
+                    "amount": "2 EL",
+                    "item": "Sojasauce"
+                },
+                {
+                    "amount": "1 EL",
+                    "item": "Zucker"
+                },
+                {
+                    "amount": "",
+                    "item": "Salz"
+                },
+                {
+                    "amount": "",
+                    "item": "nach Wunsch: Nori in feinen Streifen"
+                }
+            ],
+            "instructions": "1. Furikake besteht aus drei gleichen Teilen. Erster Teil: weißen und schwarzen Sesam in einer trockenen Pfanne rösten, bis er duftet, etwa 3–5 Minuten. Abkühlen lassen.\n\n2. Zweiter Teil: die Nori-Blätter grob zerreißen und im Mixer zu feinem Staub mahlen. Kleine Stückchen dürfen bleiben.\n\n3. Dritter Teil: die Bonitoflocken mit Sojasauce und Zucker in der Pfanne etwa 5 Minuten rösten, bis alles gut vermischt und angeröstet ist.\n\n4. Die Bonitoflocken auf einem Backblech verteilen und bei etwa 50 °C Umluft trocknen, bis sie wirklich knusprig sind und beim Anfassen zerbröseln – je nach Ofen 1 bis 2 Stunden. Ein Geschirrtuch in die Ofentür klemmen, damit die Feuchtigkeit entweichen kann.\n\n5. Die drei Teile mischen und mit Salz nach Geschmack würzen.\n\n6. Wer mehr Biss möchte, mischt ein paar fein geschnittene Nori-Streifen unter (gibt es auch fertig geschnitten). Luftdicht im Glas aufbewahren.",
+            "tips": "Das perfekte Reisgewürz: einfach über heißen Reis streuen. Passt auch auf Avocado-Toast, Rührei, Nudeln, Salat oder Popcorn.",
+            "translation": {
+                "locale": "en",
+                "title": "Furikake",
+                "description": "Japanese rice seasoning in three equal parts: toasted sesame, nori dust and crisp dried bonito flakes.",
+                "ingredients": [
+                    {
+                        "amount": "3 tbsp",
+                        "item": "white sesame seeds"
+                    },
+                    {
+                        "amount": "3 tbsp",
+                        "item": "black sesame seeds"
+                    },
+                    {
+                        "amount": "5",
+                        "item": "nori sheets"
+                    },
+                    {
+                        "amount": "15 g",
+                        "item": "bonito flakes (katsuobushi)"
+                    },
+                    {
+                        "amount": "2 tbsp",
+                        "item": "soy sauce"
+                    },
+                    {
+                        "amount": "1 tbsp",
+                        "item": "sugar"
+                    },
+                    {
+                        "amount": "",
+                        "item": "salt"
+                    },
+                    {
+                        "amount": "",
+                        "item": "optional: nori cut into fine strips"
+                    }
+                ],
+                "instructions": "1. Furikake is three equal parts. Part one: toast the white and black sesame seeds in a dry pan until fragrant, about 3–5 minutes. Let them cool.\n\n2. Part two: tear the nori sheets and blitz them in a blender to a fine dust. A few small pieces are fine.\n\n3. Part three: toast the bonito flakes with soy sauce and sugar in the pan for about 5 minutes, until everything is mixed and lightly toasted.\n\n4. Spread the bonito on a baking tray and dry at about 50 °C fan until truly crisp and crumbling when touched – 1 to 2 hours, depending on the oven. Wedge a tea towel in the oven door so the moisture can escape.\n\n5. Mix the three parts and season with salt to taste.\n\n6. For more bite, stir in some finely cut nori strips (also sold ready-cut). Keep airtight in a jar.",
+                "tips": "The perfect rice seasoning: just sprinkle it over hot rice. Also good on avocado toast, scrambled eggs, noodles, salad or popcorn."
+            }
+        },
+        {
+            "key": "onigiri-furikake",
+            "language": "de",
+            "title": "Onigiri mit Furikake und Umeboshi",
+            "description": "Reisbällchen mit Furikake, in der Mitte eine japanische Salzpflaume.",
+            "category": "Snack",
+            "nationality": "Japanisch",
+            "servings": 3,
+            "prepMinutes": 15,
+            "cookMinutes": 25,
+            "ingredients": [
+                {
+                    "amount": "300 g",
+                    "item": "Sushi-Reis"
+                },
+                {
+                    "amount": "360 ml",
+                    "item": "Wasser"
+                },
+                {
+                    "amount": "3 EL",
+                    "item": "Furikake"
+                },
+                {
+                    "amount": "3",
+                    "item": "Umeboshi (japanische Salzpflaumen)"
+                },
+                {
+                    "amount": "",
+                    "item": "Salz"
+                },
+                {
+                    "amount": "",
+                    "item": "nach Wunsch: Nori-Streifen zum Umwickeln"
+                }
+            ],
+            "instructions": "1. Den Reis waschen, bis das Wasser klar bleibt. Mit dem Wasser aufkochen, zugedeckt bei kleiner Hitze 12 Minuten garen und 10 Minuten zugedeckt ruhen lassen.\n\n2. Die Umeboshi entkernen und halbieren.\n\n3. Das Furikake unter den noch warmen Reis mischen.\n\n4. Die Hände anfeuchten und leicht salzen. Eine Handvoll Reis nehmen, eine Mulde drücken, ein Stück Umeboshi hineinlegen und mit etwas Reis bedecken.\n\n5. Den Reis mit beiden Händen fest zu einem Dreieck formen. Nach Wunsch mit einem Nori-Streifen umwickeln. Ergibt etwa 6 Onigiri.",
+            "tips": "Onigiri schmecken lauwarm oder kalt – gut für unterwegs. In Frischhaltefolie gewickelt halten sie einen Tag.",
+            "translation": {
+                "locale": "en",
+                "title": "Onigiri with furikake and umeboshi",
+                "description": "Rice balls with furikake and a Japanese salted plum in the middle.",
+                "ingredients": [
+                    {
+                        "amount": "300 g",
+                        "item": "sushi rice"
+                    },
+                    {
+                        "amount": "360 ml",
+                        "item": "water"
+                    },
+                    {
+                        "amount": "3 tbsp",
+                        "item": "furikake"
+                    },
+                    {
+                        "amount": "3",
+                        "item": "umeboshi (Japanese salted plums)"
+                    },
+                    {
+                        "amount": "",
+                        "item": "salt"
+                    },
+                    {
+                        "amount": "",
+                        "item": "optional: nori strips for wrapping"
+                    }
+                ],
+                "instructions": "1. Rinse the rice until the water runs clear. Bring it to the boil with the water, cover and cook on low heat for 12 minutes, then rest covered for 10 minutes.\n\n2. Stone and halve the umeboshi.\n\n3. Mix the furikake into the still warm rice.\n\n4. Wet your hands and rub them with a little salt. Take a handful of rice, press a hollow into it, put in a piece of umeboshi and cover with a little rice.\n\n5. Press the rice firmly into a triangle with both hands. Wrap with a nori strip if you like. Makes about 6 onigiri.",
+                "tips": "Onigiri are good warm or cold – great for the road. Wrapped in cling film they keep for a day."
+            }
+        }
+    ],
+    "collections": [
+        {
+            "key": "salzzitronen",
+            "title": "Marokkanische Salzzitronen",
+            "description": "Frohe Weihnachten! In deinem Glas sind marokkanische Salzzitronen. Hier steht, wie sie gemacht werden und was man damit kocht.\n\nNimm sie immer, wenn etwas zitronig und frisch schmecken soll – statt frischer Zitrone: in Nudeln, zu jedem Fischgericht, in Salaten und Dressings. Meist reicht die fein gehackte Schale; sie ist salzig, also sparsam nachsalzen.\n\nMerry Christmas! Your jar holds Moroccan preserved lemons. Here is how they are made and what to cook with them.\n\nUse them whenever something should taste lemony and fresh – instead of fresh lemon: in pasta, with any fish, in salads and dressings. Usually the finely chopped peel is enough; it is salty, so go easy on extra salt.",
+            "entries": [
+                {
+                    "recipe": "salzzitronen"
+                },
+                {
+                    "recipe": "huhn-salzzitrone"
+                }
+            ]
+        },
+        {
+            "key": "chilioel",
+            "title": "Crispy Chiliöl",
+            "description": "Frohe Weihnachten! In deinem Glas ist Crispy Chiliöl. Hier steht, wie es gemacht wird und was man damit kocht.\n\nMein Tipp: ein Spiegelei mit Chiliöl – einfach einen Löffel darüber.\n\nMerry Christmas! Your jar holds crispy chilli oil. Here is how it is made and what to cook with it.\n\nMy tip: a fried egg with chilli oil – just spoon some over it.",
+            "entries": [
+                {
+                    "pick": "Crispy Chiliöl"
+                },
+                {
+                    "pick": "Sesame Noodles"
+                }
+            ]
+        },
+        {
+            "key": "furikake",
+            "title": "Furikake",
+            "description": "Frohe Weihnachten! In deinem Glas ist Furikake – das perfekte Reisgewürz: einfach über heißen Reis streuen. Hier steht, wie es gemacht wird, und ein Rezept für Onigiri.\n\nMerry Christmas! Your jar holds furikake – the perfect rice seasoning: just sprinkle it over hot rice. Here is how it is made, and a recipe for onigiri.",
+            "entries": [
+                {
+                    "recipe": "furikake"
+                },
+                {
+                    "recipe": "onigiri-furikake"
+                }
+            ]
+        }
+    ]
+}

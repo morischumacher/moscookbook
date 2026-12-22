@@ -292,7 +292,8 @@
     "noUsersHint": "New people join through an invitation.",
     "noBackupYetDetail": "It is set up with the CRON_SECRET secret in the Vercel settings.",
     "technicalDetails": "Technical details",
-    "listSortLabel": "Sort"
+    "listSortLabel": "Sort",
+    "toPackages": "Lay in a package"
   },
   "RecipeForm": {
     "altNew": "New ingredient – saving adds it",
@@ -799,7 +800,8 @@
     "done": "Done",
     "failed": "That did not work.",
     "stageAdmins": "Admins only",
-    "stageAdminsBody": "Only admins read it. The household does not see it – not in the list, not in search, not in collections – there is no link and it is not public."
+    "stageAdminsBody": "Only admins read it. The household does not see it – not in the list, not in search, not in collections – there is no link and it is not public.",
+    "backToCollection": "Back to the collection"
   },
   "Errors": {
     "title": "Errors",
@@ -1955,5 +1957,53 @@
     "tooLong": "At most {max} characters.",
     "range": "That number does not fit here.",
     "format": "That format does not fit."
+  },
+  "Qr": {
+    "goneTitle": "This code is no longer valid",
+    "goneBody": "Whoever printed it has taken back or renewed the link behind it. Best ask them for the recipe directly.",
+    "goneLogin": "Sign in",
+    "button": "QR code",
+    "title": "QR code for this collection",
+    "warning": "Whoever has the code sees the collection with every recipe in it – the private ones too, and a year from now. Setting the collection back to “Household” makes every printed code invalid.",
+    "failed": "The code could not be made.",
+    "making": "Making the code…",
+    "form": "Form",
+    "form_label": "Label",
+    "form_plain": "Code only",
+    "caption": "Text below",
+    "captionHint": "At most {max} characters. Empty: no text.",
+    "showKind": "Show “Collection” above it",
+    "kind": "Collection",
+    "logo": "Oyster in the middle",
+    "size": "Size of the code",
+    "sizeCm": "{cm} cm",
+    "sizeHint": "Side of the code; the label is a little larger.",
+    "downloadSvg": "Download SVG",
+    "downloadPng": "Download PNG",
+    "print": "Print",
+    "printTitle": "QR code",
+    "sharedHint": "Shared by link: every recipe in this collection can be read through the link and its QR codes – the private ones too.",
+    "revokeTitle": "Really take the link back?",
+    "revokeBody": "There are printed QR codes for this link. They stop working – even if you make a new link later.",
+    "revokeConfirm": "Take it back",
+    "revokeCancel": "Cancel"
+  },
+  "Package": {
+    "title": "Lay in a package",
+    "intro": "Collections with their recipes from one file – each gets a share link and a QR code. Recipes already here are only placed, never changed.",
+    "chooseFile": "Choose file",
+    "noFile": "No file chosen",
+    "unreadable": "This file is not a package: {problem}",
+    "fromFile": "new from the file",
+    "pickNone": "– choose a recipe –",
+    "explainLay": "Up to {recipes} recipes are made (finished, private). A collection whose title already exists is left as it is.",
+    "lay": "{count, plural, one {Make one collection} other {Make # collections}}",
+    "laying": "Making…",
+    "failed": "The package could not be laid in.",
+    "done": "Done. {recipes, plural, =0 {No new recipe} one {One new recipe} other {# new recipes}}.",
+    "statusCreated": "made, with a share link and a QR code",
+    "statusExists": "already there, not changed",
+    "missing": "{count, plural, one {one place empty} other {# places empty}}",
+    "toLabels": "Print the labels from each collection’s page, under “QR code”."
   }
 }

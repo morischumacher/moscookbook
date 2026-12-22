@@ -1,6 +1,6 @@
 /**
  * An ingredient that is another recipe of the cookbook ("Kimchi") links to it – without anyone having to link it by
- * hand (Loop 3, Moritz 2026-12-21). Worked out when the page is read, never written to the database: the link by
+ * hand (Loop 4, Moritz 2026-12-21). Worked out when the page is read, never written to the database: the link by
  * hand (`linkedRecipeId`, the recipe form) stays what it was and wins over this one.
  *
  * Only the same name counts. A part of a word is not the word ("Reis" is not "Klebreis"), a longer name is not the

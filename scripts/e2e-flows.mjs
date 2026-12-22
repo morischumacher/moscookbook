@@ -143,7 +143,7 @@ await flow('Rezept anlegen (Fehler am Ort K6, Eingaben bleiben, kein DoppelauslÃ
     await page.goto(`${BASE}/de/admin/create`, { waitUntil: 'networkidle' });
     await page.getByLabel('Titel', { exact: true }).fill(TITLE);
     await page.getByLabel('Menge 1', { exact: true }).fill('2');
-    // An ingredient that is another recipe of the cookbook: the next flow finds it linked (Loop 3).
+    // An ingredient that is another recipe of the cookbook: the next flow finds it linked (Loop 4).
     await page.getByLabel('Zutat 1', { exact: true }).fill('Laab Gai');
     await page.getByLabel('Zubereitung', { exact: true }).fill('Das Laab Gai anrichten.');
 
@@ -167,7 +167,7 @@ await flow('Rezept anlegen (Fehler am Ort K6, Eingaben bleiben, kein DoppelauslÃ
     expect(await visible(page.getByText(TITLE)), 'the new recipe is not in the list');
 });
 
-await flow('Rezept als Zutat verlinkt (Loop 3, ohne VerknÃ¼pfung von Hand)', admin.page, async () => {
+await flow('Rezept als Zutat verlinkt (Loop 4, ohne VerknÃ¼pfung von Hand)', admin.page, async () => {
     const { page } = admin;
     await page.goto(`${BASE}/de/admin`, { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: TITLE }).first().click();
