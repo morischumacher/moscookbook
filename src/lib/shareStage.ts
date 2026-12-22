@@ -57,6 +57,22 @@ export function stageOf({ isPublic, linkUrl, onlyMe }: ShareState): ShareStage {
 }
 
 /**
+ * The address the share dialog hands over at a stage, and whether only people with an account can open it.
+ *
+ * Moritz, 2026-12-22: whoever presses Share expects a link, also when it is only the household's – then it is simply
+ * the thing's own address, which works for everybody with an account. Only "admins only" has nothing to hand over.
+ */
+export function shareableFor(
+    stage: ShareStage,
+    ownUrl: string,
+    linkUrl: string | null
+): { url: string; membersOnly: boolean } | null {
+    if (stage === 'admins') return null;
+    if (stage === 'link' && linkUrl) return { url: linkUrl, membersOnly: false };
+    return { url: ownUrl, membersOnly: stage === 'household' };
+}
+
+/**
  * What has to happen to get from where it is to where somebody just asked for.
  *
  * Returned as a plan rather than performed, so that the component showing it

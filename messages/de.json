@@ -792,6 +792,7 @@
     "whoCanSee": "Wer das sehen kann",
     "stageHousehold": "Nur der Haushalt",
     "stageHouseholdBody": "Alle mit einem Konto hier. Ein schon herausgegebener Link hört auf zu funktionieren.",
+    "householdLinkHint": "Öffnen kann ihn nur, wer ein Konto bei moscookbook hat.",
     "stageLink": "Wer den Link hat",
     "stageLinkBody": "Eine geheime Adresse ohne Konto. Du kannst sie später zurückziehen – einen verschickten Link bekommst du aber nicht zurück.",
     "stageWeb": "Im offenen Web",
