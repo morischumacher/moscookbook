@@ -135,14 +135,14 @@ function QrSheet({ id, title, onClose }: { id: number; title: string; onClose: (
     return (
         <Sheet title={t('title')} onClose={onClose}>
             <div className="flex flex-col gap-5">
-                <p role="note" className="rounded-lg border border-line p-3 text-sm text-ink">
+                <p role="note" className="border-t border-line py-3 text-sm text-ink">
                     {t('warning')}
                 </p>
 
                 {error && (
                     <p
                         role="alert"
-                        className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
+                        className="border-t-2 border-danger py-3 text-sm text-danger"
                     >
                         {error}
                     </p>

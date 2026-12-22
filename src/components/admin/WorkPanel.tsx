@@ -103,7 +103,7 @@ export default function WorkPanel({ onCount }: { /** How many wait for your conf
             {dialog}
             <p className="mb-6 text-sm leading-relaxed text-muted">{t('explainShort')}</p>
             {actFailed && (
-                <p role="alert" className="mb-4 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p role="alert" className="mb-4 border-t-2 border-danger py-3 text-sm text-danger">
                     {t('actFailed')}
                 </p>
             )}

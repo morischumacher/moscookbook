@@ -173,7 +173,7 @@ export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () 
             <WithAiNote count={lists.withAi} onShow={onShowWork} />
 
             {error && (
-                <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-line bg-danger-surface p-3">
+                <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-danger py-3">
                     <p className="text-sm text-danger">{error}</p>
                 </div>
             )}

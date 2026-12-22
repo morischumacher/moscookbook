@@ -59,7 +59,7 @@ function Verifier() {
     if (state === 'done' || state === 'moved') {
         return (
             <div className="flex flex-col gap-6">
-                <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
+                <p className="border-t border-line py-4 text-sm leading-relaxed">
                     {state === 'moved' ? t('emailMoved') : t('verifyDone')}
                 </p>
                 <Link href="/" className="text-sm underline underline-offset-4">
@@ -71,7 +71,7 @@ function Verifier() {
 
     return (
         <div className="flex flex-col gap-6">
-            <p className="rounded-lg border border-danger-line bg-danger-surface p-4 text-sm text-danger">
+            <p className="border-t-2 border-danger py-3 text-sm text-danger">
                 {state === 'missing' ? t('linkMissing') : state === 'expired' ? t('linkExpired') : t('error')}
             </p>
             <Link href="/" className="text-sm underline underline-offset-4">

@@ -253,7 +253,7 @@ export default function QuickImport({
     };
 
     return (
-        <section className="mb-10 rounded-xl border border-line bg-surface p-4 sm:p-6">
+        <section className="mb-10 border-t border-line py-4 sm:py-6">
             <h2 className="m-heading">
                 {t('heading')}
             </h2>

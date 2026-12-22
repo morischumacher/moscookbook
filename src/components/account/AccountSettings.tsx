@@ -243,8 +243,8 @@ export default function AccountSettings({
                 // A failure is an alert: a status region that appears
                 // together with its words is often not read at all.
                 role={said.good ? 'status' : 'alert'}
-                className={`mt-3 rounded-lg p-3 text-sm ${
-                    said.good ? 'bg-surface text-ink' : 'border border-danger-line bg-danger-surface text-danger'
+                className={`mt-3 py-3 text-sm ${
+                    said.good ? 'border-t border-line text-ink' : 'border-t-2 border-danger text-danger'
                 }`}
             >
                 {said.good && <span aria-hidden="true">✓ </span>}
@@ -549,7 +549,7 @@ export default function AccountSettings({
             </section>
 
             {/* ───────────────────────────────────────────────── the exit */}
-            <section className="mt-12 border-t border-danger-line pt-6">
+            <section className="mt-12 border-t border-line pt-6">
                 <h2 className="m-heading">{t('deleteTitle')}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t('deleteExplain')}</p>
 

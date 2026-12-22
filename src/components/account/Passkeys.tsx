@@ -237,7 +237,7 @@ export default function Passkeys({ email }: { email: string }) {
             {said && (
                 <p
                     role={said.good ? 'status' : 'alert'}
-                    className={`mt-3 rounded-lg p-3 text-sm ${said.good ? 'bg-surface text-ink' : 'border border-danger-line bg-danger-surface text-danger'}`}
+                    className={`mt-3 py-3 text-sm ${said.good ? 'border-t border-line text-ink' : 'border-t-2 border-danger text-danger'}`}
                 >
                     {said.good && <span aria-hidden="true">✓ </span>}
                     {said.text}

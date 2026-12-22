@@ -24,6 +24,11 @@ export default function oysterMarkTests() {
     const glyph = readFileSync('src/components/brand/Oyster.tsx', 'utf8');
     // Moritz, 2026-12-21: rating and loader show the oyster only – the steam belongs to the logo.
     check('the glyph does not draw the steam', !/d=\{STEAM\}/.test(glyph));
+    // Moritz, 2026-12-22: a filled bowl read as a cut-off circle – the glyph is always the line drawing.
+    check(
+        'the glyph never fills the bowl',
+        (glyph.match(/\bfill=/g) ?? []).length === 1 && /fill="none"/.test(glyph) && !/variant/.test(glyph)
+    );
 
     suite('no second oyster drawn anywhere');
     const files: string[] = [];

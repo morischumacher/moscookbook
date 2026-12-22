@@ -95,7 +95,7 @@ export default function BackupPanel() {
     };
 
     return (
-        <section className="mt-12 rounded-xl border border-line p-4 sm:p-6">
+        <section className="mt-12 border-t border-line py-4 sm:py-6">
             <h2 className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('title')}</h2>
             <p className="mt-2 text-sm text-muted">{t('explanation')}</p>
 
@@ -153,7 +153,7 @@ export default function BackupPanel() {
             {message && !error && <p className="mt-4 text-sm">{message}</p>}
 
             {failures.length > 0 && (
-                <div className="mt-4 rounded-lg border border-danger-line bg-danger-surface p-3">
+                <div className="mt-4 border-t-2 border-danger py-3">
                     <p className="text-sm font-semibold text-danger">
                         {t('someFailed', { count: failures.length })}
                     </p>

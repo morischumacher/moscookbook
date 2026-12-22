@@ -49,7 +49,7 @@ export default async function RegisterPage({
             {state === 'valid' ? (
                 <RegisterForm invite={invite as string} firstName={promised.firstName} lastName={promised.lastName} />
             ) : (
-                <div className="mt-8 rounded-lg border border-line p-4">
+                <div className="mt-8 border-t border-line py-4">
                     {/* Three different situations, and the difference matters:
                         arriving with no invitation at all is somebody who needs
                         to be asked for one, while a used or expired invitation

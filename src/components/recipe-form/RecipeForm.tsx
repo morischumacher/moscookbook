@@ -430,7 +430,7 @@ export default function RecipeForm({
             </h1>
 
             {draftFound && (
-                <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-3 text-sm">
+                <div className="mb-6 flex flex-wrap items-center gap-3 border-t border-line py-3 text-sm">
                     <span>{t(draftStale ? 'draftFoundStale' : 'draftFound')}</span>
                     <button type="button" onClick={restoreDraft} className="underline underline-offset-4">
                         {t('restoreDraft')}
@@ -451,7 +451,7 @@ export default function RecipeForm({
                     role="alert"
                     // -mt-2 scroll-mt-24 keeps it clear of the sticky bar when
                     // it is scrolled into view.
-                    className="mb-6 scroll-mt-24 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger"
+                    className="mb-6 scroll-mt-24 border-t-2 border-danger py-3 text-sm text-danger"
                 >
                     {error}
                 </div>

@@ -84,7 +84,7 @@ export default function TranslationPanel({
     const edit = (patch: Partial<RecipeTranslationInput>) => current && onTranslation({ ...current, ...patch });
 
     return (
-        <div className="space-y-4 rounded-xl border border-line p-4">
+        <div className="space-y-4 border-t border-line py-4">
             {dialog}
             <div>
                 <p className={labelClass}>{t('translationHeading')}</p>

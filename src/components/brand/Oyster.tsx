@@ -4,17 +4,14 @@
  * vendor/mos-design/momacher-marks.js, unchanged – without the steam, the tile and the orange square, which belong
  * to the logo only.
  *
- * - `outline`: the drawing as it is – a shell that is empty.
- * - `solid`: the bowl filled, its inner rings cut out of the fill in `cutColor` (whatever is behind it), the steam
- *   is not drawn here at all. A filled shell next to an empty one is how a rating reads.
+ * Always the line drawing, as in the logo – also for a full rating (Moritz, 2026-12-22: a filled bowl without its
+ * steam read as a cut-off circle). Full and empty differ by colour: ink and the control grey (Rating.module.css).
  */
 import { MARKS, STROKE } from '../../../vendor/mos-design/momacher-marks.js';
 
 export interface OysterProps {
-    variant?: 'outline' | 'solid';
     size?: number;
     className?: string;
-    cutColor?: string;
 }
 
 /** The mark, taken apart once: the bowl (first, closed sub-path), the rings inside it, the steam above it. */
@@ -33,13 +30,7 @@ export const STEAM = others.filter((p) => startY(p) < 11.5).join('');
  */
 export const GLYPH_VIEWBOX = '3.5 6.75 17 17';
 
-export default function Oyster({
-    variant = 'outline',
-    size = 24,
-    className,
-    cutColor = 'var(--color-bg)',
-}: OysterProps) {
-    const solid = variant === 'solid';
+export default function Oyster({ size = 24, className }: OysterProps) {
     return (
         <svg
             viewBox={GLYPH_VIEWBOX}
@@ -51,8 +42,8 @@ export default function Oyster({
             focusable="false"
         >
             <g fill="none" stroke="currentColor" strokeWidth={STROKE} strokeLinecap="square">
-                <path d={BOWL} fill={solid ? 'currentColor' : 'none'} />
-                <path d={RINGS} stroke={solid ? cutColor : 'currentColor'} />
+                <path d={BOWL} />
+                <path d={RINGS} />
             </g>
         </svg>
     );

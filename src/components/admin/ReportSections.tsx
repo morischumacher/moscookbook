@@ -97,7 +97,7 @@ export function KindBadge({ children, strong = false }: { children: ReactNode; s
     return (
         <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                strong ? 'bg-danger-surface text-danger' : 'bg-surface text-muted'
+                strong ? 'font-semibold text-danger' : 'text-muted'
             }`}
         >
             {children}

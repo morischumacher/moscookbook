@@ -267,13 +267,13 @@ export default function AiKeys() {
     return (
         <>
             {error && (
-                <p className="mb-6 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p className="mb-6 border-t-2 border-danger py-3 text-sm text-danger">
                     {error}
                 </p>
             )}
 
             {!canStore && (
-                <p className="mb-6 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p className="mb-6 border-t-2 border-danger py-3 text-sm text-danger">
                     {t('cannotStore')}
                 </p>
             )}
@@ -335,7 +335,7 @@ export default function AiKeys() {
             </label>
 
             {current && (
-                <div className="rounded-lg border border-line p-4">
+                <div className="border-t border-line py-4">
                     {/*
                         The gate, said before anything else on the card.
 
@@ -346,13 +346,13 @@ export default function AiKeys() {
                         no key existed at all.
                     */}
                     {current.origin === 'row' && !current.verified && (
-                        <p className="mb-3 rounded border border-line bg-surface p-2 text-sm">
+                        <p className="mb-3 border-t border-line py-2 text-sm">
                             {t('notVerified')}
                         </p>
                     )}
 
                     {current.unreadable && (
-                        <p className="mb-3 rounded border border-danger-line bg-danger-surface p-2 text-sm text-danger">
+                        <p className="mb-3 border-t-2 border-danger py-3 text-sm text-danger">
                             {t('unreadable')}
                         </p>
                     )}

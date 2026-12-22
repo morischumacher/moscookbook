@@ -52,7 +52,7 @@ export default function ForgotPage() {
 
             {sent ? (
                 <div className="flex flex-col gap-6">
-                    <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
+                    <p className="border-t border-line py-4 text-sm leading-relaxed">
                         {t('forgotSent')}
                     </p>
                     <Link href="/login" className="text-sm underline underline-offset-4">
@@ -64,7 +64,7 @@ export default function ForgotPage() {
                     <p className={lead}>{t('forgotIntro')}</p>
 
                     {error && (
-                        <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                        <p role="alert" className="border-t-2 border-danger py-3 text-sm text-danger">
                             {error}
                         </p>
                     )}

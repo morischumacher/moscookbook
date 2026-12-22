@@ -47,7 +47,7 @@ export default async function EditCollectionPage({
 
             {/* Whatever is added here is readable through the link at once (lib/collectionShareRead). */}
             {collection.shareToken && (
-                <p role="note" className="mb-6 rounded-lg border border-line p-3 text-sm text-ink" data-testid="shared-by-link">
+                <p role="note" className="mb-6 border-t border-line py-3 text-sm text-ink" data-testid="shared-by-link">
                     {tQr('sharedHint')}
                 </p>
             )}

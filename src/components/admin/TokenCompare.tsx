@@ -47,7 +47,7 @@ export default function TokenCompare({ captureId }: { captureId: number }) {
     const x = (value: number) => 8 + (value / top) * (width - 16);
 
     return (
-        <div className="mt-3 rounded-xl border border-line p-3 text-sm">
+        <div className="mt-3 border-t border-line py-3 text-sm">
             <p>
                 {t('own', { tokens: number(comparison.own), calls: calls.length })}
                 {comparison.median !== null && (

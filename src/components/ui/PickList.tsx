@@ -103,7 +103,7 @@ export default function PickList({
                                     type="button"
                                     onClick={() => onChange(value.filter((id) => id !== option.id))}
                                     aria-label={t('remove', { title: option.title })}
-                                    className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-danger-surface hover:text-danger"
+                                    className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-danger"
                                 >
                                     ×
                                 </button>

@@ -95,7 +95,7 @@ export default async function CollectionPage({
             </div>
 
             {sharedByLink && (
-                <p role="note" className="mt-6 rounded-lg border border-line p-3 text-sm text-ink" data-testid="shared-by-link">
+                <p role="note" className="mt-6 border-t border-line py-3 text-sm text-ink" data-testid="shared-by-link">
                     {tQr('sharedHint')}
                 </p>
             )}

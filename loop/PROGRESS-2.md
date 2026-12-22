@@ -27,12 +27,12 @@
 | A6 | erledigt | It. 1: `check:contrast` löst über `momacher.css` auf, neue Paare; rot gesehen (ink-3 auf band 4,49) |
 | B1 | erledigt | It. 1: `tools/check-look.ts` unverändert + `scripts/check-look.mjs` (Klassen, Selbstprobe); rot gesehen |
 | B2 | erledigt | It. 1: `npm run check` grün inkl. aller E2E |
-| C1 | teils | Kopf (Zeichen + Name, aktiver Reiter orange, Ecken), Fuß (Wortmarke). Mobiles Menü noch alt |
-| C2 | offen | |
-| C3 | teils | It. 3: Überschriften, Zeiten, Schritte |
-| C4 | offen | |
-| C5 | teils | It. 3: Feldbeschriftungen |
-| C6 | teils | It. 2: `.m-empty` |
+| C1 | erledigt | It. 1/5/6: Kopf = Zeichen + Name + Haarlinie (immer), aktiver Reiter orange (Desktop + Handymenü), Fuß mit Wortmarke, ein Rand |
+| C2 | erledigt | It. 1/5/6: Liste ohne Karten (Kachel ohne Foto = Bildfläche + Titel darunter), Wörter statt Emojis, Suche/Filter ein Rand, Leer = `.m-empty` |
+| C3 | erledigt | It. 3/5/10: `.m-heading`, Zeiten als Wertezeile, Schritte Mono, Bewertung Linien-Auster, Kochmodus-Kopf + Fortschritt (hell/dunkel) |
+| C4 | erledigt | It. 4/5/7: Menüs + Sammlungen als `.m-list`, Teilen ohne Kasten, Einkaufsliste: Neue-Liste-Feld, Rückgängig bündig |
+| C5 | erledigt | It. 3/6/11: Feldbeschriftungen wie `.m-field`, Knöpfe nach System, Konto-Abschnitte `.m-heading`, Hinweise mit Haarlinie statt Kasten |
+| C6 | erledigt | It. 2/11: leer `.m-empty`, lädt = Lader L2 (Auster), Fehler wie `.m-alert` (26 Kästen umgestellt, Regel `kasten` in check-look) |
 | D1 | erledigt | Bilder `loop/bilder-2/`, Moritz: „passt“ (2026-12-21) |
 | D2 | erledigt | R1 2/12/6 → R2 0/5/7 (Blocker/Mittel/Klein) |
 | D3 | erledigt | E2E axe 0 + Überlauf (Ersatzschrift) 390/1280 hell/dunkel grün |
@@ -142,6 +142,14 @@
 - **Für die Homebase:** `apps.json` nennt die App noch „Cookbook“ (Moritz entscheidet dort).
 - `npm run check` grün.
 
+### It. 10 – Bewertung als Linien-Auster (Moritz, 2026-12-22: „kein Fehler, nur unglücklich“)
+- Die volle Bewertung füllte die Schale – ohne Dampf sah das wie ein abgeschnittener Kreis aus. Jetzt überall die
+  Linien-Auster des Logos: voll = Tinte, leer = Grau (Kachel, Rezeptseite, alle Größen). Variante `solid` entfernt.
+- Warum niemand es sah: die Fake-Daten hatten keine Bewertung ⇒ keine Bildmatrix, kein Prüfer zeigte je eine volle
+  Auster. Seed bekommt eine Fake-Bewertung (4, vom Fake-Admin); Test „Glyphe füllt nie“ (erste Fassung zu weich,
+  Gegenprobe nachgeschärft, dann rot). Bild: `loop/bilder-2/bewertung-linie.png`.
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
@@ -168,3 +176,41 @@
    Dunkelmodus (Kontrollzentrum).
 3. Zum Home-Bildschirm hinzufügen: das neue Icon (weiße Kachel, Auster mit Dampf, oranges Quadrat).
 4. Erfolg: alles liest sich, nichts läuft seitlich über, die Austern in Bewertung und Lader sind ohne Dampf.
+
+### It. 11 – C-Punkte nachgeprüft und abgeschlossen (Moritz: „warum sind C1–C6 noch offen?“)
+- Die Tabelle war seit It. 3 nicht nachgezogen. Beim Nachprüfen gegen den Code fehlte wirklich noch C6/C5:
+  Fehler standen in rosa Kästen, Hinweise in umrandeten Karten. Jetzt `.m-alert`-Form (rote Linie oben, Text) bzw.
+  Haarlinie; neue Regel `kasten` in `check-look` (Selbstprobe rot/grün), Ausnahmen: Dialoge, Code-Blöcke,
+  Umschalter, schwebende Menüs, Editor-Vorschauen. Admin mit umgestellt, weil die Regel dort anschlug.
+- Login-Fehler, Konto, Registrieren als Bild angesehen.
+
+## Retro (Entwurf, 2026-12-22 – Moritz ergänzt)
+- **Wo musste geraten werden?** (1) Wie das Design in Tailwind/TSX gilt – der Skill kennt nur CSS/Svelte ⇒ Skala im
+  Tailwind-Config ersetzt + eigene Klassen-Prüfung. (2) „Gleiche Auster wie im Logo“: erst mit Dampf, dann ohne, dann
+  ohne Füllung – drei Runden für eine Geschmacksfrage, die ein Bild **im echten Kontext** (bewertete Kachel) früh
+  geklärt hätte. (3) Name: Loop 1 hatte „Cookbook“ entschieden, Moritz will „moscookbook“ – alte Entscheidung nicht
+  noch einmal gezeigt.
+- **Was fand das Prüfsignal?** Kontrast (ink-3 auf band 4,49), Überlauf mit Ersatzschrift (2×), axe im Dunkeln
+  (Menükarten-Logo), Lader-Reihenfolge, Namensreste (2), handgezeichnete Auster im QR-Code, `bg-white` aus neuem Code.
+  Die UI-Prüfer fanden Rand, Hierarchie, Karten-Look – nichts davon fand eine automatische Prüfung.
+- **Was fand es nicht?** Die gefüllte Bewertungs-Auster: die Fake-Daten hatten keine Bewertung, also kein Bild davon.
+  ⇒ Bildmatrix braucht jeden sichtbaren Zustand in den Fake-Daten (jetzt: Bewertung im Seed).
+- **Runden:** UI-Prüfer R1 2/12/6 → R2 0/5/7 (Blocker/Mittel/Klein); Abbruch nach R2 mit 0 Blockern.
+- **Prozess:** Gegenprobe per `git stash` auf unsauberem Stand ⇒ Konflikt, Arbeit fast verloren (Lektion schon im
+  Skill – trotzdem passiert). Ein PR wurde gemergt, während noch gepusht wurde ⇒ Nachtrag-PR #110.
+
+## Nächste Schleife (Vorschlag)
+- Abnahme am iPhone (D4) + was dabei auffällt; dann `apps.json`-Name in der Homebase und die Vorschläge oben
+  (check-look für TSX, Lader-Zeiten-Token, ink-3 auf band) als Homebase-Schleife.
+
+## Lektionen für den Skill `loop-engineering` (Push aus dieser Sitzung verweigert – zum Übernehmen)
+- `[software]` **Bildmatrix braucht jeden sichtbaren Zustand in den Fake-Daten** (Bewertung, Fotos, leere Listen):
+  was der Seed nicht hat, sieht kein Prüfer (Cookbook Loop 2: gefüllte Bewertungs-Auster erst Moritz aufgefallen).
+- `[alle]` **Alte Entscheidungen bei einer Design-/Marken-Schleife noch einmal zeigen** (Name, Zeichen): Loop 1 hatte
+  „Cookbook“ entschieden, Moritz wollte „moscookbook“ – erst nach dem Merge bemerkt.
+- `[software]` **Ein Design-System für CSS gilt in Tailwind nur, wenn die Skala ersetzt wird** (nicht erweitert) und
+  eine Klassen-Prüfung Palette, freie Werte und Schatten sperrt; dann fängt die Prüfung auch neuen Code anderer
+  Schleifen (`bg-white` im QR-Code nach dem Merge).
+- `[software]` **Gegenprobe auf sauberem Stand** – wiederholt verletzt (Stash-Konflikt); vor der Gegenprobe committen.
+- `[alle]` **Vor dem Push prüfen, ob der PR noch offen ist** – sonst landet ein Commit nach dem Merge und braucht einen
+  Nachtrag-PR.

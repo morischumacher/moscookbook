@@ -437,7 +437,7 @@ export default function IngredientCatalog() {
                                     const de = a.de || b.de;
                                     const en = a.en || b.en;
                                     return (
-                                        <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
+                                        <li key={`d-${pair.a}-${pair.b}`} className="border-t border-line py-4">
                                             <p className="font-mono text-xs uppercase tracking-wide text-faint">{t('qTranslation')}</p>
                                             <p className="mt-1 text-sm">{t('qTranslationExplain', { de, en })}</p>
                                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -462,7 +462,7 @@ export default function IngredientCatalog() {
                                     );
                                 }
                                 return (
-                                    <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
+                                    <li key={`d-${pair.a}-${pair.b}`} className="border-t border-line py-4">
                                         <p className="font-mono text-xs uppercase tracking-wide text-faint">{t('qSame')}</p>
                                         <p className="mt-1 text-sm text-muted">{t('qSameExplain')}</p>
                                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -689,7 +689,7 @@ function PendingUnit({ question, locale, handlers }: { question: UnitQuestion; l
     const chip = 'min-h-11 rounded-full border border-control bg-page px-3 text-xs text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-faint';
     const key = `ai-u-${question.itemId}-${question.family}`;
     return (
-        <li className="rounded-xl border border-line bg-surface p-3">
+        <li className="border-t border-line py-3">
             <p className="flex items-center gap-1.5 text-sm font-medium text-warning">
                 <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-current" />
                 {t('pendingUnit', { unit })}
@@ -962,7 +962,7 @@ function ItemRow({
                 {dirty && !de.trim() && !en.trim() && <p className="text-xs text-faint">{t('nameNeeded')}</p>}
                 {/* Why it did not save, at the button: another card has the name — merge into it — or what went wrong. */}
                 {problem && (
-                    <div role="alert" className="rounded-xl border border-line bg-surface p-3 text-sm">
+                    <div role="alert" className="border-t border-line py-3 text-sm">
                         {'clash' in problem ? (
                             <>
                                 <p className="text-warning">{t('saveClash', { name: (locale === 'de' ? problem.clash.de || problem.clash.en : problem.clash.en || problem.clash.de) })}</p>

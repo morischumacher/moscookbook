@@ -257,7 +257,7 @@ export default function ShareDialog({
                 </div>
 
                 {askRevoke && (
-                    <div role="alert" className="mt-4 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                    <div role="alert" className="mt-4 border-t-2 border-danger py-3 text-sm text-danger">
                         <p className="font-semibold">{tQr('revokeTitle')}</p>
                         <p className="mt-1">{tQr('revokeBody')}</p>
                         <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -272,7 +272,7 @@ export default function ShareDialog({
                 )}
 
                 {error && (
-                    <p role="alert" className="mt-4 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                    <p role="alert" className="mt-4 border-t-2 border-danger py-3 text-sm text-danger">
                         {error}
                     </p>
                 )}

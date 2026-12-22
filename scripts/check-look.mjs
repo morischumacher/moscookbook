@@ -69,6 +69,13 @@ export function checkLine(code) {
         if (/gradient/.test(value)) hits.push('verlauf');
         if (/^(shadow|drop-shadow)$/.test(prefix)) hits.push('schatten');
     }
+    // Errors are a red rule with words (.m-alert), not a tinted box; a note is a hairline, not a card (Loop 2).
+    if (/(?<![\w:-])(bg-danger-surface|border-danger-line)(?![\w-])/.test(code)) hits.push('kasten');
+    if (
+        /(?<![\w:-])rounded(-[a-z0-9]+)? border border-line (bg-[a-z]+ )?p-\d/.test(code) &&
+        !/dialog-enter|<pre\b|role="group"|\b(fixed|absolute)\b|\bprose\b/.test(code)
+    )
+        hits.push('kasten');
     // One gutter (--m-gutter, 1.25 rem = px-5): a page container or a full-bleed row with px-4/-mx-4 is 4 px off.
     if (/\bcontainer mx-auto\b/.test(code) && /(?<![\w:-])px-4(?![\w-])/.test(code)) hits.push('abstand');
     if (/(?<![\w:-])-mx-4(?![\w-])/.test(code)) hits.push('abstand');
@@ -137,12 +144,16 @@ export const SELF_TEST = [
     ['<main className="container mx-auto max-w-2xl px-4 pb-32">', 'abstand'],
     ['<div className="-mx-4 flex gap-2">', 'abstand'],
     ['<div className="bg-black/[0.04] text-gray-500">', 'farbe'],
+    ['<p className="rounded-lg border border-danger-line bg-danger-surface p-3">', 'kasten'],
+    ['<p className="rounded-lg border border-line p-4 text-sm">', 'kasten'],
 ];
 export const SELF_GOOD = [
     '<p className="text-sm text-muted rounded shadow-none">',
     '<div className="pb-[max(var(--m-s4),env(safe-area-inset-bottom))] max-w-[34rem]">',
     'style={{ width: size, height: size, padding: 0 }}',
     '<span className="font-[inherit] top-[calc(var(--m-target)+var(--m-s4))]">',
+    '<div className="dialog-enter w-full rounded-xl border border-line bg-page p-5">',
+    '<p className="border-t-2 border-danger py-3 text-sm text-danger">',
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
