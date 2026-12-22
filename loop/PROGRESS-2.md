@@ -176,3 +176,22 @@
    Dunkelmodus (Kontrollzentrum).
 3. Zum Home-Bildschirm hinzufügen: das neue Icon (weiße Kachel, Auster mit Dampf, oranges Quadrat).
 4. Erfolg: alles liest sich, nichts läuft seitlich über, die Austern in Bewertung und Lader sind ohne Dampf.
+
+## Retro (Entwurf, 2026-12-22 – Moritz ergänzt)
+- **Wo musste geraten werden?** (1) Wie das Design in Tailwind/TSX gilt – der Skill kennt nur CSS/Svelte ⇒ Skala im
+  Tailwind-Config ersetzt + eigene Klassen-Prüfung. (2) „Gleiche Auster wie im Logo“: erst mit Dampf, dann ohne, dann
+  ohne Füllung – drei Runden für eine Geschmacksfrage, die ein Bild **im echten Kontext** (bewertete Kachel) früh
+  geklärt hätte. (3) Name: Loop 1 hatte „Cookbook“ entschieden, Moritz will „moscookbook“ – alte Entscheidung nicht
+  noch einmal gezeigt.
+- **Was fand das Prüfsignal?** Kontrast (ink-3 auf band 4,49), Überlauf mit Ersatzschrift (2×), axe im Dunkeln
+  (Menükarten-Logo), Lader-Reihenfolge, Namensreste (2), handgezeichnete Auster im QR-Code, `bg-white` aus neuem Code.
+  Die UI-Prüfer fanden Rand, Hierarchie, Karten-Look – nichts davon fand eine automatische Prüfung.
+- **Was fand es nicht?** Die gefüllte Bewertungs-Auster: die Fake-Daten hatten keine Bewertung, also kein Bild davon.
+  ⇒ Bildmatrix braucht jeden sichtbaren Zustand in den Fake-Daten (jetzt: Bewertung im Seed).
+- **Runden:** UI-Prüfer R1 2/12/6 → R2 0/5/7 (Blocker/Mittel/Klein); Abbruch nach R2 mit 0 Blockern.
+- **Prozess:** Gegenprobe per `git stash` auf unsauberem Stand ⇒ Konflikt, Arbeit fast verloren (Lektion schon im
+  Skill – trotzdem passiert). Ein PR wurde gemergt, während noch gepusht wurde ⇒ Nachtrag-PR #110.
+
+## Nächste Schleife (Vorschlag)
+- Abnahme am iPhone (D4) + was dabei auffällt; dann `apps.json`-Name in der Homebase und die Vorschläge oben
+  (check-look für TSX, Lader-Zeiten-Token, ink-3 auf band) als Homebase-Schleife.
