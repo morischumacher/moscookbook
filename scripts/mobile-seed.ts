@@ -81,6 +81,14 @@ async function main() {
     }
     // A collection and a menu with something in them, so the checks see more than the empty state.
     const recipe = await prisma.recipe.findUnique({ where: { slug: 'laab-gai' }, select: { id: true } });
+    // A rating, so the pictures show a rated recipe – a full oyster had never been seen before (Loop 2, 2026-12-22).
+    if (recipe) {
+        await prisma.rating.upsert({
+            where: { userId_recipeId: { userId: admin.id, recipeId: recipe.id } },
+            update: {},
+            create: { userId: admin.id, recipeId: recipe.id, value: 4 },
+        });
+    }
     if (recipe && !(await prisma.collection.findUnique({ where: { slug: 'thai-abend' } }))) {
         await prisma.collection.create({
             data: {

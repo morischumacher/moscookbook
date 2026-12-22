@@ -132,10 +132,10 @@ export default function Rating({
 
         const shape = (
             <span className={styles.oyster}>
-                <Oyster variant="outline" size={drawnSize} className={styles.empty} />
+                <Oyster size={drawnSize} className={styles.empty} />
                 {fill > 0 && (
                     <span className={styles.fill} style={{ width: `${fill * 100}%` }}>
-                        <Oyster variant="solid" size={drawnSize} className={styles.full} />
+                        <Oyster size={drawnSize} className={styles.full} />
                     </span>
                 )}
             </span>

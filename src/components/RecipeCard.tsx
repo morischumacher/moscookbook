@@ -165,7 +165,7 @@ export default function RecipeCard({
                                     here. The whole reason this moved off the
                                     photograph is that on a photograph it was not.
                                 */}
-                                <Oyster variant="solid" size={22} />
+                                <Oyster size={22} />
                                 <span className="text-xs font-semibold leading-none">
                                     {averageLabel}
                                 </span>

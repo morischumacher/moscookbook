@@ -142,6 +142,14 @@
 - **Für die Homebase:** `apps.json` nennt die App noch „Cookbook“ (Moritz entscheidet dort).
 - `npm run check` grün.
 
+### It. 10 – Bewertung als Linien-Auster (Moritz, 2026-12-22: „kein Fehler, nur unglücklich“)
+- Die volle Bewertung füllte die Schale – ohne Dampf sah das wie ein abgeschnittener Kreis aus. Jetzt überall die
+  Linien-Auster des Logos: voll = Tinte, leer = Grau (Kachel, Rezeptseite, alle Größen). Variante `solid` entfernt.
+- Warum niemand es sah: die Fake-Daten hatten keine Bewertung ⇒ keine Bildmatrix, kein Prüfer zeigte je eine volle
+  Auster. Seed bekommt eine Fake-Bewertung (4, vom Fake-Admin); Test „Glyphe füllt nie“ (erste Fassung zu weich,
+  Gegenprobe nachgeschärft, dann rot). Bild: `loop/bilder-2/bewertung-linie.png`.
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.
