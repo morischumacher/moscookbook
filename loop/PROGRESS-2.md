@@ -184,6 +184,13 @@
   Umschalter, schwebende Menüs, Editor-Vorschauen. Admin mit umgestellt, weil die Regel dort anschlug.
 - Login-Fehler, Konto, Registrieren als Bild angesehen.
 
+### It. 12 – Filterleisten brechen um (Moritz am iPhone, 2026-12-22)
+- Der Pfeil-Knopf lag über dem halb abgeschnittenen nächsten Chip. Moritz wählte: Umbruch, keine Pfeile.
+- `ScrollRail` mit `wrap` (Filter auf der Startseite, Admin-Filter) bricht jetzt auf jeder Breite um – kein seitliches
+  Rollen, keine Pfeile, keine Ausblendung. Reiter (`wrap={false}`: Einkaufslisten, Admin-Navigation) rollen weiter.
+- E2E „Filter umbrechen“ ersetzt „Leisten mit Pfeil“: keine Leiste rollt, kein Chip über dem Rand, kein Pfeil, und
+  mindestens eine Leiste bricht wirklich um (sonst bewiese der Test nichts). Gegenprobe mit alter Leiste rot.
+
 ## Retro (Entwurf, 2026-12-22 – Moritz ergänzt)
 - **Wo musste geraten werden?** (1) Wie das Design in Tailwind/TSX gilt – der Skill kennt nur CSS/Svelte ⇒ Skala im
   Tailwind-Config ersetzt + eigene Klassen-Prüfung. (2) „Gleiche Auster wie im Logo“: erst mit Dampf, dann ohne, dann

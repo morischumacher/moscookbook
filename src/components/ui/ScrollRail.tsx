@@ -74,6 +74,23 @@ export default function ScrollRail({
     const arrow =
         'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-page text-lg text-ink md:hidden';
 
+    // A row of choices (`wrap`) wraps on every screen: all of them visible, nothing under an arrow (Moritz,
+    // 2026-12-22 – the arrow lay over a cut-off chip). Only a row that must stay one line (tabs, `wrap={false}`)
+    // scrolls sideways, with its fade and arrows.
+    if (wrap) {
+        return (
+            <div className={className}>
+                <Tag
+                    role={Tag === 'nav' || role === null ? undefined : role}
+                    aria-label={label}
+                    className={`flex flex-wrap gap-2 ${railClassName}`}
+                >
+                    {children}
+                </Tag>
+            </div>
+        );
+    }
+
     return (
         <div className={`relative ${className}`}>
             <Tag
@@ -81,9 +98,7 @@ export default function ScrollRail({
                 role={Tag === 'nav' || role === null ? undefined : role}
                 aria-label={label}
                 onScroll={measure}
-                className={`-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-                    wrap ? 'md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]' : ''
-                } ${fade} ${railClassName}`}
+                className={`-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${fade} ${railClassName}`}
             >
                 {children}
             </Tag>
