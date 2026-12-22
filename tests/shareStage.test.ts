@@ -1,6 +1,6 @@
 /** shareStage — the three stages, and what it takes to move between them */
 import { suite, check, equal } from './harness';
-import { stageOf, planFor, isNoop, type ShareState } from '../src/lib/shareStage';
+import { stageOf, planFor, isNoop, shareableFor, type ShareState } from '../src/lib/shareStage';
 
 const household: ShareState = { isPublic: false, linkUrl: null };
 const linked: ShareState = { isPublic: false, linkUrl: 'https://x.test/de/r/abc' };
@@ -93,4 +93,20 @@ export default function shareStageTests() {
     check('and mints one', outLink.mintLink, outLink);
 
     equal('other moves leave it alone', planFor(household, 'web').setOnlyMe, null);
+
+    suite('share dialog: the address it hands over (Moritz, 2026-12-22)');
+    const own = 'https://moscookbook.com/de/recipe/laab-gai';
+    const secret = 'https://moscookbook.com/r/abc';
+    equal('web: its own address, for anybody', shareableFor('web', own, secret), { url: own, membersOnly: false });
+    equal('link: the secret one', shareableFor('link', own, secret), { url: secret, membersOnly: false });
+    equal('household: its own address too – for people with an account', shareableFor('household', own, null), {
+        url: own,
+        membersOnly: true,
+    });
+    equal(
+        'household with a stale secret link still in state: its own address',
+        shareableFor('household', own, secret),
+        { url: own, membersOnly: true }
+    );
+    equal('admins only: no link', shareableFor('admins', own, secret), null);
 }

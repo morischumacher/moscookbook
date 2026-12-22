@@ -792,6 +792,7 @@
     "whoCanSee": "Who can see this",
     "stageHousehold": "Only the household",
     "stageHouseholdBody": "Anybody with an account here. Any link you handed out stops working.",
+    "householdLinkHint": "Only people with a moscookbook account can open it.",
     "stageLink": "Anyone with the link",
     "stageLinkBody": "A secret address that needs no account. You can withdraw it later — but a link you have already sent cannot be unsent.",
     "stageWeb": "On the open web",

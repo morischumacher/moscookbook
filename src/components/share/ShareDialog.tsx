@@ -12,6 +12,7 @@ import ShareIcon from '@/components/ui/ShareIcon';
 import {
     planFor,
     stageOf,
+    shareableFor,
     isNoop,
     type ShareKind,
     type ShareStage,
@@ -87,10 +88,10 @@ export default function ShareDialog({
 
     const stage = stageOf(state);
 
-    // The address that matches where it stands: its own once it is on the web,
-    // the secret one while it is only a link, and nothing at all when it is
-    // the household's — there is nothing to hand over then.
-    const shareable = stage === 'web' ? ownUrl : stage === 'link' ? state.linkUrl : null;
+    // The address that matches where it stands (lib/shareStage): its own on the web and in the household – there for
+    // people with an account – the secret one while it is only a link, and nothing when only the admins read it.
+    const handed = shareableFor(stage, ownUrl, state.linkUrl);
+    const shareable = handed?.url ?? null;
 
     // In, trapped, Escape out, and back to the Share button afterwards.
     useDialogFocus(card, onClose, firstRow);
@@ -279,6 +280,7 @@ export default function ShareDialog({
 
                 {shareable && (
                     <div className="mt-5 flex flex-col gap-3">
+                        {handed?.membersOnly && <p className="text-sm text-muted">{t('householdLinkHint')}</p>}
                         <input
                             type="text"
                             readOnly
