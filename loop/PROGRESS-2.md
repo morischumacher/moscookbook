@@ -195,3 +195,15 @@
 ## Nächste Schleife (Vorschlag)
 - Abnahme am iPhone (D4) + was dabei auffällt; dann `apps.json`-Name in der Homebase und die Vorschläge oben
   (check-look für TSX, Lader-Zeiten-Token, ink-3 auf band) als Homebase-Schleife.
+
+## Lektionen für den Skill `loop-engineering` (Push aus dieser Sitzung verweigert – zum Übernehmen)
+- `[software]` **Bildmatrix braucht jeden sichtbaren Zustand in den Fake-Daten** (Bewertung, Fotos, leere Listen):
+  was der Seed nicht hat, sieht kein Prüfer (Cookbook Loop 2: gefüllte Bewertungs-Auster erst Moritz aufgefallen).
+- `[alle]` **Alte Entscheidungen bei einer Design-/Marken-Schleife noch einmal zeigen** (Name, Zeichen): Loop 1 hatte
+  „Cookbook“ entschieden, Moritz wollte „moscookbook“ – erst nach dem Merge bemerkt.
+- `[software]` **Ein Design-System für CSS gilt in Tailwind nur, wenn die Skala ersetzt wird** (nicht erweitert) und
+  eine Klassen-Prüfung Palette, freie Werte und Schatten sperrt; dann fängt die Prüfung auch neuen Code anderer
+  Schleifen (`bg-white` im QR-Code nach dem Merge).
+- `[software]` **Gegenprobe auf sauberem Stand** – wiederholt verletzt (Stash-Konflikt); vor der Gegenprobe committen.
+- `[alle]` **Vor dem Push prüfen, ob der PR noch offen ist** – sonst landet ein Commit nach dem Merge und braucht einen
+  Nachtrag-PR.
