@@ -96,7 +96,7 @@ export default async function CollectionsPage() {
                         <li key={collection.id}>
                             <Link
                                 href={`/collections/${collection.slug}`}
-                                className="flex items-center gap-4 py-5 transition-opacity hover:opacity-70"
+                                className="flex items-start gap-4 py-5 transition-opacity hover:opacity-70"
                             >
                                 <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface">
                                     {(collection.imageUrl ?? collection.recipes[0]?.recipe.images[0]?.url) && (

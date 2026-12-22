@@ -143,8 +143,9 @@ await flow('Rezept anlegen (Fehler am Ort K6, Eingaben bleiben, kein DoppelauslÃ
     await page.goto(`${BASE}/de/admin/create`, { waitUntil: 'networkidle' });
     await page.getByLabel('Titel', { exact: true }).fill(TITLE);
     await page.getByLabel('Menge 1', { exact: true }).fill('2');
-    await page.getByLabel('Zutat 1', { exact: true }).fill('Eier');
-    await page.getByLabel('Zubereitung', { exact: true }).fill('Die Eier kochen.');
+    // An ingredient that is another recipe of the cookbook: the next flow finds it linked (Loop 3).
+    await page.getByLabel('Zutat 1', { exact: true }).fill('Laab Gai');
+    await page.getByLabel('Zubereitung', { exact: true }).fill('Das Laab Gai anrichten.');
 
     // The server fails once: the error appears at the form, and nothing typed is lost.
     await page.route('**/api/recipes', (route) =>
@@ -164,6 +165,17 @@ await flow('Rezept anlegen (Fehler am Ort K6, Eingaben bleiben, kein DoppelauslÃ
     await page.waitForURL(/\/de\/admin$/, { timeout: 15000 });
     expect(posts === 1, `a double click saved ${posts} times`);
     expect(await visible(page.getByText(TITLE)), 'the new recipe is not in the list');
+});
+
+await flow('Rezept als Zutat verlinkt (Loop 3, ohne VerknÃ¼pfung von Hand)', admin.page, async () => {
+    const { page } = admin;
+    await page.goto(`${BASE}/de/admin`, { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: TITLE }).first().click();
+    await page.waitForURL(/\/recipe\//, { timeout: 15000 });
+    const link = page.locator('section:has(h2:text-is("Zutaten")) a[href$="/recipe/laab-gai"]');
+    expect(await visible(link), 'the ingredient "Laab Gai" is not linked to the recipe Laab Gai');
+    await link.first().click();
+    await page.waitForURL(/\/recipe\/laab-gai$/, { timeout: 15000 });
 });
 
 await flow('Rezept lÃ¶schen (RÃ¼ckfrage am Ort K7)', admin.page, async () => {
