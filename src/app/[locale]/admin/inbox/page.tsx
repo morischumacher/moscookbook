@@ -280,7 +280,7 @@ export default function AdminInboxPage() {
             )}
 
             {error && (
-                <p className="mb-6 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p className="mb-6 border-t-2 border-danger py-3 text-sm text-danger">
                     {error}
                 </p>
             )}
@@ -798,7 +798,7 @@ function CaptureRow({
                             type="button"
                             onClick={fromMenu(onDiscard)}
                             disabled={busy}
-                            className="rounded-lg px-3 py-2 text-left text-danger hover:bg-danger-surface disabled:text-faint"
+                            className="rounded-lg px-3 py-2 text-left text-danger hover:bg-surface disabled:text-faint"
                         >
                             {t('discard')}
                         </button>

@@ -113,7 +113,7 @@ export default function AdminDevicesPage() {
             <PageHeader title={t('title')} intro={t('explanation')} />
 
             {error && (
-                <p className="mb-6 rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p className="mb-6 border-t-2 border-danger py-3 text-sm text-danger">
                     {error}
                 </p>
             )}
@@ -141,7 +141,7 @@ export default function AdminDevicesPage() {
             </div>
 
             {secret && (
-                <div className="mb-10 rounded-lg border border-line p-4">
+                <div className="mb-10 border-t border-line py-4">
                     <p className="text-sm font-bold">{t('secretHeading')}</p>
                     <p className="mt-1 text-sm text-muted">{t('secretWarning')}</p>
                     <code className="mt-3 block overflow-x-auto rounded bg-surface px-3 py-2 font-mono text-sm">
@@ -217,7 +217,7 @@ export default function AdminDevicesPage() {
                             <li>{t('sc1Step1')}</li>
                             <li>
                                 {t('sc1Step2')}
-                                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border border-line p-3">
+                                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-line py-3">
                                     <dt className="text-faint">URL</dt>
                                     <dd className="break-all font-mono">{endpoint}</dd>
                                     <dt className="text-faint">{t('method')}</dt>

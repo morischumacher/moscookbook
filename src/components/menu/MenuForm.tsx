@@ -139,7 +139,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             }}
             className="flex flex-col gap-8"
         >
-            {error && <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">{error}</p>}
+            {error && <p role="alert" className="border-t-2 border-danger py-3 text-sm text-danger">{error}</p>}
 
             <div>
                 <label htmlFor="menu-title" className={label}>{t('fieldTitle')}</label>
@@ -202,7 +202,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                             key={courseIndex}
                             data-drag-row
                             style={courseDrag.rowStyle(courseIndex)}
-                            className="rounded-2xl border border-line bg-page p-3"
+                            className="border-t border-line py-3"
                         >
                             <div className="flex items-end gap-1">
                                 <label className="min-w-0 flex-1">

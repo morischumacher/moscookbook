@@ -167,13 +167,13 @@ export default function PostForm({
             className="flex flex-col gap-8"
         >
             {error && (
-                <p className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                <p className="border-t-2 border-danger py-3 text-sm text-danger">
                     {error}
                 </p>
             )}
 
             {draft.found && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
                     <p className="text-sm text-muted">{t('draftFound')}</p>
                     <div className="flex gap-4 text-sm">
                         <button

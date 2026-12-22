@@ -240,7 +240,7 @@ export default function Cooked({
             {error && (
                 <div
                     role="alert"
-                    className="mb-4 flex items-start gap-3 rounded-xl border border-danger-line bg-danger-surface p-3"
+                    className="mb-4 flex items-start gap-3 border-t-2 border-danger py-3"
                 >
                     <p className="flex-1 text-sm leading-snug text-danger">{error}</p>
                     <button

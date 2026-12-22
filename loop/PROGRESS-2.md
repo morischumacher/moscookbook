@@ -27,12 +27,12 @@
 | A6 | erledigt | It. 1: `check:contrast` löst über `momacher.css` auf, neue Paare; rot gesehen (ink-3 auf band 4,49) |
 | B1 | erledigt | It. 1: `tools/check-look.ts` unverändert + `scripts/check-look.mjs` (Klassen, Selbstprobe); rot gesehen |
 | B2 | erledigt | It. 1: `npm run check` grün inkl. aller E2E |
-| C1 | teils | Kopf (Zeichen + Name, aktiver Reiter orange, Ecken), Fuß (Wortmarke). Mobiles Menü noch alt |
-| C2 | offen | |
-| C3 | teils | It. 3: Überschriften, Zeiten, Schritte |
-| C4 | offen | |
-| C5 | teils | It. 3: Feldbeschriftungen |
-| C6 | teils | It. 2: `.m-empty` |
+| C1 | erledigt | It. 1/5/6: Kopf = Zeichen + Name + Haarlinie (immer), aktiver Reiter orange (Desktop + Handymenü), Fuß mit Wortmarke, ein Rand |
+| C2 | erledigt | It. 1/5/6: Liste ohne Karten (Kachel ohne Foto = Bildfläche + Titel darunter), Wörter statt Emojis, Suche/Filter ein Rand, Leer = `.m-empty` |
+| C3 | erledigt | It. 3/5/10: `.m-heading`, Zeiten als Wertezeile, Schritte Mono, Bewertung Linien-Auster, Kochmodus-Kopf + Fortschritt (hell/dunkel) |
+| C4 | erledigt | It. 4/5/7: Menüs + Sammlungen als `.m-list`, Teilen ohne Kasten, Einkaufsliste: Neue-Liste-Feld, Rückgängig bündig |
+| C5 | erledigt | It. 3/6/11: Feldbeschriftungen wie `.m-field`, Knöpfe nach System, Konto-Abschnitte `.m-heading`, Hinweise mit Haarlinie statt Kasten |
+| C6 | erledigt | It. 2/11: leer `.m-empty`, lädt = Lader L2 (Auster), Fehler wie `.m-alert` (26 Kästen umgestellt, Regel `kasten` in check-look) |
 | D1 | erledigt | Bilder `loop/bilder-2/`, Moritz: „passt“ (2026-12-21) |
 | D2 | erledigt | R1 2/12/6 → R2 0/5/7 (Blocker/Mittel/Klein) |
 | D3 | erledigt | E2E axe 0 + Überlauf (Ersatzschrift) 390/1280 hell/dunkel grün |
@@ -176,6 +176,13 @@
    Dunkelmodus (Kontrollzentrum).
 3. Zum Home-Bildschirm hinzufügen: das neue Icon (weiße Kachel, Auster mit Dampf, oranges Quadrat).
 4. Erfolg: alles liest sich, nichts läuft seitlich über, die Austern in Bewertung und Lader sind ohne Dampf.
+
+### It. 11 – C-Punkte nachgeprüft und abgeschlossen (Moritz: „warum sind C1–C6 noch offen?“)
+- Die Tabelle war seit It. 3 nicht nachgezogen. Beim Nachprüfen gegen den Code fehlte wirklich noch C6/C5:
+  Fehler standen in rosa Kästen, Hinweise in umrandeten Karten. Jetzt `.m-alert`-Form (rote Linie oben, Text) bzw.
+  Haarlinie; neue Regel `kasten` in `check-look` (Selbstprobe rot/grün), Ausnahmen: Dialoge, Code-Blöcke,
+  Umschalter, schwebende Menüs, Editor-Vorschauen. Admin mit umgestellt, weil die Regel dort anschlug.
+- Login-Fehler, Konto, Registrieren als Bild angesehen.
 
 ## Retro (Entwurf, 2026-12-22 – Moritz ergänzt)
 - **Wo musste geraten werden?** (1) Wie das Design in Tailwind/TSX gilt – der Skill kennt nur CSS/Svelte ⇒ Skala im

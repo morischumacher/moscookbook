@@ -66,7 +66,7 @@ function LoginForm() {
         <>
             <form {...fields.formProps} onSubmit={handleSubmit} className="flex flex-col gap-6">
                 {error && (
-                    <p role="alert" className="rounded-lg border border-danger-line bg-danger-surface p-3 text-sm text-danger">
+                    <p role="alert" className="border-t-2 border-danger py-3 text-sm text-danger">
                         {error}
                         {wrong && (
                             <>

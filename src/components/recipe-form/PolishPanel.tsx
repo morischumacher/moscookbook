@@ -121,7 +121,7 @@ export default function PolishPanel({
             {note && <p className="mt-2 text-sm text-muted">{note}</p>}
 
             {suggestion !== null && (
-                <div className="mt-3 rounded-lg border border-line p-3">
+                <div className="mt-3 border-t border-line py-3">
                     <p className="mb-2 text-sm text-muted">{t('polishPreview')}</p>
 
                     {/* The suggestion as text, not in a box that looks like an

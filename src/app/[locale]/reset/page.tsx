@@ -50,7 +50,7 @@ export default async function ResetPage({
                 <ResetForm token={token as string} />
             ) : (
                 <div className="flex flex-col gap-6">
-                    <p className="rounded-lg border border-danger-line bg-danger-surface p-4 text-sm text-danger">
+                    <p className="border-t-2 border-danger py-3 text-sm text-danger">
                         {/* A link with no token at all is a different mistake
                             from a link that has been used: one is a mangled
                             address, the other is a link that did its job. Both

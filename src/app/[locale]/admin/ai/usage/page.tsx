@@ -74,21 +74,21 @@ export default async function TokenUsagePage() {
 
             {/* The three numbers first: how much, how often, and which way. */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-line p-4">
+                <div className="border-t border-line py-4">
                     <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('tileTokens', { days: DAYS })}</p>
                     <p className="mt-1 text-3xl font-extrabold tracking-tight">{shortTokens(tokens, locale)}</p>
                     {change !== null && (
                         <p className="mt-1 text-sm text-muted">{t('change', { change: `${change > 0 ? '+' : ''}${change}` })}</p>
                     )}
                 </div>
-                <div className="rounded-xl border border-line p-4">
+                <div className="border-t border-line py-4">
                     <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('tileCalls')}</p>
                     <p className="mt-1 text-3xl font-extrabold tracking-tight">{number(data.total.calls)}</p>
                     {data.total.calls > 0 && (
                         <p className="mt-1 text-sm text-muted">{t('perCall', { tokens: number(Math.round(tokens / data.total.calls)) })}</p>
                     )}
                 </div>
-                <div className="col-span-2 rounded-xl border border-line p-4 sm:col-span-1">
+                <div className="col-span-2 border-t border-line py-4 sm:col-span-1">
                     <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('tileSplit')}</p>
                     <p className="mt-1 text-lg font-bold">
                         {t('split', { input: shortTokens(data.total.input, locale), output: shortTokens(data.total.output, locale) })}
@@ -122,7 +122,7 @@ export default async function TokenUsagePage() {
                     </ul>
                 )}
 
-                <details className="mt-2 rounded-xl border border-line p-4 text-sm">
+                <details className="mt-2 border-t border-line py-4 text-sm">
                     <summary className="cursor-pointer font-bold">{t('rulesTitle')}</summary>
                     <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
                         <li>{t('rules.free')}</li>
@@ -135,7 +135,7 @@ export default async function TokenUsagePage() {
                 </details>
 
                 {/* The same rules under the names the literature gives them. */}
-                <details className="mt-2 rounded-xl border border-line p-4 text-sm">
+                <details className="mt-2 border-t border-line py-4 text-sm">
                     <summary className="cursor-pointer font-bold">{t('techTitle')}</summary>
                     <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
                         {TECHNIQUES.map((id) => (
