@@ -177,7 +177,14 @@ self.addEventListener('fetch', (event) => {
     const { request } = event;
     const url = new URL(request.url);
 
-    if (!isCacheable(request, url)) return;
+    if (!isCacheable(request, url)) {
+        // Not ours to keep – but the browser has already asked for it (navigation preload), and leaving it alone here
+        // makes it ask again. A sign-in's way back holds a code that works once, so that first answer is the one to use.
+        if (request.mode === 'navigate') {
+            event.respondWith(Promise.resolve(event.preloadResponse).then((response) => response || fetch(request)));
+        }
+        return;
+    }
 
     event.respondWith(
         (async () => {

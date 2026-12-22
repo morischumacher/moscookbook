@@ -57,3 +57,8 @@ tests/oysterMark.test.ts
 src/components/brand/Oyster.tsx
 src/lib/recipeAutoLink.ts
 tests/recipeAutoLink.test.ts
+src/lib/mosLogin.ts
+src/app/api/auth/mos/route.ts
+src/app/api/auth/mos-callback/route.ts
+scripts/e2e-mos.mjs
+tests/mosLogin.test.ts

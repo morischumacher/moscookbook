@@ -1,5 +1,6 @@
 import { SessionOptions } from 'iron-session';
 import { logWarn } from './log';
+import { MOS_ROUND_TRIP_MS } from './mosLogin';
 
 /**
  * Only ever used when running locally without a configured secret.
@@ -68,6 +69,19 @@ export const sessionOptions: SessionOptions = {
         sameSite: 'lax',
         path: '/',
     },
+};
+
+/**
+ * Somebody away signing in with Mo's account (lib/mosLogin), in a cookie of its own: the login page asks for passkeys
+ * in the background, and each of those answers writes the session cookie anew – the attempt in it would be lost.
+ */
+export const mosAttemptOptions: SessionOptions = {
+    get password() {
+        return resolveSessionPassword();
+    },
+    cookieName: process.env.NODE_ENV === 'production' ? '__Host-cookbook_mos' : 'cookbook_mos',
+    ttl: MOS_ROUND_TRIP_MS / 1000,
+    cookieOptions: sessionOptions.cookieOptions,
 };
 
 export interface SessionUser {

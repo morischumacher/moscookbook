@@ -215,6 +215,8 @@
     "inviteExpired": "Diese Einladung ist abgelaufen. Frag Mo nach einem neuen Link.",
     "emailMoved": "Deine neue E-Mail-Adresse ist bestätigt und gilt ab sofort. Die bisherige Adresse wurde informiert.",
     "passkeyLogin": "Mit Passkey anmelden",
+    "mosLogin": "Mit Mo’s Konto anmelden",
+    "mosFailed": "Die Anmeldung mit Mo’s Konto hat nicht geklappt. Nimm Passwort oder Passkey.",
     "nameFromInvite": "Der Name kommt aus deiner Einladung.",
     "wrongCredentials": "E-Mail-Adresse oder Passwort stimmt nicht.",
     "tooMany": "Zu viele Versuche. Warte bitte ein paar Minuten.",

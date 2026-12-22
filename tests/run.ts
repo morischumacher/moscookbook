@@ -77,6 +77,7 @@ import foreignImport from './foreignImport.test';
 import menu from './menu.test';
 import inboxFilter from './inboxFilter.test';
 import socialImport from './socialImport.test';
+import mosLogin from './mosLogin.test';
 import passkeys from './passkeys.test';
 import workItems from './workItems.test';
 import workAuto from './workAuto.test';
@@ -209,6 +210,7 @@ const suites: [string, () => void | Promise<void>][] = [
     ['menu', menu],
     ['inboxFilter', inboxFilter],
     ['socialImport', socialImport],
+    ['mosLogin', mosLogin],
     ['passkeys', passkeys],
     ['workItems', workItems],
     ['workAuto', workAuto],
