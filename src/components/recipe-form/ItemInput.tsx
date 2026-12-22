@@ -150,7 +150,7 @@ export default function ItemInput({
                 className={className + ' w-full'}
             />
             {matches.length > 0 && (
-                <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-line bg-page shadow-lg">
+                <ul id={id} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-line bg-page ">
                     {matches.map((choice, index) => (
                         <li
                             key={choice.kind === 'recipe' ? `recipe-${choice.recipe.id}` : choice.name}

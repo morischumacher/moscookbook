@@ -54,7 +54,7 @@ export default function Gallery({
                 className={
                     hero
                         ? 'relative h-[280px] w-full overflow-hidden bg-surface sm:h-[380px] sm:rounded-2xl'
-                        : 'relative aspect-[4/3] w-full overflow-hidden bg-surface shadow-sm sm:aspect-[16/9] sm:rounded-xl'
+                        : 'relative aspect-[4/3] w-full overflow-hidden bg-surface sm:aspect-[16/9] sm:rounded-xl'
                 }
             >
                 {current ? (
@@ -107,7 +107,7 @@ export default function Gallery({
                                 aria-current={index === selected}
                                 className={`relative block shrink-0 overflow-hidden border-2 transition-colors ${hero ? 'h-11 w-14 rounded-lg' : 'h-16 w-20 rounded-md'
                                     } ${index === selected
-                                        ? hero ? 'border-white' : 'border-ink'
+                                        ? hero ? 'border-on-scrim' : 'border-ink'
                                         // contrast-ok: a thumbnail, not text – the one shown stands out from the rest.
                                         : 'border-transparent opacity-70 hover:opacity-100'
                                     }`}

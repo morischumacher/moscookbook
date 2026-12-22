@@ -39,7 +39,7 @@ export default async function RegisterPage({
     const [state, promised] = await Promise.all([inviteLinkState(invite), inviteName(invite)]);
 
     return (
-        <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
+        <main className="container mx-auto px-5 sm:max-w-sm pb-32 pt-16 sm:pt-24">
             {/* Without a valid invitation no account can be made here, so the heading does not promise one (D2 B19). */}
             <h1 className="mb-3 text-3xl font-extrabold tracking-tight">
                 {state === 'valid' ? t('registerTitle') : t('inviteNeededTitle')}

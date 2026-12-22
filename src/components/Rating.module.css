@@ -1,39 +1,39 @@
 .wrapper {
     display: inline-flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--m-s1);
     /* One knob for the shell size, so a tile can carry a smaller rating
        without a second copy of this file. */
-    --oyster: 24px;
+    --oyster: 24px; /* look-ok: the size of a drawn shape, not a space */
 }
 
 .sm {
-    --oyster: 15px;
+    --oyster: 15px; /* look-ok: the size of a drawn shape, not a space */
 }
 
 .row {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: calc(var(--m-s1) / 2);
 }
 
 /* A bare button: the oyster is the control, so the chrome has to go. The
    padding stays, because a 24px tap target on a phone is a miss waiting to
    happen — 44px is the size a thumb actually hits. */
 .sm .button {
-    padding: 2px 1px;
+    padding: calc(var(--m-s1) / 2) var(--m-hair);
     margin: 0;
 }
 
 .button {
     background: none;
     border: none;
-    padding: 10px 2px;
-    margin: -10px 0;
+    padding: var(--m-s2) calc(var(--m-s1) / 2);
+    margin: calc(var(--m-s2) * -1) 0;
     font: inherit;
     cursor: pointer;
     line-height: 0;
-    border-radius: 4px;
+    border-radius: var(--m-r-control);
 }
 
 /* No growing on hover: a shell that got bigger pushed its neighbours and
@@ -55,8 +55,8 @@
 /* Focus has to be visible: these are now keyboard-reachable, and an invisible
    focus ring is the same as no keyboard support at all. */
 .button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: var(--m-line) solid var(--m-focus);
+    outline-offset: var(--m-line);
 }
 
 .oyster {
@@ -75,8 +75,11 @@
 
 /* Over a photograph. --color-faint is a colour chosen against the page, and on
    a dark band it disappears; the empty shells have to come from whatever the
-   band sets as its text colour instead. The filled ones keep the accent, which
-   carries on dark at better than 6:1. */
+   band sets as its text colour instead – and so do the filled ones (below). */
+.onDark .full {
+    color: currentColor;
+}
+
 .onDark .empty {
     color: currentColor;
     opacity: 0.6;
@@ -93,7 +96,8 @@
 
 .full {
     display: block;
-    color: var(--color-accent);
+    /* Loop 2: a rating is data, and data is ink (skill momacher-design §5); orange is the brand's square only. */
+    color: var(--color-fg);
     /* Never shrinks with the clipping container. */
     max-width: none;
     width: var(--oyster);
@@ -101,7 +105,7 @@
 }
 
 .error {
-    font-size: 0.875rem;
+    font: var(--m-t-small);
     color: var(--color-danger);
 }
 
@@ -109,11 +113,11 @@
    black-and-white page, so the fill becomes solid ink. */
 @media print {
     .full {
-        color: #000;
+        color: #000; /* look-ok: print, black on paper */
     }
 
     .empty {
-        color: #000;
+        color: #000; /* look-ok: print, black on paper */
         opacity: 0.3;
     }
 }

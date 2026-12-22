@@ -47,7 +47,7 @@ export default async function AdminCollections() {
             </PageHeader>
 
             {collections.length === 0 ? (
-                <div className="py-16 text-center">
+                <div className="py-16">
                     <p className="text-muted">{t('adminEmpty')}</p>
                     <ExampleButton kind="collection" />
                 </div>
@@ -67,7 +67,7 @@ export default async function AdminCollections() {
                                     >
                                         {collection.title}
                                     </Link>
-                                    <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted">
+                                    <p className="font-mono font-normal mt-1 text-xs uppercase tracking-widest text-faint">
                                         {t('recipeCount', { count: collection._count.recipes })} •{' '}
                                         {
                                             {

@@ -131,7 +131,7 @@ export default function Passkeys({ email }: { email: string }) {
     return (
         <section className="mt-8 border-t border-line pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{t('passkeysTitle')}</h2>
+                <h2 className="m-heading">{t('passkeysTitle')}</h2>
                 {supported && !adding && (
                     <button type="button" onClick={() => { setAdding(true); setSaid(null); }} className="text-sm underline underline-offset-4">
                         {t('passkeyAdd')}
@@ -155,7 +155,7 @@ export default function Passkeys({ email }: { email: string }) {
                         <li key={key.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
                             <span className="min-w-0">
                                 <span className="block truncate font-medium">
-                                    🔑 {key.name}
+                                    {key.name}
                                     {key.backedUp && <span className="ml-2 text-xs font-normal text-faint">{t('passkeySynced')}</span>}
                                 </span>
                                 <span className="block text-xs text-faint">

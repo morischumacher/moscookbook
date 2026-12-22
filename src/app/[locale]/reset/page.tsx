@@ -43,7 +43,7 @@ export default async function ResetPage({
     const state = await linkState(token, 'reset');
 
     return (
-        <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
+        <main className="container mx-auto px-5 sm:max-w-sm pb-32 pt-16 sm:pt-24">
             <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{t('resetTitle')}</h1>
 
             {state === 'valid' ? (
@@ -60,7 +60,7 @@ export default async function ResetPage({
                         {state === 'missing' ? t('linkMissing') : t('linkExpired')}
                     </p>
 
-                    <Link href="/forgot" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/forgot" className="text-sm underline underline-offset-4">
                         {t('forgotTitle')}
                     </Link>
                 </div>

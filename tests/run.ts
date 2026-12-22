@@ -43,6 +43,8 @@ import oysterMark from './oysterMark.test';
 import log from './log.test';
 import passwordFallback from './passwordFallback.test';
 import loader from './loader.test';
+import tailwindScale from './tailwindScale.test';
+import recipeAutoLink from './recipeAutoLink.test';
 import cookProgress from './cookProgress.test';
 import motion from './motion.test';
 import safeFetch, { readCappedTests } from './safeFetch.test';
@@ -168,6 +170,8 @@ const suites: [string, () => void | Promise<void>][] = [
     ['oysterMark', oysterMark],
     ['passwordFallback', passwordFallback],
     ['loader', loader],
+    ['tailwindScale', tailwindScale],
+    ['recipeAutoLink', recipeAutoLink],
     ['log', log],
     ['cookProgress', cookProgress],
     ['motion', motion],

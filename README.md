@@ -1042,8 +1042,10 @@ full one looked almost the same, so you could not read a rating at a glance.
 Drawn, it is about a kilobyte, scales, prints, and has two growth rings rather
 than four because four turn to mush at the size it is actually used.
 
-The wordmark is still `public/logo.png`, deliberately: redrawing it is a
-decision about the brand, not a technical one. It goes through
+Since Loop 2 the sign is the momacher mark – "Auster mit Dampf" on a white
+tile (vendor/mos-design/momacher-marks.js) – and the name **moscookbook**
+(src/lib/brand.ts); icons, the mail logo and the link preview are drawn from
+them by `scripts/make-icons.mjs`. It goes through
 `src/components/brand/Logo.tsx` so the navigation and the printed masthead use
 the same mark — the print stylesheet hides `nav`, and a printed recipe used to
 come out unbranded.

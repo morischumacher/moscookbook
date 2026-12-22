@@ -69,15 +69,15 @@ export default async function MenusPage({ params }: { params: Promise<{ locale: 
                     }
                 />
             ) : (
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="m-list">
                     {menus.map((menu) => (
-                        <li key={menu.id} className="group relative flex flex-col rounded-2xl border border-line p-5 transition-colors hover:border-ink">
+                        <li key={menu.id} className="group relative flex flex-col py-4">
                             <Link href={`/menus/${menu.slug}`} className="flex flex-1 flex-col">
-                                <span className="text-xs font-semibold uppercase tracking-widest text-faint">
+                                <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                     {[menu.occasion, menu.date ? formatDate.format(menu.date) : null].filter(Boolean).join(' · ') ||
                                         t(`style_${menuStyle(menu.style)}`)}
                                 </span>
-                                <span className="mt-1 text-xl font-bold leading-snug">{menu.title}</span>
+                                <span className="mt-1 text-xl font-semibold leading-snug group-hover:underline">{menu.title}</span>
                                 <span className="mt-2 text-sm text-muted">
                                     {t('courseCount', { count: new Set(menu.items.map((item) => item.course)).size })}
                                     {' · '}

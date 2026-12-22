@@ -143,7 +143,7 @@ export default function CookMode({
         >
             {/* Top: where you are. */}
             <header className="border-b border-line px-4 pb-2 pt-3">
-                <div className="mx-auto flex max-w-3xl items-center gap-3">
+                <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3">
                     <button
                         type="button"
                         onClick={onClose}
@@ -156,7 +156,8 @@ export default function CookMode({
                         <p className="truncate font-bold">{title}</p>
                         <p className="text-xs text-muted">{wakeLockActive ? t('screenStaysOn') : t('screenMayDim')}</p>
                     </div>
-                    <div role="group" aria-label={t('cookView')} className="flex shrink-0 gap-1">
+                    {/* Own row on a phone: beside the title the two tabs left it one word a line (Loop 2, wider type). */}
+                    <div role="group" aria-label={t('cookView')} className="flex w-full shrink-0 gap-1 sm:w-auto">
                         {tab('list', t('cookViewList'))}
                         {steps.length > 0 && tab('step', t('cookViewSteps'))}
                     </div>
@@ -167,7 +168,7 @@ export default function CookMode({
                             <span
                                 key={index}
                                 className={`h-1.5 flex-1 rounded-full ${
-                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-surface'
+                                    checkedSteps.has(index) ? 'bg-ink' : index === current && view === 'step' ? 'bg-accent' : 'bg-control'
                                 }`}
                             />
                         ))}
@@ -217,7 +218,7 @@ export default function CookMode({
                 <div ref={stepPageRef} className="mx-auto max-w-3xl">
                     {view === 'step' && steps.length > 0 && (
                         <>
-                            <p className="text-sm font-bold uppercase tracking-widest text-muted">
+                            <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                 {t('stepOf', { number: current + 1, total: steps.length })}
                                 {checkedSteps.has(current) && <span className="ml-2 text-ink">✓ {t('stepDone')}</span>}
                             </p>
@@ -226,7 +227,7 @@ export default function CookMode({
                                 that the step had changed. */}
                             <div
                                 aria-live="polite"
-                                className={`markdown-step mt-4 font-serif text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
+                                className={`markdown-step mt-4 text-2xl leading-relaxed sm:text-3xl ${checkedSteps.has(current) ? 'text-muted' : ''}`}
                             >
                                 {steps[current]}
                             </div>
@@ -248,7 +249,7 @@ export default function CookMode({
 
                             {forStep[current].length > 0 && (
                                 <section className="mt-8 rounded-2xl bg-surface p-4">
-                                    <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{t('needForStep')}</h2>
+                                    <h2 className="m-heading">{t('needForStep')}</h2>
                                     <ul className="mt-2 flex flex-col gap-1 text-lg">
                                         {forStep[current].map((index) => (
                                             <li key={index} className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
@@ -259,7 +260,7 @@ export default function CookMode({
                                 </section>
                             )}
 
-                            {allDone && <p className="mt-10 text-center text-xl font-bold">{t('allStepsDone')}</p>}
+                            {allDone && <p className="mt-10 text-xl font-bold">{t('allStepsDone')}</p>}
                         </>
                     )}
 
@@ -267,19 +268,19 @@ export default function CookMode({
                         <>
                             {ingredients.length > 0 && (
                                 <section>
-                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('ingredients')}</h2>
-                                    <ul className="mt-2 flex flex-col divide-y divide-line font-serif text-xl">
+                                    <h2 className="m-heading">{t('ingredients')}</h2>
+                                    <ul className="mt-2 flex flex-col divide-y divide-line text-xl">
                                         {ingredients.map((row, index) => (
                                             <li key={index}>
                                                 {row.section && row.section !== ingredients[index - 1]?.section && (
-                                                    <h3 className="pb-1 pt-5 text-sm font-bold uppercase tracking-widest text-muted">{row.section}</h3>
+                                                    <h3 className="font-mono font-normal pb-1 pt-5 text-xs uppercase tracking-widest text-faint">{row.section}</h3>
                                                 )}
                                                 <label className="flex min-h-14 cursor-pointer items-center gap-4 py-2">
                                                     <input
                                                         type="checkbox"
                                                         checked={checkedIngredients.has(index)}
                                                         onChange={() => onToggleIngredient(index)}
-                                                        className="h-7 w-7 shrink-0 accent-black"
+                                                        className="h-7 w-7 shrink-0 accent-ink"
                                                     />
                                                     <span className={checkedIngredients.has(index) ? 'text-faint line-through' : ''}>
                                                         <span className="font-bold">{row.amount}</span> {row.item}
@@ -293,7 +294,7 @@ export default function CookMode({
 
                             {steps.length > 0 && (
                                 <section className="mt-10">
-                                    <h2 className="text-sm font-bold uppercase tracking-widest text-muted">{t('instructions')}</h2>
+                                    <h2 className="m-heading">{t('instructions')}</h2>
                                     <ol className="mt-3 flex flex-col gap-3">
                                         {steps.map((step, index) => {
                                             const done = checkedSteps.has(index);
@@ -312,7 +313,7 @@ export default function CookMode({
                                                             {done ? '✓' : index + 1}
                                                         </button>
                                                         <div
-                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 font-serif text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
+                                                            className={`markdown-step flex-1 cursor-pointer pt-1.5 text-xl leading-relaxed ${done ? 'text-faint' : ''}`}
                                                             onClick={() => onToggleStep(index)}
                                                         >
                                                             {step}
@@ -339,10 +340,10 @@ export default function CookMode({
                                 </section>
                             )}
 
-                            {allDone && <p className="mt-10 text-center text-xl font-bold">{t('allStepsDone')}</p>}
+                            {allDone && <p className="mt-10 text-xl font-bold">{t('allStepsDone')}</p>}
 
                             {/* The end of a cooking: ticks cleared for next time. */}
-                            <div className="mt-10 flex flex-col items-center gap-3 pb-6">
+                            <div className="mt-10 flex flex-col items-start gap-3 pb-6">
                                 <button type="button" onClick={onFinish} className={`${buttonPrimaryLarge} w-full sm:w-auto sm:px-12`}>
                                     {t('cookFinish')}
                                 </button>
@@ -357,7 +358,7 @@ export default function CookMode({
 
             {/* Bottom: the two things you do with a wooden spoon in the other hand. */}
             {view === 'step' && steps.length > 0 && (
-                <footer className="border-t border-line px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+                <footer className="border-t border-line px-4 pb-[max(var(--m-s4),env(safe-area-inset-bottom))] pt-3">
                     <div className="mx-auto flex max-w-3xl gap-3">
                         <button
                             type="button"

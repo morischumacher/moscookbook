@@ -21,7 +21,7 @@ export default async function SharedMenuPage({ params }: { params: Promise<{ loc
 
     return (
         <main className={`${pageContainer} pb-24 pt-6 sm:pt-10 print:p-0`}>
-            <div className="-mx-4 sm:mx-0 print:mx-0">
+            <div className="-mx-5 sm:mx-0 print:mx-0">
                 <MenuCard menu={menu} locale={locale} />
             </div>
             <div className="mt-8 flex justify-center print:hidden">

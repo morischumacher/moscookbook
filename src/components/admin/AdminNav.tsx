@@ -93,7 +93,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                 another, one centred and one not, was the visual answer to
                 "am I in the admin?" being "look closely".
             */}
-            <div className="container mx-auto max-w-3xl px-4 md:px-8">
+            <div className="container mx-auto max-w-3xl px-5 md:px-8">
                 {/* See "A tab strip on a phone" above. */}
                 <ScrollRail key={current} role={null} wrap={false} railClassName="touch-pan-x items-center gap-x-1 overflow-y-hidden md:mx-0 md:gap-x-0 md:px-0 md:[mask-image:none]">
                     {groups.map((group, index) => (
@@ -116,7 +116,7 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                                                 // Read out as the current page,
                                                 // not only drawn as one.
                                                 aria-current={here ? 'page' : undefined}
-                                                className={`inline-block min-w-11 whitespace-nowrap border-b-2 px-2 py-3 text-center md:px-1.5 text-sm transition-colors ${
+                                                className={`inline-block min-w-11 whitespace-nowrap border-b-2 px-2 py-3 md:px-1.5 text-sm transition-colors ${
                                                     here
                                                         ? 'border-ink font-semibold text-ink'
                                                         : 'border-transparent text-muted hover:text-ink'
@@ -131,7 +131,8 @@ export default function AdminNav({ unresolvedReports = 0, ingredientTodo = 0 }: 
                                                     number. */}
                                                 {(link.count ?? 0) > 0 && (
                                                     <span
-                                                        className="ml-1.5 inline-block min-w-[1.25rem] rounded-full bg-danger-surface px-1.5 text-center text-xs font-semibold text-danger"
+                                                        // look-ok: a number centred in a box of fixed width
+                                                        className="ml-1.5 inline-block min-w-[1.25rem] rounded border border-control px-1.5 text-center font-mono text-xs text-ink"
                                                         aria-label={t('openCount', { count: link.count ?? 0 })}
                                                     >
                                                         {(link.count ?? 0) > 99 ? '99+' : link.count}

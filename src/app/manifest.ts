@@ -13,7 +13,7 @@ import { APP_NAME } from '@/lib/brand';
  * rating, in the page colour on the brand orange — the way the mark reads
  * inside the wordmark. Three growth rings rather than the component's two,
  * because a home-screen icon has the room the component does not, and the
- * source SVG is kept at public/brand/oyster-icon.svg so it can be redrawn at
+ * source SVG is kept at public/brand/cookbook-icon.svg (scripts/make-icons.mjs) so it can be redrawn at
  * any size rather than resampled.
  *
  * `display: standalone` is what makes the saved icon open without Safari's
@@ -29,8 +29,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: 'Rezepte, gesammelt und nachgekocht.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#FFF8F0',
-        theme_color: '#FFF8F0',
+        background_color: '#fbfbf9',
+        theme_color: '#fbfbf9',
         /*
          * "Share to Cookbook" in Android's and desktop Chrome's share
          * sheet, once the site is installed. A link or a caption shared from

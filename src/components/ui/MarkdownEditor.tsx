@@ -92,7 +92,7 @@ export default function MarkdownEditor({
     return (
         <div>
             <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
-                <label htmlFor={id} className="block text-sm font-bold uppercase tracking-widest text-muted">
+                <label htmlFor={id} className="font-mono font-normal block text-xs uppercase tracking-widest text-faint">
                     {label}
                 </label>
                 <div className="flex gap-1 text-sm">
@@ -182,7 +182,7 @@ export default function MarkdownEditor({
                     />
                 </div>
             ) : (
-                <div className="post-body min-h-40 rounded-lg border border-line px-4 py-3 font-serif text-lg leading-relaxed">
+                <div className="post-body min-h-40 rounded-lg border border-line px-4 py-3 text-lg leading-relaxed">
                     {value.trim() ? (
                         <ReactMarkdown components={{ img: InlinePicture }}>{value}</ReactMarkdown>
                     ) : (

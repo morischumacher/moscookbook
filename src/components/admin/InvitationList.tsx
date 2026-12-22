@@ -152,7 +152,7 @@ export default function InvitationList() {
 
     return (
         <section>
-            <h2 className="border-b border-line pb-3 text-xs font-bold uppercase tracking-widest text-muted">
+            <h2 className="font-mono font-normal border-b border-line pb-3 text-xs uppercase tracking-widest text-faint">
                 {t('title')}
             </h2>
 

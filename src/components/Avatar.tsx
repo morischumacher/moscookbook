@@ -49,40 +49,21 @@ export default function Avatar({
                 width={size}
                 height={size}
                 sizes={`${size}px`}
-                className="shrink-0 rounded-full bg-surface object-cover"
+                className="shrink-0 rounded-round bg-surface object-cover"
                 style={{ width: size, height: size }}
             />
         );
     }
 
-    // A hue from the name. 360 buckets, stepped by a number coprime with it so
-    // that similar names do not land next to each other.
-    let hash = 0;
-    for (const character of label) hash = (hash * 31 + character.codePointAt(0)!) % 360;
-    const hue = (hash * 47) % 360;
-
+    // Loop 2: initials in ink on the surface, with a hairline – one colour for everybody. The coloured circles (a
+    // hue from the name) were badges in colour, which the momacher system does not have (skill §7). The letters
+    // take a step of the system by the size of the circle.
+    const step = size < 48 ? 'text-xs' : size < 80 ? 'text-base' : 'text-3xl';
     return (
         <span
             aria-hidden="true"
-            className="flex shrink-0 items-center justify-center rounded-full font-semibold text-on-scrim"
-            style={{
-                width: size,
-                height: size,
-                fontSize: Math.round(size * 0.4),
-                /*
-                 * Fixed saturation and lightness so that white stays legible
-                 * on every hue. Not a guess: at 42% / 38% the worst hue —
-                 * yellow, at 60° — gave 3.64:1, which fails the 4.5:1 that
-                 * text needs. 45% / 32% makes the worst case 4.77:1, and
-                 * check:contrast sweeps all 360 hues so it cannot drift back.
-                 *
-                 * `text-on-scrim` rather than `text-page` for the letters:
-                 * these circles are the same colour in both schemes, so the
-                 * text on them has to be too, or dark mode paints black
-                 * initials on a dark circle.
-                 */
-                backgroundColor: `hsl(${hue} 45% 32%)`,
-            }}
+            className={`flex shrink-0 items-center justify-center rounded-round border border-control bg-surface font-semibold text-ink ${step}`}
+            style={{ width: size, height: size }}
         >
             {initials}
         </span>

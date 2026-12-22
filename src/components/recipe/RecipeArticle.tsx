@@ -11,7 +11,8 @@ import { StorePicture } from '@/components/ui/InlinePicture';
 import RecipeBody from '@/components/recipe/RecipeBody';
 import { splitSteps } from '@/lib/steps';
 import { withCelsius } from '@/lib/units';
-import { KNOWN_TAGS, TAG_ICONS, chillies } from '@/lib/tags';
+import { KNOWN_TAGS } from '@/lib/tags';
+import { autoLinks } from '@/lib/recipeAutoLink';
 import Gallery from '@/components/recipe/Gallery';
 import BackToList from '@/components/recipe/BackToList';
 import RecipeNotes, { type RecipeNote } from '@/components/recipe/RecipeNotes';
@@ -179,7 +180,10 @@ export default async function RecipeArticle({
     const altCards = new Map(
         (altIds.length ? await prisma.ingredientItem.findMany({ where: { id: { in: altIds } }, select: { id: true, de: true, en: true, infoDe: true, infoEn: true, aboutDe: true, aboutEn: true } }) : []).map((card) => [card.id, card])
     );
-    const extras = recipe.translated && recipe.stale ? undefined : rowExtras(written.ingredients, recipe.ingredients.length, locale, mode === 'private', isAdmin, altCards);
+    // A row that names another recipe of ours links to it, even if nobody linked it by hand (Loop 4, lib/recipeAutoLink).
+    // Only inside the cookbook, like the hand-made link, and only for rows without one – the hand-made link wins.
+    const rows = mode === 'private' ? await withAutoLinks(written.ingredients, written.id, written.language ?? 'de', isAdmin) : written.ingredients;
+    const extras = recipe.translated && recipe.stale ? undefined : rowExtras(rows, recipe.ingredients.length, locale, mode === 'private', isAdmin, altCards);
     const t = await getTranslations('Recipe');
     const tTags = await getTranslations('Tags');
     const tagLabel = (tag: string) => (KNOWN_TAGS.includes(tag) ? tTags(tag as 'vegan') : `#${tag}`);
@@ -264,7 +268,7 @@ export default async function RecipeArticle({
             )}
 
             <header
-                className={`relative z-10 mx-auto max-w-2xl bg-page px-4 sm:px-8 print:hidden ${
+                className={`relative z-10 mx-auto max-w-2xl bg-page px-5 sm:px-8 print:hidden ${
                     recipe.images.length > 0 ? '-mt-7 rounded-t-3xl pt-7 sm:-mt-10' : 'pt-8 sm:pt-12'
                 }`}
             >
@@ -275,7 +279,7 @@ export default async function RecipeArticle({
                 {/* A link holder has no list to go back to. */}
                 {mode === 'private' && <BackToList />}
 
-                <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-faint">
+                <p className="font-mono font-normal mt-2 text-xs uppercase tracking-widest text-faint">
                     {/* Every one: a "+1" that could not be opened hid what it counted (work #44). */}
                     {labels.join(' · ') || formatDate(recipe.createdAt, locale, 'short')}
                 </p>
@@ -298,7 +302,7 @@ export default async function RecipeArticle({
                 )}
 
                 {recipe.description && (
-                    <p className="mt-3 font-serif text-lg italic leading-relaxed text-muted sm:text-xl">
+                    <p className="mt-3 text-lg text-muted">
                         {recipe.description}
                     </p>
                 )}
@@ -311,13 +315,12 @@ export default async function RecipeArticle({
                     for one paragraph's worth of information.
                 */}
                 {(times.length > 0 || recipe.rating.count > 0) && (
-                    <div className="print:hidden mt-5 flex flex-wrap items-center gap-2">
+                    // Values, not chips (Loop 2): a label in the system's mono, the value in ink.
+                    <div className="print:hidden mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2">
                         {times.map((entry) => (
-                            <span
-                                key={entry.label}
-                                className="rounded-full bg-surface px-3 py-1.5 text-sm text-muted"
-                            >
-                                <span className="text-faint">{entry.label}</span> {entry.value}
+                            <span key={entry.label} className="inline-flex items-baseline gap-2">
+                                <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{entry.label}</span>
+                                <span className="text-base text-ink">{entry.value}</span>
                             </span>
                         ))}
                     </div>
@@ -330,15 +333,10 @@ export default async function RecipeArticle({
                         {recipe.tags
                             .filter((tag) => KNOWN_TAGS.includes(tag))
                             .map((tag) => (
-                                <span key={tag}>
-                                    <span aria-hidden="true">{TAG_ICONS[tag]}</span> {tagLabel(tag)}
-                                </span>
+                                <span key={tag}>{tagLabel(tag)}</span>
                             ))}
                         {recipe.spiciness > 0 && (
-                            <span title={tTags('spicinessLevel', { level: recipe.spiciness })}>
-                                <span aria-hidden="true">{chillies(recipe.spiciness)}</span>{' '}
-                                {tTags('spicinessLevel', { level: recipe.spiciness })}
-                            </span>
+                            <span>{tTags('spicinessLevel', { level: recipe.spiciness })}</span>
                         )}
                     </p>
                 )}
@@ -369,7 +367,7 @@ export default async function RecipeArticle({
                     its own: they are the same gesture — what you thought of it —
                     and stacked they cost three lines between the facts above and
                     the recipe below. */}
-                <div className="print:hidden mt-5 flex items-start justify-between gap-4">
+                <div className="print:hidden mt-5 flex items-start justify-between gap-2">
                     <RatingDisplay
                         recipeId={recipe.id}
                         initialAverage={averageRating}
@@ -429,7 +427,7 @@ export default async function RecipeArticle({
 
             <div className="h-10 w-full sm:h-14 print:hidden" aria-hidden="true" />
 
-            <div className="container mx-auto max-w-2xl px-4 font-serif sm:px-8 print:max-w-none print:px-0">
+            <div className="container mx-auto max-w-2xl px-5 sm:px-8 print:max-w-none print:px-0">
                 <RecipeBody
                     recipeId={recipe.id}
                     ingredients={recipe.ingredients}
@@ -498,6 +496,23 @@ export default async function RecipeArticle({
         </article>
         </main>
     );
+}
+
+/** The rows, each without a hand-made link given the recipe its name is, if there is exactly one (lib/recipeAutoLink). */
+async function withAutoLinks<T extends { name: string; linkedRecipe?: IngredientExtras['linkedRecipe'] }>(rows: T[], self: number, language: string, isAdmin: boolean): Promise<T[]> {
+    if (rows.every((row) => row.linkedRecipe)) return rows;
+    const candidates = await prisma.recipe.findMany({
+        where: { isDraft: false, ...(isAdmin ? {} : { onlyMe: false }) },
+        select: { id: true, slug: true, title: true, language: true, isDraft: true, onlyMe: true, translations: { select: { locale: true, title: true } } },
+    });
+    const hits = autoLinks(rows.map((row) => row.name), candidates, self, language, isAdmin);
+    return rows.map((row, index) => {
+        const hit = hits[index];
+        if (row.linkedRecipe || !hit) return row;
+        const { id: _id, ...linked } = hit;
+        void _id;
+        return { ...row, linkedRecipe: linked };
+    });
 }
 
 interface IngredientExtras {

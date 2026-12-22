@@ -76,7 +76,7 @@ export default function RatingDisplay({
     return (
         <div className={infoClassName}>
             <span
-                className="inline-flex items-center gap-2"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1"
                 onPointerEnter={(event) => event.pointerType === 'mouse' && setPointing(true)}
                 onPointerLeave={() => setPointing(false)}
                 onFocus={() => setPointing(true)}
@@ -94,7 +94,7 @@ export default function RatingDisplay({
                     width: switching between them moved everything after it,
                     which was the jumping. No "/5" after the average: five
                     oysters say that already. */}
-                <span className="grid leading-snug text-muted">
+                <span className="grid whitespace-nowrap leading-snug text-muted">
                     <span className={`col-start-1 row-start-1 ${showingYours ? 'invisible' : ''}`} aria-hidden={showingYours}>
                         {t('summary', { count, average: oneDecimal.format(average) })}
                     </span>

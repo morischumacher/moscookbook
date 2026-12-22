@@ -35,7 +35,7 @@ export interface MenuDraft {
 
 const field =
     'w-full min-w-0 rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
-const label = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+const label = 'font-mono font-normal mb-2 block text-xs uppercase tracking-widest text-faint';
 // The small name above each field of a course or dish: placeholders alone went
 // the moment somebody typed (D6 R1-7).
 const sub = 'mb-1 block text-xs text-muted';
@@ -267,7 +267,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                                     maxLength={240}
                                                     onChange={(event) => setDish({ ...dish, description: event.target.value })}
                                                     placeholder={first ? t('dishDescriptionPlaceholder') : undefined}
-                                                    className={`${field} text-sm italic`}
+                                                    className={`${field} text-sm`}
                                                 />
                                             </label>
                                             {course.dishes.length > 1 && (

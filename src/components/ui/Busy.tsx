@@ -20,17 +20,20 @@ export function BusyLabel({
     busy,
     busyText,
     children,
+    align = 'center',
 }: {
     busy: boolean;
     busyText?: string;
     children: React.ReactNode;
+    /** `start` for a text button set left in a line: centred, the label stood 12 px in (UI-Prüfer, Loop 2). */
+    align?: 'center' | 'start';
 }) {
     const shown = useLoader(busy);
     return (
         // text-decoration inherited: a grid is not underlined by its parent, so a text button's underline vanished
         // under its label (D6 R1-15).
         <span
-            className="inline-grid items-center justify-items-center [text-decoration:inherit]"
+            className={`inline-grid items-center ${align === 'start' ? 'justify-items-start' : 'justify-items-center'} [text-decoration:inherit]`}
             data-busy={shown ? '' : undefined}
         >
             <span className={`col-start-1 row-start-1 ${shown ? 'invisible' : ''}`}>{children}</span>

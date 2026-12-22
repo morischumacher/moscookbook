@@ -1,13 +1,13 @@
 /**
- * PLAN E13: the app is called "Cookbook" (src/lib/brand.ts) – no "mo'scookbook" / "Mo's Cookbook" in what people
- * read: pages, texts, mails, manifest, the offline page. Comments may say the old name; the wordmark picture's
- * `alt` must describe the picture, which still shows it (it changes with the picture).
+ * The app is called "moscookbook" (Moritz, 2026-12-22; src/lib/brand.ts) – lower case, one word. Neither the old
+ * "Mo's Cookbook" / "mo'scookbook" nor the interim "Cookbook" (PLAN E13, Loop 1–2) in what people read: pages,
+ * texts, mails, manifest, the offline page. Comments may say any of them; "cookbook" as a plain word
+ * ("To the cookbook") is fine.
  */
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const OLD = /mo['’]s\s?cookbook/i;
-const PICTURE_ALT = /alt="mo'scookbook"/;
+const OLD = /mo['’]s\s?cookbook|(?<![\w'’-])Cookbook(?![\w-])/;
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'src', 'messages', 'public'], {
     encoding: 'utf8',
 })
@@ -24,7 +24,6 @@ for (const file of files) {
             if (!OLD.test(line)) return;
             const code = line.trim();
             if (/^(\*|\/\/|\/\*|\{\/\*)/.test(code)) return; // a comment
-            if (PICTURE_ALT.test(line) && (line.match(new RegExp(OLD, 'gi')) ?? []).length === 1) return;
             found.push(`${file}:${i + 1}`);
         });
 }
@@ -34,4 +33,4 @@ if (found.length) {
     );
     process.exit(1);
 }
-console.log(`check:name — ${files.length} files, the app is called Cookbook everywhere people read.`);
+console.log(`check:name — ${files.length} files, the app is called moscookbook everywhere people read.`);

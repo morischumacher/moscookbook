@@ -152,7 +152,7 @@ export default function AddToShopping(
                     <BusyLabel busy={state === 'busy'}>{label}</BusyLabel>
                 </button>
                 {picking && (
-                    <ul role="menu" aria-label={t('addTo')} className="absolute left-0 top-full z-30 mt-1 min-w-full overflow-hidden rounded-xl border border-line bg-page py-1 shadow-lg">
+                    <ul role="menu" aria-label={t('addTo')} className="absolute left-0 top-full z-30 mt-1 min-w-full overflow-hidden rounded-xl border border-line bg-page py-1 ">
                         {lists.map((list) => {
                             const value = list.owner && list.name === null ? '' : String(list.id);
                             return (
@@ -183,7 +183,9 @@ export default function AddToShopping(
                             {t('openList')}
                         </Link>
                         <button type="button" onClick={() => void undo()} disabled={state === 'undoing'} className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 disabled:text-faint">
-                            <BusyLabel busy={state === 'undoing'}>{t('undoAdd')}</BusyLabel>
+                            <BusyLabel busy={state === 'undoing'} align="start">
+                                {t('undoAdd')}
+                            </BusyLabel>
                         </button>
                     </>
                 )}

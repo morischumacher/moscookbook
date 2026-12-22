@@ -147,7 +147,7 @@ export default async function PostArticle({
 
     return (
         <article className="min-h-screen w-full bg-page pb-32">
-            <header className="container mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-16">
+            <header className="container mx-auto max-w-2xl px-5 pt-8 sm:px-8 sm:pt-16">
                 {mode === 'private' && (
                     <div className="mb-4">
                         <BackLink href="/blog" label={t('title')} />
@@ -164,7 +164,7 @@ export default async function PostArticle({
                     {post.title}
                 </h1>
 
-                <div className="my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-sm font-medium uppercase tracking-widest text-muted">
+                <div className="font-mono font-normal my-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-4 text-xs uppercase tracking-widest text-faint">
                     <span>{formatDate(shown, locale)}</span>
                     {post.author && <span>• {post.author.name}</span>}
                     {post.publishedAt === null && <span>• {t('draft')}</span>}
@@ -182,7 +182,7 @@ export default async function PostArticle({
 
             {post.imageUrl && (
                 <div className="container mx-auto max-w-2xl px-0 sm:px-8">
-                    <div className="relative aspect-[3/2] w-full overflow-hidden border-y border-line bg-black/[0.04] dark:bg-white/[0.06] sm:rounded-lg sm:border">
+                    <div className="relative aspect-[3/2] w-full overflow-hidden border-y border-line bg-surface sm:rounded-lg sm:border">
                         <Image
                             src={post.imageUrl}
                             alt={post.title}
@@ -194,7 +194,7 @@ export default async function PostArticle({
                 </div>
             )}
 
-            <div className="container mx-auto mt-10 max-w-2xl px-4 font-serif text-lg leading-relaxed sm:px-8">
+            <div className="container mx-auto mt-10 max-w-2xl px-5 text-lg leading-relaxed sm:px-8">
                 <div className="post-body">
                     <ReactMarkdown components={{ img: InlinePicture }}>{post.body}</ReactMarkdown>
                 </div>
@@ -207,7 +207,7 @@ export default async function PostArticle({
                     not take a private recipe's name with it. */}
                 {about.length > 0 && (
                     <section className="print:hidden mt-12 border-t border-line pt-6 [font-family:var(--font-sans)]">
-                        <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted">
+                        <h2 className="m-heading mb-4">
                             {t('aboutTitle')}
                         </h2>
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -215,7 +215,7 @@ export default async function PostArticle({
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="group flex items-center gap-3 rounded-xl border border-line p-2 pr-4 transition-colors hover:border-ink"
+                                        className="group flex items-center gap-3 border-b border-line py-2 transition-colors hover:border-ink"
                                     >
                                         <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface">
                                             {item.image && (
@@ -223,7 +223,7 @@ export default async function PostArticle({
                                             )}
                                         </span>
                                         <span className="min-w-0">
-                                            <span className="block text-[11px] font-semibold uppercase tracking-widest text-faint">
+                                            <span className="block font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                                 {item.kind === 'recipe' ? t('aboutRecipe') : t('aboutCollection')}
                                             </span>
                                             <span className="block font-bold leading-tight group-hover:underline">

@@ -21,6 +21,10 @@
     }
 }
 
+.anim {
+    display: inline-flex;
+}
+
 .still {
     display: none;
 }

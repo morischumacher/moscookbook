@@ -15,26 +15,11 @@ export type DietTag = (typeof DIET_TAGS)[number];
 export const PROTEIN_TAGS = ['beef', 'pork', 'poultry', 'lamb', 'game', 'fish', 'seafood'] as const;
 export type ProteinTag = (typeof PROTEIN_TAGS)[number];
 
-/** The tags the cookbook knows by name: shown with an icon, picked from a list, never typed. */
+/** The tags the cookbook knows by name: shown in words, picked from a list, never typed. */
 export const KNOWN_TAGS: readonly string[] = [...DIET_TAGS, ...PROTEIN_TAGS];
-
-export const TAG_ICONS: Record<string, string> = {
-    vegan: '🌱',
-    vegetarian: '🥕',
-    beef: '🐄',
-    pork: '🐖',
-    poultry: '🐔',
-    lamb: '🐑',
-    game: '🦌',
-    fish: '🐟',
-    seafood: '🦐',
-};
 
 /** 0 = not hot, 1–3 chillies. */
 export const MAX_SPICINESS = 3;
-export function chillies(spiciness: number): string {
-    return '🌶️'.repeat(Math.max(0, Math.min(MAX_SPICINESS, Math.round(spiciness))));
-}
 
 export const MAX_TAGS = 12;
 

@@ -62,7 +62,7 @@ function Verifier() {
                 <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
                     {state === 'moved' ? t('emailMoved') : t('verifyDone')}
                 </p>
-                <Link href="/" className="text-center text-sm underline underline-offset-4">
+                <Link href="/" className="text-sm underline underline-offset-4">
                     {t('toCookbook')}
                 </Link>
             </div>
@@ -74,7 +74,7 @@ function Verifier() {
             <p className="rounded-lg border border-danger-line bg-danger-surface p-4 text-sm text-danger">
                 {state === 'missing' ? t('linkMissing') : state === 'expired' ? t('linkExpired') : t('error')}
             </p>
-            <Link href="/" className="text-center text-sm underline underline-offset-4">
+            <Link href="/" className="text-sm underline underline-offset-4">
                 {t('toCookbook')}
             </Link>
         </div>
@@ -85,7 +85,7 @@ export default function VerifyPage() {
     const t = useTranslations('Auth');
 
     return (
-        <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
+        <main className="container mx-auto px-5 sm:max-w-sm pb-32 pt-16 sm:pt-24">
             <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{t('verifyTitle')}</h1>
             <Suspense fallback={null}>
                 <Verifier />

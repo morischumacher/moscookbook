@@ -20,7 +20,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { buildTsQuery } from '@/lib/searchText';
 import { parseIngredientQuery, variantsOf } from '@/lib/ingredientSearch';
 import { buttonSecondary, countLine, pageContainer } from '@/lib/ui';
-import { DIET_TAGS, KNOWN_TAGS, QUICK_MINUTES, TAG_ICONS, chillies } from '@/lib/tags';
+import { KNOWN_TAGS, QUICK_MINUTES } from '@/lib/tags';
 import EmptyState from '@/components/ui/EmptyState';
 
 interface RecipeListRow {
@@ -510,22 +510,11 @@ export default async function HomePage({
         description: (recipe.translations[0] ? recipe.translations[0].description : recipe.description) ?? '',
         category: recipe.category ?? '',
         nationality: recipe.nationality ?? '',
-        // Meat or fish and chillies as their icons, read at a glance on a
-        // small tile; the diet with its word as well — a carrot alone did not
-        // say "vegetarian" (work #43).
+        // Diet, meat or fish and how hot, in words (Loop 2: no emoji as symbols – skill momacher-design §7).
         marks: [
-            ...recipe.tags
-                .filter((tag: string) => KNOWN_TAGS.includes(tag))
-                .map((tag: string) => (DIET_TAGS.includes(tag as (typeof DIET_TAGS)[number]) ? `${TAG_ICONS[tag]} ${tTags(tag)}` : TAG_ICONS[tag])),
-            chillies(recipe.spiciness),
-        ]
-            .join(' ')
-            .trim(),
-        // The same in words, for a screen reader: the icons are hidden from it.
-        marksLabel: [
             ...recipe.tags.filter((tag: string) => KNOWN_TAGS.includes(tag)).map((tag: string) => tTags(tag)),
             ...(recipe.spiciness > 0 ? [tTags('spicinessLevel', { level: recipe.spiciness })] : []),
-        ].join(', '),
+        ].join(' · '),
         imageUrl: recipe.images[0]?.url ?? '',
         rating: averageRating(recipe.ratings),
         isFavorited: favoriteRecipeIds.has(recipe.id),
@@ -548,7 +537,7 @@ export default async function HomePage({
                 "mo'scookbook" used to be.
             */}
             <header className="pb-6 pt-10 sm:pt-14">
-                <h1 className="font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
+                <h1 className="text-2xl font-semibold tracking-tight text-ink">
                     {tSite('description')}
                 </h1>
             </header>

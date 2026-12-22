@@ -91,7 +91,7 @@ export default function PolishPanel({
     return (
         <div className="mt-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="text-xs uppercase tracking-widest text-faint">
+                <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                     {t('polishHeading')}
                 </span>
 
@@ -127,7 +127,7 @@ export default function PolishPanel({
                     {/* The suggestion as text, not in a box that looks like an
                         input: nothing here is editable, and a field somebody
                         can type into implies the typing goes somewhere. */}
-                    <p className="whitespace-pre-wrap font-serif text-[15px] leading-relaxed">
+                    <p className="whitespace-pre-wrap text-sm">
                         {suggestion}
                     </p>
 

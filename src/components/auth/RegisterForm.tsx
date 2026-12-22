@@ -10,7 +10,7 @@ import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
-const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+const labelClass = 'mb-2 block text-xs font-semibold text-ink';
 
 /**
  * Making an account from an invitation.
@@ -189,7 +189,7 @@ export default function RegisterForm({
                     <BusyLabel busy={isLoading} busyText={t('creatingAccount')}>{t('submitRegister')}</BusyLabel>
                 </button>
 
-                <p className="text-center text-sm text-muted">
+                <p className="text-sm text-muted">
                     {t('haveAccount')}{' '}
                     <Link href="/login" className="underline underline-offset-4">
                         {t('loginLink')}

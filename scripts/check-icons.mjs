@@ -33,8 +33,9 @@
 import { readFileSync } from 'fs';
 import { inflateSync } from 'zlib';
 
-/** The brand orange the oyster sits on, as the SVG sets it. */
-const FIELD = [0xff, 0x4a, 0x0e];
+/** Loop 2: the white tile the oyster sits on (momacher-marks.js TILE.light.bg); the orange is now the square. */
+const FIELD = [0xff, 0xff, 0xff];
+const ORANGE = [0xff, 0x4a, 0x0e];
 
 /** How far a channel may drift and still count as the field, for JPEG-ish noise. */
 const TOLERANCE = 24;
@@ -157,6 +158,7 @@ for (const [file, expected, purpose] of ICONS) {
     let minY = height;
     let maxY = -1;
     let ink = 0;
+    let orange = 0;
 
     for (let y = 0; y < height; y += 1) {
         for (let x = 0; x < width; x += 1) {
@@ -167,6 +169,7 @@ for (const [file, expected, purpose] of ICONS) {
                 Math.abs(pixels[at + 2] - FIELD[2]) <= TOLERANCE;
 
             if (isField) continue;
+            if (ORANGE.every((c, i) => Math.abs(pixels[at + i] - c) <= TOLERANCE)) orange += 1;
 
             ink += 1;
             if (x < minX) minX = x;
@@ -178,9 +181,15 @@ for (const [file, expected, purpose] of ICONS) {
 
     const share = ink / (width * height);
 
+    // The orange square of the family (DOT in momacher-marks.js: 3 × 3 of 24, so about 1.5 % of the icon).
+    if (orange / (width * height) < 0.01) {
+        problems.push(`${file} (${purpose}) has no orange square – it is not the momacher mark.`);
+        continue;
+    }
+
     if (ink === 0) {
         problems.push(
-            `${file} (${purpose}) is a plain orange square — the oyster is not in it.`
+            `${file} (${purpose}) is a plain white square — the oyster is not in it.`
         );
         continue;
     }
@@ -213,8 +222,8 @@ if (problems.length > 0) {
     console.error('Application icons:\n');
     for (const problem of problems) console.error(`  • ${problem}\n`);
     console.error(
-        '  All four are exported from public/brand/oyster-icon.svg. Re-export them\n' +
-        '  at the sizes above rather than resampling one into another.\n'
+        '  All four are drawn by scripts/make-icons.mjs from the momacher mark.\n' +
+        '  Run it again rather than resampling one into another.\n'
     );
     process.exit(1);
 }

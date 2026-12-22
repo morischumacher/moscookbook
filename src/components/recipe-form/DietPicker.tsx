@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DIET_TAGS, PROTEIN_TAGS, TAG_ICONS, MAX_SPICINESS, dietFrom } from '@/lib/tags';
+import { DIET_TAGS, PROTEIN_TAGS, MAX_SPICINESS, dietFrom } from '@/lib/tags';
 import { labelClass } from './formStyles';
 
 /**
@@ -53,7 +53,6 @@ export default function DietPicker({
                     on ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink hover:text-ink'
                 }`}
             >
-                <span aria-hidden="true">{TAG_ICONS[tag]}</span>
                 {tTags(tag as 'vegan')}
             </button>
         );
@@ -102,7 +101,7 @@ export default function DietPicker({
                                 spiciness === level ? 'bg-ink text-page' : 'border border-control text-muted hover:border-ink'
                             }`}
                         >
-                            {level === 0 ? t('notSpicy') : '🌶️'.repeat(level)}
+                            {tTags('spicinessLevel', { level })}
                         </button>
                     ))}
                 </div>

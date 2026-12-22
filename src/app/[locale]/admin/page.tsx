@@ -174,7 +174,7 @@ export default async function AdminDashboard({
             )}
 
             {recipes.length === 0 ? (
-                <p className="py-20 text-center text-muted">
+                <p className="py-20 text-muted">
                     {all === 0 ? t('noRecipes') : t('listNothingFound')}
                     {all > 0 && (
                         <>
@@ -210,7 +210,7 @@ export default async function AdminDashboard({
                                 >
                                     {recipe.title}
                                 </Link>
-                                <p className="text-xs uppercase tracking-widest text-muted">
+                                <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                     {recipe.category
                                         ? tCategory.has(recipe.category)
                                             ? tCategory(recipe.category)

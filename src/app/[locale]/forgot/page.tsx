@@ -9,7 +9,7 @@ import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
-const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+const labelClass = 'mb-2 block text-xs font-semibold text-ink';
 
 /**
  * The success message is the same whether or not the address exists, matching
@@ -47,7 +47,7 @@ export default function ForgotPage() {
     };
 
     return (
-        <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
+        <main className="container mx-auto px-5 sm:max-w-sm pb-32 pt-16 sm:pt-24">
             <h1 className="mb-4 text-3xl font-extrabold tracking-tight">{t('forgotTitle')}</h1>
 
             {sent ? (
@@ -55,7 +55,7 @@ export default function ForgotPage() {
                     <p className="rounded-lg border border-line p-4 text-sm leading-relaxed">
                         {t('forgotSent')}
                     </p>
-                    <Link href="/login" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/login" className="text-sm underline underline-offset-4">
                         {t('backToLogin')}
                     </Link>
                 </div>
@@ -92,7 +92,7 @@ export default function ForgotPage() {
                         <BusyLabel busy={isLoading} busyText={t('forgotSending')}>{t('forgotSubmit')}</BusyLabel>
                     </button>
 
-                    <Link href="/login" className="text-center text-sm underline underline-offset-4">
+                    <Link href="/login" className="text-sm underline underline-offset-4">
                         {t('backToLogin')}
                     </Link>
                 </form>

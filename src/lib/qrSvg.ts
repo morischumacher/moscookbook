@@ -1,5 +1,6 @@
 import { create } from 'qrcode/lib/core/qrcode';
 import { APP_NAME } from './brand';
+import { DOT, MARKS, STROKE } from '../../vendor/mos-design/momacher-marks.js';
 
 /**
  * A QR code in the cookbook's own look, as SVG text — pure, no DOM, no
@@ -68,8 +69,9 @@ export function logoModules(size: number): number {
 }
 
 /**
- * The cookbook's mark, "oyster with steam", in its 24 grid: Homebase
- * `design/marke/cookbook.svg` (Stand 7377be2), without the tile's border —
+ * The cookbook's mark, "oyster with steam", in its 24 grid – read from the
+ * unchanged homebase copy (vendor/mos-design/momacher-marks.js), never
+ * written down here (tests/oysterMark.test.ts), without the tile's border:
  * the code's own white is the tile.
  */
 function oyster(x: number, y: number, side: number): string {
@@ -77,8 +79,8 @@ function oyster(x: number, y: number, side: number): string {
     return (
         `<g transform="translate(${num(x)} ${num(y)}) scale(${num(scale)})">` +
         `<rect width="24" height="24" fill="${QR_COLORS.paper}"/>` +
-        `<path d="M4.5 11.5H19.5C19.5 15.9 16.1 19 12 19S4.5 15.9 4.5 11.5ZM8 11.5C8 14 9.8 15.8 12 15.8S16 14 16 11.5M10.5 11.5C10.5 12.5 11.2 13.1 12 13.1S13.5 12.5 13.5 11.5M9.5 5V8M13 5V8" fill="none" stroke="${QR_COLORS.ink}" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/>` +
-        `<rect x="17.5" y="3.5" width="3" height="3" fill="${QR_COLORS.mark}"/>` +
+        `<path d="${MARKS.cookbook.d}" fill="none" stroke="${QR_COLORS.ink}" stroke-width="${STROKE}" stroke-linecap="square" stroke-linejoin="miter"/>` +
+        `<rect x="${DOT[0]}" y="${DOT[1]}" width="${DOT[2]}" height="${DOT[2]}" fill="${QR_COLORS.mark}"/>` +
         `</g>`
     );
 }

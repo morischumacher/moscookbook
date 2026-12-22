@@ -48,31 +48,31 @@ export default async function ImprintPage({ params }: { params: Promise<{ locale
 
             <dl className="mt-8 flex flex-col gap-6">
                 <div>
-                    <dt className="text-xs font-bold uppercase tracking-widest text-muted">
+                    <dt className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                         {t('operator')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('operatorName')}</dd>
+                    <dd className="mt-1 text-ink">{t('operatorName')}</dd>
                 </div>
 
                 <div>
-                    <dt className="text-xs font-bold uppercase tracking-widest text-muted">
+                    <dt className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                         {t('residence')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('residenceValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('residenceValue')}</dd>
                 </div>
 
                 <div>
-                    <dt className="text-xs font-bold uppercase tracking-widest text-muted">
+                    <dt className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                         {t('contact')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('contactValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('contactValue')}</dd>
                 </div>
 
                 <div>
-                    <dt className="text-xs font-bold uppercase tracking-widest text-muted">
+                    <dt className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                         {t('purpose')}
                     </dt>
-                    <dd className="mt-1 font-serif text-ink">{t('purposeValue')}</dd>
+                    <dd className="mt-1 text-ink">{t('purposeValue')}</dd>
                 </div>
             </dl>
 

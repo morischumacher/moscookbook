@@ -29,44 +29,44 @@
 
 /** The one thing this page is for. */
 export const buttonPrimary =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
+    'inline-flex min-h-11 items-center justify-center rounded border border-accent bg-accent px-5 text-sm font-semibold text-on-accent press enabled:hover:opacity-85 disabled:border-control disabled:bg-page disabled:text-muted';
 
 /** A primary button standing in a row with others. */
 export const buttonPrimarySmall =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
+    'inline-flex min-h-11 items-center justify-center rounded border border-accent bg-accent px-4 text-sm font-semibold text-on-accent press enabled:hover:opacity-85 disabled:border-control disabled:bg-page disabled:text-muted';
 
 /**
  * For a hand that is busy: cook mode's "done, next", reached without looking.
  * Taller than the others and the width of its row.
  */
 export const buttonPrimaryLarge =
-    'inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-6 text-lg font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
+    'inline-flex min-h-14 items-center justify-center rounded border border-accent bg-accent px-5 text-lg font-semibold text-on-accent press enabled:hover:opacity-85 disabled:border-control disabled:bg-page disabled:text-muted';
 
 /** Floating over the page, in a corner: a running kitchen timer. */
 export const buttonFloating =
-    'fixed bottom-4 right-4 z-50 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 text-lg text-page shadow-lg press hover:opacity-85';
+    'fixed bottom-4 right-4 z-50 inline-flex min-h-12 items-center gap-2 rounded border border-ink bg-ink px-5 text-lg text-page press hover:opacity-85';
 
 /** The alternative to a primary button: outlined, same size. */
 export const buttonSecondary =
-    'inline-flex min-h-11 items-center justify-center rounded-full border border-control px-4 text-sm font-medium press enabled:hover:border-ink disabled:text-faint';
+    'inline-flex min-h-11 items-center justify-center rounded border border-ink bg-page px-4 text-sm font-semibold press enabled:hover:bg-surface disabled:border-control disabled:text-muted';
 
 /** A destructive primary button. Only where something is being removed. */
 export const buttonDanger =
-    'inline-flex min-h-11 items-center justify-center rounded-full bg-danger px-4 text-sm font-medium text-page press enabled:hover:opacity-85 disabled:bg-surface disabled:text-muted';
+    'inline-flex min-h-11 items-center justify-center rounded border border-danger bg-page px-4 text-sm font-semibold text-danger press enabled:hover:bg-surface disabled:border-control disabled:text-muted';
 
 /**
  * The page's own container. `md:px-8` was the majority and `sm:px-8` the rest,
  * which left the admin's section navigation sitting 16px inboard of the heading
  * directly under it between 640 and 767 pixels.
  */
-export const pageContainer = 'container mx-auto max-w-3xl px-4 md:px-8';
+export const pageContainer = 'container mx-auto max-w-3xl px-5 md:px-8';
 
 /** The space above a page's first heading. Four values existed. */
-export const pageTop = 'pt-10 sm:pt-14';
+export const pageTop = 'pt-8 sm:pt-12';
 
 /** A page heading, with the rule under it that most of them had. */
 export const pageHeading =
-    'border-b border-line pb-6 text-3xl font-extrabold tracking-tight sm:text-4xl';
+    'border-b border-line pb-5 text-3xl font-semibold tracking-tight';
 
 /**
  * A small thing sitting on a photograph: the rating on a tile, the position in
@@ -104,7 +104,7 @@ export const photoBadge =
  * files, and both copies named the ink.
  */
 export const photoControl =
-    'flex h-11 w-11 items-center justify-center rounded-full bg-scrim/55 text-on-scrim';
+    'flex h-11 w-11 items-center justify-center rounded-round bg-scrim/55 text-on-scrim';
 
 /**
  * One of a small set of choices, all of them visible at once.
@@ -143,10 +143,10 @@ export function chip(selected: boolean): string {
  */
 
 /** The sentence under a page's h1 that says what the page is for. Serif, like a recipe's own description. */
-export const lead = 'font-serif text-lg leading-relaxed text-muted';
+export const lead = 'text-lg text-muted';
 
 /** Help under a field or a control: what it does, or how to fill it in. */
 export const hint = 'text-sm text-muted';
 
 /** How many there are, over or under a list. */
-export const countLine = 'text-xs uppercase tracking-widest text-faint';
+export const countLine = 'font-mono font-normal text-xs uppercase tracking-widest text-faint';

@@ -19,7 +19,8 @@ src/lib/loaderTiming.ts
 tests/loader.test.ts
 scripts/check-loader.mjs
 scripts/e2e-loader.mjs
-src/components/brand/OysterGrow.tsx
+src/components/brand/MarkGrow.tsx
+src/components/brand/AppMark.tsx
 src/components/ui/LoaderMark.tsx
 src/components/ui/Loading.tsx
 src/components/ui/Loading.module.css
@@ -46,3 +47,13 @@ src/components/ui/SortSelect.tsx
 src/components/ui/BackLink.tsx
 src/lib/legal.ts
 tests/legal.test.ts
+scripts/check-look.mjs
+tests/tailwindScale.test.ts
+tests/loader.test.ts
+src/components/brand/Logo.tsx
+src/components/ui/LoaderMark.tsx
+scripts/make-icons.mjs
+tests/oysterMark.test.ts
+src/components/brand/Oyster.tsx
+src/lib/recipeAutoLink.ts
+tests/recipeAutoLink.test.ts

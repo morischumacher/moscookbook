@@ -79,7 +79,7 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                         if (!fields.check()) return;
                         void create();
                     }}
-                    className="mt-3 flex flex-wrap gap-2"
+                    className="mt-3 flex flex-wrap items-center gap-2"
                 >
                     <label htmlFor="new-list" className="sr-only">
                         {t('listName')}
@@ -98,7 +98,8 @@ export default function ShoppingLists({ lists, current }: { lists: ListSummary[]
                                 setName('');
                             }
                         }}
-                        className="min-w-0 flex-1 rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink"
+                        // Its own line on a phone, so the example in it is not cut off (UI-Prüfer, Loop 2).
+                        className="min-w-0 basis-full rounded-full border border-control bg-transparent px-4 py-2 outline-none focus:border-ink sm:basis-0 sm:flex-1"
                         required
                         {...fields.field('new-list')}
                     />

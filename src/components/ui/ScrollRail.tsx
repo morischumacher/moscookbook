@@ -72,7 +72,7 @@ export default function ScrollRail({
                 ? '[mask-image:linear-gradient(to_right,transparent,black_3rem)]'
                 : '';
     const arrow =
-        'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-page text-lg text-ink shadow-sm md:hidden';
+        'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-control bg-page text-lg text-ink md:hidden';
 
     return (
         <div className={`relative ${className}`}>
@@ -81,7 +81,7 @@ export default function ScrollRail({
                 role={Tag === 'nav' || role === null ? undefined : role}
                 aria-label={label}
                 onScroll={measure}
-                className={`-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                className={`-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
                     wrap ? 'md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]' : ''
                 } ${fade} ${railClassName}`}
             >

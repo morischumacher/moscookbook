@@ -438,7 +438,7 @@ export default function IngredientCatalog() {
                                     const en = a.en || b.en;
                                     return (
                                         <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
-                                            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('qTranslation')}</p>
+                                            <p className="font-mono text-xs uppercase tracking-wide text-faint">{t('qTranslation')}</p>
                                             <p className="mt-1 text-sm">{t('qTranslationExplain', { de, en })}</p>
                                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                                 <MiniCard item={a} locale={locale} />
@@ -463,7 +463,7 @@ export default function IngredientCatalog() {
                                 }
                                 return (
                                     <li key={`d-${pair.a}-${pair.b}`} className="rounded-xl border border-line p-4">
-                                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('qSame')}</p>
+                                        <p className="font-mono text-xs uppercase tracking-wide text-faint">{t('qSame')}</p>
                                         <p className="mt-1 text-sm text-muted">{t('qSameExplain')}</p>
                                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                             {side(a, b)}
@@ -545,7 +545,7 @@ export default function IngredientCatalog() {
             </section>
 
             {selected.size > 1 && (
-                <div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-full border border-line bg-page px-4 py-2 shadow-lg">
+                <div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-full border border-line bg-page px-4 py-2 ">
                     <span className="text-sm">{t('selected', { count: selected.size })}</span>
                     <span className="flex gap-2">
                         <button type="button" onClick={() => setSelected(new Set())} className="min-h-11 px-2 text-sm text-muted underline underline-offset-4">
@@ -919,7 +919,7 @@ function ItemRow({
                         { code: 'en', heading: t('english'), name: [en, setEn], also: [enAlso, setEnAlso, t('englishAlsoPlaceholder')], info: [infoEn, setInfoEn, t('infoEnPlaceholder')], about: [aboutEn, setAboutEn, t('aboutEnPlaceholder')] },
                     ] as const).map((side) => (
                         <fieldset key={side.code} className="flex min-w-0 flex-col gap-2">
-                            <legend className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted">{side.heading}</legend>
+                            <legend className="font-mono font-normal mb-1 text-xs uppercase tracking-widest text-faint">{side.heading}</legend>
                             <label className="text-xs text-muted">
                                 {t('fieldName')}
                                 <input value={side.name[0]} onChange={(event) => side.name[1](event.target.value)} className={`${field} mt-1 text-base text-ink`} placeholder={t('missing')} />

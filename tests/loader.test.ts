@@ -1,26 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { suite, check } from './harness';
 import { LOADER_DELAY_MS, LOADER_MIN_MS, loaderShown } from '../src/lib/loaderTiming';
-import { SHELL, UMBO, detail } from '../src/lib/oysterMark';
 
 /**
- * Mo's Standard M16 / checklist E1, PLAN §5 (L2): one loader, after 300 ms, then at least 600 ms – the numbers are
- * the homebase's (vendor/mos-design/tokens.css), and the oyster is the homebase's cookbook mark.
+ * Mo's Standard M16 / checklist E1, PLAN §5 (L2): one loader, after 300 ms, then at least 600 ms (standard/frontend.md
+ * E1 – momacher.css carries no timing token, proposal for the homebase in loop/PROGRESS-2.md), and the mark it draws
+ * is the homebase's cookbook mark (vendor/mos-design/momacher-marks.js).
  */
 export default function loaderTests() {
-    suite('loader timing: the numbers are the shared tokens');
-    const tokens = readFileSync('vendor/mos-design/tokens.css', 'utf8');
-    const token = (name: string) => Number(new RegExp(`--mos-${name}:\\s*(\\d+)ms`).exec(tokens)?.[1]);
-    check(
-        'delay = --mos-loader-delay',
-        LOADER_DELAY_MS === token('loader-delay'),
-        `${LOADER_DELAY_MS} vs ${token('loader-delay')}`
-    );
-    check(
-        'minimum = --mos-loader-min',
-        LOADER_MIN_MS === token('loader-min'),
-        `${LOADER_MIN_MS} vs ${token('loader-min')}`
-    );
+    suite('loader timing: the numbers of M16 E1');
+    check('delay = 300 ms', LOADER_DELAY_MS === 300, String(LOADER_DELAY_MS));
+    check('minimum = 600 ms', LOADER_MIN_MS === 600, String(LOADER_MIN_MS));
 
     suite('loader timing: when it shows');
     // loaderShown(startedAt, endedAt | null, now)
@@ -31,10 +21,15 @@ export default function loaderTests() {
     check('… and goes after them', !loaderShown(0, 350, 900));
     check('a long wait ends with the work', loaderShown(0, 2000, 1999) && !loaderShown(0, 2000, 2000));
 
-    suite('the oyster is the homebase cookbook mark (vendor/mos-design/marks.js)');
-    const marks = readFileSync('vendor/mos-design/marks.js', 'utf8');
-    const cookbook = /cookbook:\s*\{[^}]*d:\s*'([^']+)'[^}]*anchor:\s*\[([\d.]+),\s*([\d.]+)\]/.exec(marks);
-    check('same outline', cookbook?.[1] === SHELL, cookbook?.[1]);
-    check('same anchor', Number(cookbook?.[2]) === UMBO.x && Number(cookbook?.[3]) === UMBO.y);
-    check('same rings at 64 px', JSON.stringify(detail(64).rings) === '[0.84,0.68,0.52,0.36,0.21]');
+    suite('the loader draws the homebase cookbook mark (vendor/mos-design/momacher-marks.js)');
+    const marks = readFileSync('vendor/mos-design/momacher-marks.js', 'utf8');
+    const cookbook = /cookbook:\s*\{[^}]*d:\s*'([^']+)'/.exec(marks)?.[1];
+    const grow = readFileSync('src/components/brand/MarkGrow.tsx', 'utf8');
+    const mark = readFileSync('src/components/brand/AppMark.tsx', 'utf8');
+    check('the vendor copy has a cookbook mark', !!cookbook);
+    check('tile: the path is read from the vendor copy', /MARKS\.cookbook\b/.test(mark));
+    // Moritz, 2026-12-21: the loader draws the oyster of the mark without the steam – the rating's glyph.
+    check('loader: draws the oyster glyph (bowl + rings)', /BOWL/.test(grow) && /RINGS/.test(grow));
+    check('loader: no steam', !/STEAM/.test(grow));
+    check('loader: no second drawing written down', !/\bd="M/.test(grow));
 }

@@ -77,7 +77,7 @@ export default async function RecipeNotes({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-muted">
+                <h2 className="m-heading">
                     {t('notesTitle')}
                 </h2>
 
@@ -94,7 +94,7 @@ export default async function RecipeNotes({
             <ol className="flex flex-col gap-8">
                     {notes.map((note) => (
                         <li key={note.id}>
-                            <p className="mb-1 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                            <p className="font-mono font-normal mb-1 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                 <span>{formatDate(note.publishedAt ?? note.createdAt, locale)}</span>
                                 {note.author && <span>• {note.author.name}</span>}
                                 {note.publishedAt === null && <span>• {t('draft')}</span>}
@@ -110,7 +110,7 @@ export default async function RecipeNotes({
                                 used to fit here whole; a post with headings
                                 and pictures poured into the middle of a
                                 recipe, so the recipe shows where it starts. */}
-                            <p className="font-serif leading-relaxed text-muted">
+                            <p className="leading-relaxed text-muted">
                                 {excerptOf(note.body, 220)}{' '}
                                 <Link href={`/blog/${note.slug}`} className="whitespace-nowrap font-sans text-sm text-ink underline underline-offset-4">
                                     {t('readMore')}

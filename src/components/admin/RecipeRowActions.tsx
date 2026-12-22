@@ -54,7 +54,7 @@ export default function RecipeRowActions({
 
     return (
         <span className="flex flex-wrap items-center gap-3">
-            {showStage && <span className="text-xs uppercase tracking-widest text-faint">{label}</span>}
+            {showStage && <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{label}</span>}
 
             <ShareButton
                 id={recipeId}

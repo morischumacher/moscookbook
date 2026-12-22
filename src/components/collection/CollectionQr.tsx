@@ -123,6 +123,7 @@ function QrSheet({ id, title, onClose }: { id: number; title: string; onClose: (
         if (!page) return;
         page.document.write(
             `<!doctype html><html><head><meta charset="utf-8"><title>${t('printTitle')}</title>` +
+                // look-ok: a page for the printer in its own window – paper, not the app
                 `<style>@page{margin:15mm}body{margin:0}svg{display:block}</style></head>` +
                 `<body>${svgAt(size * 10)}</body></html>`
         );
@@ -147,8 +148,10 @@ function QrSheet({ id, title, onClose }: { id: number; title: string; onClose: (
                     </p>
                 )}
 
-                {/* Always on white, also in dark mode: some cameras do not read a light code on dark. */}
-                <div className="flex justify-center rounded-lg bg-white p-4">
+                {/* Always on white, also in dark mode: some cameras do not read a light code on dark. Tailwind's `white`
+                    is not in the config any more (Loop 2, only roles); on-scrim is the one role that is white in both
+                    schemes. */}
+                <div className="flex justify-center rounded-lg bg-on-scrim p-4">
                     {preview ? (
                         <div
                             className="w-48"

@@ -91,12 +91,12 @@ export default async function CollectionsPage() {
                     }
                 />
             ) : (
-                <ul className="mt-8 divide-y divide-line">
+                <ul className="m-list mt-8">
                     {collections.map((collection) => (
                         <li key={collection.id}>
                             <Link
                                 href={`/collections/${collection.slug}`}
-                                className="flex items-center gap-4 py-5 transition-opacity hover:opacity-70"
+                                className="flex items-start gap-4 py-5 transition-opacity hover:opacity-70"
                             >
                                 <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface">
                                     {(collection.imageUrl ?? collection.recipes[0]?.recipe.images[0]?.url) && (
@@ -115,10 +115,10 @@ export default async function CollectionsPage() {
                                     {/* The description can be pages long now;
                                         a list shows its opening words. */}
                                     {collection.description && (
-                                        <p className="mt-1 font-serif text-muted">{excerptOf(collection.description, 140)}</p>
+                                        <p className="mt-1 text-muted">{excerptOf(collection.description, 140)}</p>
                                     )}
 
-                                    <p className="mt-2 text-xs uppercase tracking-widest text-faint">
+                                    <p className="font-mono font-normal mt-2 text-xs uppercase tracking-widest text-faint">
                                         {t('recipeCount', { count: collection._count.recipes })}
                                     </p>
                                 </span>

@@ -31,7 +31,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
                     <BackLink href="/menus" label={t('title')} />
                 </div>
             )}
-            <div className="-mx-4 sm:mx-0 print:mx-0">
+            <div className="-mx-5 sm:mx-0 print:mx-0">
                 <MenuCard menu={menu} locale={locale} />
             </div>
 
@@ -44,7 +44,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
                 {menu.recipes.length > 0 && (
                     <section className="mt-10 border-t border-line pt-6">
-                        <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">{t('recipesTitle')}</h2>
+                        <h2 className="m-heading mb-3">{t('recipesTitle')}</h2>
                         <ul className="flex flex-col gap-2">
                             {menu.recipes.map((recipe) => (
                                 <li key={recipe.slug}>

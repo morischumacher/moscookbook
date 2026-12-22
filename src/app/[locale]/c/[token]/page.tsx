@@ -84,9 +84,9 @@ export default async function SharedCollectionPage({
                 <CollectionGrid recipes={collection.recipes} linkTo={{ sharedToken: token }} />
             </div>
 
-            <footer className="mt-16 flex flex-col items-center gap-3 border-t border-line pt-8">
+            <footer className="mt-16 flex flex-col items-start gap-3 border-t border-line pt-8">
                 <Logo height={32} />
-                <p className="text-xs uppercase tracking-widest text-faint">{t('sharedBy')}</p>
+                <p className="font-mono font-normal text-xs uppercase tracking-widest text-faint">{t('sharedBy')}</p>
             </footer>
         </main>
     );

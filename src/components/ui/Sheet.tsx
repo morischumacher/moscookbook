@@ -182,7 +182,7 @@ export default function Sheet({ title, onClose, children }: { title: string; onC
                 aria-modal="true"
                 aria-label={title}
                 tabIndex={-1}
-                className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border border-line bg-page px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl outline-none sm:rounded-2xl sm:pt-5"
+                className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border border-line bg-page px-5 pb-[max(var(--m-s5),env(safe-area-inset-bottom))] outline-none sm:rounded-2xl sm:pt-5"
                 style={{ transform: 'translate3d(0, 100dvh, 0)' }}
             >
                 {/* The handle: grabber and title row. `touch-none` so the phone

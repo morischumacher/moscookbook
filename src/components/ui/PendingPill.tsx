@@ -13,10 +13,10 @@ export default function PendingPill({ active, label }: { active: boolean; label:
     return (
         <div
             role="status"
-            className="pointer-events-none fixed inset-x-0 top-[84px] z-[100] flex justify-center print:hidden"
+            className="pointer-events-none fixed inset-x-0 top-[calc(var(--m-target)+var(--m-s4)+var(--m-s3))] z-[100] flex justify-center print:hidden"
         >
             {shown && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted shadow-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted ">
                     <LoaderMark size={18} />
                     {label}
                 </span>

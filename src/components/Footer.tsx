@@ -13,7 +13,11 @@ export default async function Footer() {
 
     return (
         <footer className={styles.footer}>
-            <div className="container mx-auto px-4 md:px-8">
+            <div className="container mx-auto px-5 md:px-8">
+                {/* The sender: the family's wordmark, small (skill momacher-design §1). Not a link – it would leave. */}
+                <p className="m-wordmark mb-4 normal-case" translate="no">
+                    momacher<span className="m-dot" aria-hidden="true" />
+                </p>
                 <p>
                     &copy; {new Date().getFullYear()} {t('title')}. {t('rightsReserved')}
                 </p>

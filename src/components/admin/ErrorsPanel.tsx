@@ -191,7 +191,7 @@ export default function ErrorsPanel({ onShowWork, onCount }: { onShowWork?: () =
             {todoOpen && (
                 <>
 {error ? null : lists.todo.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{t('allQuiet')}</p>
+                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-muted">{t('allQuiet')}</p>
             ) : (
                 <ul className="flex flex-col gap-3">
                     {lists.todo.map((row) => (

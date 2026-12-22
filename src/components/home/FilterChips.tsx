@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import PendingPill from '@/components/ui/PendingPill';
 import { useRouter, usePathname } from '@/i18n/routing';
 import { useSearchParams } from 'next/navigation';
-import { KNOWN_TAGS, TAG_ICONS } from '@/lib/tags';
+import { KNOWN_TAGS } from '@/lib/tags';
 import { chipCount } from '@/lib/ui';
 import { LIST_KEY } from '@/lib/listMemory';
 import ScrollRail from '@/components/ui/ScrollRail';
@@ -259,7 +259,7 @@ export default function FilterChips({
                             aria-pressed={spicyOnly}
                             className={chipClass(spicyOnly)}
                         >
-                            <span aria-hidden="true">🌶️</span> {tTags('spicy')}
+                            {tTags('spicy')}
                             <span className={chipCount}>{spicyCount}</span>
                         </button>
                     )}
@@ -276,7 +276,7 @@ export default function FilterChips({
                             >
                                 {isDiet(facet.value) ? (
                                     <>
-                                        <span aria-hidden="true">{TAG_ICONS[facet.value]}</span> {tTags(facet.value as 'vegan')}
+                                        {tTags(facet.value as 'vegan')}
                                     </>
                                 ) : (
                                     `#${facet.value}`

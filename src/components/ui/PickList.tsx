@@ -66,7 +66,7 @@ export default function PickList({
 
     return (
         <div>
-            <label htmlFor={searchId} className="mb-2 block text-sm font-bold uppercase tracking-widest text-muted">
+            <label htmlFor={searchId} className="font-mono font-normal mb-2 block text-xs uppercase tracking-widest text-faint">
                 {label}
             </label>
 

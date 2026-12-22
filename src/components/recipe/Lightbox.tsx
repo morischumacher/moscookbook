@@ -177,7 +177,7 @@ export default function Lightbox({
                     onClick={onClose}
                     aria-label={t('closeImage')}
                     // Clear of the notch and of the home indicator.
-                    className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-full bg-on-scrim/15 text-on-scrim backdrop-blur-sm"
+                    className="absolute right-3 top-[max(var(--m-s3),env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-full bg-on-scrim/15 text-on-scrim backdrop-blur-sm"
                 >
                     <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
                         <path
@@ -222,7 +222,7 @@ export default function Lightbox({
                             </svg>
                         </button>
 
-                        <p className="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] text-sm tabular-nums text-on-scrim/80">
+                        <p className="absolute bottom-[max(var(--m-s4),env(safe-area-inset-bottom))] text-sm tabular-nums text-on-scrim/80">
                             {index + 1} / {images.length}
                         </p>
                     </>

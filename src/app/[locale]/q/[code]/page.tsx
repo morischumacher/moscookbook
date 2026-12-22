@@ -28,7 +28,7 @@ export default async function QrGonePage({ params }: { params: Promise<{ locale:
     const t = await getTranslations('Qr');
     return (
         <main className={`${pageContainer} pb-32`}>
-            <div className={`${pageTop} flex flex-col items-center gap-4 text-center`}>
+            <div className={`${pageTop} flex flex-col items-start gap-4`}>
                 <Logo height={32} />
                 <h1 className={pageHeading}>{t('goneTitle')}</h1>
                 <p className={`max-w-md ${lead}`}>{t('goneBody')}</p>

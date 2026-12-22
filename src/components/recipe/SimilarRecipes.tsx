@@ -22,7 +22,7 @@ export default async function SimilarRecipes({ recipes }: { recipes: SimilarReci
 
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
-            <h2 className="mb-5 font-sans text-xs font-bold uppercase tracking-widest text-muted">
+            <h2 className="m-heading mb-5">
                 {t('similar')}
             </h2>
 

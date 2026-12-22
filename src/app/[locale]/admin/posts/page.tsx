@@ -58,7 +58,7 @@ export default async function AdminPosts({
             </PageHeader>
 
             {posts.length === 0 ? (
-                <div className="py-16 text-center">
+                <div className="py-16">
                     <p className="text-muted">{t('empty')}</p>
                     <ExampleButton kind="post" />
                 </div>
@@ -74,7 +74,7 @@ export default async function AdminPosts({
                                     {post.title}
                                 </Link>
 
-                                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                                <p className="font-mono font-normal mt-1 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                     <span>{formatDate(post.publishedAt ?? post.createdAt, locale, 'short')}</span>
                                     <span>• {post.publishedAt ? t('published') : t('draft')}</span>
                                     {aboutTitles(post) && <span>• {aboutTitles(post)}</span>}

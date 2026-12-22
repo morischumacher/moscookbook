@@ -106,7 +106,7 @@ export default async function CollectionPage({
 
             {posts.length > 0 && (
                 <section className="mt-12 border-t border-line pt-6">
-                    <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">
+                    <h2 className="m-heading mb-3">
                         {tBlog('notesTitle')}
                     </h2>
                     <ul className="flex flex-col gap-2">

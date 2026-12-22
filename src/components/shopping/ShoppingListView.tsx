@@ -641,11 +641,11 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             )}
 
             {items.length === 0 ? (
-                <div className="py-10 text-center text-muted">
+                <div className="py-10 text-muted">
                     <p>{t('empty')}</p>
                     {mode.kind === 'account' && (
-                        <div className="mt-5 flex flex-col items-center gap-3">
-                            <span className="flex flex-wrap justify-center gap-2">
+                        <div className="mt-5 flex flex-col items-start gap-3">
+                            <span className="flex flex-wrap gap-2">
                                 <button type="button" onClick={() => setSheet('recipes')} className={buttonSecondary}>
                                     {t('addRecipeToList')}
                                 </button>
@@ -676,16 +676,16 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         if (here.length === 0) return null;
                         return (
                             <section key={aisle} className="mt-6">
-                                <h2 className="mb-1 text-xs font-bold uppercase tracking-widest text-muted">{aisleName(aisle)}</h2>
+                                <h2 className="m-heading mb-1">{aisleName(aisle)}</h2>
                                 <ul className="divide-y divide-line">{here.map(line)}</ul>
                             </section>
                         );
                     })}
 
-                    {visible.length === 0 && <p className="mt-10 text-center text-muted">{t('nothingMatches')}</p>}
+                    {visible.length === 0 && <p className="mt-10 text-muted">{t('nothingMatches')}</p>}
 
                     {open.length === 0 && (
-                        <div className="mt-10 flex flex-col items-center gap-3 text-center text-muted">
+                        <div className="mt-10 flex flex-col items-start gap-3 text-muted">
                             <p>{t('allDone')}</p>
                             {mode.kind === 'account' && (
                                 <button type="button" onClick={() => void clear('checked')} className={buttonSecondary}>

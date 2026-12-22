@@ -54,7 +54,7 @@ export default function WelcomePicture({ name, initialUrl, next }: { name: strin
     };
 
     return (
-        <div className="flex flex-col items-center gap-6 text-center">
+        <div className="flex flex-col items-start gap-6">
             <Avatar name={name} url={url} size={120} />
             <p className="text-sm text-muted">{url ? t('looksGood') : t('preview')}</p>
 

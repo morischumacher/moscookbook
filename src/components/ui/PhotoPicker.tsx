@@ -42,7 +42,7 @@ export default function PhotoPicker({
 
     return (
         <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">{t('photosLabel')}</p>
+            <p className="font-mono font-normal mb-2 text-xs uppercase tracking-widest text-faint">{t('photosLabel')}</p>
             <p className="mb-3 text-sm text-muted">{t('photosHint')}</p>
             <div className="flex flex-wrap items-center gap-3">
                 {photos.map((url) => (
@@ -55,12 +55,12 @@ export default function PhotoPicker({
                             aria-label={t('photoRemove')}
                             className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center"
                         >
-                            <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-line bg-page text-sm shadow">×</span>
+                            <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-line bg-page text-sm ">×</span>
                         </button>
                     </div>
                 ))}
                 {photos.length < max && (
-                    <label className="flex h-20 min-w-20 cursor-pointer items-center justify-center rounded-lg border border-dashed border-control px-3 text-center text-sm text-muted hover:border-ink hover:text-ink">
+                    <label className="flex h-20 min-w-20 cursor-pointer items-center justify-center rounded-lg border border-dashed border-control px-3 text-sm text-muted hover:border-ink hover:text-ink">
                         <input ref={input} type="file" accept="image/*" multiple className="sr-only" onChange={(event) => void add(event.target.files)} disabled={busy} />
                         <BusyLabel busy={busy}>{t('photoAdd')}</BusyLabel>
                     </label>

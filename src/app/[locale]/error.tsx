@@ -23,13 +23,13 @@ export default function LocaleError({
     const t = useTranslations('ErrorPage');
 
     return (
-        <main className="container mx-auto max-w-lg px-4 pb-32 pt-20 text-center">
+        <main className="container mx-auto max-w-lg px-5 pb-32 pt-20">
             <ErrorReporter error={error} />
 
             <h1 className="mb-4 text-3xl font-extrabold tracking-tight">{t('title')}</h1>
             <p className={`mb-8 ${lead}`}>{t('explanation')}</p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
                 <button
                     type="button"
                     onClick={reset}
@@ -45,7 +45,7 @@ export default function LocaleError({
             {/* The digest is the one thing worth showing: it is what connects
                 what the visitor saw to a row in the error list. */}
             {error.digest && (
-                <p className="mt-10 text-xs uppercase tracking-widest text-faint">
+                <p className="font-mono font-normal mt-10 text-xs uppercase tracking-widest text-faint">
                     {t('reference', { digest: error.digest })}
                 </p>
             )}

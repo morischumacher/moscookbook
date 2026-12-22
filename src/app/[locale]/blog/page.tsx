@@ -118,7 +118,7 @@ export default async function BlogIndex({
 
 
     return (
-        <main className="container mx-auto max-w-2xl px-4 pb-32 sm:px-8">
+        <main className="container mx-auto max-w-2xl px-5 pb-32 sm:px-8">
             <header className="border-b border-line pb-6 pt-12 sm:pt-16">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
                 <p className={`mt-3 ${lead}`}>{t('intro')}</p>
@@ -150,7 +150,7 @@ export default async function BlogIndex({
                                 className="group flex flex-row items-start justify-between gap-5 py-7 sm:py-8"
                             >
                                 <div className="flex min-w-0 flex-1 flex-col">
-                                    <p className="mb-2 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-widest text-muted">
+                                    <p className="font-mono font-normal mb-2 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-faint">
                                         <span>{formatDate(post.publishedAt ?? post.createdAt, locale)}</span>
                                         {post.publishedAt === null && <span>• {t('draft')}</span>}
                                         {aboutTitles(post) && <span>• {aboutTitles(post)}</span>}
@@ -160,13 +160,13 @@ export default async function BlogIndex({
                                         {post.title}
                                     </h2>
 
-                                    <p className="font-serif text-base leading-relaxed text-muted">
+                                    <p className="text-base leading-relaxed text-muted">
                                         {excerptOf(post.body)}
                                     </p>
                                 </div>
 
                                 {post.imageUrl && (
-                                    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-black/[0.04] transition-transform duration-200 group-hover:scale-[1.02] dark:bg-white/[0.06] sm:w-32">
+                                    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-surface transition-transform duration-200 group-hover:scale-[1.02] sm:w-32">
                                         <Image
                                             src={post.imageUrl}
                                             alt=""

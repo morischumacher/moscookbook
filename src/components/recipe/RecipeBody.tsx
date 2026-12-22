@@ -364,7 +364,7 @@ export default function RecipeBody({
                     // wider than a phone, and a row that cannot wrap made the
                     // whole page scroll sideways.
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="text-sm font-bold uppercase tracking-widest text-muted">
+                        <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                             {t('servings')}
                         </span>
                         <div className="flex items-center gap-2">
@@ -380,6 +380,7 @@ export default function RecipeBody({
                             >
                                 −
                             </button>
+                            {/* look-ok: a number centred in a box of fixed width */}
                             <span className="w-8 text-center text-lg font-bold tabular-nums" aria-live="polite">
                                 {servings}
                                 {/* "4" alone, announced, says nothing. */}
@@ -510,7 +511,7 @@ export default function RecipeBody({
 
             {/* Ingredients */}
             <section className="mb-16">
-                <h2 className="mb-8 inline-block border-b-2 border-ink pb-1 font-sans text-2xl font-bold uppercase tracking-widest text-ink">
+                <h2 className="mb-8 m-heading">
                     {t('ingredients')}
                 </h2>
 
@@ -531,15 +532,17 @@ export default function RecipeBody({
                             return (
                                 <li key={index} className="border-b border-line pb-4">
                                     {heading && (
-                                        <h3 className="mb-2 mt-4 font-sans text-sm font-bold uppercase tracking-widest text-muted">
+                                        <h3 className="font-mono font-normal mb-2 mt-4 text-xs uppercase tracking-widest text-faint">
                                             {heading}
                                         </h3>
                                     )}
                                     <div className="flex items-baseline gap-3 py-1.5">
-                                        <span className="w-24 shrink-0 font-sans font-bold text-ink sm:w-32">
+                                        <span className="w-20 shrink-0 font-sans font-bold text-ink sm:w-32">
                                             {ingredient.amount}
                                         </span>
-                                        <span>
+                                        {/* min-w-0 + hyphens: a long German word ("Hähnchenoberschenkel") ran 2 px past a
+                                            390 px screen with the wider fallback face (Loop 2, 20 px gutter). */}
+                                        <span className="min-w-0 hyphens-auto break-words">
                                             {extras?.[index]?.link ? (
                                                 // Our own recipe: read it from here.
                                                 <Link href={`/recipe/${extras[index].link!.slug}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
@@ -570,7 +573,7 @@ export default function RecipeBody({
 
             {/* Instructions */}
             <section>
-                <h2 className="mb-8 inline-block border-b-2 border-ink pb-1 font-sans text-2xl font-bold uppercase tracking-widest text-ink">
+                <h2 className="mb-8 m-heading">
                     {t('instructions')}
                 </h2>
 
@@ -579,7 +582,7 @@ export default function RecipeBody({
                         <li key={index} className="flex gap-4">
                             <span
                                 aria-hidden="true"
-                                className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line font-sans text-sm font-bold text-muted"
+                                className="w-6 shrink-0 pt-1 font-mono text-sm tabular-nums text-faint"
                             >
                                 {index + 1}
                             </span>
@@ -591,7 +594,7 @@ export default function RecipeBody({
 
             {tips && (
                 <section className="mt-14">
-                    <h2 className="mb-6 inline-block border-b-2 border-ink pb-1 font-sans text-2xl font-bold uppercase tracking-widest text-ink">
+                    <h2 className="mb-6 m-heading">
                         {t('tips')}
                     </h2>
                     <div className={`markdown-step ${textSize} leading-relaxed text-ink`}>{tips}</div>

@@ -14,7 +14,7 @@ import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 const fieldClass =
     'w-full rounded-lg border border-control bg-transparent px-3 py-2 outline-none transition-colors focus:border-ink';
-const labelClass = 'mb-2 block text-sm font-bold uppercase tracking-widest text-muted';
+const labelClass = 'mb-2 block text-xs font-semibold text-ink';
 
 function LoginForm() {
     const t = useTranslations('Auth');
@@ -131,7 +131,7 @@ function LoginForm() {
                     }}
                 />
 
-                <p className="text-center text-sm">
+                <p className="text-sm">
                     <Link href="/forgot" className="text-muted underline underline-offset-4">
                         {t('forgotLink')}
                     </Link>
@@ -147,7 +147,7 @@ function LoginForm() {
                     Saying it here means the answer arrives before the detour
                     instead of after it.
                 */}
-                <p className="text-center text-sm text-muted">
+                <p className="text-sm text-muted">
                     {t('inviteRequired')}
                 </p>
             </form>
@@ -166,7 +166,7 @@ export default function LoginPage() {
     }, []);
 
     return (
-        <main className="container mx-auto px-4 sm:max-w-sm pb-32 pt-16 sm:pt-24">
+        <main className="container mx-auto px-5 sm:max-w-sm pb-32 pt-16 sm:pt-24">
             <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{t('loginTitle')}</h1>
             {/* useSearchParams reads something only the browser knows, so the
                 subtree has to be allowed to render later than the page. */}

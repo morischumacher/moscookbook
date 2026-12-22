@@ -28,7 +28,11 @@ export default function Loading({
             <LoaderMark size={size} />
             <span className="text-sm leading-snug">
                 {label}
-                {model && <span className="mt-0.5 block text-xs uppercase tracking-widest text-faint">{model}</span>}
+                {model && (
+                    <span className="font-mono font-normal mt-0.5 block text-xs uppercase tracking-widest text-faint">
+                        {model}
+                    </span>
+                )}
             </span>
         </div>
     );

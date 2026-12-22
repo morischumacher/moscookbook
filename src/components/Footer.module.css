@@ -2,8 +2,8 @@
     padding: var(--space-xl) 0;
     margin-top: auto;
     color: var(--color-neutral);
-    font-size: 0.875rem;
+    font: var(--m-t-label);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-top: 1px solid var(--color-border);
+    letter-spacing: var(--m-track-label);
+    border-top: var(--m-hair) solid var(--color-border);
 }

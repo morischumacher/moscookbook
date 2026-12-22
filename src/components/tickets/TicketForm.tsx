@@ -148,7 +148,7 @@ function TicketForm({ admin }: { admin: boolean }) {
                 )}
 
                 <fieldset>
-                    <legend className="mb-3 text-sm font-bold uppercase tracking-widest text-muted">
+                    <legend className="font-mono font-normal mb-3 text-xs uppercase tracking-widest text-faint">
                         {t('kindLabel')}
                     </legend>
 
@@ -176,7 +176,7 @@ function TicketForm({ admin }: { admin: boolean }) {
                 </fieldset>
 
                 <div>
-                    <label htmlFor="body" className="mb-2 block text-sm font-bold uppercase tracking-widest text-muted">
+                    <label htmlFor="body" className="font-mono font-normal mb-2 block text-xs uppercase tracking-widest text-faint">
                         {t('bodyLabel')}
                     </label>
                     <textarea

@@ -161,7 +161,7 @@ export default function AdminDevicesPage() {
                 </div>
             )}
 
-            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted">{t('devicesHeading')}</h2>
+            <h2 className="font-mono font-normal mb-4 text-xs uppercase tracking-widest text-faint">{t('devicesHeading')}</h2>
 
             {holdLoading ? (
                 <Loading label={t('loading')} />

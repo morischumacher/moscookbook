@@ -218,7 +218,7 @@ export default function Cooked({
     return (
         <section className="print:hidden mt-16 border-t border-line pt-8">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-                <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-muted">
+                <h2 className="m-heading">
                     {since ? t(`since.${since.key}`, { count: since.count }) : t('neverCooked')}
                 </h2>
 
@@ -299,7 +299,7 @@ export default function Cooked({
                                         url={entry.user?.avatarUrl ?? null}
                                         size={32}
                                     />
-                                    <span className="text-xs uppercase tracking-widest text-faint">
+                                    <span className="font-mono font-normal text-xs uppercase tracking-widest text-faint">
                                         {entry.user?.name ?? t('someone')} ·{' '}
                                         {formatDate(entry.cookedAt, locale, 'short')}
                                     </span>
@@ -327,11 +327,11 @@ export default function Cooked({
                                             }
                                         }}
                                         // 16px, or iOS Safari zooms the page in.
-                                        className="mt-1 w-full border-0 bg-transparent p-0 font-serif text-base leading-snug text-muted outline-none placeholder:text-faint focus:text-ink"
+                                        className="mt-1 w-full border-0 bg-transparent p-0 text-base leading-snug text-muted outline-none placeholder:text-faint focus:text-ink"
                                     />
                                 ) : (
                                     entry.note && (
-                                        <p className="mt-1 font-serif leading-snug text-muted">
+                                        <p className="mt-1 leading-snug text-muted">
                                             {entry.note}
                                         </p>
                                     )

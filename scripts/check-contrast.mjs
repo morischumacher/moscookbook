@@ -33,17 +33,47 @@ function tokensIn(block) {
 }
 
 const rootBlock = /:root\s*\{([\s\S]*?)\n\}/.exec(CSS);
-const darkBlock = /prefers-color-scheme:\s*dark[\s\S]*?:root\s*\{([\s\S]*?)\n\s*\}/.exec(CSS);
-
-if (!rootBlock || !darkBlock) {
-    console.error('Could not find both the :root and the dark-mode blocks in globals.css.');
+if (!rootBlock) {
+    console.error('Could not find the :root block in globals.css.');
     process.exit(1);
 }
 
-const light = tokensIn(rootBlock[1]);
-const dark = new Map([...light, ...tokensIn(darkBlock[1])]);
+/*
+ * Loop 2: the roles hold no values of their own – each is `var(--m-…)` of the momacher system
+ * (vendor/mos-design/momacher.css). So the system's light and dark blocks are read, and every role is resolved
+ * through them; a role that does not end in a plain hex colour cannot be measured and fails.
+ */
+const SYSTEM = readFileSync('vendor/mos-design/momacher.css', 'utf8');
+const systemIn = (block) => {
+    const found = new Map();
+    for (const match of block.matchAll(/--m-([\w-]+)\s*:\s*([^;]+);/g)) found.set(match[1].trim(), match[2].trim());
+    return found;
+};
+const systemLight = systemIn(/:root\s*\{([\s\S]*?)\n\}/.exec(SYSTEM)?.[1] ?? '');
+const systemDark = new Map([
+    ...systemLight,
+    ...systemIn(/prefers-color-scheme:\s*dark[\s\S]*?:root\s*\{([\s\S]*?)\n\s*\}/.exec(SYSTEM)?.[1] ?? ''),
+]);
+
+function resolve(roles, system) {
+    const out = new Map();
+    const one = (value, depth = 0) => {
+        const ref = /^var\(--(m|color)-([\w-]+)\)$/.exec(value.trim());
+        if (!ref || depth > 5) return value.trim();
+        const next = ref[1] === 'm' ? system.get(ref[2]) : roles.get(ref[2]);
+        return next === undefined ? value.trim() : one(next, depth + 1);
+    };
+    for (const [name, value] of roles) out.set(name, one(value));
+    return out;
+}
+
+const roles = tokensIn(rootBlock[1]);
+const light = resolve(roles, systemLight);
+const dark = resolve(roles, systemDark);
 
 function toRgb(value) {
+    const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(value.trim());
+    if (short) return [1, 2, 3].map((n) => parseInt(short[n] + short[n], 16));
     const hex = /^#([0-9a-f]{6})$/i.exec(value.trim());
     if (hex) {
         return [0, 2, 4].map((offset) => parseInt(hex[1].slice(offset, offset + 2), 16));
@@ -77,6 +107,15 @@ const RULES = [
     ['accent-text', 4.5, 'links and labels in the brand colour'],
     ['accent', 3.0, 'the oyster and other shapes — a graphic, not words'],
     ['control', 3.0, 'the outline of a chip, select or field — WCAG 1.4.11'],
+];
+
+/** Loop 2: pairs that are not "on the page" – foreground, background, the least, what for. */
+const PAIRS = [
+    ['on-accent', 'accent', 4.5, 'the words on the primary (orange) button'],
+    ['fg', 'surface', 4.5, 'text on the grey fill (a thumbnail without a picture)'],
+    ['muted', 'surface', 4.5, 'secondary text on the grey fill'],
+    ['faint', 'surface', 4.5, 'counts and labels on the grey fill'],
+    ['bg', 'fg', 4.5, 'a selected chip (inverted)'],
 ];
 
 /** Tokens that are meant to be barely there. */
@@ -197,59 +236,8 @@ function over(colour, alpha, backdrop) {
     }
 }
 
-/**
- * The initials circle, swept across every hue it can produce.
- *
- * components/Avatar.tsx colours a person's initials from a hash of their name,
- * which means the colour is not a decision anybody made and cannot be checked
- * by looking at one of them. What *is* a decision is the saturation and the
- * lightness, and those have to hold for all 360 hues at once.
- *
- * They did not. At 42% / 38% the worst hue is yellow at 3.64:1 — a perfectly
- * ordinary name landing on a circle whose letters fail the contrast text
- * needs, with nothing to notice unless you happen to be that person.
- */
-{
-    const SATURATION = 0.45;
-    const LIGHTNESS = 0.32;
-
-    /** hsl to rgb, the plain formula from the specification. */
-    const fromHsl = (hue, saturation, lightness) => {
-        const c = (1 - Math.abs(2 * lightness - 1)) * saturation;
-        const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
-        const m = lightness - c / 2;
-        const sector = Math.floor(hue / 60) % 6;
-        const [r, g, b] = [
-            [c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x],
-        ][sector];
-        return [r, g, b].map((channel) => Math.round((channel + m) * 255));
-    };
-
-    const onScrim = toRgb(light.get('on-scrim') ?? '');
-    let worst = Infinity;
-    let worstHue = 0;
-
-    for (let hue = 0; hue < 360; hue += 1) {
-        const ratio = contrast(onScrim, fromHsl(hue, SATURATION, LIGHTNESS));
-        if (ratio < worst) {
-            worst = ratio;
-            worstHue = hue;
-        }
-    }
-
-    if (worst < 4.5) {
-        console.error(
-            `the initials circle is ${worst.toFixed(2)}:1 at hue ${worstHue}, ` +
-            'below the 4.5:1 two letters of text need. Lower the lightness in ' +
-            'components/Avatar.tsx and here.'
-        );
-        failures += 1;
-    } else {
-        console.log(
-            `  ok   initials circle      ${worst.toFixed(2)}:1  worst of 360 hues (${worstHue}°)`
-        );
-    }
-}
+// The initials circle (Avatar.tsx) was a hue from the name until Loop 2; it is ink on the surface now, which
+// PAIRS measures (fg on surface).
 
 /**
  * Text that is not a token (D2 B4): placeholders, and counts set back with opacity.
@@ -332,26 +320,35 @@ function over(colour, alpha, backdrop) {
         failures += 1;
     } else console.log('  ok   rating shells         --color-control');
 
-    // What a locked filled button shows: --color-muted on the surface tint over the page, in both themes.
+    // What a locked filled button shows (Loop 2: like the system's .m-btn:disabled): --color-muted on the page.
     const filled = /export const buttonPrimary =\s*'[^']*'/.exec(ui)?.[0] ?? '';
-    if (!/\bdisabled:bg-surface\b/.test(filled) || !/\bdisabled:text-muted\b/.test(filled)) {
-        console.error('src/lib/ui.ts: buttonPrimary has no disabled:bg-surface disabled:text-muted, so its locked look is not the one measured here.');
+    if (!/\bdisabled:bg-page\b/.test(filled) || !/\bdisabled:text-muted\b/.test(filled)) {
+        console.error('src/lib/ui.ts: buttonPrimary has no disabled:bg-page disabled:text-muted, so its locked look is not the one measured here.');
         failures += 1;
     }
     for (const [themeName, tokens] of [['light', light], ['dark', dark]]) {
-        const tint = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(tokens.get('surface') ?? '');
-        if (!tint) {
-            console.error(`${themeName}: --color-surface is not an rgba() tint, so a locked button cannot be measured.`);
+        const ratio = contrast(toRgb(tokens.get('muted')), toRgb(tokens.get('bg')));
+        if (ratio < 4.5) {
+            console.error(`${themeName}: a locked button (muted on page) is ${ratio.toFixed(2)}:1, under 4.5:1.`);
+            failures += 1;
+        } else console.log(`  ok   ${themeName.padEnd(5)} locked button          ${ratio.toFixed(2)}:1`);
+    }
+}
+
+for (const [themeName, tokens] of [['light', light], ['dark', dark]]) {
+    for (const [fgName, bgName, minimum, purpose] of PAIRS) {
+        const fg = toRgb(tokens.get(fgName) ?? '');
+        const bg = toRgb(tokens.get(bgName) ?? '');
+        if (!fg || !bg) {
+            console.error(`${themeName}: --color-${fgName} on --color-${bgName} cannot be measured (not plain hex).`);
             failures += 1;
             continue;
         }
-        const bg = toRgb(tokens.get('bg'));
-        const ground = over([1, 2, 3].map((n) => Number(tint[n])), Number(tint[4]), bg);
-        const ratio = contrast(toRgb(tokens.get('muted')), ground);
-        if (ratio < 4.5) {
-            console.error(`${themeName}: a locked button (muted on surface) is ${ratio.toFixed(2)}:1, under 4.5:1.`);
+        const ratio = contrast(fg, bg);
+        if (ratio < minimum) {
+            console.error(`${themeName}: --color-${fgName} on --color-${bgName} is ${ratio.toFixed(2)}:1, below ${minimum}:1 for ${purpose}.`);
             failures += 1;
-        } else console.log(`  ok   ${themeName.padEnd(5)} locked button          ${ratio.toFixed(2)}:1`);
+        } else console.log(`  ok   ${themeName.padEnd(5)} ${fgName} on ${bgName}`.padEnd(40) + `${ratio.toFixed(2)}:1`);
     }
 }
 

@@ -129,7 +129,7 @@ export default function WorkPanel({ onCount }: { /** How many wait for your conf
                     <section>
                         <SectionHeading title={t('withAiHeading')} count={withAi.length} hint={t('withAiHint')} open={todoOpen} onToggle={setTodoOpen} />
                         {!todoOpen ? null : withAi.length === 0 ? (
-                            <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{items.length === 0 ? t('empty') : t('noneWithAi')}</p>
+                            <p className="rounded-xl border border-dashed border-line px-4 py-8 text-muted">{items.length === 0 ? t('empty') : t('noneWithAi')}</p>
                         ) : (
                             <ul className="flex flex-col gap-3">
                                 {withAi.map((item) => (

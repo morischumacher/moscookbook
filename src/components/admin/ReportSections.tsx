@@ -185,7 +185,7 @@ export function SelectionBar({
     if (!selection.selecting) return null;
     const all = visible.length > 0 && ids.length === visible.length;
     return (
-        <div role="region" aria-label={t('selectionBar')} className="sticky bottom-3 z-40 mt-6 rounded-2xl border border-ink bg-page p-3 shadow-lg">
+        <div role="region" aria-label={t('selectionBar')} className="sticky bottom-3 z-40 mt-6 rounded-2xl border border-ink bg-page p-3 ">
             <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold" aria-live="polite">
                     {t('selectedCount', { count: ids.length })}

@@ -199,7 +199,7 @@ export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () 
             {todoOpen && (
                 <>
 {lists.todo.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-muted">{t('noneTodo')}</p>
+                <p className="rounded-xl border border-dashed border-line px-4 py-8 text-muted">{t('noneTodo')}</p>
             ) : (
                 <ul className="flex flex-col gap-3">
                     {lists.todo.map((entry) => (
@@ -211,7 +211,7 @@ export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () 
                             label={`#${entry.id}`}
                         >
                             {head(entry)}
-                            <p className="mt-2 whitespace-pre-wrap font-serif leading-relaxed text-ink">{entry.body}</p>
+                            <p className="mt-2 whitespace-pre-wrap leading-relaxed text-ink">{entry.body}</p>
                             <ReportPhotos photos={entry.photos} />
                             {entry.path && <p className="mt-2 break-all font-mono text-xs text-muted">{entry.path}</p>}
 
@@ -265,7 +265,7 @@ export default function TicketsPanel({ onShowWork, onCount }: { onShowWork?: () 
                                 label={`#${entry.id}`}
                             >
                                 {head(entry)}
-                                <p className="mt-2 line-clamp-3 whitespace-pre-wrap font-serif text-sm leading-relaxed">{entry.body}</p>
+                                <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm leading-relaxed">{entry.body}</p>
                                 {entry.resolvedAt && <p className="mt-1 text-xs text-faint">{t('doneCard', { date: formatDateTime(new Date(entry.resolvedAt), locale) })}</p>}
                                 {!selection.selecting && (
                                     <CardActions>
