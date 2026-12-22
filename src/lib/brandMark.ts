@@ -16,7 +16,7 @@
  * serverless function. A mail that loses its logo depending on where it was
  * sent from is worse than one that never had it.
  *
- * 2.4 KB, quantised to eight colours: the mark is two flat colours and some
+ * 2.5 KB, quantised to eight colours: the mark is two flat colours and some
  * antialiasing, and anything more is bytes on every message for nothing. It is
  * generated from public/brand/mail-logo.png (scripts/make-icons.mjs; Loop 2: the momacher tile and the name), and scripts/check-icons.mjs
  * decodes this constant to make sure it is still a picture of something.
@@ -26,39 +26,41 @@
 export const BRAND_MARK_CID = 'moscookbook-mark';
 
 /** Its natural size. Displayed at half that, so it is sharp on a dense screen. */
-export const BRAND_MARK_WIDTH = 360;
+export const BRAND_MARK_WIDTH = 470;
 export const BRAND_MARK_HEIGHT = 96;
 
 export const BRAND_MARK_PNG_BASE64 =
-    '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';
+    'iVBORw0KGgoAAAANSUhEUgAAAdYAAABgBAMAAABS0E61AAAAGFBMVEX////s7OzPz8q6urqRkZFxcXFWNisUFBTbHYOmAAAJbElE' +
+    'QVR42u2cS2/b2BXHf5eUgc4qV4qdmWk3lOKkWyVOspadpKsuHOcx26Z5dN0OpvkOnaAfIC+vuvGkkYGuGjuO0EWLJpatVYEmfrBA' +
+    'gQ5iR2I37QAWebu4lxRFSbGYBpihRncjk/ybPP/zuudcPgRmCJln8Ggpj8wPYX4L8hCg2h0VrgX5TtMJmR8BssJQbbUOAebzmSdr' +
+    'AVgyOIwqLVc4GedqA6Ko3MORSnykvsm8XfMM5Z1N8pn3YSGbw2F3hcw812HnTuVlnqujhgV7Vsa5CtxhwQEy41zV8Ggv41xlGq4i' +
+    '41zd4dFBprnmhnDh2wDc006c4X7HShOuGQ/YXM+eaYdgLfoZpZHrccrjZfy16KenKM56n/M9GVbKABzbNStcU00iirFdx1zHXMdc' +
+    'v5W6qXfcG9t1zDXjPvwtWcF539sqJWh6meI6cRX/brR1B/5aG/I/rw7AjuN1zHXMNct5eNsn6PyMNtetrfjP2IfHXMdcR6VGtGcJ' +
+    '1picc3ZXPBAXSsHbJ+bQ2WKxuR0uuk7O5VVz3TXqPV860nzs9cNhLxSO7IRAI2EF9hv6z4Vi82WjP/Rs0WltPe+S7gKoZx+MqzWD' +
+    'vzb1cyjdvIt11YHC/DKAuHgKCoWSpnRiAcgXVxoA9k0JR28vub04Ji9LOF56GZf5soPSXWXuhqTwE1nrA9XXPld6GC8yZ+BNP7tO' +
+    'O4fQGngTwFoAsOeXzzoAJwE4dwqAowuPAHtBAy82AHFTAogrd3tw2DcAEGd3O5adcGBPa+KyBMS5htcLvajFn7y+2BFsAVS1H9fj' +
+    '5UO4+oO4npBaWbmKvnqlBhMVc3CqUoPpUCvzy3BSGhecX07iuGK2jCISEk9oPuLSYg90KpT+WLnRR0kfLDcZce0Zs30amIuOntEI' +
+    'tb2rmy1rPtJRDy4X+ZZdiWzRkbgQBn8vdCE6z1z8r26z/v9cbanWn3lAhebqBmCDXQbW7z0DbAchUfceLz0CW/uRv3S/AVY5gWMG' +
+    '8J8+aBiFATDTkdhhe3UDsMpJ6IQE9fL+GpCToVzlpFk/xJzz9Nn6QwD/fn2lFmn+zbPWehWoYEPbgz0PC2ZBPdhtPvVgNoETFVAP' +
+    'Nt+ueJ3QsisxiduP9QV6oKeBV2vNlzUQlY6jJMwacfUOYzRwxf+gobmwCmyAgDKoReC1B0ejW0D1el3iwIEHahnsBM4G3ngQVEGY' +
+    'AJwGoqT8EHgB2EmoA/4y8BIoGl4VI9UHteuOUVXQ0BoR4EAbQDXAQuknAVlfXfVsCZsATRAJnAXUAN4CjslmcBDmZN8bABUO7IMW' +
+    'we5kgycMtmu9XneBepTK/DoQ1Ov1d9m1EXKNrC+k0QAbhqt1Q3Yu1wBo1+ubCVweAhfAd0OuU3GJ90FbWSSgdnhSNkNCIq6k5Jxj' +
+    'nPDjn8HWP8MMvv6nGWiv6gwxyLcjtXfpT187ABzXk0ze3q67+pB+Sk6tahPEcB9H53AdI3KXxF4YSwKnB6rPEz0tO9HHrMl4bQFO' +
+    '6OeqZnf+Xx0Wx53gEHHBkDQAMX1tNnmiBE5Gxzxzn9eWcYkHQkW0pcIbxKf6mLUrXh2t4DJmEa5NAXBTB3WS64bee+4SyFRcgbab' +
+    'kivhzLs2sM9RHa45tkJ0ucPVff/sdWB0d8JJ/7+2fN+rnhrINTBcPbClvwjwqiHKOh6tYSalftOTsdwLY9mF7rMkcJ1jodkUiEvx' +
+    'vQZKD1QkPMWDKTmIqw/kTYzP8+bhbvNFlanEgRTD6QgGauXLjSgRisG4UJpQysDVqTjJ1euGql6uOzoVD/BhT+fFTeAY7C/df651' +
+    '+hZdG6S0qxOd3QUIVr7cBOGoONcEzoukMcEE1X4iaxdIQMvhebSzHHhxLSVzk/l3HxDXTfMhjT2jaw83gohDoaOk4KkLTgD6FQn7' +
+    'zp1fJ3BREhROmP0PPF0VQFQRFSCgG9o5jxMFRjXeZiS5NnQt6bvAsQWAE9dNKZKT6bgqV5fEUIGAz+7ckehCR/phY2RDkMA1w2o2' +
+    'F6VCVdXVXqwUqIBKQH0PSuFBM+/ueZ1esofrrkldzwFO3Dx/5toCwB5wVNd0w4+G7luwHfBxQw+Lq+ESBAmcH/Y3pzvpYd+0e2GJ' +
+    'S64f1DX9zYSMBFW1eGeY4OobLe3phYIz57XLLBtDpEpNO8AVibgAbOLqFowKuDTAvqSnn50ELnBhYhYmK6b2BYKa6RABzjlYN4Dd' +
+    'JPQ5iMsgFsIyGdjCXLbPepPvSaxyA7V4PXb4jae1rlJxPfAk9i3XciCo0YLc5Y1/zDjgsQWcvCqKQC2Bo/pLODdJyUiqy9QKzOmL' +
+    'e/KzVt4EQzf0AJi85ZakiUEAv1Yh57j966aa6erjDa6qmr6qnW7GWQaskqOdsA1MX/tiDgJXy1IqojuuLhwHAKWS8UAjciNafHH1' +
+    '5EfbS0JVDSiclnElUe9ar+jmumO6ehVbi3vhmaS/k45rpK+gCsFytDtekT9L4mK99euOvteA2U7zaEgkoOvRFBBdi7YbW6VIcPVN' +
+    'K0T7UbjrVc30VWkriSDU10sPeO3GBDkwrfdeowfHK3MZvxqPh7AEMsX8Xq0X6j8Ki5aYENWuqquLa9AAjklg74luu15XMXA/bTXc' +
+    'fugBwR9rAIFeCw7uewAv1gC2HvXi4OkmwNZd+oq85AL7j/pB9/R5lhr001JYiZYi95z4FXDwWwAxU6RZ9wB+PA/8PXKN0rDeLErF' +
+    '5ka0VSgd2Yke9LBOH2lu9sdRKB3ZHqzY407nLAmoKBXfbh4mUkf4X0h6nqrIfQ6o35Ca63f83lXVTGLxwzeI5tzMjzjXPQBxNebi' +
+    'lt6ojh5XtQhg3YrIiqtOWFCMwrDzsbe3//MjCYiZT/71DSDO/vQTgOB3sdeZ863scu26J6l+/zmAmJ5uNUU+3zX3jcDovv/arpnW' +
+    'IJ+P7RsRqsklwhfuwBJo5LiqpQRZU+yMCNfu5Tb1VRfZ4CuvZ+k3u3lYJD4aof720afRxvbjrxNlVpbfCbV7P5Cx85cfih8AqvmH' +
+    'PyePZZorltNvbyFcgxkKnZk5p28INgespclM56aUb8hl2oXTvb2b7XBN9Qq6lfH3JFO9bp9xrirFnWTHyzhXnBROkPF62B06O8ls' +
+    'vwFggRr2E1TZLprMQziF4bBFlXmutIaLWItWpqnqR9r+nR/iC3miGHw9AlyVyHMY2fynw3xY8LvPlf+KvHwnW1HIj8o3Pr9X324F' +
+    'UXwnrullnir/A7UkxQxO4/SuAAAAAElFTkSuQmCC';

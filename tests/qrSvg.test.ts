@@ -1,6 +1,7 @@
 /** The QR drawing (LOOP-3 G3): colours, quiet zone, oyster, sizes. Read-back is check:qr. */
 import { suite, check, equal } from './harness';
 import { qrSvg, qrLabelSvg, qrMatrix, logoModules, QR_COLORS, QUIET_ZONE, MAX_LOGO_SHARE, LABEL_CODE_SHARE, CAPTION_MAX } from '../src/lib/qrSvg';
+import { APP_NAME } from '../src/lib/brand';
 import { QR_SIZES_CM, pngWidth } from '../src/lib/qrOptions';
 
 const URL_IN_CODE = 'https://moscookbook.com/q/Ab3dE5gH';
@@ -29,7 +30,7 @@ export default function qrSvgTests() {
     check('the size means the code: a 3 cm code makes a wider label', label.includes(`width="${Number((30 / LABEL_CODE_SHARE).toFixed(3))}mm"`));
     check('the name under it', label.includes('>Crispy Chiliöl</text>'));
     check('the kind in capitals', label.includes('>SAMMLUNG</text>'));
-    check('the app\'s name on top', label.includes('>COOKBOOK</text>'));
+    check('the app\'s name on top', label.includes(`>${APP_NAME.toUpperCase()}</text>`));
     check('text is escaped', qrLabelSvg(URL_IN_CODE, { caption: 'Salz & <Zitrone>' }).includes('Salz &#38; &#60;Zitrone&#62;'));
     check('a caption is cut at the limit', !qrLabelSvg(URL_IN_CODE, { caption: 'x'.repeat(CAPTION_MAX + 5) }).includes('x'.repeat(CAPTION_MAX + 1)));
     check('no caption, no text line', !qrLabelSvg(URL_IN_CODE, {}).includes('font-weight="600"'));

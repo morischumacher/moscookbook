@@ -131,6 +131,17 @@
   Matrix in 12 Vergleichen byte-gleich mit `main`; `check:qr` (30 Varianten) und e2e-gifts (13) grün.
 - `npm run check` grün.
 
+### It. 9 – Name „moscookbook“ (Moritz, 2026-12-22) und letzte alte Logos
+- `APP_NAME = 'moscookbook'` (klein, ein Wort, wie die Adresse) – ersetzt PLAN E13 („Cookbook“) für diese App: Kopf,
+  Titel, Manifest, Passkey-Anzeige, Mails (Betreff + Text über `APP_NAME`), Texte DE/EN, Offline-Seite, QR-Etikett
+  (Überschrift; die Codes selbst unverändert, gedruckte bleiben gültig).
+- `check:name` verbietet jetzt „Cookbook“ als Name und die alten Schreibweisen; war rot (2 übersehene Stellen).
+- Link-Vorschaubild (`og-default.png`) und Mail-Logo neu aus Zeichen + Name (`scripts/make-icons.mjs`); alte Bilder
+  `public/logo.png`, `public/brand/profile-1024.png` gelöscht (nirgends verwendet).
+- Drucke/PDFs (Rezept, Menükarte, Blog, geteilte Sammlung) nutzen `Logo` ⇒ neues Zeichen + Name; nur im Code geprüft.
+- **Für die Homebase:** `apps.json` nennt die App noch „Cookbook“ (Moritz entscheidet dort).
+- `npm run check` grün.
+
 ## Vorschläge für die Homebase
 - check-look kennt keine Tailwind-/JSX-Klassen (Cookbook: `scripts/check-look.mjs`).
 - `--m-ink-3` auf `--m-band` = 4,49:1 (knapp unter 4,5) – Kennungen auf Band-Fläche nicht lesbar genug.

@@ -5,6 +5,7 @@ import ErrorReporter from '@/components/ErrorReporter';
 import '../../vendor/mos-design/momacher.css';
 import './globals.css';
 import { lead } from '@/lib/ui';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * The last resort: the root layout itself failed, so there is no layout, no
@@ -34,7 +35,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
                     <div className="m-actions">
                         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                         <a href="/" className="m-btn">
-                            Cookbook
+                            {APP_NAME}
                         </a>
                     </div>
                 </div>
