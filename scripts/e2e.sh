@@ -31,6 +31,9 @@ if curl -s -o /dev/null "$BASE/"; then
 	exit 1
 fi
 
+# The central sign-in, played by scripts/e2e-mos.mjs on this port (only a local one is accepted).
+export MOS_CLIENT_SECRET=fake-mos-client-secret-0000000000000 MOS_ISSUER="http://localhost:${E2E_MOS_PORT:-3199}"
+
 LOG="$(mktemp)"
 # Mails go to a file instead of out (the server honours this only when its own address is localhost).
 export MAIL_OUTBOX="$(mktemp)"
@@ -45,7 +48,7 @@ done
 curl -s -o /dev/null "$BASE/de/login" || { tail -40 "$LOG"; exit 1; }
 
 # E2E_ONLY=e2e-axe npm run check:e2e – nur ein Schritt (zum Nacharbeiten; das Prüfsignal ist immer alles).
-for STEP in e2e-hosts e2e-cookie mobile-check e2e-auth e2e-axe e2e-loader e2e-flows e2e-targets e2e-gifts; do
+for STEP in e2e-hosts e2e-cookie mobile-check e2e-auth e2e-mos e2e-axe e2e-loader e2e-flows e2e-targets e2e-gifts; do
 	[[ -n "${E2E_ONLY:-}" && "$E2E_ONLY" != "$STEP" ]] && continue
 	node "scripts/$STEP.mjs" || { tail -40 "$LOG"; exit 1; }
 done

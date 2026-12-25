@@ -215,6 +215,8 @@
     "inviteExpired": "This invitation has expired. Ask Mo for a new link.",
     "emailMoved": "Your new e-mail address is confirmed and in use from now on. The previous address has been notified.",
     "passkeyLogin": "Sign in with a passkey",
+    "mosLogin": "Sign in with Mo’s account",
+    "mosFailed": "Signing in with Mo’s account did not work. Use your password or passkey.",
     "nameFromInvite": "The name comes from your invitation.",
     "wrongCredentials": "The e-mail address or password is not right.",
     "tooMany": "Too many attempts. Please wait a few minutes.",

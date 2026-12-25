@@ -31,7 +31,7 @@ einzigen Personendaten sind die Login-Konten (Name, E-Mail, Passwort-Hash, Passk
 - **Login:** Passkeys (RP-ID `moscookbook.com`), Passwort als gehärteter Rückfall (Sperre, Mail bei neuem Passkey,
   pro Konto abschaltbar, Wiederherstellung über den Admin – PLAN L-7); Sitzung im Cookie `__Host-cookbook_session`;
   Schreiben nur mit der Origin der konfigurierten Adresse (`src/lib/accessRules.ts`). Nichts wird mit anderen Apps
-  geteilt.
+  geteilt; die zentrale Anmeldung (`docs/homebase/mos-login.md`, aus bis `MOS_CLIENT_SECRET` gesetzt ist) bestätigt nur, wer jemand ist.
 - **Keine Klicks bei Anbietern:** Domain, DNS, Vercel, Branch-Schutz, Käufe macht Moritz.
 
 ## Ausnahme von M15 (Adresse)

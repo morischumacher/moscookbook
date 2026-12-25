@@ -3,7 +3,8 @@ import { cookies } from 'next/headers';
 import { getIronSession } from 'iron-session';
 import { NextResponse } from 'next/server';
 import prisma from './prisma';
-import { sessionOptions, sessionStillValid, SessionData, SessionUser } from './session';
+import type { MosAttempt } from './mosLogin';
+import { mosAttemptOptions, sessionOptions, sessionStillValid, SessionData, SessionUser } from './session';
 
 /**
  * Reads the session from the incoming request cookies.
@@ -12,6 +13,11 @@ import { sessionOptions, sessionStillValid, SessionData, SessionUser } from './s
 export async function getSession() {
     const cookieStore = await cookies();
     return getIronSession<SessionData>(cookieStore, sessionOptions);
+}
+
+/** The sign-in with Mo's account this browser has started, if any. */
+export async function getMosAttempt() {
+    return getIronSession<{ attempt?: MosAttempt }>(await cookies(), mosAttemptOptions);
 }
 
 /**

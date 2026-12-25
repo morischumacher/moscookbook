@@ -71,6 +71,7 @@
     "next-intl": "^4.8.3",
     "node-html-parser": "^9.0.4",
     "nodemailer": "^10.0.10",
+    "openid-client": "6.9.1",
     "prisma": "^5.22.0",
     "qrcode": "1.5.4",
     "react": "19.2.3",

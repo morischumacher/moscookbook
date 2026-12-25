@@ -3,7 +3,7 @@
 Read from the source by `scripts/interaction-map.ts`. Do not edit; run `npm run map`.
 The analysis lives in [interaction-map.md](./interaction-map.md).
 
-51 screens · 99 endpoints · 113 link edges · 102 call edges
+51 screens · 101 endpoints · 113 link edges · 102 call edges
 
 ## Screens
 
@@ -88,8 +88,10 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | POST | `/api/ai/polish` | admin | zod | yes | `recipe-form/PolishPanel` |
 | POST | `/api/ai/translate` | admin | zod | yes | `recipe-form/TranslationPanel` |
 | POST | `/api/auth/forgot` | none (open by design) | zod | yes | `src/app/[locale]/forgot/page.tsx` |
-| POST | `/api/auth/login` | none (open by design) | zod | yes | `src/app/[locale]/login/page.tsx` |
+| POST | `/api/auth/login` | none (open by design) | zod | yes | `auth/LoginScreen` |
 | POST | `/api/auth/logout` | none (open by design) | — | — | `LogoutButton`<br>`account/AccountSettings` |
+| GET | `/api/auth/mos-callback` | none (open by design) | — | yes | *(nothing in the UI)* |
+| GET | `/api/auth/mos` | none (open by design) | — | — | *(nothing in the UI)* |
 | POST | `/api/auth/passkey-login` | none (open by design) | — | yes | `auth/PasskeyLogin` |
 | POST | `/api/auth/passkey-options` | none (open by design) | — | yes | `auth/PasskeyLogin` |
 | POST | `/api/auth/register` | none (open by design) | zod | yes | `auth/RegisterForm` |
@@ -465,8 +467,8 @@ flowchart LR
   csrc_app__locale__forgot_page_tsx["src/app/[locale]/forgot/page.tsx"]
   csrc_app__locale__forgot_page_tsx --> ePOST_api_auth_forgot
   ePOST_api_auth_login(["POST /api/auth/login"])
-  csrc_app__locale__login_page_tsx["src/app/[locale]/login/page.tsx"]
-  csrc_app__locale__login_page_tsx --> ePOST_api_auth_login
+  cauth_LoginScreen["auth/LoginScreen"]
+  cauth_LoginScreen --> ePOST_api_auth_login
   ePOST_api_auth_logout(["POST /api/auth/logout"])
   cLogoutButton["LogoutButton"]
   cLogoutButton --> ePOST_api_auth_logout
