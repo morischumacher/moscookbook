@@ -106,7 +106,7 @@ async function questions(items: Awaited<ReturnType<typeof catalogue>>) {
     const unitItems = [...new Set(open.units.map((question) => question.itemId))];
     const rows = unitItems.length
         ? await prisma.ingredient.findMany({
-              where: { itemId: { in: unitItems } },
+              where: { itemId: { in: unitItems }, recipe: { deletedAt: null } },
               orderBy: [{ recipeId: 'asc' }, { position: 'asc' }],
               select: { id: true, raw: true, name: true, unit: true, itemId: true, recipe: { select: { title: true, slug: true } } },
           })
@@ -138,7 +138,7 @@ export const GET = route({ access: 'admin', label: 'The ingredient catalogue' },
     const usesOf = Number(new URL(req.url).searchParams.get('usesOf'));
     if (Number.isInteger(usesOf) && usesOf > 0) {
         const rows = await prisma.ingredient.findMany({
-            where: { OR: [{ itemId: usesOf }, { altItemIds: { has: usesOf } }] },
+            where: { recipe: { deletedAt: null }, OR: [{ itemId: usesOf }, { altItemIds: { has: usesOf } }] },
             orderBy: [{ recipe: { title: 'asc' } }, { position: 'asc' }],
             select: { raw: true, name: true, recipe: { select: { id: true, slug: true, title: true, isDraft: true } } },
             take: 300,

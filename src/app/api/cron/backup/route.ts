@@ -73,6 +73,8 @@ export async function GET(req: NextRequest) {
 
     try {
         const recipes: ExportableRecipe[] = await prisma.recipe.findMany({
+            // Not what is in the trash: a restored backup is the cookbook, not what was thrown out of it.
+            where: { deletedAt: null },
             orderBy: { createdAt: 'asc' },
             select: {
                 title: true,
@@ -122,7 +124,7 @@ export async function GET(req: NextRequest) {
                 publishedAt: true,
                 isPublic: true,
                 createdAt: true,
-                recipes: { orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
+                recipes: { where: { recipe: { deletedAt: null } }, orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
                 collections: { orderBy: { position: 'asc' }, select: { collection: { select: { slug: true } } } },
                 author: { select: { name: true } },
             },
@@ -132,6 +134,7 @@ export async function GET(req: NextRequest) {
         // line written once and missed by the person who wrote it. The
         // pictures come with it now, in the order they were arranged.
         const cookEntries: ExportableCookEntry[] = await prisma.cookEntry.findMany({
+            where: { recipe: { deletedAt: null } },
             orderBy: { cookedAt: 'asc' },
             select: {
                 cookedAt: true,
@@ -152,6 +155,7 @@ export async function GET(req: NextRequest) {
                 isPublic: true,
                 createdAt: true,
                 recipes: {
+                    where: { recipe: { deletedAt: null } },
                     orderBy: { position: 'asc' },
                     select: { recipe: { select: { slug: true } } },
                 },

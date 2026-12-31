@@ -257,7 +257,8 @@ export async function itemsOf(listId: number): Promise<ShoppingItemRow[]> {
         select: shoppingItemSelect,
     });
     const titles = await titlesOf([...new Set(rows.flatMap((row) => row.sources))]);
-    return rows.map((row) => ({
+    // A line from before its card was split ("Hühnerbrühe" on the card "Brühe") goes by its own name.
+    return rows.map((line) => (line.item && !sameThing(line.name, line.item) ? { ...line, item: null } : line)).map((row) => ({
         ...row,
         // The aisle as it is now: the ingredient's own (admin → Zutaten), else the
         // rules — so a line added before either changed moves too. Optional stays optional.
@@ -306,6 +307,9 @@ function catalogKeys() {
     };
 }
 
+/** The card a line is on, or null when it was put on one its name no longer fits: then it is looked up afresh. */
+const cardOf = (row: { name: string; itemId: number | null; item: { de: string; en: string } | null }) => (row.item && sameThing(row.name, row.item) ? row.itemId : null);
+
 /** A line with its catalogue key — kept apart when it is optional. */
 const withKey = <L extends { aisle: string }>(line: L, found: { itemId: number | null; key: string }) => ({ ...line, itemId: found.itemId, key: keyFor(found.key, line.aisle) });
 
@@ -325,11 +329,11 @@ export async function addLines(listId: number, planned: PlannedLine[]): Promise<
 
         const existing = await tx.shoppingItem.findMany({
             where: { listId, checked: false },
-            select: { id: true, key: true, name: true, itemId: true, measure: true, amount: true, sources: true, checked: true, parts: true, aisle: true },
+            select: { id: true, key: true, name: true, itemId: true, item: { select: { de: true, en: true } }, measure: true, amount: true, sources: true, checked: true, parts: true, aisle: true },
         });
 
         // Lines made before the catalogue meet the new ones by the name they show.
-        const current = await Promise.all(existing.map(async (row) => withKey(row, await keyOf(row.name, row.itemId))));
+        const current = await Promise.all(existing.map(async (row) => withKey(row, await keyOf(row.name, cardOf(row)))));
         const plan = mergeInto(current, resolved);
 
         for (const update of plan.updates) {
@@ -393,10 +397,10 @@ export async function removeLines(listId: number, planned: PlannedLine[]): Promi
         await tx.$queryRaw`SELECT id FROM "ShoppingList" WHERE id = ${listId} FOR UPDATE`;
         const existing = await tx.shoppingItem.findMany({
             where: { listId, checked: false },
-            select: { id: true, key: true, name: true, itemId: true, measure: true, amount: true, sources: true, checked: true, parts: true, aisle: true },
+            select: { id: true, key: true, name: true, itemId: true, item: { select: { de: true, en: true } }, measure: true, amount: true, sources: true, checked: true, parts: true, aisle: true },
         });
         const keyOf = catalogKeys();
-        const current = await Promise.all(existing.map(async (row) => withKey(row, await keyOf(row.name, row.itemId))));
+        const current = await Promise.all(existing.map(async (row) => withKey(row, await keyOf(row.name, cardOf(row)))));
         const resolved = await Promise.all(planned.map(async (line) => withKey(line, await keyOf(line.name))));
         const wanted = await inListUnits(tx, current, resolved);
         const plan = removeFrom(current, wanted);
@@ -421,7 +425,7 @@ export async function recipeLines(
 ): Promise<PlannedLine[] | null> {
     const recipe = await prisma.recipe.findFirst({
         // An "only me" recipe is not there for anybody else (lib/recipeVisibility).
-        where: { id: recipeId, ...visibleTo(viewer) },
+        where: { id: recipeId, deletedAt: null, ...visibleTo(viewer) },
         select: recipeForList,
     });
     if (!recipe) return null;

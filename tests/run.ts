@@ -46,6 +46,10 @@ import loader from './loader.test';
 import tailwindScale from './tailwindScale.test';
 import recipeAutoLink from './recipeAutoLink.test';
 import cookProgress from './cookProgress.test';
+import cookTimers from './cookTimers.test';
+import suspectAmounts from './suspectAmounts.test';
+import pendingTicks from './pendingTicks.test';
+import recipeTrash from './recipeTrash.test';
 import motion from './motion.test';
 import safeFetch, { readCappedTests } from './safeFetch.test';
 import similarRecipes from './similarRecipes.test';
@@ -176,6 +180,10 @@ const suites: [string, () => void | Promise<void>][] = [
     ['recipeAutoLink', recipeAutoLink],
     ['log', log],
     ['cookProgress', cookProgress],
+    ['cookTimers', cookTimers],
+    ['suspectAmounts', suspectAmounts],
+    ['pendingTicks', pendingTicks],
+    ['recipeTrash', recipeTrash],
     ['motion', motion],
     ['safeFetch', safeFetch],
     ['readCappedTests', readCappedTests],

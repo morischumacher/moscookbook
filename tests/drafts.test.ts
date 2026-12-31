@@ -120,7 +120,7 @@ export default function draftsTests() {
 
     check(
         'finishing a draft is conditional, so pressing twice is not a second write',
-        /where: \{ id: recipeId, isDraft: true \}/.test(
+        /where: \{ id: recipeId, isDraft: true, deletedAt: null \}/.test(
             source('src/app/api/recipes/[id]/draft/route.ts')
         ),
         'draft route'

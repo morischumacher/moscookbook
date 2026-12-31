@@ -18,7 +18,7 @@ export const POST = route({ access: 'admin', body, label: 'Marking a translation
     const id = positiveIntId((params as { id: string }).id);
     if (id === null) refuse(400, 'Which recipe?');
     const recipe = await prisma.recipe.findUnique({
-        where: { id },
+        where: { id, deletedAt: null },
         select: {
             title: true,
             description: true,

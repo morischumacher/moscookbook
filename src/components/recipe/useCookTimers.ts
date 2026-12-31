@@ -1,131 +1,166 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-
-export interface RunningTimer {
-    id: number;
-    label: string;
-    /** Which step it was started from, 0-based. */
-    step: number;
-    endsAt: number;
-    done: boolean;
-}
+import { useSyncExternalStore } from 'react';
+import { readTimers, RING_EVERY, rings, settle, withTimer, type RunningTimer } from '@/lib/cookTimers';
 
 /**
- * Kitchen timers that keep counting while the page is open, and make
- * themselves known when they run out: a tone, a buzz where the phone can, and
- * the timer turning into a "done" that stays until it is dismissed.
+ * The app's one set of kitchen timers (lib/cookTimers), kept outside React so
+ * that no page owns them: they count and ring whatever is open. Kept in
+ * localStorage as well, so a reload — or a phone that threw the page away —
+ * does not lose one, and a second tab shows the same.
  *
  * Counted from a fixed end time rather than by ticking down, so a phone that
  * throttled the page in the background still shows the right number when it
- * comes back.
+ * comes back, and rings then if it missed the moment.
  */
-function readStored(key: string | undefined): RunningTimer[] {
-    if (!key) return [];
+const KEY = 'moscookbook:timers:all';
+
+interface Snapshot {
+    timers: RunningTimer[];
+    now: number;
+    /** Cook mode is open and shows them itself. */
+    inCookMode: boolean;
+}
+
+const EMPTY: Snapshot = { timers: [], now: 0, inCookMode: false };
+let snapshot: Snapshot = EMPTY;
+let loaded = false;
+let interval: number | null = null;
+let lastRing = 0;
+let audio: AudioContext | null = null;
+const listeners = new Set<() => void>();
+
+function publish(next: Partial<Snapshot>) {
+    snapshot = { ...snapshot, ...next };
+    for (const listener of listeners) listener();
+}
+
+function stored(): RunningTimer[] {
     try {
-        const stored = JSON.parse(sessionStorage.getItem(key) ?? '[]');
-        return Array.isArray(stored) ? (stored as RunningTimer[]).filter((timer) => typeof timer.endsAt === 'number') : [];
+        return readTimers(window.localStorage.getItem(KEY), Date.now());
     } catch {
         return [];
     }
 }
 
-/**
- * `storageKey` keeps them across leaving the page: a timer started and then a
- * tap on a similar recipe, or a reload, used to be lost without a word. In
- * sessionStorage, so it is this tab's, and gone when the tab is.
- */
-export function useCookTimers(storageKey?: string) {
-    const [timers, setTimers] = useState<RunningTimer[]>([]);
-    const [now, setNow] = useState(() => Date.now());
-    const nextId = useRef(1);
-    const loaded = useRef(false);
+function change(timers: RunningTimer[]) {
+    try {
+        if (timers.length === 0) window.localStorage.removeItem(KEY);
+        else window.localStorage.setItem(KEY, JSON.stringify(timers));
+    } catch {
+        // Storage refused: they still run while the app is open.
+    }
+    publish({ timers, now: Date.now() });
+    run();
+}
 
-    // Back on the page: whatever was running when it was left.
-    useEffect(() => {
-        const stored = readStored(storageKey);
-        loaded.current = true;
-        if (stored.length === 0) return;
-        nextId.current = Math.max(...stored.map((timer) => timer.id)) + 1;
-        // Restoring external state once, on arrival.
-        setTimers(stored);
-    }, [storageKey]);
+/** Made on a tap, where a browser allows sound to start later; also after a reload, by the first tap on anything. */
+function unlock() {
+    try {
+        audio ??= new AudioContext();
+        // A phone suspends the audio of a page that went to the background; without this one rang in silence.
+        if (audio.state !== 'running') void audio.resume().catch(() => undefined);
+    } catch {
+        // No audio on this device: it still says "done" on screen.
+    }
+}
 
-    useEffect(() => {
-        if (!storageKey || !loaded.current) return;
-        try {
-            if (timers.length === 0) sessionStorage.removeItem(storageKey);
-            else sessionStorage.setItem(storageKey, JSON.stringify(timers));
-        } catch {
-            // Storage refused: the timers still run while the page is open.
+function ring() {
+    unlock();
+    if (audio) {
+        for (let beep = 0; beep < 3; beep += 1) {
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+            oscillator.frequency.value = 880;
+            gain.gain.setValueAtTime(0.25, audio.currentTime + beep * 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + beep * 0.4 + 0.3);
+            oscillator.connect(gain).connect(audio.destination);
+            oscillator.start(audio.currentTime + beep * 0.4);
+            oscillator.stop(audio.currentTime + beep * 0.4 + 0.3);
         }
-    }, [storageKey, timers]);
-    const audio = useRef<AudioContext | null>(null);
+    }
+    navigator.vibrate?.([300, 150, 300, 150, 300]);
+}
 
-    const running = timers.some((timer) => !timer.done);
-
-    useEffect(() => {
-        if (!running) return;
-        const interval = window.setInterval(() => setNow(Date.now()), 500);
-        // A background tab's interval is slowed or stopped: look again the
-        // moment the page is back.
-        const onVisible = () => document.visibilityState === 'visible' && setNow(Date.now());
-        document.addEventListener('visibilitychange', onVisible);
-        return () => {
-            window.clearInterval(interval);
-            document.removeEventListener('visibilitychange', onVisible);
-        };
-    }, [running]);
-
-    const ring = useCallback(() => {
-        try {
-            const context = audio.current ?? new AudioContext();
-            audio.current = context;
-            // A phone suspends the audio of a page that went to the
-            // background; without this the timer "rang" in silence.
-            if (context.state !== 'running') void context.resume().catch(() => undefined);
-            for (let beep = 0; beep < 3; beep += 1) {
-                const oscillator = context.createOscillator();
-                const gain = context.createGain();
-                oscillator.frequency.value = 880;
-                gain.gain.setValueAtTime(0.25, context.currentTime + beep * 0.4);
-                gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + beep * 0.4 + 0.3);
-                oscillator.connect(gain).connect(context.destination);
-                oscillator.start(context.currentTime + beep * 0.4);
-                oscillator.stop(context.currentTime + beep * 0.4 + 0.3);
-            }
-        } catch {
-            // No sound available: the timer still turns into "done" on screen.
-        }
-        navigator.vibrate?.([300, 150, 300, 150, 300]);
-    }, []);
-
-    // Anything that has run out since the last look.
-    useEffect(() => {
-        const finished = timers.filter((timer) => !timer.done && timer.endsAt <= now);
-        if (finished.length === 0) return;
+function look() {
+    const now = Date.now();
+    const timers = settle(snapshot.timers, now);
+    // Just run out, also while nobody was looking: heard at least once, whenever that is noticed.
+    const fresh = timers !== snapshot.timers;
+    if (fresh || (rings(timers, now) && now - lastRing >= RING_EVERY)) {
+        lastRing = now;
         ring();
-        setTimers((current) => current.map((timer) => (timer.endsAt <= now ? { ...timer, done: true } : timer)));
-    }, [now, timers, ring]);
+    }
+    if (fresh) change(timers);
+    else publish({ now });
+    if (!timers.some((timer) => !timer.done) && !rings(timers, now)) stop();
+}
 
-    const start = useCallback((label: string, seconds: number, step: number) => {
-        // Created on the tap, where a browser allows sound to start later.
-        try {
-            audio.current ??= new AudioContext();
-        } catch {
-            // No audio on this device.
+function run() {
+    if (snapshot.timers.length === 0) return stop();
+    interval ??= window.setInterval(look, 500);
+}
+
+function stop() {
+    if (interval !== null) window.clearInterval(interval);
+    interval = null;
+}
+
+/** Another tab changed them, or signing out cleared them (lib/offlineCopies). */
+const onStorage = (event: Event) => {
+    if (event instanceof StorageEvent && event.key !== null && event.key !== KEY) return;
+    publish({ timers: stored(), now: Date.now() });
+    run();
+};
+// A background tab's interval is slowed or stopped: look again the moment the page is back.
+const onVisible = () => document.visibilityState === 'visible' && snapshot.timers.length > 0 && look();
+const onTap = () => snapshot.timers.length > 0 && unlock();
+
+function subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    if (!loaded) {
+        loaded = true;
+        window.addEventListener('storage', onStorage);
+        window.addEventListener('moscookbook:forgotten', onStorage);
+        window.addEventListener('pointerdown', onTap);
+        document.addEventListener('visibilitychange', onVisible);
+        const timers = stored();
+        if (timers.length > 0) {
+            snapshot = { ...snapshot, timers, now: Date.now() };
+            run();
+            queueMicrotask(() => publish({}));
         }
-        const id = nextId.current++;
-        setNow(Date.now());
-        setTimers((current) =>
-            // The same timer twice (a double tap) is one timer.
-            current.some((timer) => !timer.done && timer.step === step && timer.label === label)
-                ? current
-                : [...current, { id, label, step, endsAt: Date.now() + seconds * 1000, done: false }]
-        );
-    }, []);
+    }
+    return () => {
+        listeners.delete(listener);
+    };
+}
 
-    const dismiss = useCallback((id: number) => setTimers((current) => current.filter((timer) => timer.id !== id)), []);
+const start = (label: string, seconds: number, step: number, recipe: { id: number; title: string }) => {
+    unlock();
+    change(
+        withTimer(snapshot.timers, {
+            id: `${Date.now()}-${Math.round(Math.random() * 1e6)}`,
+            label,
+            step,
+            endsAt: Date.now() + seconds * 1000,
+            done: false,
+            recipeId: recipe.id,
+            title: recipe.title,
+            href: window.location.pathname,
+        })
+    );
+};
+const dismiss = (id: string) => change(snapshot.timers.filter((timer) => timer.id !== id));
 
-    return { timers, now, start, dismiss };
+/** Cook mode says when it is open; it shows every timer itself, and covers the page. */
+export const setCookModeOpen = (inCookMode: boolean) => publish({ inCookMode });
+
+export function useCookTimers() {
+    const { timers, now, inCookMode } = useSyncExternalStore(
+        subscribe,
+        () => snapshot,
+        () => EMPTY
+    );
+    return { timers, now, inCookMode, start, dismiss };
 }

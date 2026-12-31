@@ -1,6 +1,6 @@
 /** Menus: courses in, courses out */
 import { suite, check, equal } from './harness';
-import { COURSE_PRESETS, coursesFromRecipes, coursesOf, itemsFromCourses, menuInputSchema, menuStyle } from '../src/lib/menu';
+import { COURSE_PRESETS, coursesFromRecipes, coursesOf, itemsFromCourses, menuInputSchema, namedCourses, menuStyle } from '../src/lib/menu';
 
 export default function menuTests() {
     suite('menus: what a form sends');
@@ -25,6 +25,22 @@ export default function menuTests() {
     equal('an empty dish is dropped, and with it an empty course', items.map((item) => item.course), ['Vorspeise', 'Vorspeise', 'Hauptgang']);
     equal('positions run through the whole menu', items.map((item) => item.position), [0, 1, 2]);
     equal('an empty description is none', items[1].description, null);
+
+    suite('menus: a course without a name keeps its dishes');
+    const dish = (title: string) => ({ recipeId: null, title, description: '' });
+    const saved = namedCourses(
+        [
+            { name: 'Vorspeise', dishes: [dish('Suppe')] },
+            { name: ' ', dishes: [dish('Käse vom Markt')] },
+            { name: '', dishes: [{ recipeId: 3, title: '', description: '' }] },
+            { name: '', dishes: [dish(' ')] },
+            { name: 'Dessert', dishes: [dish('')] },
+        ],
+        (number) => `Gang ${number}`
+    );
+    equal('named after its place; an empty box goes', saved.map((course) => course.name), ['Vorspeise', 'Gang 2', 'Gang 3', 'Dessert']);
+    equal('with its dish', saved[1].dishes, [dish('Käse vom Markt')]);
+    check('and the server takes them', menuInputSchema.safeParse({ title: 'A', courses: saved }).success);
 
     suite('menus: rows back into courses');
     const courses = coursesOf(items);

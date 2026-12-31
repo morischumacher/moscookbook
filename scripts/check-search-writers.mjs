@@ -71,6 +71,13 @@ const ALLOWED = new Map([
         },
     ],
     [
+        'recipe src/lib/recipeTrashDb.ts',
+        {
+            why: 'puts a recipe into the trash and back: its flags and its address, never its text',
+            marker: /data:\s*\{\s*deletedAt:\s*new Date\(\)/,
+        },
+    ],
+    [
         'recipe src/app/api/recipes/[id]/visibility/route.ts',
         {
             why: 'only ever sets the one boolean that decides who may read it',

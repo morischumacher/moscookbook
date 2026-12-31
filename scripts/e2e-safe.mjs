@@ -1,0 +1,289 @@
+/**
+ * LOOP-9: nothing somebody did gets lost – timers ring on every page, ticks survive a dead line, menus and
+ * collections survive leaving the page, a course without a name keeps its dishes, a deleted recipe comes back.
+ *
+ *   BASE=http://localhost:3100 node scripts/e2e-safe.mjs     (run by scripts/e2e.sh, fake accounts and data)
+ *
+ * Everything it creates it removes again, so the step can run on the same database twice.
+ */
+import { chromium } from 'playwright';
+
+const BASE = process.env.BASE ?? 'http://localhost:3100';
+const PASSWORD = process.env.MOBILE_PASSWORD ?? 'mobile-check-123';
+const problems = [];
+const passed = [];
+const browser = await chromium.launch();
+const headers = { origin: BASE, 'x-forwarded-for': '198.51.100.215' };
+
+const signIn = await browser.newContext();
+const login = await signIn.request.post(`${BASE}/api/auth/login`, {
+    headers,
+    data: { email: 'admin@mobile.test', password: PASSWORD },
+});
+if (!login.ok()) throw new Error(`could not sign in (${login.status()})`);
+const storageState = await signIn.storageState();
+await signIn.close();
+
+/** One flow in a context of its own, a phone's size: its name, and what went wrong, if anything. */
+async function flow(name, body) {
+    const context = await browser.newContext({
+        storageState,
+        locale: 'de-DE',
+        viewport: { width: 390, height: 844 },
+        reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    try {
+        await body(page, context);
+        passed.push(name);
+    } catch (error) {
+        problems.push(`${name}: ${String(error?.message ?? error).split('\n')[0]}`);
+        if (process.env.E2E_FLOW_SHOTS)
+            await page.screenshot({ path: `${process.env.E2E_FLOW_SHOTS}/safe-${problems.length}.png` }).catch(() => {});
+    } finally {
+        await context.close();
+    }
+}
+function expect(ok, message) {
+    if (!ok) throw new Error(message);
+}
+const visible = (locator, timeout = 5000) =>
+    locator
+        .first()
+        .waitFor({ state: 'visible', timeout })
+        .then(() => true)
+        .catch(() => false);
+const send = async (context, method, path, data) => {
+    const res = await context.request.fetch(`${BASE}${path}`, { method, headers, data });
+    return { status: res.status(), body: await res.json().catch(() => null) };
+};
+const recipe = (title, slug, instructions = '1. Kochen.', ingredients = [{ amount: '1', item: 'Limette' }]) => ({
+    title,
+    slug,
+    description: '',
+    category: '',
+    nationality: '',
+    ingredients,
+    instructions,
+    servings: 2,
+    prepMinutes: 5,
+    cookMinutes: 5,
+    imageUrls: [],
+    tags: [],
+    language: 'de',
+});
+async function made(context, ...args) {
+    const { status, body } = await send(context, 'POST', '/api/recipes', recipe(...args));
+    expect(body?.id, `could not make the recipe "${args[0]}" (${status} ${JSON.stringify(body)})`);
+    return body;
+}
+const gone = async (context, id) => {
+    await send(context, 'DELETE', `/api/recipes/${id}`);
+    await send(context, 'DELETE', `/api/recipes/${id}?forever=1`);
+};
+
+await flow('Timer klingelt auf jeder Seite', async (page, context) => {
+    const soup = await made(context, 'Prüfsuppe', 'pruefsuppe', '1. Die Suppe 15 Minuten köcheln lassen.');
+    try {
+        // Every note the page plays is counted: silence is the error this is about.
+        await page.addInitScript(() => {
+            window.__notes = 0;
+            const start = OscillatorNode.prototype.start;
+            OscillatorNode.prototype.start = function (...args) {
+                window.__notes += 1;
+                return start.apply(this, args);
+            };
+        });
+        await page.clock.install();
+        await page.goto(`${BASE}/de/recipe/pruefsuppe`);
+        await page.getByRole('button', { name: 'Kochmodus starten' }).click();
+        await page.getByRole('button', { name: /15 Minuten/ }).first().click();
+        await page.getByRole('button', { name: 'Kochmodus beenden' }).first().click();
+        const pill = page.getByRole('link', { name: /Prüfsuppe: Timer für 15 Minuten/ });
+        expect(await visible(pill), 'leaving cook mode hides the timer');
+
+        // To another page inside the app, and then with a fresh load.
+        await page.locator('main').getByRole('link', { name: /Rezepte/ }).first().click();
+        await page.waitForURL(/\/de$/);
+        expect(await visible(pill), 'the timer is gone on another page');
+        await page.goto(`${BASE}/de/menus`);
+        expect(await visible(pill), 'the timer is gone after a reload');
+        // A tap, as somebody reading the page makes: the browser allows sound after one.
+        await page.mouse.click(10, 500);
+
+        await page.clock.fastForward('16:00');
+        expect(await visible(pill.getByText('Fertig')), 'the timer does not say it is done');
+        expect((await page.evaluate(() => window.__notes)) >= 3, 'the timer is silent on another page');
+        const status = page.getByRole('status').filter({ hasText: 'Prüfsuppe' });
+        expect((await status.count()) === 1, 'a screen reader is not told');
+        await pill.click();
+        await page.waitForURL(/\/de\/recipe\/pruefsuppe$/);
+        await page.getByRole('button', { name: /15 Minuten/ }).last().click();
+        expect(await pill.waitFor({ state: 'detached', timeout: 5000 }).then(() => true), 'a done timer stays');
+    } finally {
+        await gone(context, soup.id);
+    }
+});
+
+await flow('Haken: kein Netz, keiner geht verloren', async (page, context) => {
+    await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+    const boxes = page.getByRole('checkbox');
+    const count = await boxes.count();
+    expect(count >= 3, `only ${count} lines on the list`);
+    for (let at = 0; at < count; at += 1)
+        if ((await boxes.nth(at).getAttribute('aria-checked')) === 'true') await boxes.nth(at).click();
+    await page.waitForTimeout(500);
+
+    // A slow and then dead line: every answer comes after the next tap, and is none.
+    const dead = async (route) => {
+        await new Promise((done) => setTimeout(done, 400));
+        await route.abort();
+    };
+    await page.route('**/api/shopping/*', dead);
+    for (let at = 0; at < 3; at += 1) await boxes.nth(at).click();
+    expect(await visible(page.getByText('Kein Netz – der Haken bleibt', { exact: false })), 'nothing says the line is dead');
+    const kept = await page.evaluate(() => {
+        const key = Object.keys(localStorage).find((name) => name.startsWith('shopping-pending:'));
+        return Object.keys(JSON.parse(localStorage.getItem(key) ?? '{}')).length;
+    });
+    expect(kept === 3, `${kept} of 3 ticks kept on the phone`);
+
+    await page.unroute('**/api/shopping/*', dead);
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(
+        !(await visible(page.getByText('Kein Netz – der Haken bleibt', { exact: false }), 500)),
+        'still says "no signal" when all is sent'
+    );
+    const other = await context.newPage();
+    await other.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+    await other.evaluate(() => localStorage.clear());
+    await other.reload({ waitUntil: 'networkidle' });
+    const ticked = other.getByRole('checkbox', { checked: true });
+    expect((await ticked.count()) === 3, `the server has ${await ticked.count()} of 3 ticks`);
+
+    // Signed out is not "no signal".
+    const out = (route) => route.fulfill({ status: 401, contentType: 'application/json', body: '{"message":"x"}' });
+    await other.route('**/api/shopping/*', out);
+    await ticked.first().click();
+    expect(await visible(other.getByText('Du bist nicht mehr angemeldet.', { exact: false })), 'a lost session is not said');
+    await other.unroute('**/api/shopping/*', out);
+    await other.reload({ waitUntil: 'networkidle' });
+    while ((await ticked.count()) > 0) {
+        const left = await ticked.count();
+        await ticked.first().click();
+        await other.waitForFunction((n) => document.querySelectorAll('[aria-checked=true]').length < n, left);
+    }
+    await other.waitForTimeout(500);
+});
+
+await flow('Menü: gesichert beim Verlassen, Gang ohne Namen bleibt', async (page, context) => {
+    await page.goto(`${BASE}/de/admin/menus/new`, { waitUntil: 'networkidle' });
+    await page.locator('#menu-title').fill('Prüfmenü');
+    await page.getByRole('button', { name: '+ Gang' }).click();
+    await page.getByLabel('Name auf der Karte').last().fill('Käse vom Markt');
+    // Away at once, by a link inside the app: before any pause in typing.
+    await page.locator('a[href="/de"]:visible').first().click();
+    await page.waitForURL(/\/de$/);
+    await page.goBack();
+    await page.waitForURL(/\/menus\/new$/);
+    const restore = page.getByRole('button', { name: 'Wiederherstellen' });
+    expect(await visible(restore), 'what was typed is not offered back');
+    await restore.click();
+    expect((await page.locator('#menu-title').inputValue()) === 'Prüfmenü', 'the name is not back');
+    const last = page.locator('main li[data-drag-row]').last();
+    if ((await last.locator('input').nth(1).inputValue()) !== 'Käse vom Markt') throw new Error('the dish is not back');
+
+    await page.locator('form button[type=submit]').last().click();
+    await page.waitForURL(/\/de\/menus\/pruefmenue/, { timeout: 15000 });
+    try {
+        expect(await visible(page.getByText('Käse vom Markt')), 'the dish of the course without a name is gone');
+        expect(await visible(page.getByText('Gang 4')), 'the course without a name has none');
+        await page.goto(`${BASE}/de/admin/menus/new`, { waitUntil: 'networkidle' });
+        expect(!(await visible(restore, 800)), 'a saved menu is offered as unsaved');
+    } finally {
+        await page.goto(`${BASE}/de/menus/pruefmenue`, { waitUntil: 'networkidle' });
+        const id = await page.evaluate(() => /\/admin\/menus\/(\d+)/.exec(document.body.innerHTML)?.[1]);
+        await send(context, 'DELETE', `/api/menus/${id}`);
+    }
+});
+
+await flow('Sammlung: gesichert beim Verlassen', async (page) => {
+    await page.goto(`${BASE}/de/admin/collections/new`, { waitUntil: 'networkidle' });
+    await page.locator('#collection-title').fill('Prüfsammlung');
+    await page.reload({ waitUntil: 'networkidle' });
+    const restore = page.getByRole('button', { name: 'Wiederherstellen' });
+    expect(await visible(restore), 'what was typed is not offered back');
+    await restore.click();
+    expect((await page.locator('#collection-title').inputValue()) === 'Prüfsammlung', 'the name is not back');
+});
+
+await flow('Papierkorb: weg, zurück, endgültig weg', async (page, context) => {
+    const kept = await made(context, 'Prüfcurry', 'pruefcurry');
+    try {
+        // By its text: a page that streams has said 200 before it knows.
+        const opens = async () =>
+            /<h1[^>]*>[^<]*Prüfcurry/.test(await (await context.request.get(`${BASE}/de/recipe/pruefcurry`)).text());
+        const row = page.locator('main li', { hasText: 'Prüfcurry' });
+        await page.goto(`${BASE}/de/admin`, { waitUntil: 'networkidle' });
+        // A double tap asks, and nothing more.
+        await row.getByRole('button', { name: 'Löschen' }).dblclick();
+        await page.waitForTimeout(300);
+        expect(await opens(), 'a double tap deleted a recipe');
+        await row.getByRole('button', { name: 'Löschen', disabled: false }).click();
+        const undo = row.getByRole('button', { name: /^Rückgängig/ });
+        expect(await visible(undo), 'no undo');
+        expect(!(await opens()), 'a deleted recipe still opens');
+        await page.goto(`${BASE}/de?search=Pr%C3%BCfcurry`, { waitUntil: 'networkidle' });
+        expect(!(await visible(page.locator('main').getByRole('link', { name: /Prüfcurry/ }), 500)), 'search finds it');
+        await page.goto(`${BASE}/de/admin/drafts`, { waitUntil: 'networkidle' });
+        expect((await row.count()) === 0, 'it is among the drafts');
+
+        await page.goto(`${BASE}/de/admin/trash`, { waitUntil: 'networkidle' });
+        await row.getByRole('button', { name: /zurückholen$/ }).click();
+        await row.waitFor({ state: 'detached', timeout: 10000 });
+        expect(await opens(), 'it is not back at its address');
+
+        // Its address taken by another one meanwhile: both live.
+        await send(context, 'DELETE', `/api/recipes/${kept.id}`);
+        const second = await made(context, 'Prüfcurry', 'pruefcurry');
+        const back = await send(context, 'POST', `/api/recipes/${kept.id}/restore`);
+        expect(back.status === 200 && back.body.slug !== 'pruefcurry', `came back as ${JSON.stringify(back)}`);
+        await gone(context, second.id);
+
+        const early = await send(context, 'DELETE', `/api/recipes/${kept.id}?forever=1`);
+        expect(early.status === 404, 'a recipe that is not in the trash was deleted for good');
+    } finally {
+        await gone(context, kept.id);
+    }
+});
+
+await flow('Mengen prüfen: gefunden, bestätigt, nichts geändert', async (page, context) => {
+    const cake = await made(context, 'Prüfkuchen', 'pruefkuchen', '1. Rühren.', [
+        { amount: '200 g', item: 'Frischkäse' },
+        { amount: '250 g', item: 'Mehl' },
+    ]);
+    try {
+        await page.goto(`${BASE}/de/admin/ingredients`, { waitUntil: 'networkidle' });
+        await page.getByRole('link', { name: 'Mengen prüfen' }).click();
+        await page.waitForURL(/\/ingredients\/amounts$/);
+        const row = page.locator('main li li', { hasText: 'Frischkäse' });
+        expect(await visible(row.getByText('454 g', { exact: false })), 'cream cheese at the weight of cheese is not listed');
+        expect((await page.locator('main li li', { hasText: 'Mehl' }).count()) === 0, 'flour is listed');
+        await row.getByRole('button', { name: /Passt so/ }).click();
+        await row.waitFor({ state: 'detached', timeout: 10000 });
+        await page.goto(`${BASE}/de/recipe/pruefkuchen`, { waitUntil: 'networkidle' });
+        const text = await page.locator('body').innerText();
+        expect(/200\s*g/.test(text) && /Frischkäse/.test(text), `the recipe was changed: ${text.replace(/\s+/g, ' ').slice(0, 400)}`);
+    } finally {
+        await gone(context, cake.id);
+    }
+});
+
+await browser.close();
+
+if (problems.length) {
+    console.error(`e2e-safe — ${problems.length} of ${problems.length + passed.length} flows failed:`);
+    for (const problem of problems) console.error(`  ${problem}`);
+    process.exit(1);
+}
+console.log(`Nothing lost (LOOP-9) — ${passed.length} flows: ${passed.join(', ')}.`);

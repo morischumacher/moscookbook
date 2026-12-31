@@ -26,7 +26,7 @@ export const POST = route<'admin', undefined, { id: string; revisionId: string }
         const [revision, current] = await Promise.all([
             prisma.recipeRevision.findFirst({ where: { id: revisionId, recipeId }, select: { snapshot: true } }),
             prisma.recipe.findUnique({
-                where: { id: recipeId },
+                where: { id: recipeId, deletedAt: null },
                 select: {
                     title: true, slug: true, description: true, category: true, nationality: true,
                     instructions: true, tips: true, servings: true, prepMinutes: true, cookMinutes: true, tags: true,

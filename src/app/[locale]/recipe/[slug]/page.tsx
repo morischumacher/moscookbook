@@ -25,7 +25,7 @@ import { APP_NAME } from '@/lib/brand';
 // wait: an aggregate cannot ride inside the include (see RecipeRow.rating).
 const loadRecipe = cache(async (slug: string): Promise<RecipeRow | null> => {
     const [row, rating] = await Promise.all([
-        prisma.recipe.findUnique({ where: { slug }, include: recipeInclude }),
+        prisma.recipe.findUnique({ where: { slug, deletedAt: null }, include: recipeInclude }),
         loadRatingSummary({ slug }),
     ]);
     return row && { ...row, rating };

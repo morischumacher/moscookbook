@@ -113,6 +113,26 @@ export function useLocalDraft<T>(
     // the timer wrote it back — offered as unsaved on the next visit.
     const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    // The same write, for when the page is left before the debounce is over.
+    const unsaved = useRef<(() => void) | null>(null);
+
+    useEffect(() => {
+        const leave = () => {
+            unsaved.current?.();
+            unsaved.current = null;
+        };
+        // A phone throws a page in the background away without a word.
+        window.addEventListener('pagehide', leave);
+        document.addEventListener('visibilitychange', leave);
+        return () => {
+            window.removeEventListener('pagehide', leave);
+            document.removeEventListener('visibilitychange', leave);
+            leave();
+            // What this form wrote was kept from the store on purpose (below); the next time it opens has to see it.
+            cache.delete(key);
+        };
+    }, [key]);
+
     useEffect(() => {
         if (!worthKeeping) return;
 
@@ -125,7 +145,8 @@ export function useLocalDraft<T>(
 
         // Debounced, because this runs on every keystroke and localStorage is
         // synchronous — writing a long entry on every character would be felt.
-        const timer = (pending.current = setTimeout(() => {
+        const write = () => {
+            unsaved.current = null;
             try {
                 window.localStorage.setItem(key, JSON.stringify(values));
                 // Deliberately not invalidating the cache: this form's own
@@ -135,7 +156,9 @@ export function useLocalDraft<T>(
                 // Full, blocked, or a private window. Nothing to do and nothing
                 // worth saying: the form still works.
             }
-        }, 800));
+        };
+        unsaved.current = write;
+        const timer = (pending.current = setTimeout(write, 800));
 
         return () => clearTimeout(timer);
     }, [key, values, worthKeeping, found]);
@@ -152,6 +175,7 @@ export function useLocalDraft<T>(
 
     const clear = () => {
         if (pending.current) clearTimeout(pending.current);
+        unsaved.current = null;
         try {
             window.localStorage.removeItem(key);
         } catch {

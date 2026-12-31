@@ -63,7 +63,7 @@ const body = z.object({
 
 export const POST = route({ access: 'admin', body, label: 'Importing recipes' }, async ({ body: { recipes } }) => {
     const existing = await prisma.recipe.findMany({
-        where: { OR: recipes.map((recipe) => ({ title: { equals: recipe.title, mode: 'insensitive' as const } })) },
+        where: { deletedAt: null, OR: recipes.map((recipe) => ({ title: { equals: recipe.title, mode: 'insensitive' as const } })) },
         select: { title: true },
     });
     const known = new Set(existing.map((row) => row.title.toLowerCase()));

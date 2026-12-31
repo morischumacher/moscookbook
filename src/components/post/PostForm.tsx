@@ -5,6 +5,7 @@ import { sayable } from '@/lib/apiMessage';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { slugify } from '@/lib/recipe';
+import DraftOffer from '@/components/ui/DraftOffer';
 import { useLocalDraft } from '@/lib/useLocalDraft';
 import { buttonPrimary, buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
@@ -172,27 +173,7 @@ export default function PostForm({
                 </p>
             )}
 
-            {draft.found && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
-                    <p className="text-sm text-muted">{t('draftFound')}</p>
-                    <div className="flex gap-4 text-sm">
-                        <button
-                            type="button"
-                            onClick={restoreDraft}
-                            className="font-medium underline underline-offset-4"
-                        >
-                            {t('draftRestore')}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={draft.clear}
-                            className="text-muted underline underline-offset-4 hover:text-ink"
-                        >
-                            {t('draftDiscard')}
-                        </button>
-                    </div>
-                </div>
-            )}
+            {draft.found && <DraftOffer onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="title" className={labelClass}>{t('fieldTitle')}</label>

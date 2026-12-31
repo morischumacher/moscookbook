@@ -296,7 +296,7 @@ export async function GET() {
         }),
         // The whole list of titles, which for a personal cookbook is a few
         // kilobytes — cheaper than a query per row in the inbox.
-        prisma.recipe.findMany({ select: { id: true, title: true, slug: true } }) as Promise<
+        prisma.recipe.findMany({ where: { deletedAt: null }, select: { id: true, title: true, slug: true } }) as Promise<
             ExistingRecipe[]
         >,
     ]);

@@ -62,6 +62,22 @@ export const menuInputSchema = z.object({
         .max(12),
 });
 
+/**
+ * The courses as they are saved. One without a name but with a dish in it is
+ * called "Course 3", after its place — leaving it out lost its dishes without
+ * a word. One with neither is an empty box, and goes.
+ */
+export function namedCourses<T extends { name: string; dishes: { recipeId: number | null; title: string; description?: string }[] }>(
+    courses: T[],
+    fallback: (number: number) => string
+): T[] {
+    const filled = (course: T) => course.dishes.some((dish) => dish.recipeId !== null || dish.title.trim() || dish.description?.trim());
+    return courses.flatMap((course, index) => {
+        if (course.name.trim()) return [course];
+        return filled(course) ? [{ ...course, name: fallback(index + 1) }] : [];
+    });
+}
+
 export type MenuInput = z.infer<typeof menuInputSchema>;
 
 /** The courses as rows: one per dish, the course repeated, positions in order. */

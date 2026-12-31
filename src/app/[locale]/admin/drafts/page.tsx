@@ -37,7 +37,7 @@ export default async function DraftsPage({ params }: { params: Promise<{ locale:
         captures: { sourceUrl: string | null }[];
         images: { url: string }[];
     }[] = await prisma.recipe.findMany({
-        where: { isDraft: true },
+        where: { isDraft: true, deletedAt: null },
         orderBy: { createdAt: 'desc' },
         select: {
             id: true,
