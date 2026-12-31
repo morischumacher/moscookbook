@@ -57,12 +57,12 @@ export default function ingredientShapeTests() {
     equal('only the first letter', conventional('garlic, minced'), 'Garlic, minced');
 
     suite('form rows: the cookbook\'s way wherever they come from (work #57)');
-    const ready = formReadyRows([{ amount: '2 tsp', item: 'minced garlic' }, { amount: '4 oz', item: 'parmesan' }, { amount: '', item: '## Sauce' }, { amount: '2 Dosen', item: 'Tomaten' }], 'en');
+    const ready = formReadyRows([{ amount: '2 tsp', item: 'minced garlic' }, { amount: '4 oz', item: 'parmesan' }, { amount: '', item: '## Sauce' }, { amount: '2 Dosen', item: 'Tomaten' }]);
     equal('the preparation out of the name', ready[0].item, 'Garlic, minced');
-    equal('ounces in grams', ready[1].amount, '115 g');
+    equal('ounces as they were written', ready[1].amount, '4 oz');
     equal('a heading as it is', ready[2].item, '## Sauce');
     equal('a unit of its own as it is', ready[3].amount, '2 Dosen');
-    equal('twice is once', formReadyRows(ready, 'en'), ready);
+    equal('twice is once', formReadyRows(ready), ready);
 
     suite('ingredient alternatives: "Rinderfilet oder Hüfte"');
     const shared = alternativesOf('Rinderfilet oder Hüfte, fein gehackt');

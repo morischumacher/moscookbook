@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { DIET_TAGS, PROTEIN_TAGS, MAX_SPICINESS, dietFrom } from '@/lib/tags';
+import { DIET_TAGS, PROTEIN_TAGS, MAX_SPICINESS, dietConflicts } from '@/lib/tags';
 import { labelClass } from './formStyles';
 
 /**
@@ -35,11 +35,10 @@ export default function DietPicker({
         onTags([...others, tag]);
     };
 
-    const allowed = dietFrom(ingredientNames.filter(Boolean));
-    const suggested = allowed.filter((tag) => !tags.includes(tag));
-    // Ticked vegan with butter in it: said, not refused — the list of words
-    // that give an ingredient away is a guess.
-    const doubt = ingredientNames.some(Boolean) ? DIET_TAGS.filter((tag) => tags.includes(tag) && !allowed.includes(tag)) : [];
+    // Ticked vegan with butter in it: said by name, not refused. Never the
+    // other way round: that nothing was recognised does not make it vegan.
+    const conflicts = dietConflicts(ingredientNames);
+    const doubt = DIET_TAGS.filter((tag) => tags.includes(tag) && conflicts[tag].length > 0);
 
     const chip = (tag: string) => {
         const on = tags.includes(tag);
@@ -64,14 +63,11 @@ export default function DietPicker({
                 <p className={labelClass}>{t('dietLabel')}</p>
                 <div className="flex flex-wrap gap-2">{DIET_TAGS.map(chip)}</div>
                 <div className="mt-2 flex flex-wrap gap-2">{PROTEIN_TAGS.map(chip)}</div>
-                {doubt.length > 0 && (
-                    <p className="mt-2 text-sm text-danger">{t('tagsDoubt', { tags: doubt.map((tag) => tTags(tag as 'vegan')).join(', ') })}</p>
-                )}
-                {suggested.length > 0 && (
-                    <p className="mt-2 text-sm text-muted">
-                        {t('dietSuggested', { diet: suggested.map((tag) => tTags(tag as 'vegan')).join(', ') })}
+                {doubt.map((tag) => (
+                    <p key={tag} className="mt-2 text-sm text-danger">
+                        {t('tagsDoubt', { tag: tTags(tag as 'vegan'), items: conflicts[tag].slice(0, 4).join('; ') })}
                     </p>
-                )}
+                ))}
             </div>
 
             <div>

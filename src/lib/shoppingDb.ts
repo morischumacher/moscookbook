@@ -1,9 +1,9 @@
 import prisma from './prisma';
 import { aisleOf, isAisle, keyFor, linesFor, mergeInto, removeFrom, type PlannedLine } from './shopping';
-import { commonIngredient, ingredientKey } from './ingredientNames';
+import { commonIngredient, ingredientKey, sameThing } from './ingredientNames';
 import { converted, simplified, unitsOf, withoutSource, partsOf, type Part, type Units } from './shoppingParts';
 import type { Prisma } from '@prisma/client';
-import { linkRecipe, matchItem } from './ingredientCatalog';
+import { linkRecipe, listItem } from './ingredientCatalog';
 import { inLanguage } from './recipeTranslation';
 import { visibleTo } from './recipeVisibility';
 
@@ -299,7 +299,7 @@ function catalogKeys() {
     const known = new Map<string, Promise<number | null>>();
     return async (name: string, itemId: number | null = null) => {
         if (itemId === null) {
-            if (!known.has(name)) known.set(name, matchItem(name).catch(() => null));
+            if (!known.has(name)) known.set(name, listItem(name).catch(() => null));
             itemId = await known.get(name)!;
         }
         return { itemId, key: itemId !== null ? `item:${itemId}` : ingredientKey(name) };

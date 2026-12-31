@@ -55,25 +55,50 @@ const UNITS: UnitDef[] = [
 ];
 
 /**
- * Grams in one US cup, for the dry things a cup is used to measure. Found by
- * a word in the ingredient's name, English or German. What is not here is
- * shown in millilitres, which is still something a jug can measure.
+ * Grams in one US cup, for the things a cup is used to measure, by their
+ * whole name in English or German. Never by a word inside a name: "cream
+ * cheese" weighs more than twice what grated cheese does, "butternut squash"
+ * is no butter, and puffed rice no rice. What is not here is shown in
+ * millilitres, which is what a cup is and a jug can measure.
  */
-const GRAMS_PER_CUP: Array<[RegExp, number]> = [
-    [/powdered sugar|icing sugar|puderzucker/i, 120],
-    [/brown sugar|brauner zucker|rohrzucker/i, 220],
-    [/sugar|zucker/i, 200],
-    [/flour|mehl/i, 125],
-    [/butter(?!milch|milk)/i, 227],
-    [/cocoa|kakao/i, 85],
-    [/oats|haferflocken/i, 90],
-    [/\brice\b(?!\s*(vinegar|wine))|reis(?!essig|wein|mehl|elbeer)/i, 185],
-    [/honey|honig|syrup|sirup/i, 340],
-    [/cheese|käse|parmesan/i, 100],
-    [/almonds|mandeln|walnuts|walnüsse|nuts|nüsse|pecans/i, 120],
-    [/chocolate chips|schokostückchen|schokotropfen/i, 170],
-    [/breadcrumbs|semmelbrösel|paniermehl/i, 110],
+const GRAMS_PER_CUP: Array<[grams: number, names: string]> = [
+    [125, 'flour|wheat flour|bread flour|mehl|weizenmehl|dinkelmehl|weizenmehl type 405|weizenmehl type 550'],
+    [113, 'whole wheat flour|vollkornmehl|weizenvollkornmehl|cornstarch|cornflour|speisestärke|maisstärke'],
+    [105, 'rye flour|roggenmehl'],
+    [96, 'almond flour|almond meal|mandelmehl|ground almonds|gemahlene mandeln|mandeln gemahlen'],
+    [114, 'powdered sugar|icing sugar|confectioners sugar|puderzucker|staubzucker'],
+    [213, 'brown sugar|brauner zucker|rohrzucker|muscovado sugar'],
+    [200, 'sugar|zucker|kristallzucker|feinkristallzucker'],
+    [227, 'butter'],
+    [227, 'cream cheese|frischkäse|doppelrahmfrischkäse|mascarpone|ricotta|cottage cheese|körniger frischkäse|hüttenkäse'],
+    [270, 'peanut butter|almond butter|erdnussbutter|erdnussmus|mandelmus'],
+    [85, 'cocoa|cocoa powder|unsweetened cocoa powder|kakao|kakaopulver|backkakao'],
+    [90, 'oats|oatmeal|haferflocken'],
+    [185, 'rice|reis|jasmine rice|jasminreis|basmati rice|basmatireis|arborio rice|risottoreis|langkornreis'],
+    [340, 'honey|honig|maple syrup|ahornsirup|corn syrup|golden syrup|zuckerrübensirup|agave syrup|agavensirup'],
+    [100, 'cheese|parmesan|cheddar|parmesan cheese|cheddar cheese|mozzarella cheese|käse|geriebener käse|gruyère|gruyere|bergkäse|emmentaler'],
+    [120, 'almonds|walnuts|pecans|hazelnuts|nuts|mandeln|walnüsse|haselnüsse|nüsse|pekannüsse'],
+    [170, 'chocolate chips|schokotropfen|schokostückchen|schokoladentropfen'],
+    [110, 'breadcrumbs|bread crumbs|semmelbrösel|paniermehl'],
 ];
+const CUP_WEIGHTS = new Map(GRAMS_PER_CUP.flatMap(([grams, names]) => names.split('|').map((name) => [name, grams] as const)));
+
+/** Words that leave the weight as it is: "unsalted butter", "all-purpose flour", "Parmesan, gerieben". */
+const SAME_WEIGHT =
+    /(?<![\p{L}-])(unsalted|salted|softened|melted|soft|cold|granulated|white|caster|cane|organic|bio|all-purpose|all purpose|plain|sifted|packed|light|dark|fine|finely|coarse|coarsely|freshly|roughly|grated|shredded|chopped|toasted|raw|uncooked|dry|long-grain|rolled|old-fashioned|quick|semi-sweet|semisweet|firmly|lightly|full-fat|low-fat|room temperature|at|ungesalzene?|gesalzene?|weiche?|kalte?|flüssige?|zerlassene?|geschmolzene?|weiße[rs]?|feine?[rs]?|fein|frisch|grob|geriebene?[rs]?|gerieben|gehackte?|gehackt|gesiebte?|gesiebt|geröstete?|geröstet|kernige?|zarte?|ungekochte?[rs]?|roher?)(?![\p{L}-])/giu;
+
+/** What a US cup of this weighs, or undefined: only for a whole name known above, however it is cut or salted. */
+export function gramsPerCup(ingredient: string): number | undefined {
+    const name = ingredient
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/[’']/g, '')
+        .replace(SAME_WEIGHT, ' ')
+        .replace(/[,;.]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    return CUP_WEIGHTS.get(name);
+}
 
 const BY_ALIAS = new Map<string, UnitDef>();
 for (const unit of UNITS) for (const alias of unit.aliases) BY_ALIAS.set(alias, unit);
@@ -81,6 +106,9 @@ for (const unit of UNITS) for (const alias of unit.aliases) BY_ALIAS.set(alias, 
 /** The unit a written unit means, or null for "Stück", "Zehe", a word we do not know. */
 export function unitOf(written: string | null | undefined): UnitDef | null {
     if (!written) return null;
+    // American shorthand, told apart by its case alone: t is a teaspoon, T three of them.
+    const short = /^([tT])\.?$/.exec(written.trim());
+    if (short) return BY_ALIAS.get(short[1] === 't' ? 'tsp' : 'tbsp')!;
     const key = written.trim().toLowerCase().replace(/\.$/, '').replace(/\s+/g, ' ');
     return BY_ALIAS.get(key) ?? null;
 }
@@ -148,7 +176,7 @@ export function toMetric(parts: AmountParts, ingredient: string, locale: Locale 
     if (!unit || parts.quantity === null) return parts;
     if (unit.metric) return tidy(parts, locale);
 
-    const perCup = unit.id === 'cup' ? GRAMS_PER_CUP.find(([pattern]) => pattern.test(ingredient))?.[1] : undefined;
+    const perCup = unit.id === 'cup' ? gramsPerCup(ingredient) : undefined;
 
     const convert = (value: number | null) => {
         if (value === null) return null;
@@ -177,7 +205,7 @@ export function toUS(parts: AmountParts, ingredient: string, locale: Locale = 'd
     if (unit.dimension === 'spoon') return tidy(parts, locale);
     if (!unit.metric) return parts;
 
-    const perCup = GRAMS_PER_CUP.find(([pattern]) => pattern.test(ingredient))?.[1];
+    const perCup = gramsPerCup(ingredient);
     const top = (parts.quantityMax ?? parts.quantity) * unit.base;
     const both = (convert: (base: number) => number, label: string): AmountParts => ({
         quantity: convert(parts.quantity! * unit.base),

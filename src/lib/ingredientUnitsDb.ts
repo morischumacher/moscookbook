@@ -141,31 +141,8 @@ Example: spring onions written as "count:, count:bund, mass" → {"id": 7, "buy"
 Return JSON only: {"items": [{"id": n, "buy": "…", "factors": {"measure": number, …}}, …]}. Leave out an ingredient whose units cannot sensibly be converted. No explanation, no code fences.`;
 
 /**
- * A recipe just imported, written in the cookbook's standard units where
- * that is sure:
- *
- * - the same kind in another size: "0,5 kg Pasta" → "500 g" when Pasta is in g;
- * - another kind the ingredient is not written in, when the way is known:
- *   "14 Frühlingszwiebeln" → "2 Bund".
- *
- * A row in a kind allowed for the ingredient, with no number, or with no
- * known conversion stays as written — the last shows up on admin → Zutaten
- * as a conflict to decide. The standard units are read without this recipe,
- * so its own rows cannot outvote the cookbook. Returns whether it changed.
- */
-export async function applyStandardUnits(recipeId: number): Promise<boolean> {
-    const rows = await prisma.ingredient.findMany({ where: { recipeId, itemId: { not: null } }, select: { itemId: true } });
-    const itemIds = [...new Set(rows.map((row) => row.itemId!))];
-    if (itemIds.length === 0) return false;
-    const items = await prisma.ingredientItem.findMany({ where: { id: { in: itemIds } }, select: itemSelect });
-    const overview = await unitOverview(items, recipeId);
-    return (await rewriteRows(itemIds, metricThenStandard(overview, items), null, recipeId)) > 0;
-}
-
-
-/**
  * The row editor that writes an amount in its ingredient's standard unit
- * where that is sure (see applyStandardUnits): sizes of grams and
+ * where that is sure: sizes of grams and
  * millilitres, and other kinds with a known conversion. Spoons stay spoons.
  */
 function toStandard(overview: Map<number, UnitOverview>, items: ItemRow[]): RowEditor {
@@ -218,8 +195,8 @@ function metricThenStandard(overview: Map<number, UnitOverview>, items: ItemRow[
 
 /**
  * The existing recipes brought into line with their ingredients' standard
- * units, as an import is (toStandard): all of them, or those using `itemIds`
- * — after the admin set an ingredient's standard unit. Every recipe changed
+ * units (toStandard), those using `itemIds` — only ever when the admin set an
+ * ingredient's standard unit; nothing calls it by itself. Every recipe changed
  * keeps its version from before. Returns how many changed.
  */
 export async function alignRecipes(itemIds: number[] | null, editedBy: string | null): Promise<number> {
@@ -228,74 +205,4 @@ export async function alignRecipes(itemIds: number[] | null, editedBy: string | 
     const overview = await unitOverview(items);
     const decided = items.filter((item) => overview.get(item.id)?.state.unit !== null).map((item) => item.id);
     return rewriteRows(itemIds ? decided : items.map((item) => item.id), metricThenStandard(overview, items), editedBy);
-}
-
-/**
- * Every translation's ingredient rows named as the list names them in that
- * language: a recipe with "Frühlingszwiebeln" has "spring onions" in its
- * English version, not whatever the model once wrote. The preparation and
- * notes after the name stay. Every recipe changed keeps its version.
- */
-export async function alignTranslationNames(editedBy: string | null): Promise<number> {
-    const items = new Map((await prisma.ingredientItem.findMany({ select: { id: true, de: true, en: true } })).map((item) => [item.id, item]));
-    // The original's amounts, for the translation's rows beside them: the numbers are the same in both languages.
-    const raws = new Map((await prisma.ingredient.findMany({ where: { itemId: { not: null } }, select: { id: true, raw: true } })).map((row) => [row.id, row.raw]));
-    return rewriteRows(
-        [...items.keys()],
-        (row, language, side) => {
-            if (side !== 'translation' || row.itemId === null) return null;
-            const amount = mirroredAmount(raws.get(row.rowId) ?? '', row.amount, language);
-            const name = items.get(row.itemId)?.[language];
-            const shape = mainShape(row.name);
-            const renamed = name && shape.base && !shape.base.startsWith('#') && shoppingKey(shape.base) !== shoppingKey(name) ? renamedMain(row.name, name) : null;
-            if (!renamed && amount === row.amount) return null;
-            return { ...(renamed ? { name: renamed } : {}), ...(amount !== row.amount ? { amount } : {}) };
-        },
-        editedBy
-    );
-}
-
-/**
- * German names that are only a leading adjective ("Fermentierte") emptied:
- * the card shows under "Ohne Übersetzung", to be filled by hand or the AI,
- * and stops looking like every other "Fermentierte …".
- */
-async function repairBrokenNames(): Promise<number> {
-    const items = await prisma.ingredientItem.findMany({ select: { id: true, de: true, en: true, aliases: true, enAliases: true } });
-    let fixed = 0;
-    for (const item of items.filter(brokenGermanName)) {
-        const next = { ...item, de: '' };
-        await prisma.ingredientItem.update({ where: { id: item.id }, data: { de: '', keys: itemKeys(next) } });
-        fixed += 1;
-    }
-    return fixed;
-}
-
-const ALIGNED = 'ingredients.unitsInLine';
-const ALIGNED_VERSION = '6';
-let aligned = false;
-
-/** Once after a deploy: every existing recipe in its ingredients' main units, and its translation in the list's names. Cheap after the first time. */
-export async function ensureUnitsInLine(): Promise<void> {
-    if (aligned) return;
-    const row = await prisma.appSetting.findUnique({ where: { key: ALIGNED }, select: { value: true } }).catch(() => null);
-    if (row?.value === ALIGNED_VERSION) {
-        aligned = true;
-        return;
-    }
-    const running = /^running:(\d+)$/.exec(row?.value ?? '');
-    if (running && Date.now() - Number(running[1]) < 10 * 60_000) return;
-    const claim = `running:${Date.now()}`;
-    const claimed = row
-        ? (await prisma.appSetting.updateMany({ where: { key: ALIGNED, value: row.value }, data: { value: claim } })).count === 1
-        : await prisma.appSetting
-              .create({ data: { key: ALIGNED, value: claim } })
-              .then(() => true)
-              .catch(() => false);
-    if (!claimed) return;
-    await repairBrokenNames();
-    await alignRecipes(null, null);
-    await alignTranslationNames(null);
-    await prisma.appSetting.update({ where: { key: ALIGNED }, data: { value: ALIGNED_VERSION } });
-    aligned = true;
 }

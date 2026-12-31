@@ -89,8 +89,9 @@ Rules:
   they are.
 - "amount" holds the quantity and unit together, e.g. "200 g", "2 EL", "1/2".
   Leave it as an empty string when the source gives no quantity.
-- Amounts are in European units: g, kg, ml, l, EL, TL, Prise, Zehe, Bund, pieces.
-  Cups, ounces, pounds and fluid ounces are converted to g (dry things) or ml (liquids).
+- Every amount keeps the number and unit of the source: "2 cups" stays "2 cups", "8 oz" stays "8 oz",
+  "1 TL" stays "1 TL". Never convert or compute an amount — the page does that itself.
+  "t" is a teaspoon ("tsp"), "T" a tablespoon ("tbsp").
   Lengths in inches are converted to cm ("2 inches daikon" → amount "5 cm", item "Daikon"); a unit never stays in "item".
 - "item" is the ingredient alone, without the quantity.
 ${CONVENTION_RULE}

@@ -60,7 +60,8 @@ export const COMMON_INGREDIENTS: Entry[] = [
     { id: 'apple', de: ['Apfel', 'Äpfel'], en: ['apple', 'apples'] },
     { id: 'banana', de: ['Banane', 'Bananen'], en: ['banana', 'bananas'] },
     { id: 'parsley', de: ['Petersilie', 'Petersilie'], en: ['parsley', 'parsley'], also: ['glatte Petersilie', 'flat-leaf parsley', 'italian parsley'] },
-    { id: 'basil', de: ['Basilikum', 'Basilikum'], en: ['basil', 'basil'], also: ['thai basil', 'Thai-Basilikum'] },
+    { id: 'basil', de: ['Basilikum', 'Basilikum'], en: ['basil', 'basil'] },
+    { id: 'thai-basil', de: ['Thai-Basilikum', 'Thai-Basilikum'], en: ['thai basil', 'thai basil'], also: ['Thai Basilikum', 'Thaibasilikum'] },
     { id: 'coriander', de: ['Koriander', 'Koriander'], en: ['coriander', 'coriander'], also: ['cilantro', 'Koriandergrün', 'fresh coriander'] },
     { id: 'mint', de: ['Minze', 'Minze'], en: ['mint', 'mint'] },
     { id: 'dill', de: ['Dill', 'Dill'], en: ['dill', 'dill'] },
@@ -71,9 +72,11 @@ export const COMMON_INGREDIENTS: Entry[] = [
     { id: 'butter', de: ['Butter', 'Butter'], en: ['butter', 'butter'], also: ['unsalted butter', 'ungesalzene Butter'] },
     { id: 'milk', de: ['Milch', 'Milch'], en: ['milk', 'milk'], also: ['Vollmilch', 'whole milk'] },
     { id: 'cream', de: ['Sahne', 'Sahne'], en: ['cream', 'cream'], also: ['Schlagsahne', 'heavy cream', 'double cream', 'whipping cream'] },
-    { id: 'sour-cream', de: ['saure Sahne', 'saure Sahne'], en: ['sour cream', 'sour cream'], also: ['Schmand'] },
+    { id: 'sour-cream', de: ['saure Sahne', 'saure Sahne'], en: ['sour cream', 'sour cream'], also: ['Sauerrahm'] },
+    { id: 'schmand', de: ['Schmand', 'Schmand'], en: ['schmand', 'schmand'] },
     { id: 'creme-fraiche', de: ['Crème fraîche', 'Crème fraîche'], en: ['crème fraîche', 'crème fraîche'], also: ['creme fraiche'] },
-    { id: 'yogurt', de: ['Joghurt', 'Joghurt'], en: ['yogurt', 'yogurt'], also: ['yoghurt', 'Naturjoghurt', 'greek yogurt', 'griechischer Joghurt'] },
+    { id: 'yogurt', de: ['Joghurt', 'Joghurt'], en: ['yogurt', 'yogurt'], also: ['yoghurt', 'Naturjoghurt'] },
+    { id: 'greek-yogurt', de: ['griechischer Joghurt', 'griechischer Joghurt'], en: ['greek yogurt', 'greek yogurt'], also: ['greek yoghurt', 'griechischen Joghurt'] },
     { id: 'parmesan', de: ['Parmesan', 'Parmesan'], en: ['parmesan', 'parmesan'], also: ['parmigiano', 'parmigiano reggiano', 'grated parmesan', 'geriebener Parmesan'] },
     { id: 'mozzarella', de: ['Mozzarella', 'Mozzarella'], en: ['mozzarella', 'mozzarella'] },
     { id: 'feta', de: ['Feta', 'Feta'], en: ['feta', 'feta'], also: ['Schafskäse'] },
@@ -96,15 +99,23 @@ export const COMMON_INGREDIENTS: Entry[] = [
     { id: 'tomato-paste', de: ['Tomatenmark', 'Tomatenmark'], en: ['tomato paste', 'tomato paste'], also: ['tomato purée'] },
     { id: 'canned-tomatoes', de: ['Dosentomaten', 'Dosentomaten'], en: ['canned tomatoes', 'canned tomatoes'], also: ['tinned tomatoes', 'stückige Tomaten', 'gehackte Tomaten', 'chopped tomatoes', 'diced tomatoes'] },
     { id: 'coconut-milk', de: ['Kokosmilch', 'Kokosmilch'], en: ['coconut milk', 'coconut milk'] },
-    { id: 'stock', de: ['Brühe', 'Brühe'], en: ['stock', 'stock'], also: ['broth', 'Gemüsebrühe', 'vegetable stock', 'vegetable broth', 'Hühnerbrühe', 'chicken stock', 'chicken broth'] },
+    { id: 'stock', de: ['Brühe', 'Brühe'], en: ['stock', 'stock'], also: ['broth'] },
+    { id: 'vegetable-stock', de: ['Gemüsebrühe', 'Gemüsebrühe'], en: ['vegetable stock', 'vegetable stock'], also: ['vegetable broth', 'Gemüsefond', 'Gemüsesuppe'] },
+    { id: 'chicken-stock', de: ['Hühnerbrühe', 'Hühnerbrühe'], en: ['chicken stock', 'chicken stock'], also: ['chicken broth', 'Geflügelbrühe', 'Hühnerfond', 'Geflügelfond', 'Hühnersuppe'] },
+    { id: 'beef-stock', de: ['Rinderbrühe', 'Rinderbrühe'], en: ['beef stock', 'beef stock'], also: ['beef broth', 'Rinderfond', 'Rindsuppe', 'Fleischbrühe'] },
+    { id: 'fish-stock', de: ['Fischfond', 'Fischfond'], en: ['fish stock', 'fish stock'], also: ['fish broth', 'Fischbrühe'] },
     { id: 'rice', de: ['Reis', 'Reis'], en: ['rice', 'rice'] },
     { id: 'jasmine-rice', de: ['Jasminreis', 'Jasminreis'], en: ['jasmine rice', 'jasmine rice'] },
     { id: 'pasta', de: ['Nudeln', 'Nudeln'], en: ['pasta', 'pasta'] },
     { id: 'spaghetti', de: ['Spaghetti', 'Spaghetti'], en: ['spaghetti', 'spaghetti'] },
-    { id: 'breadcrumbs', de: ['Semmelbrösel', 'Semmelbrösel'], en: ['breadcrumbs', 'breadcrumbs'], also: ['Paniermehl', 'panko', 'bread crumbs'] },
-    { id: 'cornstarch', de: ['Speisestärke', 'Speisestärke'], en: ['cornstarch', 'cornstarch'], also: ['cornflour', 'Maisstärke', 'Stärke', 'potato starch', 'Kartoffelstärke'] },
+    { id: 'breadcrumbs', de: ['Semmelbrösel', 'Semmelbrösel'], en: ['breadcrumbs', 'breadcrumbs'], also: ['Paniermehl', 'bread crumbs'] },
+    { id: 'panko', de: ['Panko', 'Panko'], en: ['panko', 'panko'], also: ['panko breadcrumbs', 'Pankomehl'] },
+    { id: 'cornstarch', de: ['Speisestärke', 'Speisestärke'], en: ['cornstarch', 'cornstarch'], also: ['cornflour', 'Maisstärke', 'Stärke'] },
+    { id: 'potato-starch', de: ['Kartoffelstärke', 'Kartoffelstärke'], en: ['potato starch', 'potato starch'], also: ['Kartoffelmehl'] },
     { id: 'baking-powder', de: ['Backpulver', 'Backpulver'], en: ['baking powder', 'baking powder'] },
-    { id: 'yeast', de: ['Hefe', 'Hefe'], en: ['yeast', 'yeast'], also: ['Trockenhefe', 'dry yeast', 'Frischhefe'] },
+    { id: 'yeast', de: ['Hefe', 'Hefe'], en: ['yeast', 'yeast'], also: ['Germ'] },
+    { id: 'dry-yeast', de: ['Trockenhefe', 'Trockenhefe'], en: ['dry yeast', 'dry yeast'], also: ['instant yeast', 'active dry yeast', 'dried yeast', 'Trockengerm'] },
+    { id: 'fresh-yeast', de: ['Frischhefe', 'Frischhefe'], en: ['fresh yeast', 'fresh yeast'], also: ['frische Hefe', 'Frischgerm'] },
     { id: 'chicken-breast', de: ['Hähnchenbrust', 'Hähnchenbrust'], en: ['chicken breast', 'chicken breasts'], also: ['Hühnerbrust', 'Hähnchenbrustfilet'] },
     { id: 'ground-beef', de: ['Rinderhackfleisch', 'Rinderhackfleisch'], en: ['ground beef', 'ground beef'], also: ['minced beef', 'beef mince', 'Rinderhack'] },
     { id: 'tofu', de: ['Tofu', 'Tofu'], en: ['tofu', 'tofu'], also: ['firm tofu', 'fester Tofu'] },
@@ -113,8 +124,10 @@ export const COMMON_INGREDIENTS: Entry[] = [
     { id: 'lentils', de: ['Linsen', 'Linsen'], en: ['lentils', 'lentils'], also: ['lentil', 'Linse'] },
     { id: 'cinnamon', de: ['Zimt', 'Zimt'], en: ['cinnamon', 'cinnamon'], also: ['ground cinnamon', 'Zimtpulver'] },
     { id: 'cumin', de: ['Kreuzkümmel', 'Kreuzkümmel'], en: ['cumin', 'cumin'], also: ['ground cumin', 'cumin seed'] },
-    { id: 'paprika', de: ['Paprikapulver', 'Paprikapulver'], en: ['paprika', 'paprika'], also: ['sweet paprika', 'smoked paprika', 'Paprika edelsüß', 'geräuchertes Paprikapulver'] },
-    { id: 'chili-flakes', de: ['Chiliflocken', 'Chiliflocken'], en: ['chili flakes', 'chili flakes'], also: ['red pepper flakes', 'chilli flakes', 'gochugaru'] },
+    { id: 'paprika', de: ['Paprikapulver', 'Paprikapulver'], en: ['paprika', 'paprika'], also: ['sweet paprika', 'Paprika edelsüß'] },
+    { id: 'smoked-paprika', de: ['geräuchertes Paprikapulver', 'geräuchertes Paprikapulver'], en: ['smoked paprika', 'smoked paprika'], also: ['Pimentón', 'Räucherpaprika'] },
+    { id: 'chili-flakes', de: ['Chiliflocken', 'Chiliflocken'], en: ['chili flakes', 'chili flakes'], also: ['red pepper flakes', 'chilli flakes'] },
+    { id: 'gochugaru', de: ['Gochugaru', 'Gochugaru'], en: ['gochugaru', 'gochugaru'], also: ['korean chili flakes', 'koreanische Chiliflocken'] },
     { id: 'sesame', de: ['Sesam', 'Sesam'], en: ['sesame seeds', 'sesame seeds'], also: ['sesame seed', 'Sesamsamen', 'sesame'] },
     { id: 'water', de: ['Wasser', 'Wasser'], en: ['water', 'water'] },
 ];
@@ -138,7 +151,28 @@ function keys(): Map<string, Entry> {
 }
 const BY_ID = new Map(COMMON_INGREDIENTS.map((entry) => [entry.id, entry]));
 
+/**
+ * How something is kept that makes it another thing to buy: "Koriander,
+ * gemahlen" is not in the vegetable aisle, dried tomatoes are not tomatoes.
+ * Written after the comma, where a preparation ("gehackt") would stand.
+ */
+const KEPT_AS = /(?<!\p{L})(gemahlen|getrocknet|gerebelt|tiefgekühlt|geräuchert|eingelegt|ground|dried|powdered|frozen|smoked|pickled)(e|er|es|en)?(?!\p{L})/iu;
+/** Always bought like that, so saying it changes nothing: "Zimt, gemahlen" is Zimt. */
+const ALWAYS_DRY = new Set(['cinnamon', 'cumin', 'black-pepper', 'paprika', 'smoked-paprika', 'chili-flakes', 'gochugaru', 'dry-yeast', 'lentils', 'pasta', 'spaghetti']);
+
+/** "gemahlen" for "Koriander, gemahlen"; null for "Koriander, gehackt", "Zimt, gemahlen" and a name with no comma. */
+export function keptAs(name: string): string | null {
+    const plain = name.replace(/\([^)]*\)/g, ' ');
+    const comma = plain.search(/[,;]/);
+    if (comma === -1) return null;
+    const word = KEPT_AS.exec(plain.slice(comma))?.[0].toLowerCase() ?? null;
+    if (word === null) return null;
+    const entry = commonIngredient(plain.slice(0, comma));
+    return entry && ALWAYS_DRY.has(entry.id) ? null : word;
+}
+
 function lookUp(part: string): Entry | null {
+    // "frische Hefe" is a thing of its own, not Hefe that is fresh: whole names first.
     const BY_KEY = keys();
     const exact = BY_KEY.get(shoppingKey(part));
     if (exact) return exact;
@@ -148,6 +182,7 @@ function lookUp(part: string): Entry | null {
 
 /** The ingredient a name is, when all of it is one of the common ones; null otherwise. */
 export function commonIngredient(name: string): Entry | null {
+    if (keptAs(name) !== null) return null;
     const core = name
         .replace(/\([^)]*\)/g, ' ')
         .split(/[,;]/)[0]
@@ -162,8 +197,23 @@ export function commonIngredient(name: string): Entry | null {
 
 /** What a shopping line is merged on: the common ingredient when it is one, else its folded name. */
 export function ingredientKey(name: string): string {
+    const kept = keptAs(name);
+    if (kept) return `${shoppingKey(name)}, ${kept}`;
     const entry = commonIngredient(name);
     return entry ? `ing:${entry.id}` : shoppingKey(name);
+}
+
+/**
+ * Whether a line named `name` may be shown and added up as this card of the
+ * catalogue. Not when the two are different common ingredients — a card
+ * "Brühe" from before knows "Hühnerbrühe" as one of its names — nor when the
+ * name says it is dried or ground and the card does not.
+ */
+export function sameThing(name: string, item: { de: string; en: string }): boolean {
+    if (keptAs(name) !== null) return false;
+    const own = commonIngredient(name);
+    const card = commonIngredient(item.de) ?? commonIngredient(item.en);
+    return !own || !card || own.id === card.id;
 }
 
 /** A common ingredient's name in a language, agreeing with its number; null for any other key. */

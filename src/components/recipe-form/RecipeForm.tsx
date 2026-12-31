@@ -264,7 +264,7 @@ export default function RecipeForm({
             setImageUrls((current) => (current.includes(imported) ? current : [...current, imported]));
         }
         // The cookbook's way at once, as every way in (lib/formRows): the rules put right what the reader got wrong.
-        if (draft.ingredients.length > 0) setIngredients(formReadyRows(draft.ingredients, guessLanguage([draft.title, ...draft.ingredients.map((row) => row.item)].join(' '))));
+        if (draft.ingredients.length > 0) setIngredients(formReadyRows(draft.ingredients));
         if (draft.servings != null) setServings(String(draft.servings));
         if (draft.prepMinutes != null) setPrepMinutes(String(draft.prepMinutes));
         if (draft.cookMinutes != null) setCookMinutes(String(draft.cookMinutes));

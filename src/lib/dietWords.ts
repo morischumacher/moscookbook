@@ -1,0 +1,40 @@
+/**
+ * Words in an ingredient's name that speak against "vegetarian" or "vegan".
+ *
+ * Only ever used to say what speaks against it — never that nothing does: a
+ * list of words is not a kitchen, and a guest who does not eat meat relies on
+ * what is said. German names are compounds, so a word counts at the start or
+ * the end of one ("Rinderhack", "Hühnerbrühe"), never in its middle
+ * ("Tamarinde", "gehackt").
+ */
+
+/** Taken out of a name first: they contain an animal's word and are none. */
+const HARMLESS =
+    /austern(pilz|seitling)\p{L}*|butternu(ss|t)\p{L}*( squash)?|butter ?beans?|butterbohnen?|(erdnuss|kakao|mandel|cashew|nuss|shea|kokos)butter|(peanut|cocoa|almond|cashew|nut|coconut|vegan|plant) butter|cream of tartar|(kokos|hafer|soja|mandel|reis|cashew|dinkel|erbsen|nuss|pflanzen)-?(milch|drink|sahne|joghurt|cuisine|creme|obers)|(coconut|oat|soy|soya|almond|rice|cashew|plant|plant-based|vegan) (milk|cream|yogh?urt|cheese|butter|creamer)|cream(ed)? (corn|of coconut)|egg ?plants?|eierpflanz\p{L}*|fleischtomaten?|beefsteak tomato(es)?|beef tomato(es)?|eisbergsalat|wild ?reis|wild rice|wildkräuter\p{L}*|wild ?garlic|gans\p{L}*blümchen|gänseblümchen|(soja|tofu|vegane?s?|vegetarische?s?|veggie)[- ]?(hack\p{L}*|\p{L}*wurst|\p{L}*würst\p{L}*|speck|schnitzel|\p{L}*fleisch)|(vegane?[rs]?|vegetarische?[rs]?|vegan|vegetarian) [\p{L}-]+|milchsäure|lactic acid|buttersalat|butterkohl|butter lettuce|honigmelonen?|honeydew( melon)?|rinde vom \p{L}+|jackfruit|fruchtfleisch|kokosfleisch|entsafter/giu;
+
+const list = (words: string) => words.split(/\s*,\s*/).filter(Boolean);
+
+/** At the start or the end of a German compound, or a word of its own, with an ending. */
+const compound = list(
+    'fleisch, hähnchen, hühner, huhn, hühnchen, hendl, rinder, rinds, schwein, schweine, schweins, speck, schinken, wurst, würstchen, würstel, würste, lamm, puten, truthahn, enten, gänse, kalbs, hirsch, rehrücken, wildschwein, hasen, kaninchen, fisch, lachs, forelle, forellen, kabeljau, dorsch, seelachs, sardelle, sardellen, sardine, sardinen, anchovis, hering, matjes, makrele, saibling, zander, karpfen, garnele, garnelen, shrimps, krabbe, krabben, krebs, krebse, hummer, langusten, muschel, muscheln, auster, austern, tintenfisch, oktopus, pulpo, calamari, kutteln, leberkäse, innereien, faschiertes, gelatine, hack, gulasch, schmalz, grammeln, knochen, mark­knochen, blutwurst, salami, worcester'.replace(/­/g, '')
+);
+/** Only as a word of its own (with a plural): short, or part of too many others. */
+const alone = list(
+    'rind, kalb, gans, ente, pute, reh, wild, hase, aal, steak, steaks, tatar, tartar, tartare, filet mignon, beiried, tafelspitz, ribeye, entrecôte, rostbraten, guanciale, pancetta, prosciutto, bresaola, mortadella, speck, bacon, nduja, chorizo, salsiccia, sucuk, lardo, bratwurst, hackfleisch, mett, leber, herz, zunge, kutteln, tripe, liver, meat, meatball, meatballs, meatloaf, chicken, beef, pork, ham, lamb, mutton, goat meat, veal, turkey, duck, goose, venison, rabbit, boar, sausage, sausages, pepperoni, lard, tallow, suet, bone broth, bone marrow, gelatin, gelatine, fish, salmon, tuna, cod, trout, mackerel, herring, halibut, haddock, bass, sea bass, snapper, anchovy, anchovies, sardine, sardines, shrimp, shrimps, prawn, prawns, crab, lobster, scallop, scallops, mussel, mussels, clam, clams, oyster, oysters, squid, octopus, dashi, bonito, bonitoflocken, katsuobushi, saeujeot, ngapi, belacan, terasi, kimchi, caviar, kaviar, rogen, roe, surimi, worcestershire, worcestershire sauce, scampi, dorade, wolfsbarsch, thunfisch, steckrübeneintopf mit speck'
+);
+const MEAT_OR_FISH = new RegExp(`(?<!\\p{L})(${compound.join('|')})|(${compound.filter((word) => word.length > 4).join('|')})(e|en|n|s)?(?!\\p{L})|(?<!\\p{L})(${alone.join('|')})(?!\\p{L})|(hack|filet vom (rind|schwein|kalb|lamm))(?!\\p{L})`, 'iu');
+
+const DAIRY_EGG_HONEY = new RegExp(
+    `(?<!\\p{L})(${list(
+        'milch, milk, buttermilk, sahne, cream, creams, creme, crème, butter, butterschmalz, ghee, joghurt, yogurt, yoghurt, skyr, kefir, quark, topfen, obers, rahm, schmand, molke, whey, käse, cheese, parmesan, parmigiano, pecorino, grana, mozzarella, burrata, feta, halloumi, ricotta, mascarpone, gorgonzola, roquefort, brie, camembert, cheddar, gouda, gruyère, gruyere, emmentaler, manchego, provolone, provola, paneer, raclette, taleggio, stracciatella, ei, eier, eigelb, eiweiß, eiklar, eidotter, dotter, egg, eggs, honig, honey, mayonnaise, mayo, aioli, milchschokolade, eierlikör, eiernudeln, custard, vanillepudding'
+    ).join('|')})(?!\\p{L})|(käse|milch|sahne|butter|joghurt|quark|obers|rahm|honig|eier)(?!\\p{L})|(?<!\\p{L})(milch|sahne|butter|joghurt|käse|topfen|eier|honig)\\p{L}`,
+    'iu'
+);
+
+const bare = (name: string) => name.replace(HARMLESS, ' ');
+
+/** Meat, fish, seafood, or something made of them. */
+export const speaksAgainstVegetarian = (name: string): boolean => MEAT_OR_FISH.test(bare(name));
+
+/** That, or milk, eggs, honey and what is made of them. */
+export const speaksAgainstVegan = (name: string): boolean => MEAT_OR_FISH.test(bare(name)) || DAIRY_EGG_HONEY.test(bare(name));
