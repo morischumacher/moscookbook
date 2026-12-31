@@ -28,7 +28,11 @@ export default function TimerDock() {
                         .join(' ')}
             </p>
             {!inCookMode && timers.length > 0 && (
-                <ul aria-label={t('timersRunning')} className="fixed bottom-4 right-4 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 print:hidden">
+                <ul
+                    aria-label={t('timersRunning')}
+                    // Above a form's own bar at the bottom: "Save" stays in reach.
+                    className="fixed bottom-4 right-4 [body:has([data-bottom-bar])_&]:bottom-40 md:[body:has([data-bottom-bar])_&]:bottom-24 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 print:hidden"
+                >
                     {inOrder(timers).map((timer) => (
                         <li
                             key={timer.id}

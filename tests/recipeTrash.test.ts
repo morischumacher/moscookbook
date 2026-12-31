@@ -69,6 +69,7 @@ export default function recipeTrashTests() {
     const deletes = files('src').filter((path) => /\brecipe\.delete(Many)?\(/.test(readFileSync(path, 'utf8')));
     equal('one place deletes recipes', deletes, ['src/lib/recipeTrashDb.ts']);
     check('and only what is in the trash', /recipe\.deleteMany\(\{ where: \{ id, deletedAt: \{ not: null \} \} \}\)/.test(db));
+    check('a picture something else shows stays', /const used = await stillUsed\(files\);\s*await deleteBlobs\(files\.filter\(\(url\) => !used\.has\(url\)\)\)/.test(db));
     for (const path of ['src/app/api/export/route.ts', 'src/app/api/cron/backup/route.ts', 'scripts/backup.mjs']) {
         const text = readFileSync(path, 'utf8');
         equal(`${path}: recipes, cookings, posts and collections`, (text.match(/deletedAt: null/g) ?? []).length >= 4, true);

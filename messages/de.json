@@ -947,6 +947,7 @@
     "removePhoto": "Foto entfernen"
   },
   "Dialog": {
+    "draftFoundStale": "Es gibt eine ungespeicherte Fassung von einem früheren Besuch. Seitdem wurde hier aber etwas anderes gespeichert: Wiederherstellen und Speichern würde das überschreiben.",
     "draftFound": "Es gibt eine ungespeicherte Fassung von einem früheren Besuch.",
     "draftRestore": "Wiederherstellen",
     "draftDiscard": "Verwerfen",

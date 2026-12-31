@@ -14,6 +14,8 @@ import { readTimers, RING_EVERY, rings, settle, withTimer, type RunningTimer } f
  * comes back, and rings then if it missed the moment.
  */
 const KEY = 'moscookbook:timers:all';
+/** When any tab last made itself heard: two open tabs ring as one. */
+const RUNG = 'moscookbook:timers:rung';
 
 interface Snapshot {
     timers: RunningTimer[];
@@ -35,11 +37,16 @@ function publish(next: Partial<Snapshot>) {
     for (const listener of listeners) listener();
 }
 
+/** Storage refused (blocked, full): this page's own copy is all there is. */
+let alone = false;
+
+/** The timers as they are now — read again each time, or a tab that slept would write back what another took away. */
 function stored(): RunningTimer[] {
+    if (alone) return snapshot.timers;
     try {
         return readTimers(window.localStorage.getItem(KEY), Date.now());
     } catch {
-        return [];
+        return snapshot.timers;
     }
 }
 
@@ -47,8 +54,10 @@ function change(timers: RunningTimer[]) {
     try {
         if (timers.length === 0) window.localStorage.removeItem(KEY);
         else window.localStorage.setItem(KEY, JSON.stringify(timers));
+        alone = false;
     } catch {
-        // Storage refused: they still run while the app is open.
+        // They still run while the app is open.
+        alone = true;
     }
     publish({ timers, now: Date.now() });
     run();
@@ -65,34 +74,53 @@ function unlock() {
     }
 }
 
-function ring() {
-    unlock();
-    if (audio) {
-        for (let beep = 0; beep < 3; beep += 1) {
-            const oscillator = audio.createOscillator();
-            const gain = audio.createGain();
-            oscillator.frequency.value = 880;
-            gain.gain.setValueAtTime(0.25, audio.currentTime + beep * 0.4);
-            gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + beep * 0.4 + 0.3);
-            oscillator.connect(gain).connect(audio.destination);
-            oscillator.start(audio.currentTime + beep * 0.4);
-            oscillator.stop(audio.currentTime + beep * 0.4 + 0.3);
-        }
+function anotherTabRang(now: number): boolean {
+    try {
+        const at = Number(window.localStorage.getItem(RUNG));
+        return at <= now && now - at < RING_EVERY - 1000;
+    } catch {
+        return false;
     }
+}
+
+function ring(now: number) {
+    unlock();
     navigator.vibrate?.([300, 150, 300, 150, 300]);
+    // Not allowed to sound yet (a reload, nothing tapped): notes made now would all wait and come out at once.
+    if (audio?.state !== 'running') return;
+    try {
+        window.localStorage.setItem(RUNG, String(now));
+    } catch {
+        // Then two tabs ring twice.
+    }
+    for (let beep = 0; beep < 3; beep += 1) {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.frequency.value = 880;
+        gain.gain.setValueAtTime(0.25, audio.currentTime + beep * 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + beep * 0.4 + 0.3);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start(audio.currentTime + beep * 0.4);
+        oscillator.stop(audio.currentTime + beep * 0.4 + 0.3);
+    }
 }
 
 function look() {
     const now = Date.now();
-    const timers = settle(snapshot.timers, now);
+    const before = stored();
+    const timers = settle(before, now);
     // Just run out, also while nobody was looking: heard at least once, whenever that is noticed.
-    const fresh = timers !== snapshot.timers;
-    if (fresh || (rings(timers, now) && now - lastRing >= RING_EVERY)) {
+    const fresh = timers !== before;
+    if ((fresh || (rings(timers, now) && now - lastRing >= RING_EVERY)) && !anotherTabRang(now)) {
         lastRing = now;
-        ring();
+        try {
+            ring(now);
+        } catch {
+            // A device that cannot: it still says "done" on screen.
+        }
     }
     if (fresh) change(timers);
-    else publish({ now });
+    else publish({ timers, now });
     if (!timers.some((timer) => !timer.done) && !rings(timers, now)) stop();
 }
 
@@ -113,7 +141,11 @@ const onStorage = (event: Event) => {
     run();
 };
 // A background tab's interval is slowed or stopped: look again the moment the page is back.
-const onVisible = () => document.visibilityState === 'visible' && snapshot.timers.length > 0 && look();
+const onVisible = () => {
+    if (document.visibilityState !== 'visible') return;
+    look();
+    run();
+};
 const onTap = () => snapshot.timers.length > 0 && unlock();
 
 function subscribe(listener: () => void): () => void {
@@ -124,6 +156,8 @@ function subscribe(listener: () => void): () => void {
         window.addEventListener('moscookbook:forgotten', onStorage);
         window.addEventListener('pointerdown', onTap);
         document.addEventListener('visibilitychange', onVisible);
+        // Back from the browser's history, as it was when it was left.
+        window.addEventListener('pageshow', onVisible);
         const timers = stored();
         if (timers.length > 0) {
             snapshot = { ...snapshot, timers, now: Date.now() };
@@ -139,7 +173,7 @@ function subscribe(listener: () => void): () => void {
 const start = (label: string, seconds: number, step: number, recipe: { id: number; title: string }) => {
     unlock();
     change(
-        withTimer(snapshot.timers, {
+        withTimer(stored(), {
             id: `${Date.now()}-${Math.round(Math.random() * 1e6)}`,
             label,
             step,
@@ -151,7 +185,7 @@ const start = (label: string, seconds: number, step: number, recipe: { id: numbe
         })
     );
 };
-const dismiss = (id: string) => change(snapshot.timers.filter((timer) => timer.id !== id));
+const dismiss = (id: string) => change(stored().filter((timer) => timer.id !== id));
 
 /** Cook mode says when it is open; it shows every timer itself, and covers the page. */
 export const setCookModeOpen = (inCookMode: boolean) => publish({ inCookMode });

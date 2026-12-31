@@ -32,7 +32,7 @@ export default function safeAmountsTests() {
     equal('grated parmesan', cups(1, 'Parmesan, gerieben'), '100 g');
     equal('dry rice', cups(1, 'Basmatireis'), '185 g');
     suite('safe amounts: what is not known is not weighed');
-    for (const name of ['puffed rice', 'Puffreis', 'rice noodles', 'rice, cooked', 'gekochter Reis', 'butternut squash', 'butter beans', 'sugar snap peas', 'goats cheese', 'coconuts', 'Käsekuchenboden', 'Buttermilch', 'rice vinegar', 'feta, crumbled'])
+    for (const name of ['puffed rice', 'Puffreis', 'rice noodles', 'rice, cooked', 'gekochter Reis', 'butternut squash', 'butter beans', 'sugar snap peas', 'goats cheese', 'coconuts', 'Käsekuchenboden', 'Buttermilch', 'rice vinegar', 'feta, crumbled', 'soft breadcrumbs', 'fresh bread crumbs', 'Semmelbrösel, frisch'])
         equal(`${name} stays a volume`, cups(1, name), '240 ml');
 
     suite('safe amounts: t is a teaspoon, T a tablespoon');
@@ -57,13 +57,13 @@ export default function safeAmountsTests() {
 
     suite('diet: only what speaks against it is said');
     const against = (names: string[]) => dietConflicts(names);
-    for (const name of ['Austernsauce', 'oyster sauce', 'Dashi', 'Bonitoflocken', 'Kutteln', 'Guanciale', 'Prosciutto', 'Forelle', 'Krabben', 'Oktopus', 'Kaninchen', 'Gans', 'Schmalz', 'Faschiertes', 'Beiried', 'Pancetta', 'Kabeljau', 'Hühnerbrühe', 'Worcestersauce', 'Gelatine', 'Hackfleisch', 'Rinderhack', 'Speck', 'fish sauce', 'Kalbsfond', 'Thunfisch', 'ground beef', 'Entenbrust', 'Saeujeot', 'Nduja', 'Leberkäse', 'Tatar', 'Lammkeule'])
+    for (const name of ['Austernsauce', 'oyster sauce', 'Dashi', 'Bonitoflocken', 'Kutteln', 'Guanciale', 'Prosciutto', 'Forelle', 'Krabben', 'Oktopus', 'Kaninchen', 'Gans', 'Schmalz', 'Faschiertes', 'Beiried', 'Pancetta', 'Kabeljau', 'Hühnerbrühe', 'Worcestersauce', 'Gelatine', 'Hackfleisch', 'Rinderhack', 'Speck', 'fish sauce', 'Kalbsfond', 'Thunfisch', 'ground beef', 'Entenbrust', 'Saeujeot', 'Nduja', 'Leberkäse', 'Tatar', 'Lammkeule', 'Rindfleischbrühe', 'Rindfleischsuppe', 'Kalbfleischfond', 'Geflügelfond', 'Wildfond', 'Fond', 'Thunfischfilet', 'Thunfischsteaks', 'Weißfischfilet', 'Suppenhuhn', 'Gehacktes', 'mince', 'chickens', 'ducks', 'monkfish', 'swordfish', 'catfish', 'crayfish', 'cuttlefish', 'fishcakes', 'Geflügel', 'Geflügelbrühe', 'Meeresfrüchte', 'seafood', 'poultry', 'Schnitzel', 'Kotelett', 'Kasseler', 'Rumpsteak', 'Ossobuco', 'Frikadellen', 'Döner', 'spare ribs', 'brisket', 'nam pla', 'Heilbutt', 'Scholle', 'Marshmallows', 'Schweineschnitzel'])
         equal(`${name} is not vegetarian`, against([name]).vegetarian, [name]);
-    for (const name of ['Topfen', 'Obers', 'Halloumi', 'Gorgonzola', 'Butter', 'Ei', 'Eigelb', 'Honig', 'Schlagobers', 'Sauerrahm', 'cream cheese', 'Bergkäse', 'egg yolks', 'Joghurt', 'Mayonnaise', 'Burrata']) {
+    for (const name of ['Topfen', 'Obers', 'Halloumi', 'Gorgonzola', 'Butter', 'Ei', 'Eigelb', 'Honig', 'Schlagobers', 'Sauerrahm', 'cream cheese', 'Bergkäse', 'egg yolks', 'Joghurt', 'Mayonnaise', 'Burrata', 'Büffelmozzarella', 'Vollmilchschokolade', 'weiße Schokolade', 'Vollei']) {
         equal(`${name} is not vegan`, against([name]).vegan, [name]);
         equal(`${name} is no meat`, against([name]).vegetarian, []);
     }
-    for (const name of ['Zwiebeln, gehackt', 'Tamarinde', 'Wildreis', 'Hafermilch', 'Kokosmilch', 'vegane Butter', 'Erdnussbutter', 'Eisbergsalat', 'Weizenmehl', 'Räuchertofu', 'Reis', 'Butternusskürbis', 'Austernpilze', 'eggplant', 'cream of tartar', 'peanut butter', 'coconut cream', 'Kakaobutter', 'Rinde vom Brot', 'Wildkräuter', 'Fleischtomaten', 'Entsafter', 'Gansblümchen', 'ginger', 'Sojahack'])
+    for (const name of ['Zwiebeln, gehackt', 'Tamarinde', 'Wildreis', 'Hafermilch', 'Kokosmilch', 'vegane Butter', 'Erdnussbutter', 'Eisbergsalat', 'Weizenmehl', 'Räuchertofu', 'Reis', 'Butternusskürbis', 'Austernpilze', 'eggplant', 'cream of tartar', 'peanut butter', 'coconut cream', 'Kakaobutter', 'Rinde vom Brot', 'Wildkräuter', 'Fleischtomaten', 'Entsafter', 'Gansblümchen', 'ginger', 'Sojahack', 'oyster mushrooms', 'wild mushrooms', 'Gemüsefond', 'Blumenkohlsteak', 'veganes Schnitzel', 'Muschelnudeln', 'Kohlrabischnitzel', 'Fondant', 'Wildpilze', 'Zwetschgen', 'Kichererbsen', 'Leinsamen'])
         equal(`${name}: nothing against it`, against([name]), { vegetarian: [], vegan: [] });
     equal('kimchi often has fish sauce', against(['Kimchi']).vegetarian, ['Kimchi']);
     equal('the name as written', against(['Mehl', 'Austernsauce (3 EL)']).vegan, ['Austernsauce (3 EL)']);
@@ -75,9 +75,11 @@ export default function safeAmountsTests() {
     equal('chicken stock in both languages', key('Hühnerbrühe'), key('chicken broth'));
     equal('chicken stock is called that', displayName('Hühnerbrühe', 'de', 500, 'volume'), 'Hühnerbrühe');
     equal('and in English', displayName('Hühnerbrühe', 'en', 500, 'volume'), 'chicken stock');
-    for (const [a, b] of [['Kartoffelstärke', 'Speisestärke'], ['Panko', 'Semmelbrösel'], ['Gochugaru', 'Chiliflocken'], ['Thai-Basilikum', 'Basilikum'], ['Trockenhefe', 'Frischhefe'], ['Schmand', 'saure Sahne'], ['smoked paprika', 'Paprikapulver'], ['griechischer Joghurt', 'Joghurt'], ['Rinderbrühe', 'Hühnerbrühe'], ['Koriander, gemahlen', 'Koriander'], ['Tomaten, getrocknet', 'Tomaten'], ['Basil, dried', 'Basil']])
+    for (const [a, b] of [['Kartoffelstärke', 'Speisestärke'], ['Panko', 'Semmelbrösel'], ['Gochugaru', 'Chiliflocken'], ['Thai-Basilikum', 'Basilikum'], ['Trockenhefe', 'Frischhefe'], ['Schmand', 'saure Sahne'], ['smoked paprika', 'Paprikapulver'], ['griechischer Joghurt', 'Joghurt'], ['Rinderbrühe', 'Hühnerbrühe'], ['Koriander, gemahlen', 'Koriander'], ['Tomaten, getrocknet', 'Tomaten'], ['Basil, dried', 'Basil'], ['Paprikapulver, geräuchert', 'Paprikapulver'], ['Hefe, frisch', 'Hefe']])
         check(`${a} / ${b}`, key(a) !== key(b));
     equal('ground cinnamon is cinnamon', key('Zimt, gemahlen'), key('Zimt'));
+    equal('fresh yeast as an import writes it', key('Hefe, frisch'), key('Frischhefe'));
+    equal('dried paprika is paprika', key('Paprikapulver, gemahlen'), key('Paprikapulver'));
     equal('chopped coriander is coriander', key('Koriander, gehackt'), key('Koriander'));
     const list = mergeInto([], linesFor([row('Koriander, gemahlen', 1, 'TL'), row('Koriander, gehackt', 1, 'Bund'), row('Hühnerbrühe', 500, 'ml'), row('Gemüsebrühe', 500, 'ml')], 1, 'A')).creates;
     equal('four lines', list.length, 4);

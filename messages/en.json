@@ -947,6 +947,7 @@
     "removePhoto": "Remove photo"
   },
   "Dialog": {
+    "draftFoundStale": "There is an unsaved version from an earlier visit. Something else has been saved here since: restoring it and saving would overwrite that.",
     "draftFound": "There is an unsaved version from an earlier visit.",
     "draftRestore": "Restore it",
     "draftDiscard": "Discard",

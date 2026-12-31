@@ -39,7 +39,9 @@ async function flow(name, body) {
     } catch (error) {
         problems.push(`${name}: ${String(error?.message ?? error).split('\n')[0]}`);
         if (process.env.E2E_FLOW_SHOTS)
-            await page.screenshot({ path: `${process.env.E2E_FLOW_SHOTS}/safe-${problems.length}.png` }).catch(() => {});
+            await page
+                .screenshot({ path: `${process.env.E2E_FLOW_SHOTS}/safe-${problems.length}.png` })
+                .catch(() => {});
     } finally {
         await context.close();
     }
@@ -97,13 +99,20 @@ await flow('Timer klingelt auf jeder Seite', async (page, context) => {
         await page.clock.install();
         await page.goto(`${BASE}/de/recipe/pruefsuppe`);
         await page.getByRole('button', { name: 'Kochmodus starten' }).click();
-        await page.getByRole('button', { name: /15 Minuten/ }).first().click();
+        await page
+            .getByRole('button', { name: /15 Minuten/ })
+            .first()
+            .click();
         await page.getByRole('button', { name: 'Kochmodus beenden' }).first().click();
         const pill = page.getByRole('link', { name: /Prüfsuppe: Timer für 15 Minuten/ });
         expect(await visible(pill), 'leaving cook mode hides the timer');
 
         // To another page inside the app, and then with a fresh load.
-        await page.locator('main').getByRole('link', { name: /Rezepte/ }).first().click();
+        await page
+            .locator('main')
+            .getByRole('link', { name: /Rezepte/ })
+            .first()
+            .click();
         await page.waitForURL(/\/de$/);
         expect(await visible(pill), 'the timer is gone on another page');
         await page.goto(`${BASE}/de/menus`);
@@ -118,7 +127,10 @@ await flow('Timer klingelt auf jeder Seite', async (page, context) => {
         expect((await status.count()) === 1, 'a screen reader is not told');
         await pill.click();
         await page.waitForURL(/\/de\/recipe\/pruefsuppe$/);
-        await page.getByRole('button', { name: /15 Minuten/ }).last().click();
+        await page
+            .getByRole('button', { name: /15 Minuten/ })
+            .last()
+            .click();
         expect(await pill.waitFor({ state: 'detached', timeout: 5000 }).then(() => true), 'a done timer stays');
     } finally {
         await gone(context, soup.id);
@@ -141,7 +153,10 @@ await flow('Haken: kein Netz, keiner geht verloren', async (page, context) => {
     };
     await page.route('**/api/shopping/*', dead);
     for (let at = 0; at < 3; at += 1) await boxes.nth(at).click();
-    expect(await visible(page.getByText('Kein Netz – der Haken bleibt', { exact: false })), 'nothing says the line is dead');
+    expect(
+        await visible(page.getByText('Kein Netz – der Haken bleibt', { exact: false })),
+        'nothing says the line is dead'
+    );
     const kept = await page.evaluate(() => {
         const key = Object.keys(localStorage).find((name) => name.startsWith('shopping-pending:'));
         return Object.keys(JSON.parse(localStorage.getItem(key) ?? '{}')).length;
@@ -165,7 +180,10 @@ await flow('Haken: kein Netz, keiner geht verloren', async (page, context) => {
     const out = (route) => route.fulfill({ status: 401, contentType: 'application/json', body: '{"message":"x"}' });
     await other.route('**/api/shopping/*', out);
     await ticked.first().click();
-    expect(await visible(other.getByText('Du bist nicht mehr angemeldet.', { exact: false })), 'a lost session is not said');
+    expect(
+        await visible(other.getByText('Du bist nicht mehr angemeldet.', { exact: false })),
+        'a lost session is not said'
+    );
     await other.unroute('**/api/shopping/*', out);
     await other.reload({ waitUntil: 'networkidle' });
     while ((await ticked.count()) > 0) {
@@ -174,6 +192,57 @@ await flow('Haken: kein Netz, keiner geht verloren', async (page, context) => {
         await other.waitForFunction((n) => document.querySelectorAll('[aria-checked=true]').length < n, left);
     }
     await other.waitForTimeout(500);
+});
+
+await flow('Geteilter Link: abgemeldet verliert keinen Haken', async (page, context) => {
+    const { body: link } = await send(context, 'POST', '/api/shopping/share');
+    await send(context, 'PATCH', '/api/shopping/share', { canAdd: true });
+    const path = `/api/shopping/shared/${link.shareToken}`;
+    const id = (await send(context, 'GET', path)).body.items[0].id;
+    const guest = await browser.newContext();
+    try {
+        const out = await send(guest, 'PATCH', path, { itemId: id, checked: true });
+        expect(out.status === 401, `signed out answers ${out.status}: the phone would throw its ticks away`);
+        await send(context, 'PATCH', '/api/shopping/share', { canAdd: false });
+        const not = await send(context, 'PATCH', path, { itemId: id, checked: true });
+        expect(not.status === 403, `a link that may not tick answers ${not.status}`);
+    } finally {
+        await guest.close();
+        await send(context, 'DELETE', '/api/shopping/share');
+    }
+});
+
+await flow('Liste: Abgehakte entfernen nimmt nichts Behaltenes mit', async (page, context) => {
+    const lines = [];
+    for (const text of ['Prüfkraut', 'Prüfsalz']) {
+        const { body } = await send(context, 'POST', '/api/shopping', { text });
+        const line = body.items.find((item) => item.name === text);
+        lines.push(line);
+        await send(context, 'PATCH', `/api/shopping/${line.id}`, { checked: true });
+    }
+    try {
+        await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
+        // Every tick takes its time: "remove what is ticked" comes before it has arrived.
+        await page.route('**/api/shopping/*', async (route) => {
+            if (route.request().method() === 'PATCH') await new Promise((done) => setTimeout(done, 1500));
+            await route.continue();
+        });
+        await page.getByRole('checkbox', { name: 'Prüfkraut doch nicht' }).click();
+        await page
+            .locator('button[aria-haspopup=dialog]:visible', { hasText: /…|Liste/ })
+            .first()
+            .click();
+        await page.getByRole('button', { name: /^Abgehakte entfernen/ }).click();
+        await page
+            .getByRole('checkbox', { name: 'Prüfsalz doch nicht' })
+            .waitFor({ state: 'detached', timeout: 10000 });
+        const { body: after } = await send(context, 'GET', '/api/shopping');
+        const left = after.items.map((item) => item.id);
+        expect(left.includes(lines[0].id), 'a line taken back was removed');
+        expect(!left.includes(lines[1].id), 'the ticked line is still there');
+    } finally {
+        for (const line of lines) await send(context, 'DELETE', `/api/shopping/${line.id}`);
+    }
 });
 
 await flow('Menü: gesichert beim Verlassen, Gang ohne Namen bleibt', async (page, context) => {
@@ -200,6 +269,38 @@ await flow('Menü: gesichert beim Verlassen, Gang ohne Namen bleibt', async (pag
         expect(await visible(page.getByText('Gang 4')), 'the course without a name has none');
         await page.goto(`${BASE}/de/admin/menus/new`, { waitUntil: 'networkidle' });
         expect(!(await visible(restore, 800)), 'a saved menu is offered as unsaved');
+
+        // Changed at the computer while a draft lies on the phone; then an offer nobody answers, and a save.
+        await page.goto(`${BASE}/de/menus/pruefmenue`, { waitUntil: 'networkidle' });
+        const edit = await page.evaluate(() => /\/admin\/menus\/\d+/.exec(document.body.innerHTML)?.[0]);
+        await page.goto(`${BASE}/de${edit}`, { waitUntil: 'networkidle' });
+        await page.locator('#menu-title').fill('Prüfmenü am Handy');
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(
+            !(await visible(page.getByText('würde das überschreiben', { exact: false }), 800)),
+            'warns although nothing was saved since'
+        );
+        expect(await visible(restore), 'an edited menu is not offered back');
+        await page.locator('#menu-title').fill('Prüfmenü am Rechner');
+        await page.locator('form button[type=submit]').last().click();
+        await page.waitForURL(/\/de\/menus\//, { timeout: 15000 });
+        await page.goto(`${BASE}/de${edit}`, { waitUntil: 'networkidle' });
+        expect(!(await visible(restore, 800)), 'what was just saved is offered as unsaved');
+
+        await page.locator('#menu-title').fill('Prüfmenü am Handy');
+        await page.goto(`${BASE}/de/menus`, { waitUntil: 'networkidle' });
+        const computer = await context.browser().newContext({ storageState, locale: 'de-DE' });
+        const there = await computer.newPage();
+        await there.goto(`${BASE}/de${edit}`, { waitUntil: 'networkidle' });
+        await there.locator('#menu-title').fill('Prüfmenü neu');
+        await there.locator('form button[type=submit]').last().click();
+        await there.waitForURL(/\/de\/menus\//, { timeout: 15000 });
+        await computer.close();
+        await page.goto(`${BASE}/de${edit}`, { waitUntil: 'networkidle' });
+        expect(
+            await visible(page.getByText('würde das überschreiben', { exact: false })),
+            'an old draft does not say it would overwrite something newer'
+        );
     } finally {
         await page.goto(`${BASE}/de/menus/pruefmenue`, { waitUntil: 'networkidle' });
         const id = await page.evaluate(() => /\/admin\/menus\/(\d+)/.exec(document.body.innerHTML)?.[1]);
@@ -250,6 +351,16 @@ await flow('Papierkorb: weg, zurück, endgültig weg', async (page, context) => 
         expect(back.status === 200 && back.body.slug !== 'pruefcurry', `came back as ${JSON.stringify(back)}`);
         await gone(context, second.id);
 
+        // An entry about it can still be saved while it is in the trash.
+        const entry = { title: 'Prüfeintrag', body: 'Text', recipeIds: [kept.id], collectionIds: [], published: false };
+        const post = await send(context, 'POST', '/api/posts', entry);
+        expect(post.body?.id, `could not make an entry (${post.status} ${JSON.stringify(post.body)})`);
+        await send(context, 'DELETE', `/api/recipes/${kept.id}`);
+        const saved = await send(context, 'PUT', `/api/posts/${post.body.id}`, entry);
+        await send(context, 'DELETE', `/api/posts/${post.body.id}`);
+        expect(saved.status === 200, `an entry about a recipe in the trash cannot be saved (${saved.status})`);
+        await send(context, 'POST', `/api/recipes/${kept.id}/restore`);
+
         const early = await send(context, 'DELETE', `/api/recipes/${kept.id}?forever=1`);
         expect(early.status === 404, 'a recipe that is not in the trash was deleted for good');
     } finally {
@@ -267,13 +378,19 @@ await flow('Mengen prüfen: gefunden, bestätigt, nichts geändert', async (page
         await page.getByRole('link', { name: 'Mengen prüfen' }).click();
         await page.waitForURL(/\/ingredients\/amounts$/);
         const row = page.locator('main li li', { hasText: 'Frischkäse' });
-        expect(await visible(row.getByText('454 g', { exact: false })), 'cream cheese at the weight of cheese is not listed');
+        expect(
+            await visible(row.getByText('454 g', { exact: false })),
+            'cream cheese at the weight of cheese is not listed'
+        );
         expect((await page.locator('main li li', { hasText: 'Mehl' }).count()) === 0, 'flour is listed');
         await row.getByRole('button', { name: /Passt so/ }).click();
         await row.waitFor({ state: 'detached', timeout: 10000 });
         await page.goto(`${BASE}/de/recipe/pruefkuchen`, { waitUntil: 'networkidle' });
         const text = await page.locator('body').innerText();
-        expect(/200\s*g/.test(text) && /Frischkäse/.test(text), `the recipe was changed: ${text.replace(/\s+/g, ' ').slice(0, 400)}`);
+        expect(
+            /200\s*g/.test(text) && /Frischkäse/.test(text),
+            `the recipe was changed: ${text.replace(/\s+/g, ' ').slice(0, 400)}`
+        );
     } finally {
         await gone(context, cake.id);
     }

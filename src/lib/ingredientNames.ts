@@ -168,7 +168,9 @@ export function keptAs(name: string): string | null {
     const word = KEPT_AS.exec(plain.slice(comma))?.[0].toLowerCase() ?? null;
     if (word === null) return null;
     const entry = commonIngredient(plain.slice(0, comma));
-    return entry && ALWAYS_DRY.has(entry.id) ? null : word;
+    // Ground or dried says nothing new about these; smoked does ("Paprikapulver, geräuchert").
+    const usual = entry && ALWAYS_DRY.has(entry.id) && (/^(gemahlen|getrocknet|gerebelt|ground|dried|powdered)/.test(word) || entry.id === 'smoked-paprika');
+    return usual ? null : word;
 }
 
 function lookUp(part: string): Entry | null {
@@ -183,6 +185,8 @@ function lookUp(part: string): Entry | null {
 /** The ingredient a name is, when all of it is one of the common ones; null otherwise. */
 export function commonIngredient(name: string): Entry | null {
     if (keptAs(name) !== null) return null;
+    // "frische Hefe" as an import writes it: what comes after the comma is which one it is, not how it is cut.
+    if (/^\s*(hefe|germ|yeast)\s*,\s*(frisch|fresh)/i.test(name)) return BY_ID.get('fresh-yeast') ?? null;
     const core = name
         .replace(/\([^)]*\)/g, ' ')
         .split(/[,;]/)[0]

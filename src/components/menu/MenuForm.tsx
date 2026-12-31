@@ -62,7 +62,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
     );
     // As it was opened: only what differs from that is worth keeping (a new menu starts with its courses already there).
     const [opened] = useState(() => JSON.stringify(menu));
-    const draft = useLocalDraft(`moscookbook:draft:menu:${initial.id ?? 'new'}`, menu, JSON.stringify(menu) !== opened);
+    const draft = useLocalDraft(`moscookbook:draft:menu:${initial.id ?? 'new'}`, menu, JSON.stringify(menu) !== opened, initial.id === undefined ? undefined : opened);
     const restoreDraft = () => {
         const saved = draft.read();
         // Unreadable, or from an older form: the offer goes either way.
@@ -117,7 +117,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             // Saved: the button stays disabled while the page changes. Freed in
             // `finally`, a second press in that moment saved a copy ("…-2").
             left = true;
-            draft.clear();
+            draft.saved();
             router.push(`/menus/${data.slug}`);
             router.refresh();
         } catch {
@@ -139,7 +139,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             setBusy(false);
             return;
         }
-        draft.clear();
+        draft.saved();
         router.push('/menus');
         router.refresh();
     };
@@ -154,7 +154,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
         >
             {error && <p role="alert" className="border-t-2 border-danger py-3 text-sm text-danger">{error}</p>}
 
-            {draft.found && <DraftOffer onRestore={restoreDraft} onDiscard={draft.clear} />}
+            {draft.found && <DraftOffer stale={draft.stale} onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="menu-title" className={label}>{t('fieldTitle')}</label>

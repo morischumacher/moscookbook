@@ -85,10 +85,13 @@ export default function PostForm({
         [title, slug, body, imageUrl, recipeIds, collectionIds]
     );
 
+    // What it opened with (see useLocalDraft).
+    const [opened] = useState(() => JSON.stringify(values));
+
     // A title or a body. A picture on its own is not an entry anybody would
     // mourn, and saving over a real draft with an empty form is the one way
     // this could destroy rather than protect.
-    const draft = useLocalDraft(draftKey, values, Boolean(title.trim() || body.trim()));
+    const draft = useLocalDraft(draftKey, values, Boolean(title.trim() || body.trim()), initial.id === undefined ? undefined : opened);
 
     const restoreDraft = () => {
         const saved = draft.read() as (Partial<typeof values> & { recipeId?: number | null }) | null;
@@ -145,7 +148,7 @@ export default function PostForm({
             }
 
             // Saved, so there is nothing left to recover.
-            draft.clear();
+            draft.saved();
             // Saved: the button stays disabled while the page changes. Freed in
             // `finally`, a second press in that moment saved a copy ("…-2").
             left = true;
@@ -173,7 +176,7 @@ export default function PostForm({
                 </p>
             )}
 
-            {draft.found && <DraftOffer onRestore={restoreDraft} onDiscard={draft.clear} />}
+            {draft.found && <DraftOffer stale={draft.stale} onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="title" className={labelClass}>{t('fieldTitle')}</label>

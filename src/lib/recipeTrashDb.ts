@@ -33,6 +33,18 @@ export async function restoreRecipe(id: number): Promise<{ slug: string } | null
     return restored;
 }
 
+/** Those of these files something else shows: a backup laid in after the recipe was deleted made it again, with the same pictures. */
+async function stillUsed(urls: string[]): Promise<Set<string>> {
+    if (urls.length === 0) return new Set();
+    const [images, photos, posts, collections] = await Promise.all([
+        prisma.image.findMany({ where: { url: { in: urls } }, select: { url: true } }),
+        prisma.cookEntryPhoto.findMany({ where: { url: { in: urls } }, select: { url: true } }),
+        prisma.post.findMany({ where: { imageUrl: { in: urls } }, select: { imageUrl: true } }),
+        prisma.collection.findMany({ where: { imageUrl: { in: urls } }, select: { imageUrl: true } }),
+    ]);
+    return new Set([...images, ...photos].map((row) => row.url).concat([...posts, ...collections].flatMap((row) => row.imageUrl ?? [])));
+}
+
 /** Gone for good, with its pictures — only from the trash. */
 export async function purgeRecipe(id: number): Promise<boolean> {
     // The addresses of the files are read before the rows go. Rows first,
@@ -49,6 +61,8 @@ export async function purgeRecipe(id: number): Promise<boolean> {
     // Everything hanging on it cascades in the schema.
     const gone = await prisma.recipe.deleteMany({ where: { id, deletedAt: { not: null } } });
     if (gone.count === 0) return false;
-    await deleteBlobs([...doomed.images.map((image) => image.url), ...doomed.cookEntries.flatMap((entry) => entry.photos.map((photo) => photo.url))]);
+    const files = [...doomed.images.map((image) => image.url), ...doomed.cookEntries.flatMap((entry) => entry.photos.map((photo) => photo.url))];
+    const used = await stillUsed(files);
+    await deleteBlobs(files.filter((url) => !used.has(url)));
     return true;
 }

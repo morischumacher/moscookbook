@@ -155,14 +155,14 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     );
 
     /** Whatever is ticked and not sent yet, sent now. One at a time; a tick made meanwhile is taken along. */
-    const sending = useRef<{ again: boolean } | null>(null);
-    const flush = useCallback(async () => {
+    const sending = useRef<{ again: boolean; done: Promise<void> } | null>(null);
+    const flush = useCallback((): Promise<void> => {
         if (sending.current) {
             sending.current.again = true;
-            return;
+            return sending.current.done;
         }
-        const turn = (sending.current = { again: false });
-        try {
+        const turn = { again: false, done: Promise.resolve() };
+        const run = async () => {
             do {
                 turn.again = false;
                 const { stopped, refused } = await sendAll(ticks, sendTick);
@@ -175,10 +175,22 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                 // No signal is no signal: tapping on does not start one attempt after the other.
                 if (stopped) break;
             } while (turn.again);
-        } finally {
+        };
+        sending.current = turn;
+        turn.done = run().finally(() => {
             sending.current = null;
-        }
+        });
+        return turn.done;
     }, [sendTick, t, ticks]);
+
+    /** A list as the server has it, with the ticks that are still on their way: they are what is true here. */
+    const show = useCallback(
+        (list: ShoppingItemRow[]) => {
+            const pending = ticks.read();
+            setItems(list.map((item) => (item.id in pending ? { ...item, checked: pending[item.id] } : item)));
+        },
+        [ticks],
+    );
 
     // Still something on the phone: tried again by itself, not only when the browser says it is online.
     useEffect(() => {
@@ -203,12 +215,11 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             if (typeof data.canAdd === 'boolean') setLinkCanAdd(data.canAdd);
             // Ticked while this was on its way: the next refresh brings the rest.
             if (taps.current !== before) return;
-            const pending = ticks.read();
-            setItems(data.items.map((item) => (item.id in pending ? { ...item, checked: pending[item.id] } : item)));
+            show(data.items);
         } catch {
             // Offline: what is on screen is the best there is.
         }
-    }, [base, flush, mode.kind, router, ticks]);
+    }, [base, flush, mode.kind, router, show]);
 
     // Ticks made offline on an earlier visit, and anything the other person
     // ticked meanwhile: on arrival, when the phone comes back online, and when
@@ -278,11 +289,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             });
             if (res.ok) {
                 const data: { items: ShoppingItemRow[] } = await res.json();
-                setItems(data.items);
+                show(data.items);
                 setText('');
             } else if (res.status === 403 && mode.kind === 'shared') {
                 setLinkCanAdd(false);
                 setNote(t('linkViewOnly'));
+            } else if (res.status === 401) {
+                setWaiting('login');
             } else {
                 setNote(t('failed'));
             }
@@ -317,8 +330,14 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             }))
         )
             return;
+        // Which lines are ticked is the server's to say, so it has to know all of them first: a tick just taken back,
+        // and still on its way, would take its line along. What keeps it waiting is said above the list.
+        if (which === 'checked') {
+            await flush();
+            if (Object.keys(ticks.read()).length > 0) return;
+        }
         const res = await fetch(`/api/shopping?which=${which}&${listQuery}`, { method: 'DELETE' }).catch(() => null);
-        if (res?.ok) setItems(((await res.json()) as { items: ShoppingItemRow[] }).items);
+        if (res?.ok) show(((await res.json()) as { items: ShoppingItemRow[] }).items);
         else setNote(t('failed'));
     };
 
@@ -337,7 +356,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ source }),
         }).catch(() => null);
-        if (res?.ok) setItems(((await res.json()) as { items: ShoppingItemRow[] }).items);
+        if (res?.ok) show(((await res.json()) as { items: ShoppingItemRow[] }).items);
         else setNote(t('failed'));
     };
 

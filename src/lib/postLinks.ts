@@ -14,7 +14,7 @@ import prisma from './prisma';
 export async function refusedLinks(recipeIds: number[], collectionIds: number[]): Promise<string | null> {
     const [recipes, collections] = await Promise.all([
         recipeIds.length > 0
-            ? prisma.recipe.findMany({ where: { id: { in: recipeIds } }, select: { id: true, isDraft: true, onlyMe: true } })
+            ? prisma.recipe.findMany({ where: { id: { in: recipeIds } }, select: { id: true, isDraft: true, onlyMe: true, deletedAt: true, deletedDraft: true } })
             : [],
         collectionIds.length > 0
             ? prisma.collection.count({ where: { id: { in: collectionIds } } })
@@ -25,7 +25,9 @@ export async function refusedLinks(recipeIds: number[], collectionIds: number[])
     if (recipes.some((recipe) => recipe.onlyMe)) {
         return 'A post cannot be written about a recipe only you can see.';
     }
-    if (recipes.some((recipe) => recipe.isDraft)) {
+    // One in the trash was finished when it was linked: it is not shown, keeps its place for when it comes back, and
+    // must not stop the entry from being saved — the form does not even list it.
+    if (recipes.some((recipe) => recipe.isDraft && (!recipe.deletedAt || recipe.deletedDraft))) {
         return 'A post cannot be written about a draft. Finish the recipe first.';
     }
     if (recipes.length !== new Set(recipeIds).size) return 'That recipe no longer exists.';

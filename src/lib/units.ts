@@ -89,6 +89,8 @@ const SAME_WEIGHT =
 
 /** What a US cup of this weighs, or undefined: only for a whole name known above, however it is cut or salted. */
 export function gramsPerCup(ingredient: string): number | undefined {
+    // Fresh crumbs weigh half of dry ones, and how much half is depends on the bread.
+    if (/(?<!\p{L})(soft|fresh|frisch\p{L}*|weich\p{L}*)(?!\p{L}).*(bread ?crumbs|brösel)|(bread ?crumbs|brösel).*(soft|fresh|frisch)/iu.test(ingredient)) return undefined;
     const name = ingredient
         .toLowerCase()
         .replace(/\([^)]*\)/g, ' ')
