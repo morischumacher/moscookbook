@@ -1390,6 +1390,7 @@
     "copied": "Kopiert",
     "failed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
     "offlineNote": "Kein Netz – der Haken bleibt auf dem Handy und wird gesendet, sobald wieder Netz da ist.",
+    "loginAdd": "Du bist nicht mehr angemeldet. Das steht noch nicht auf der Liste: Melde dich an und füge es dann hinzu.",
     "loginNote": "Du bist nicht mehr angemeldet. Deine Haken sind auf diesem Gerät gespeichert und werden gesendet, sobald du dich wieder anmeldest.",
     "sharedBy": "Liste von {name}",
     "addRecipe": "Auf die Einkaufsliste",

@@ -35,7 +35,7 @@ function onlyEditors(list: { shareCanAdd: boolean }, user: unknown) {
 
 export const GET = route<'public', undefined, Params>({ access: 'public', label: 'Shared shopping list' }, async ({ params, user }) => {
     const list = await sharedList(params.token);
-    return NextResponse.json({ items: await itemsOf(list.id), canAdd: mayEdit(list, user) });
+    return NextResponse.json({ items: await itemsOf(list.id), canAdd: mayEdit(list, user), signedIn: Boolean(user) });
 });
 
 const patchBody = z.object({ itemId: z.number().int().positive().max(2_147_483_647), checked: z.boolean() });

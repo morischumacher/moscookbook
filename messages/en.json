@@ -1390,6 +1390,7 @@
     "copied": "Copied",
     "failed": "That did not work. Please try again.",
     "offlineNote": "No signal — the tick is kept on this phone and sent once there is.",
+    "loginAdd": "You are no longer signed in. This is not on the list yet: sign in, then add it.",
     "loginNote": "You are no longer signed in. Your ticks are kept on this device and sent once you sign in again.",
     "sharedBy": "{name}'s list",
     "addRecipe": "Add to shopping list",

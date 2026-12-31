@@ -115,6 +115,8 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const [note, setNote] = useState('');
     // Whether the link may change the list. It can change while somebody has it open.
     const [linkCanAdd, setLinkCanAdd] = useState(mode.kind === 'shared' ? mode.canAdd : true);
+    // The session can run out while the page is open: then the way back in is shown, not "may not".
+    const [signedIn, setSignedIn] = useState(mode.kind === 'shared' && mode.signedIn);
     const canEdit = mode.kind !== 'shared' || linkCanAdd;
 
     // Which list, on every call about it.
@@ -211,8 +213,9 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                 return;
             }
             if (!res.ok) return;
-            const data: { items: ShoppingItemRow[]; canAdd?: boolean } = await res.json();
+            const data: { items: ShoppingItemRow[]; canAdd?: boolean; signedIn?: boolean } = await res.json();
             if (typeof data.canAdd === 'boolean') setLinkCanAdd(data.canAdd);
+            if (typeof data.signedIn === 'boolean') setSignedIn(data.signedIn);
             // Ticked while this was on its way: the next refresh brings the rest.
             if (taps.current !== before) return;
             show(data.items);
@@ -295,7 +298,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                 setLinkCanAdd(false);
                 setNote(t('linkViewOnly'));
             } else if (res.status === 401) {
-                setWaiting('login');
+                setNote(t('loginAdd'));
             } else {
                 setNote(t('failed'));
             }
@@ -373,7 +376,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
         setSimplifying(false);
         if (!res?.ok) return setNote(t('failed'));
         const answer = (await res.json()) as { items: ShoppingItemRow[]; merged: number; unresolved: string[] };
-        setItems(answer.items);
+        show(answer.items);
         setNote(answer.unresolved.length > 0 ? t('simplifyOpen', { names: answer.unresolved.join(', ') }) : t('simplified', { count: answer.merged }));
     };
 
@@ -611,7 +614,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
 
             {mode.kind === 'shared' && !canEdit && (
                 <p className="mb-4 rounded-xl bg-surface px-4 py-3 text-sm text-muted">
-                    {mode.signedIn ? (
+                    {signedIn ? (
                         t('linkViewOnly')
                     ) : (
                         <>
@@ -627,7 +630,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             {/* Always there, empty until something is said: a status region
                 that appears together with its text is often not read out. */}
             <p role="status" className={waiting || note ? 'mb-3 text-sm text-muted' : 'sr-only'}>
-                {waiting ? t(waiting === 'login' ? 'loginNote' : 'offlineNote') : note}
+                {[waiting && t(waiting === 'login' ? 'loginNote' : 'offlineNote'), note].filter(Boolean).join(' ')}
             </p>
 
             {/* With nothing on the list there is nothing to search, and a lone "…"
@@ -854,7 +857,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                     <AddRecipeSearch
                         listId={mode.listId}
                         onAdded={(next, title) => {
-                            setItems(next);
+                            show(next);
                             setNote(t('recipeAdded', { recipe: title }));
                         }}
                     />

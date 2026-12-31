@@ -64,11 +64,14 @@ function change(timers: RunningTimer[]) {
 }
 
 /** Made on a tap, where a browser allows sound to start later; also after a reload, by the first tap on anything. */
+/** One rang while the page was not allowed to sound: made up for once, as soon as it is. */
+let owed = false;
+
 function unlock() {
     try {
         audio ??= new AudioContext();
         // A phone suspends the audio of a page that went to the background; without this one rang in silence.
-        if (audio.state !== 'running') void audio.resume().catch(() => undefined);
+        if (audio.state !== 'running') void audio.resume().then(catchUp, () => undefined);
     } catch {
         // No audio on this device: it still says "done" on screen.
     }
@@ -83,11 +86,24 @@ function anotherTabRang(now: number): boolean {
     }
 }
 
+/** A phone that slept gets its sound back a moment after the page: the bell of what ran out meanwhile is rung then. */
+function catchUp() {
+    if (!owed || audio?.state !== 'running') return;
+    owed = false;
+    const now = Date.now();
+    if (!stored().some((timer) => timer.done) || anotherTabRang(now)) return;
+    lastRing = now;
+    ring(now);
+}
+
 function ring(now: number) {
     unlock();
     navigator.vibrate?.([300, 150, 300, 150, 300]);
     // Not allowed to sound yet (a reload, nothing tapped): notes made now would all wait and come out at once.
-    if (audio?.state !== 'running') return;
+    if (audio?.state !== 'running') {
+        owed = true;
+        return;
+    }
     try {
         window.localStorage.setItem(RUNG, String(now));
     } catch {
@@ -137,7 +153,8 @@ function stop() {
 /** Another tab changed them, or signing out cleared them (lib/offlineCopies). */
 const onStorage = (event: Event) => {
     if (event instanceof StorageEvent && event.key !== null && event.key !== KEY) return;
-    publish({ timers: stored(), now: Date.now() });
+    // Signed out: also the copy of a page that could store nothing.
+    publish({ timers: event.type === 'moscookbook:forgotten' ? [] : stored(), now: Date.now() });
     run();
 };
 // A background tab's interval is slowed or stopped: look again the moment the page is back.

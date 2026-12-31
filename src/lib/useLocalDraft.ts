@@ -136,6 +136,9 @@ export function useLocalDraft<T>(
     // Saved: with an unanswered offer above the form, clearing it made this start writing — what had just been saved.
     const done = useRef(false);
 
+    // Restored although something newer was saved: kept again as what it was begun from, or the next visit would not warn.
+    const begunFrom = useRef<string | undefined>(undefined);
+
     // The write waiting out its debounce, so that clear() can cancel it: a
     // save within 800 ms of the last keystroke cleared the draft, and then
     // the timer wrote it back — offered as unsaved on the next visit.
@@ -176,7 +179,7 @@ export function useLocalDraft<T>(
         const write = () => {
             unsaved.current = null;
             try {
-                window.localStorage.setItem(key, JSON.stringify(base === undefined ? values : { ...values, _base: base }));
+                window.localStorage.setItem(key, JSON.stringify(base === undefined ? values : { ...values, _base: begunFrom.current ?? base }));
                 // Deliberately not invalidating the cache: this form's own
                 // typing must not make the form offer the draft back to the
                 // person typing it.
@@ -195,6 +198,7 @@ export function useLocalDraft<T>(
         try {
             const raw = readRaw(key);
             if (!raw) return null;
+            begunFrom.current = baseOf(raw);
             const { _base: _, ...kept } = JSON.parse(raw) as T & { _base?: string };
             void _;
             return kept as T;

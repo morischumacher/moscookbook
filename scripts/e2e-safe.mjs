@@ -137,6 +137,32 @@ await flow('Timer klingelt auf jeder Seite', async (page, context) => {
     }
 });
 
+await flow('Timer: im Schlaf abgelaufen, klingelt beim Aufwachen einmal', async (page) => {
+    await page.addInitScript(() => {
+        window.__notes = 0;
+        const start = OscillatorNode.prototype.start;
+        OscillatorNode.prototype.start = function (...args) {
+            window.__notes += 1;
+            return start.apply(this, args);
+        };
+    });
+    await page.goto(`${BASE}/de/menus`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => {
+        const timer = { id: 'x', label: '1 Minute', step: 0, endsAt: Date.now() - 300_000, done: false };
+        const of = { recipeId: 1, title: 'Prüfsuppe', href: '/de/menus' };
+        localStorage.setItem('moscookbook:timers:all', JSON.stringify([{ ...timer, ...of }]));
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    const notes = () => page.evaluate(() => window.__notes);
+    expect(await visible(page.getByText('Prüfsuppe')), 'one that ran out while the phone slept is gone');
+    await page.waitForTimeout(1500);
+    expect((await notes()) === 0, 'tones pile up while the page may not sound');
+    // Sound is allowed again, as when a phone wakes up: long after the minute it rings for.
+    await page.mouse.click(10, 500);
+    await page.waitForTimeout(1500);
+    expect((await notes()) === 3, `${await notes()} tones instead of one ring`);
+});
+
 await flow('Haken: kein Netz, keiner geht verloren', async (page, context) => {
     await page.goto(`${BASE}/de/shopping`, { waitUntil: 'networkidle' });
     const boxes = page.getByRole('checkbox');
@@ -300,6 +326,14 @@ await flow('Menü: gesichert beim Verlassen, Gang ohne Namen bleibt', async (pag
         expect(
             await visible(page.getByText('würde das überschreiben', { exact: false })),
             'an old draft does not say it would overwrite something newer'
+        );
+        // Taken all the same, and the page thrown away: the next visit has to say it again.
+        await restore.click();
+        await page.waitForTimeout(1200);
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(
+            await visible(page.getByText('würde das überschreiben', { exact: false })),
+            'an old draft taken once no longer warns'
         );
     } finally {
         await page.goto(`${BASE}/de/menus/pruefmenue`, { waitUntil: 'networkidle' });
