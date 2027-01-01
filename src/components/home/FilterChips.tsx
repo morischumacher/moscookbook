@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
 import { canonicalCategory, canonicalCuisine } from '@/lib/recipeLabels';
 import { useTranslations } from 'next-intl';
 import PendingPill from '@/components/ui/PendingPill';
@@ -12,6 +12,8 @@ import { LIST_KEY } from '@/lib/listMemory';
 import ScrollRail from '@/components/ui/ScrollRail';
 import SearchField from '@/components/ui/SearchField';
 import SortSelect from '@/components/ui/SortSelect';
+import { asChapter, chapterChoices } from '@/lib/chapters';
+import { listOrder } from '@/lib/recipeList';
 
 export interface FacetValue {
     value: string;
@@ -19,36 +21,32 @@ export interface FacetValue {
 }
 
 /**
- * Replaces four select boxes with what the collection actually contains.
+ * The search and the filters of the recipe list.
  *
- * The old filter bar offered a fixed list — categories nobody had used were
- * shown, hand-typed ones were missing. These come from the data, so the filters
- * can never point at an empty result.
+ * In sight are the three that are asked at the stove: the chapter, your own favourites, and what is quick. The search
+ * finds cuisines, diets and tags by typing them; for looking through them there is "All filters", closed until wanted –
+ * or until an address brings one along, so that nothing narrows the list unseen.
  *
- * Every control here re-runs the page on the server, and until now that
- * happened in complete silence: you typed on a phone on mobile data, and for a
- * second or more nothing on the screen changed at all — the old results sat
- * there looking like the answer. Each navigation is a transition now, and while
- * one is in flight a hairline runs under the navigation and the chips go quiet.
- * Not a spinner over the results: the old ones are still true until the new
- * ones arrive, and hiding them would be a worse lie than leaving them.
+ * Every control re-runs the page on the server. Each navigation is a transition, and while one is in flight the page
+ * says so; the old results stay, because they are still true until the new ones arrive.
  */
 /** Diet, meat and fish: named tags with an icon, first in the row. */
 const isDiet = (tag: string) => KNOWN_TAGS.includes(tag);
 
 export default function FilterChips({
+    chapters,
     categories,
     cuisines,
     tags,
-    quickCount,
     spicyCount = 0,
     isLoggedIn,
     total,
 }: {
+    /** The chapters in use. */
+    chapters: string[];
     categories: FacetValue[];
     cuisines: FacetValue[];
     tags: FacetValue[];
-    quickCount: number;
     /** Recipes with at least one chilli. */
     spicyCount?: number;
     isLoggedIn: boolean;
@@ -59,6 +57,7 @@ export default function FilterChips({
     const tCategory = useTranslations('Categories');
     const tCuisine = useTranslations('Cuisines');
     const tTags = useTranslations('Tags');
+    const tChapter = useTranslations('Chapters');
 
     const router = useRouter();
     const pathname = usePathname();
@@ -72,23 +71,37 @@ export default function FilterChips({
     // recipes with all of them (`have`). An old link with either parameter fills it.
     const [searchTerm, setSearchTerm] = useState(searchParams.get('search') ?? searchParams.get('have') ?? '');
     const listMode = searchTerm.includes(',');
+    // What this field wrote into the address and has not seen arrive there yet.
+    const [sent, setSent] = useState<string[]>([]);
+    const inAddress = searchParams.get('search') ?? searchParams.get('have') ?? '';
+    const [seen, setSeen] = useState(inAddress);
+
+    // The address changed by another hand – the logo, "Rezepte" in the menu, back: the field follows. It used to keep
+    // its word and write it straight back.
+    if (inAddress !== seen) {
+        setSeen(inAddress);
+        const mine = sent.indexOf(inAddress);
+        setSent(mine >= 0 ? sent.slice(mine + 1) : []);
+        if (mine < 0) setSearchTerm(inAddress);
+    }
 
     // By their keys, as the list filters: an old "?category=Appetizer" lights up "Vorspeise".
     const activeCategory = canonicalCategory(searchParams.get('category') ?? '');
     const activeCuisine = canonicalCuisine(searchParams.get('nationality') ?? '');
-    // A search is sorted by how well each recipe matches until another order
-    // is picked — which "Zuletzt hinzugefügt" could not be, since it already
-    // looked picked.
     const searching = Boolean(searchParams.get('search'));
-    const activeSort = searchParams.get('sort') ?? (searching ? '' : 'recent');
+    const activeSort = listOrder(searchParams.get('sort') ?? '') ?? '';
+    const activeChapter = asChapter(searchParams.get('chapter'));
     const favoritesOnly = searchParams.get('favorites') === 'true';
     const activeTag = searchParams.get('tag') ?? '';
     const quickOnly = searchParams.get('quick') === 'true';
     const spicyOnly = searchParams.get('spicy') === 'true';
 
+    // Behind "All filters", and how many of them are on.
+    const hidden = [activeCategory, activeCuisine, activeTag, spicyOnly, activeSort].filter(Boolean).length;
+    // Open from the start when one is on; after that it is the reader's, and switching the last one off closes nothing.
+    const [open, setOpen] = useState(hidden > 0);
     const hasFilters = Boolean(
-        activeCategory || activeCuisine || favoritesOnly || activeTag || quickOnly || spicyOnly || searchParams.get('search') ||
-        searchParams.get('have')
+        hidden || activeChapter || favoritesOnly || quickOnly || searchParams.get('search') || searchParams.get('have')
     );
 
     // Where the list is, filters included, for "← Rezepte" on a recipe (lib/listMemory).
@@ -100,9 +113,37 @@ export default function FilterChips({
         }
     }, [searchParams]);
 
+    /*
+     * What was asked for last, which on a slow line is ahead of the address. Every change builds on this one: built on
+     * the address, a word typed while a filter was still loading took the filter away again.
+     */
+    const asked = useRef(searchParams.toString());
+    const underway = useRef<string[]>([]);
+    useEffect(() => {
+        const arrived = searchParams.toString();
+        const mine = underway.current.indexOf(arrived);
+        if (mine >= 0) underway.current = underway.current.slice(mine + 1);
+        else {
+            underway.current = [];
+            asked.current = arrived;
+        }
+    }, [searchParams]);
+
+    const go = (params: URLSearchParams) => {
+        // Another filter is another list: page five of the old one was often
+        // past the end of the new one, which then said "nothing found".
+        params.delete('page');
+        const query = params.toString();
+        if (query === asked.current) return;
+        asked.current = query;
+        underway.current.push(query);
+        startTransition(() => router.replace(query ? `${pathname}?${query}` : pathname));
+    };
+    const goLatest = useEffectEvent(go);
+
     useEffect(() => {
         const timer = setTimeout(() => {
-            const params = new URLSearchParams(searchParams.toString());
+            const params = new URLSearchParams(asked.current);
             const key = listMode ? 'have' : 'search';
             const other = listMode ? 'search' : 'have';
             if (searchTerm === (params.get(key) ?? '') && !params.get(other)) return;
@@ -110,26 +151,24 @@ export default function FilterChips({
             if (searchTerm) params.set(key, searchTerm);
             else params.delete(key);
             params.delete(other);
-            params.delete('page');
-            startTransition(() => router.replace(`${pathname}?${params.toString()}`));
-        }, 300);
+            setSent((before) => [...before, searchTerm]);
+            goLatest(params);
+        }, 200);
 
         return () => clearTimeout(timer);
-    }, [searchTerm, listMode, pathname, router, searchParams]);
+    }, [searchTerm, listMode, searchParams]);
 
     const setParam = (key: string, value: string) => {
-        const params = new URLSearchParams(searchParams.toString());
+        const params = new URLSearchParams(asked.current);
         if (value) params.set(key, value);
         else params.delete(key);
-        // Another filter is another list: page five of the old one was often
-        // past the end of the new one, which then said "nothing found".
-        params.delete('page');
-        startTransition(() => router.replace(`${pathname}?${params.toString()}`));
+        go(params);
     };
 
     const clearAll = () => {
         setSearchTerm('');
-        startTransition(() => router.replace(pathname));
+        if (inAddress) setSent((before) => [...before, '']);
+        go(new URLSearchParams());
     };
 
     /**
@@ -140,9 +179,9 @@ export default function FilterChips({
      * thing, so they look the same.
      */
     const chipClass = (active: boolean) =>
-        `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-colors ${active
-            ? 'bg-ink text-page'
-            : 'border border-control text-muted hover:border-ink hover:text-ink'
+        `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm transition-colors ${active
+            ? 'border border-ink bg-ink text-page'
+            : 'border border-control bg-surface text-ink hover:border-ink'
         }`;
 
     /** A row of chips that scrolls sideways rather than wrapping on a phone. */
@@ -163,6 +202,7 @@ export default function FilterChips({
             <PendingPill active={isPending} label={tLoading('searching')} />
 
             <SearchField
+                boxed
                 className={`transition-opacity ${isPending ? 'opacity-60' : ''}`}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
@@ -173,22 +213,53 @@ export default function FilterChips({
             {/* What the one field is doing: a list with commas asks for the recipes with all of it. */}
             {listMode && <p className="-mt-1 text-xs text-muted">{t('haveMode')}</p>}
 
+            <div className="flex flex-wrap gap-2">
+                <label className="relative min-w-0 flex-[1_1_6rem] sm:flex-none">
+                    <select
+                        aria-label={t('chapter')}
+                        value={activeChapter ?? ''}
+                        onChange={(event) => setParam('chapter', event.target.value)}
+                        className={`min-h-11 w-full cursor-pointer appearance-none text-ellipsis rounded border py-0 pl-3 pr-8 text-sm ${activeChapter ? 'border-ink bg-ink text-page' : 'border-control bg-surface text-ink'}`}
+                    >
+                        <option value="">{t('allChapters')}</option>
+                        {chapterChoices(chapters, activeChapter).map((chapter) => (
+                            <option key={chapter} value={chapter}>
+                                {tChapter(chapter)}
+                            </option>
+                        ))}
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className={`pointer-events-none absolute right-2.5 top-3.5 h-4 w-4 ${activeChapter ? 'text-page' : 'text-ink'}`} fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </label>
+                {isLoggedIn && (
+                    <button type="button" onClick={() => setParam('favorites', favoritesOnly ? '' : 'true')} aria-pressed={favoritesOnly} className={chipClass(favoritesOnly)}>
+                        {t('favoritesChip')}
+                    </button>
+                )}
+                <button type="button" onClick={() => setParam('quick', quickOnly ? '' : 'true')} aria-pressed={quickOnly} className={chipClass(quickOnly)}>
+                    {t('quickChip')}
+                </button>
+            </div>
+
+            <div className="relative -my-2">
+                {hasFilters && (
+                    <button
+                        type="button"
+                        onClick={clearAll}
+                        className="absolute right-0 top-0 min-h-11 text-sm text-muted underline underline-offset-4 hover:text-ink"
+                    >
+                        {t('clearFilters')}
+                    </button>
+                )}
+            <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+                <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-muted underline underline-offset-4 hover:text-ink">
+                    {hidden > 0 ? t('allFiltersOn', { count: hidden }) : t('allFilters')}
+                </summary>
+                <div className="flex flex-col gap-4 pt-2">
             {/* Horizontal scroll rather than wrapping, so a long list stays one line on a phone. */}
-            {(categories.length > 0 || isLoggedIn) && (
+            {categories.length > 0 && (
                 <ScrollRail label={t('category')}>
-                    {/* First in the row, where the eye starts: your own
-                        favourites were a small link at the bottom of the
-                        filters, easy to miss. */}
-                    {isLoggedIn && (
-                        <button
-                            type="button"
-                            onClick={() => setParam('favorites', favoritesOnly ? '' : 'true')}
-                            aria-pressed={favoritesOnly}
-                            className={chipClass(favoritesOnly)}
-                        >
-                            <span aria-hidden="true">♥</span> {t('favoritesChip')}
-                        </button>
-                    )}
                     <button type="button" onClick={() => setParam('category', '')} aria-pressed={!activeCategory} className={chipClass(!activeCategory)}>
                         {t('allCategories')}
                         <span className={chipCount}>{total}</span>
@@ -239,19 +310,8 @@ export default function FilterChips({
                 vegan first — the questions asked most on a weeknight — then
                 the cookbook's own tags, busiest first.
             */}
-            {(quickCount > 0 || spicyCount > 0 || tags.length > 0) && (
+            {(spicyCount > 0 || tags.length > 0) && (
                 <ScrollRail label={t('tagsLabel')}>
-                    {quickCount > 0 && (
-                        <button
-                            type="button"
-                            onClick={() => setParam('quick', quickOnly ? '' : 'true')}
-                            aria-pressed={quickOnly}
-                            className={chipClass(quickOnly)}
-                        >
-                            {tTags('quick')}
-                            <span className={chipCount}>{quickCount}</span>
-                        </button>
-                    )}
                     {spicyCount > 0 && (
                         <button
                             type="button"
@@ -287,38 +347,19 @@ export default function FilterChips({
                 </ScrollRail>
             )}
 
-            {/*
-                Stacked on a phone, side by side once there is room. The old
-                version pushed this group right with ml-auto, which on a narrow
-                screen left it hanging off the end of a wrapped row.
-            */}
-            <div className="flex flex-col gap-3 border-t border-line pt-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-                <span />
-
-                {/* "Forgotten": the question a cookbook is for once it has more recipes than anybody can hold in their head. */}
-                <SortSelect
-                    label={t('sortBy')}
-                    value={activeSort}
-                    onChange={(sort) => setParam('sort', sort)}
-                    options={[
-                        ...(searching ? [{ value: '', label: t('sortRelevance') }] : []),
-                        { value: 'recent', label: t('sortRecent') },
-                        { value: 'views', label: t('sortViews') },
-                        { value: 'rating', label: t('sortRating') },
-                        { value: 'forgotten', label: t('sortForgotten') },
-                    ]}
-                />
+            <SortSelect
+                label={t('sortBy')}
+                value={activeSort}
+                onChange={(sort) => setParam('sort', sort)}
+                options={[
+                    { value: '', label: searching ? t('sortRelevance') : t('sortChapters') },
+                    { value: 'recent', label: t('sortRecent') },
+                    { value: 'rating', label: t('sortRating') },
+                ]}
+            />
+                </div>
+            </details>
             </div>
-
-            {hasFilters && (
-                <button
-                    type="button"
-                    onClick={clearAll}
-                    className="self-start text-sm text-muted underline underline-offset-4 hover:text-ink"
-                >
-                    {t('clearFilters')}
-                </button>
-            )}
         </div>
     );
 }

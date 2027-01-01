@@ -33,6 +33,8 @@ import post from './post.test';
 import uploadImage from './uploadImage.test';
 import fieldCheck from './fieldCheck.test';
 import listMemory from './listMemory.test';
+import chapters from './chapters.test';
+import searchReason from './searchReason.test';
 import ingredientSearch from './ingredientSearch.test';
 import blobCleanup from './blobCleanup.test';
 import imageCompression from './imageCompression.test';
@@ -167,6 +169,8 @@ const suites: [string, () => void | Promise<void>][] = [
     ['uploadImage', uploadImage],
     ['fieldCheck', fieldCheck],
     ['listMemory', listMemory],
+    ['chapters', chapters],
+    ['searchReason', searchReason],
     ['ingredientSearch', ingredientSearch],
     ['blobCleanup', blobCleanup],
     ['imageCompression', imageCompression],

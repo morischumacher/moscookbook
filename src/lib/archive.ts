@@ -36,6 +36,7 @@ const webUrl = z
  */
 
 /**
+ * 13: the chapter a recipe was confirmed to stand in.
  * 10: whether a recipe is only the admins'.
  * 12: a recipe's tips & notes, and its translation's.
  * 11: whether an entry and a collection are on the open web (they came back
@@ -51,7 +52,7 @@ const webUrl = z
  * every new field to the safe value — and an archive from a newer version is
  * refused with the numbers in the message rather than half-read.
  */
-export const ARCHIVE_VERSION = 12;
+export const ARCHIVE_VERSION = 13;
 
 /** A recipe in its other language, as the form's rows. Version 9. */
 const archiveTranslationSchema = z.object({
@@ -120,6 +121,8 @@ const archiveRecipeSchema = z.object({
     categories: z.array(z.string()).default([]),
     cuisines: z.array(z.string()).default([]),
     spiciness: z.number().int().min(0).max(3).default(0),
+    /** Version 13: the confirmed chapter. One this build does not know counts as not confirmed. */
+    chapter: z.string().nullable().default(null),
     ingredients: z.array(archiveIngredientSchema).default([]),
     /** Version 9: "de" or "en", and the recipe in its other language. */
     language: z.string().nullable().default(null),
@@ -335,6 +338,7 @@ export interface ExportableRecipe {
     categories: string[];
     cuisines: string[];
     spiciness: number;
+    chapter?: string | null;
     ingredients: {
         position: number;
         quantity: number | null;
@@ -452,6 +456,7 @@ export function toArchiveRecipe(recipe: ExportableRecipe): ArchiveRecipe {
         categories: recipe.categories,
         cuisines: recipe.cuisines,
         spiciness: recipe.spiciness,
+        chapter: recipe.chapter ?? null,
         ingredients: recipe.ingredients
             .slice()
             .sort((a, b) => a.position - b.position)

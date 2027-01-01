@@ -33,6 +33,8 @@ const RECIPE_COLLECTION_TAG = 'recipe-collection';
 export interface CollectionFacets {
     categories: { value: string; count: number }[];
     cuisines: { value: string; count: number }[];
+    /** The chapters something stands in, as stored (lib/chapters). */
+    chapters: string[];
     /** Every tag in use, busiest first — the diet tags among them. */
     tags: { value: string; count: number }[];
     /** How many finished recipes take half an hour or less. */
@@ -77,6 +79,7 @@ async function readFacets(): Promise<CollectionFacets> {
               AND COALESCE("prepMinutes", 0) + COALESCE("cookMinutes", 0) BETWEEN 1 AND ${QUICK_MINUTES}
         `,
     ]);
+    const chapterRows = await prisma.recipe.groupBy({ by: ['chapter'], where: { isDraft: false, onlyMe: false, chapter: { not: null } } });
     const spicy = await prisma.recipe.count({ where: { isDraft: false, onlyMe: false, spiciness: { gte: 1 } } });
 
     // Shaped here rather than at the call site, so what is kept in the cache is
@@ -96,6 +99,7 @@ async function readFacets(): Promise<CollectionFacets> {
     return {
         categories: named(categoryGroups).sort((a, b) => place(a.value) - place(b.value)),
         cuisines: named(cuisineGroups),
+        chapters: chapterRows.map((row) => row.chapter).filter((chapter): chapter is string => chapter !== null),
         tags: tagRows.map((row) => ({ value: row.value, count: Number(row.count) })),
         quick: Number(quickRows[0]?.count ?? 0),
         spicy,
@@ -103,7 +107,7 @@ async function readFacets(): Promise<CollectionFacets> {
     };
 }
 
-export const collectionFacets = unstable_cache(readFacets, ['collection-facets'], {
+export const collectionFacets = unstable_cache(readFacets, ['collection-facets-2'], {
     tags: [RECIPE_COLLECTION_TAG],
     revalidate: 3600,
 });

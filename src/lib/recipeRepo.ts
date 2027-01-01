@@ -44,6 +44,8 @@ export interface RecipeFields {
     cuisines?: string[];
     /** 0–3 chillies. Left as it is when not given. */
     spiciness?: number;
+    /** The confirmed chapter (lib/chapters). Left as it is when not given. */
+    chapter?: string | null;
     /** "de" or "en". Left as it is when not given. */
     language?: string | null;
     /** Only the admins see it; turning it on also takes it off the web and withdraws its link. */
@@ -78,6 +80,7 @@ export function recipeColumns(fields: RecipeFields) {
               })()
             : { nationality: fields.nationality ? canonicalCuisine(fields.nationality) : fields.nationality }),
         ...(fields.spiciness !== undefined ? { spiciness: fields.spiciness } : {}),
+        ...(fields.chapter !== undefined ? { chapter: fields.chapter } : {}),
         instructions: fields.instructions,
         ...(fields.tips !== undefined ? { tips: fields.tips } : {}),
         servings: fields.servings ?? null,

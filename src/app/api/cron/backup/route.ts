@@ -95,6 +95,7 @@ export async function GET(req: NextRequest) {
                 categories: true,
                 cuisines: true,
                 spiciness: true,
+                chapter: true,
                 createdAt: true,
                 images: { orderBy: { position: 'asc' }, select: { url: true } },
                 ingredients: {

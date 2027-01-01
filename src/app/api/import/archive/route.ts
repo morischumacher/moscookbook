@@ -7,6 +7,7 @@ import { menuStyle } from '@/lib/menu';
 import { requireAdmin } from '@/lib/auth';
 import { parseArchive, cookEntriesFrom, postRecipeSlugs, type ArchivePost, type ArchiveRecipe } from '@/lib/archive';
 import { newRecipeData } from '@/lib/recipeRepo';
+import { asChapter } from '@/lib/chapters';
 import { normaliseTags } from '@/lib/tags';
 import { describeWriteFailure } from '@/lib/prismaErrors';
 import { postSearchFields } from '@/lib/searchText';
@@ -65,6 +66,7 @@ function recipeData(recipe: ArchiveRecipe) {
         categories: recipe.categories.length > 0 ? recipe.categories.slice(0, 5) : recipe.category ? [recipe.category] : [],
         cuisines: recipe.cuisines.length > 0 ? recipe.cuisines.slice(0, 5) : recipe.nationality ? [recipe.nationality] : [],
         spiciness: recipe.spiciness,
+        chapter: asChapter(recipe.chapter),
         language: asLanguage(recipe.language),
         // One per recipe is what the form makes; the other language's.
         translation: recipe.translations.find((row) => row.locale !== recipe.language) ?? null,
@@ -174,6 +176,8 @@ export async function POST(req: NextRequest) {
                             // Finishing a draft is one-way: an older archive
                             // must not turn a finished recipe back into one.
                             ...(current && !current.isDraft ? { isDraft: false } : {}),
+                            // An archive from before the chapters must not take back what somebody confirmed.
+                            ...(data.chapter ? {} : { chapter: undefined }),
                             images: { deleteMany: {}, ...data.images },
                             ingredients: { deleteMany: {}, ...data.ingredients },
                             translations: { deleteMany: {}, ...('translations' in data ? data.translations : {}) },

@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import Loading from '@/components/ui/Loading';
-import { Skeleton, TileGridSkeleton } from '@/components/ui/Skeleton';
+import { ListSkeleton, Skeleton } from '@/components/ui/Skeleton';
 import { pageContainer, pageTop } from '@/lib/ui';
 
 /**
@@ -23,7 +23,7 @@ export default async function PageLoading() {
                 <Skeleton className="h-8 w-24 rounded-full" />
                 <Skeleton className="h-8 w-16 rounded-full" />
             </div>
-            <TileGridSkeleton />
+            <ListSkeleton rows={6} />
         </main>
     );
 }

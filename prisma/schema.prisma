@@ -425,6 +425,9 @@ model Recipe {
   /// single columns and these lists in step, whichever a writer touches.
   categories String[] @default([])
   cuisines   String[] @default([])
+  /// The chapter it stands in (lib/chapters.ts), set by a person. Null until
+  /// then: the categories only suggest one.
+  chapter    String?
   /// How hot: 0 not at all, 1–3 chillies.
   spiciness  Int      @default(0)
   /// The language it was written in, "de" or "en"; null for a recipe from
