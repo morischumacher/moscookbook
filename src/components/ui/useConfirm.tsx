@@ -1,5 +1,6 @@
 'use client';
 
+import { useScrollLock } from '@/components/ui/useScrollLock';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -85,15 +86,12 @@ export function useConfirm(): [(request: ConfirmRequest) => Promise<boolean>, Re
         returnFocusTo.current = null;
     }, []);
 
+    useScrollLock(request !== null);
+
     useEffect(() => {
         if (!request) return;
 
         confirmButton.current?.focus();
-
-        // The page behind must not scroll under the dialog, which on a phone
-        // is the difference between a dialog and a floating box.
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
@@ -125,7 +123,6 @@ export function useConfirm(): [(request: ConfirmRequest) => Promise<boolean>, Re
 
         return () => {
             document.removeEventListener('keydown', onKeyDown);
-            document.body.style.overflow = previousOverflow;
         };
     }, [request, answer]);
 

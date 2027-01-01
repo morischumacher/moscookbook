@@ -6,6 +6,8 @@ import { clock, ingredientsInStep, timersIn } from '@/lib/cookSteps';
 import { inOrder, type RunningTimer } from '@/lib/cookTimers';
 import { buttonPrimaryLarge } from '@/lib/ui';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
+import { useScrollLock } from '@/components/ui/useScrollLock';
+import StepTimers from './StepTimers';
 import { useSwipePager } from '@/components/ui/useSwipePager';
 
 /**
@@ -88,6 +90,11 @@ export default function CookMode({
     };
 
     useDialogFocus(dialog, onClose);
+    useScrollLock();
+
+    // Started from a step of this recipe; the others are shown at the top, and so is every one whose step is out of sight.
+    const ofStep = (index: number) => timers.filter((timer) => timer.recipeId === recipeId && timer.step === index);
+    const elsewhere = view === 'step' ? timers.filter((timer) => !ofStep(current).includes(timer)) : timers;
 
     // The step follows the finger sideways and the next one comes in behind
     // it (components/ui/useSwipePager); at the first and the last it gives
@@ -107,12 +114,7 @@ export default function CookMode({
             if (event.key === 'ArrowLeft') setCurrent((index) => Math.max(0, index - 1));
         };
         document.addEventListener('keydown', onKey);
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.body.style.overflow = overflow;
-        };
+        return () => document.removeEventListener('keydown', onKey);
     }, [steps.length, view]);
 
     const tab = (which: typeof view, label: string) => (
@@ -141,7 +143,7 @@ export default function CookMode({
             aria-modal="true"
             aria-label={t('cookMode')}
             tabIndex={-1}
-            className="fixed inset-x-0 top-0 z-[200] flex h-[100dvh] flex-col bg-page font-sans text-ink outline-none"
+            className="fixed inset-x-0 top-0 z-[200] flex h-[100dvh] select-none flex-col bg-page font-sans text-ink outline-none"
         >
             {/* Top: where you are. */}
             <header className="border-b border-line px-4 pb-2 pt-3">
@@ -188,26 +190,31 @@ export default function CookMode({
                     .join(' ')}
             </p>
 
-            {/* Running timers, whichever step started them. */}
-            {timers.length > 0 && (
+            {/* Running timers whose step is not in sight. */}
+            {elsewhere.length > 0 && (
                 <div className="border-b border-line bg-surface px-4 py-2">
                     <ul className="mx-auto flex max-w-3xl flex-wrap gap-2">
-                        {inOrder(timers).map((timer) => (
-                            <li key={timer.id}>
+                        {inOrder(elsewhere).map((timer) => (
+                            <li
+                                key={timer.id}
+                                className={`flex min-h-11 max-w-full items-stretch rounded border ${
+                                    // loader-ok: the pulse is an alarm (a timer is done), not a wait.
+                                    timer.done ? 'animate-pulse border-accent bg-accent text-page motion-reduce:animate-none' : 'border-control bg-page'
+                                }`}
+                            >
+                                <span className="inline-flex min-w-0 items-center gap-2 pl-4">
+                                    <span className="font-mono text-lg tabular-nums">{timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}</span>
+                                    <span className="max-w-40 truncate text-xs">
+                                        {timer.recipeId === recipeId ? t('stepShort', { number: timer.step + 1 }) : timer.title}
+                                    </span>
+                                </span>
                                 <button
                                     type="button"
                                     onClick={() => onDismissTimer(timer.id)}
-                                    className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-lg tabular-nums ${
-                                        // loader-ok: the pulse is an alarm (a timer is done), not a wait.
-                                        timer.done ? 'animate-pulse bg-accent text-page motion-reduce:animate-none' : 'border border-control bg-page'
-                                    }`}
                                     aria-label={timer.done ? t('timerDoneDismiss', { label: timer.label }) : t('timerStop', { label: timer.label })}
+                                    className="inline-flex min-h-11 w-11 shrink-0 items-center justify-center text-xl"
                                 >
-                                    <span aria-hidden="true">⏱</span>
-                                    {timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}
-                                    <span className="max-w-40 truncate font-sans text-xs opacity-80">
-                                        {timer.recipeId === recipeId ? t('stepShort', { number: timer.step + 1 }) : timer.title}
-                                    </span>
+                                    ×
                                 </button>
                             </li>
                         ))}
@@ -216,7 +223,7 @@ export default function CookMode({
             )}
 
             <main
-                className={`flex-1 overflow-y-auto overflow-x-hidden px-4 py-6 ${view === 'step' ? 'touch-pan-y' : ''}`}
+                className={`flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-6 ${view === 'step' ? 'touch-pan-y' : ''}`}
                 {...(view === 'step' ? swipeHandlers : {})}
             >
                 <div ref={stepPageRef} className="mx-auto max-w-3xl">
@@ -236,20 +243,14 @@ export default function CookMode({
                                 {steps[current]}
                             </div>
 
-                            {timersForStep[current].length > 0 && (
-                                <div className="mt-6 flex flex-wrap gap-2">
-                                    {timersForStep[current].map((timer, index) => (
-                                        <button
-                                            key={index}
-                                            type="button"
-                                            onClick={() => onStartTimer(timer.label, timer.seconds, current)}
-                                            className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-ink px-5 text-lg font-semibold"
-                                        >
-                                            {t('startTimer', { label: timer.label })}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                            <StepTimers
+                                className="mt-6"
+                                times={timersForStep[current]}
+                                running={ofStep(current)}
+                                now={now}
+                                onStart={(label, seconds) => onStartTimer(label, seconds, current)}
+                                onDismiss={onDismissTimer}
+                            />
 
                             {forStep[current].length > 0 && (
                                 <section className="mt-8 rounded-2xl bg-surface p-4">
@@ -323,19 +324,15 @@ export default function CookMode({
                                                             {step}
                                                         </div>
                                                     </div>
-                                                    {!done && timersForStep[index].length > 0 && (
-                                                        <div className="mt-3 flex flex-wrap gap-2 pl-16">
-                                                            {timersForStep[index].map((timer, timerIndex) => (
-                                                                <button
-                                                                    key={timerIndex}
-                                                                    type="button"
-                                                                    onClick={() => onStartTimer(timer.label, timer.seconds, index)}
-                                                                    className="inline-flex min-h-11 items-center rounded-full border border-ink px-4 text-base font-semibold"
-                                                                >
-                                                                    {t('startTimer', { label: timer.label })}
-                                                                </button>
-                                                            ))}
-                                                        </div>
+                                                    {!done && (
+                                                        <StepTimers
+                                                            className="mt-3 pl-16"
+                                                            times={timersForStep[index]}
+                                                            running={ofStep(index)}
+                                                            now={now}
+                                                            onStart={(label, seconds) => onStartTimer(label, seconds, index)}
+                                                            onDismiss={onDismissTimer}
+                                                        />
                                                     )}
                                                 </li>
                                             );

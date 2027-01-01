@@ -1,5 +1,6 @@
 'use client';
 
+import { useScrollLock } from '@/components/ui/useScrollLock';
 import { useCallback, useEffect, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useDialogFocus } from './useDialogFocus';
@@ -101,14 +102,7 @@ export default function Sheet({ title, onClose, children }: { title: string; onC
 
     useDialogFocus(card, dismiss);
 
-    // The page behind must not scroll under the sheet.
-    useEffect(() => {
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = previous;
-        };
-    }, []);
+    useScrollLock();
 
     /* ---------------------------------------------------------------- drag */
 

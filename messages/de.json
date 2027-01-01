@@ -141,7 +141,7 @@
     "screenMayDim": "Bildschirm kann ausgehen – tipp ab und zu, oder stell die Sperre länger.",
     "stepOf": "Schritt {number} von {total}",
     "stepDone": "erledigt",
-    "startTimer": "{label}",
+    "startTimer": "Timer starten",
     "timersRunning": "Laufende Timer",
     "timerOpen": "{title}: Timer für {label} – zum Rezept",
     "timerDone": "Fertig!",
@@ -168,7 +168,9 @@
     "cookView": "Ansicht",
     "edit": "Bearbeiten",
     "translationStillCurrent": "Ist aktuell",
-    "backToList": "Rezepte"
+    "backToList": "Rezepte",
+    "timerStopShort": "Stopp",
+    "timerOk": "OK"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Noch nicht bewertet} one {# Person bewertete dies mit {average}} other {# Personen bewerteten dies mit {average}}}",

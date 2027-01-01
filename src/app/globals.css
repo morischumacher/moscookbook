@@ -392,6 +392,15 @@ html {
   --ease-fluid: var(--m-ease);
 }
 
+/* Held a moment too long, a button is still a button: iOS marked its word and everything around it as text. */
+button,
+summary,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* No double-tap-to-zoom wait before a tap counts. */
 a,
 button,
