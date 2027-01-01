@@ -3,7 +3,7 @@
 Read from the source by `scripts/interaction-map.ts`. Do not edit; run `npm run map`.
 The analysis lives in [interaction-map.md](./interaction-map.md).
 
-51 screens · 101 endpoints · 113 link edges · 102 call edges
+53 screens · 100 endpoints · 117 link edges · 100 call edges
 
 ## Screens
 
@@ -17,21 +17,23 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/admin/collections` | admin | requires admin | `POST /api/examples` | `/[locale]/admin/collections/[id]`<br>`/[locale]/admin/collections/new`<br>`/[locale]/collections/[id]` |
 | `/[locale]/admin/create` | admin | requires admin | `* /api/recipes`<br>`* /api/recipes/[id]`<br>`* /api/upload`<br>`GET /api/ingredients/names`<br>`PATCH /api/capture/[id]`<br>`POST /api/ai/picture`<br>`POST /api/ai/polish`<br>`POST /api/ai/translate`<br>`POST /api/import/ai`<br>`POST /api/import/url`<br>`POST /api/ingredients` | `/[locale]/admin`<br>`/[locale]/admin/inbox` |
 | `/[locale]/admin/devices` | admin | requires admin | `DELETE /api/capture-tokens/[id]`<br>`GET /api/capture-tokens`<br>`POST /api/capture-tokens` | — |
-| `/[locale]/admin/drafts` | admin | requires admin | `DELETE /api/recipes/[id]`<br>`POST /api/recipes/[id]/draft` | `/[locale]/admin/edit/[id]`<br>`/[locale]/admin/inbox`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin/drafts` | admin | requires admin | `* /api/recipes/[x][x]`<br>`POST /api/recipes/[id]/draft` | `/[locale]/admin/edit/[id]`<br>`/[locale]/admin/inbox`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/edit/[id]` | admin | requires admin | `* /api/recipes`<br>`* /api/recipes/[id]`<br>`* /api/upload`<br>`GET /api/ingredients/names`<br>`PATCH /api/capture/[id]`<br>`POST /api/ai/picture`<br>`POST /api/ai/polish`<br>`POST /api/ai/translate`<br>`POST /api/import/ai`<br>`POST /api/import/url`<br>`POST /api/ingredients`<br>`POST /api/recipes/[id]/revisions/[id]` | `/[locale]/admin`<br>`/[locale]/admin/inbox` |
 | `/[locale]/admin/errors` | admin | requires admin | — | `/[locale]/admin/reports` |
 | `/[locale]/admin/inbox` | admin | requires admin | `DELETE /api/capture/[id]`<br>`DELETE /api/work-items/[id]`<br>`GET /api/capture`<br>`GET /api/capture/[id]/tokens`<br>`POST /api/capture/[id]`<br>`POST /api/capture/[id]/merge`<br>`POST /api/capture/share`<br>`POST /api/work-items` | `/[locale]/admin/create`<br>`/[locale]/recipe/[id]`<br>`/[locale]/tickets` |
-| `/[locale]/admin/ingredients` | admin | requires admin | `DELETE /api/ingredients`<br>`GET /api/ingredients`<br>`PATCH /api/ingredients` | `/[locale]/admin/edit/[id]`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin/ingredients/amounts` | admin | requires admin | `POST /api/ingredients/amounts` | `/[locale]/admin/edit/[id]`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin/ingredients` | admin | requires admin | `DELETE /api/ingredients`<br>`GET /api/ingredients`<br>`PATCH /api/ingredients` | `/[locale]/admin/edit/[id]`<br>`/[locale]/admin/ingredients/amounts`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/invites` | admin | requires admin | — | `/[locale]/admin/users` |
 | `/[locale]/admin/menus/[id]` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/admin/menus/new` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/admin/packages` | admin | requires admin | `POST /api/packages` | `/[locale]/collections/[id]` |
-| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/upload`<br>`DELETE /api/recipes/[id]`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/packages`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/recipes/[x][x]`<br>`* /api/upload`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/packages`<br>`/[locale]/admin/trash`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/posts/[id]` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts/new` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/posts/[id]`<br>`POST /api/examples` | `/[locale]/admin/posts/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/reports` | admin | requires admin | `* /api/errors`<br>`* /api/report-photos`<br>`* /api/tickets`<br>`DELETE /api/report-photos/[id]`<br>`DELETE /api/work-items`<br>`DELETE /api/work-items/[id]`<br>`GET /api/work-items`<br>`GET /api/work-items/[id]`<br>`POST /api/errors/[id]/photos`<br>`POST /api/work-items` | `/[locale]/admin/ai` |
 | `/[locale]/admin/tickets` | admin | requires admin | — | `/[locale]/admin/reports` |
+| `/[locale]/admin/trash` | admin | requires admin | `* /api/recipes/[x][x]` | — |
 | `/[locale]/admin/users` | admin | requires admin | `DELETE /api/invites/[id]`<br>`DELETE /api/users/[id]`<br>`GET /api/invites`<br>`GET /api/invites/name`<br>`GET /api/users`<br>`PATCH /api/users/[id]`<br>`PATCH /api/users/[id]/role`<br>`POST /api/invites` | — |
 | `/[locale]/blog/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/collections/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/blog` | account | requires session | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
@@ -54,9 +56,9 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/recipe/[slug]` | decides | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/favorite`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/recipes/[id]/cooked`<br>`DELETE /api/recipes/[id]/cooked/photos`<br>`GET /api/shopping/lists`<br>`PATCH /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked/photos`<br>`POST /api/recipes/[id]/draft`<br>`POST /api/recipes/[id]/rate`<br>`POST /api/recipes/[id]/translation`<br>`POST /api/recipes/[id]/view`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
 | `/[locale]/register` | open | steps aside | `POST /api/auth/register` | `/[locale]/login` |
 | `/[locale]/reset` | open | steps aside | `POST /api/auth/reset` | `/[locale]/forgot` |
-| `/[locale]/s/[token]` | open | steps aside | `* /api/shopping`<br>`* /api/shopping/share`<br>`* /api/shopping/shared/[id]`<br>`DELETE /api/shopping`<br>`DELETE /api/shopping/[id]`<br>`DELETE /api/shopping/lists`<br>`DELETE /api/shopping/members`<br>`GET /api/shopping/members`<br>`GET /api/shopping/recipes`<br>`PATCH /api/shopping/[id]`<br>`PATCH /api/shopping/lists`<br>`PATCH /api/shopping/share`<br>`POST /api/shopping`<br>`POST /api/shopping/members`<br>`POST /api/shopping/remove`<br>`POST /api/shopping/simplify` | `/[locale]/login`<br>`/[locale]/shopping` |
+| `/[locale]/s/[token]` | open | steps aside | `* /api/shopping`<br>`* /api/shopping/[id]`<br>`* /api/shopping/share`<br>`* /api/shopping/shared/[id]`<br>`DELETE /api/shopping`<br>`DELETE /api/shopping/[id]`<br>`DELETE /api/shopping/lists`<br>`DELETE /api/shopping/members`<br>`GET /api/shopping/members`<br>`GET /api/shopping/recipes`<br>`PATCH /api/shopping/[id]`<br>`PATCH /api/shopping/lists`<br>`PATCH /api/shopping/share`<br>`POST /api/shopping`<br>`POST /api/shopping/members`<br>`POST /api/shopping/remove`<br>`POST /api/shopping/simplify` | `/[locale]/login`<br>`/[locale]/shopping` |
 | `/[locale]/share` | account | requires session | `POST /api/capture/share` | `/[locale]/admin/inbox` |
-| `/[locale]/shopping` | account | requires session | `* /api/shopping`<br>`* /api/shopping/share`<br>`* /api/shopping/shared/[id]`<br>`DELETE /api/shopping`<br>`DELETE /api/shopping/[id]`<br>`DELETE /api/shopping/lists`<br>`DELETE /api/shopping/members`<br>`GET /api/shopping/members`<br>`GET /api/shopping/recipes`<br>`PATCH /api/shopping/[id]`<br>`PATCH /api/shopping/lists`<br>`PATCH /api/shopping/share`<br>`POST /api/shopping`<br>`POST /api/shopping/invitations`<br>`POST /api/shopping/lists`<br>`POST /api/shopping/members`<br>`POST /api/shopping/remove`<br>`POST /api/shopping/simplify` | `/[locale]/login`<br>`/[locale]/shopping` |
+| `/[locale]/shopping` | account | requires session | `* /api/shopping`<br>`* /api/shopping/[id]`<br>`* /api/shopping/share`<br>`* /api/shopping/shared/[id]`<br>`DELETE /api/shopping`<br>`DELETE /api/shopping/[id]`<br>`DELETE /api/shopping/lists`<br>`DELETE /api/shopping/members`<br>`GET /api/shopping/members`<br>`GET /api/shopping/recipes`<br>`PATCH /api/shopping/[id]`<br>`PATCH /api/shopping/lists`<br>`PATCH /api/shopping/share`<br>`POST /api/shopping`<br>`POST /api/shopping/invitations`<br>`POST /api/shopping/lists`<br>`POST /api/shopping/members`<br>`POST /api/shopping/remove`<br>`POST /api/shopping/simplify` | `/[locale]/login`<br>`/[locale]/shopping` |
 | `/[locale]/tickets` | account | requires session | `* /api/report-photos`<br>`POST /api/tickets` | `/[locale]` |
 | `/[locale]/verify` | open | steps aside | `POST /api/auth/verify` | `/[locale]` |
 | `/[locale]/welcome` | account | requires session | `PATCH /api/account/avatar`<br>`POST /api/account/avatar` | `/[locale]/login` |
@@ -144,7 +146,6 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | DELETE | `/api/recipes/[id]/favorite` | user | — | — | `FavoriteButton` |
 | POST | `/api/recipes/[id]/rate` | user | zod | — | `Rating` |
 | PUT | `/api/recipes/[id]` | admin | zod | — | `recipe-form/RecipeForm` |
-| DELETE | `/api/recipes/[id]` | admin | zod | — | `DeleteRecipeButton`<br>`recipe-form/RecipeForm` |
 | POST | `/api/recipes/[id]/share` | admin | — | — | `share/ShareDialog` |
 | DELETE | `/api/recipes/[id]/share` | admin | — | — | `share/ShareDialog` |
 | POST | `/api/recipes/[id]/view` | user (manual) | — | yes | `ViewTracker` |
@@ -172,7 +173,9 @@ Calls the map could not match to an endpoint (a URL built elsewhere, or a path t
 - `* /api/menus  (from menu/MenuForm)`
 - `* /api/menus/[id]  (from menu/MenuForm)`
 - `* /api/menus/[id]/share  (from menu/MenuShare)`
+- `* /api/recipes/[x][x]  (from DeleteRecipeButton)`
 - `* /api/shopping  (from shopping/ShoppingListView)`
+- `* /api/shopping/[id]  (from shopping/ShoppingListView)`
 - `* /api/shopping/share  (from shopping/ShoppingSharing)`
 - `* /api/shopping/shared/[id]  (from shopping/ShoppingListView)`
 - `DELETE /api/ingredients  (from admin/IngredientCatalog)`
@@ -208,6 +211,7 @@ Calls the map could not match to an endpoint (a URL built elsewhere, or a path t
 - `POST /api/examples  (from admin/ExampleButton)`
 - `POST /api/import/recipes  (from admin/ForeignImport)`
 - `POST /api/ingredients  (from recipe-form/IngredientEditor)`
+- `POST /api/ingredients/amounts  (from admin/AmountRight)`
 - `POST /api/packages  (from admin/PackageImport)`
 - `POST /api/recipes/[id]/cooked  (from recipe/Cooked)`
 - `POST /api/recipes/[id]/revisions/[id]  (from recipe-form/RecipeHistory)`
@@ -264,6 +268,7 @@ flowchart LR
     n__locale__admin_edit__id_["/[locale]/admin/edit/[id]"]
     n__locale__admin_errors["/[locale]/admin/errors"]
     n__locale__admin_inbox["/[locale]/admin/inbox"]
+    n__locale__admin_ingredients_amounts["/[locale]/admin/ingredients/amounts"]
     n__locale__admin_ingredients["/[locale]/admin/ingredients"]
     n__locale__admin_invites["/[locale]/admin/invites"]
     n__locale__admin_menus__id_["/[locale]/admin/menus/[id]"]
@@ -275,6 +280,7 @@ flowchart LR
     n__locale__admin_posts["/[locale]/admin/posts"]
     n__locale__admin_reports["/[locale]/admin/reports"]
     n__locale__admin_tickets["/[locale]/admin/tickets"]
+    n__locale__admin_trash["/[locale]/admin/trash"]
     n__locale__admin_users["/[locale]/admin/users"]
   end
   subgraph decides
@@ -319,7 +325,10 @@ flowchart LR
   n__locale__admin_inbox --> n__locale__admin_create
   n__locale__admin_inbox --> n__locale__recipe__slug_
   n__locale__admin_inbox --> n__locale__tickets
+  n__locale__admin_ingredients_amounts --> n__locale__admin_edit__id_
+  n__locale__admin_ingredients_amounts --> n__locale__recipe__slug_
   n__locale__admin_ingredients --> n__locale__admin_edit__id_
+  n__locale__admin_ingredients --> n__locale__admin_ingredients_amounts
   n__locale__admin_ingredients --> n__locale__recipe__slug_
   n__locale__admin_invites --> n__locale__admin_users
   n__locale__admin_menus__id_ --> n__locale__menus
@@ -331,6 +340,7 @@ flowchart LR
   n__locale__admin --> n__locale__admin_drafts
   n__locale__admin --> n__locale__admin_edit__id_
   n__locale__admin --> n__locale__admin_packages
+  n__locale__admin --> n__locale__admin_trash
   n__locale__admin --> n__locale__recipe__slug_
   n__locale__admin_posts__id_ --> n__locale__admin_posts
   n__locale__admin_posts_new --> n__locale__admin_posts
@@ -596,10 +606,6 @@ flowchart LR
   cRating --> ePOST_api_recipes__id__rate
   ePUT_api_recipes__id_(["PUT /api/recipes/[id]"])
   crecipe_form_RecipeForm --> ePUT_api_recipes__id_
-  eDELETE_api_recipes__id_(["DELETE /api/recipes/[id]"])
-  cDeleteRecipeButton["DeleteRecipeButton"]
-  cDeleteRecipeButton --> eDELETE_api_recipes__id_
-  crecipe_form_RecipeForm --> eDELETE_api_recipes__id_
   ePOST_api_recipes__id__share(["POST /api/recipes/[id]/share"])
   cshare_ShareDialog --> ePOST_api_recipes__id__share
   eDELETE_api_recipes__id__share(["DELETE /api/recipes/[id]/share"])

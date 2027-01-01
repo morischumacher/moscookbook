@@ -5,6 +5,7 @@ import { sayable } from '@/lib/apiMessage';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { slugify } from '@/lib/recipe';
+import DraftOffer from '@/components/ui/DraftOffer';
 import { useLocalDraft } from '@/lib/useLocalDraft';
 import { buttonPrimary, buttonSecondary } from '@/lib/ui';
 import { BusyLabel } from '@/components/ui/Busy';
@@ -84,10 +85,13 @@ export default function PostForm({
         [title, slug, body, imageUrl, recipeIds, collectionIds]
     );
 
+    // What it opened with (see useLocalDraft).
+    const [opened] = useState(() => JSON.stringify(values));
+
     // A title or a body. A picture on its own is not an entry anybody would
     // mourn, and saving over a real draft with an empty form is the one way
     // this could destroy rather than protect.
-    const draft = useLocalDraft(draftKey, values, Boolean(title.trim() || body.trim()));
+    const draft = useLocalDraft(draftKey, values, Boolean(title.trim() || body.trim()), initial.id === undefined ? undefined : opened);
 
     const restoreDraft = () => {
         const saved = draft.read() as (Partial<typeof values> & { recipeId?: number | null }) | null;
@@ -144,7 +148,7 @@ export default function PostForm({
             }
 
             // Saved, so there is nothing left to recover.
-            draft.clear();
+            draft.saved();
             // Saved: the button stays disabled while the page changes. Freed in
             // `finally`, a second press in that moment saved a copy ("…-2").
             left = true;
@@ -172,27 +176,7 @@ export default function PostForm({
                 </p>
             )}
 
-            {draft.found && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
-                    <p className="text-sm text-muted">{t('draftFound')}</p>
-                    <div className="flex gap-4 text-sm">
-                        <button
-                            type="button"
-                            onClick={restoreDraft}
-                            className="font-medium underline underline-offset-4"
-                        >
-                            {t('draftRestore')}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={draft.clear}
-                            className="text-muted underline underline-offset-4 hover:text-ink"
-                        >
-                            {t('draftDiscard')}
-                        </button>
-                    </div>
-                </div>
-            )}
+            {draft.found && <DraftOffer stale={draft.stale} onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="title" className={labelClass}>{t('fieldTitle')}</label>

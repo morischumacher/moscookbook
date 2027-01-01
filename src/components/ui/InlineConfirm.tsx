@@ -3,6 +3,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
+/** Milliseconds: longer than between the two taps of a double tap, shorter than reading the question. */
+const DOUBLE_TAP = 450;
+
 /**
  * "Sure?" asked where the button was, without covering anything.
  *
@@ -54,6 +57,8 @@ export default function InlineConfirm({
 }) {
     const t = useTranslations('Dialog');
     const [asking, setAsking] = useState(false);
+    // The answer appears where the button was: the second half of a double tap must not give it.
+    const [ready, setReady] = useState(false);
     const box = useRef<HTMLSpanElement>(null);
     const confirmRef = useRef<HTMLButtonElement>(null);
     const restingRef = useRef<HTMLButtonElement>(null);
@@ -71,6 +76,7 @@ export default function InlineConfirm({
         }
 
         confirmRef.current?.focus();
+        const settle = window.setTimeout(() => setReady(true), DOUBLE_TAP);
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
@@ -80,7 +86,11 @@ export default function InlineConfirm({
         };
 
         document.addEventListener('keydown', onKeyDown);
-        return () => document.removeEventListener('keydown', onKeyDown);
+        return () => {
+            window.clearTimeout(settle);
+            setReady(false);
+            document.removeEventListener('keydown', onKeyDown);
+        };
     }, [asking]);
 
     if (!asking) {
@@ -101,7 +111,10 @@ export default function InlineConfirm({
     return (
         <span
             ref={box}
-            className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm"
+            // Takes the focus of a tap on the question itself: that is not clicking away, and the second half of a
+            // double tap often lands there.
+            tabIndex={-1}
+            className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm outline-none"
             // Clicking away is an answer of "no". Checked against the box
             // rather than against a single element, because focus moves
             // between the two buttons inside it.
@@ -119,7 +132,9 @@ export default function InlineConfirm({
                 disabled={disabled}
                 // The question is read with the button focus lands on.
                 aria-describedby={questionId}
+                aria-disabled={!ready}
                 onClick={() => {
+                    if (!ready) return;
                     setAsking(false);
                     void onConfirm();
                 }}

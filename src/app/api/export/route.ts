@@ -55,7 +55,7 @@ export async function GET() {
     let recipeCount: number;
 
     try {
-        recipeCount = await prisma.recipe.count();
+        recipeCount = await prisma.recipe.count({ where: { deletedAt: null } });
     } catch (error) {
         failed('Export error:', error);
         return NextResponse.json({ message: 'Internal server error' }, { status: 500 });
@@ -109,7 +109,8 @@ export async function GET() {
                 await writeAll<ExportableRecipe & { id: number }, unknown>(
                     (afterId) =>
                         prisma.recipe.findMany({
-                            where: { id: { gt: afterId } },
+                            // Not what is in the trash: a restored backup is the cookbook, not what was thrown out of it.
+                            where: { id: { gt: afterId }, deletedAt: null },
                             orderBy: { id: 'asc' },
                             take: PAGE,
                             select: {
@@ -174,7 +175,7 @@ export async function GET() {
                                 publishedAt: true,
                                 isPublic: true,
                                 createdAt: true,
-                                recipes: { orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
+                                recipes: { where: { recipe: { deletedAt: null } }, orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
                                 collections: { orderBy: { position: 'asc' }, select: { collection: { select: { slug: true } } } },
                                 author: { select: { name: true } },
                             },
@@ -187,7 +188,7 @@ export async function GET() {
                 await writeAll<ExportableCookEntry & { id: number }, unknown>(
                     (afterId) =>
                         prisma.cookEntry.findMany({
-                            where: { id: { gt: afterId } },
+                            where: { id: { gt: afterId }, recipe: { deletedAt: null } },
                             orderBy: { id: 'asc' },
                             take: PAGE,
                             select: {
@@ -222,6 +223,7 @@ export async function GET() {
                                 isPublic: true,
                                 createdAt: true,
                                 recipes: {
+                                    where: { recipe: { deletedAt: null } },
                                     orderBy: { position: 'asc' },
                                     select: { recipe: { select: { slug: true } } },
                                 },

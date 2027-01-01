@@ -66,6 +66,16 @@ function readRaw(key: string): string | null {
     return cache.get(key) ?? null;
 }
 
+/** What a stored draft was begun from; undefined for one kept before that was written down. */
+function baseOf(raw: string | null): string | undefined {
+    try {
+        const kept = raw ? (JSON.parse(raw) as { _base?: unknown } | null) : null;
+        return typeof kept?._base === 'string' ? kept._base : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 function invalidate(key: string): void {
     cache.delete(key);
     for (const listener of listeners) listener();
@@ -78,6 +88,10 @@ export interface LocalDraft<T> {
     read: () => T | null;
     /** Throws it away — on a successful save, or when the offer is declined. */
     clear: () => void;
+    /** The form was saved and the page is being left: the draft goes, and nothing more is written. */
+    saved: () => void;
+    /** What the draft was begun from has been changed since — on another device, or by somebody else. */
+    stale: boolean;
 }
 
 export function useLocalDraft<T>(
@@ -88,7 +102,9 @@ export function useLocalDraft<T>(
      * over a real draft is the one way this can destroy rather than protect,
      * so the caller decides what "empty" means for its own fields.
      */
-    worthKeeping: boolean
+    worthKeeping: boolean,
+    /** What the form opened with, kept with the draft to tell whether that changed underneath it. */
+    base?: string
 ): LocalDraft<T> {
     /*
      * Whether a draft exists is something only the browser knows, and the
@@ -108,13 +124,48 @@ export function useLocalDraft<T>(
         () => false
     );
 
+    const stale = useSyncExternalStore(
+        subscribe,
+        useCallback(() => {
+            const begun = baseOf(readRaw(key));
+            return base !== undefined && begun !== undefined && begun !== base;
+        }, [key, base]),
+        () => false
+    );
+
+    // Saved: with an unanswered offer above the form, clearing it made this start writing — what had just been saved.
+    const done = useRef(false);
+
+    // Restored although something newer was saved: kept again as what it was begun from, or the next visit would not warn.
+    const begunFrom = useRef<string | undefined>(undefined);
+
     // The write waiting out its debounce, so that clear() can cancel it: a
     // save within 800 ms of the last keystroke cleared the draft, and then
     // the timer wrote it back — offered as unsaved on the next visit.
     const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    // The same write, for when the page is left before the debounce is over.
+    const unsaved = useRef<(() => void) | null>(null);
+
     useEffect(() => {
-        if (!worthKeeping) return;
+        const leave = () => {
+            unsaved.current?.();
+            unsaved.current = null;
+        };
+        // A phone throws a page in the background away without a word.
+        window.addEventListener('pagehide', leave);
+        document.addEventListener('visibilitychange', leave);
+        return () => {
+            window.removeEventListener('pagehide', leave);
+            document.removeEventListener('visibilitychange', leave);
+            leave();
+            // What this form wrote was kept from the store on purpose (below); the next time it opens has to see it.
+            cache.delete(key);
+        };
+    }, [key]);
+
+    useEffect(() => {
+        if (!worthKeeping || done.current) return;
 
         // Nothing is written while an unanswered draft is sitting there. The
         // person has been offered a version of this entry and has not said yes
@@ -125,9 +176,10 @@ export function useLocalDraft<T>(
 
         // Debounced, because this runs on every keystroke and localStorage is
         // synchronous — writing a long entry on every character would be felt.
-        const timer = (pending.current = setTimeout(() => {
+        const write = () => {
+            unsaved.current = null;
             try {
-                window.localStorage.setItem(key, JSON.stringify(values));
+                window.localStorage.setItem(key, JSON.stringify(base === undefined ? values : { ...values, _base: begunFrom.current ?? base }));
                 // Deliberately not invalidating the cache: this form's own
                 // typing must not make the form offer the draft back to the
                 // person typing it.
@@ -135,15 +187,21 @@ export function useLocalDraft<T>(
                 // Full, blocked, or a private window. Nothing to do and nothing
                 // worth saying: the form still works.
             }
-        }, 800));
+        };
+        unsaved.current = write;
+        const timer = (pending.current = setTimeout(write, 800));
 
         return () => clearTimeout(timer);
-    }, [key, values, worthKeeping, found]);
+    }, [key, values, worthKeeping, found, base]);
 
     const read = (): T | null => {
         try {
             const raw = readRaw(key);
-            return raw ? (JSON.parse(raw) as T) : null;
+            if (!raw) return null;
+            begunFrom.current = baseOf(raw);
+            const { _base: _, ...kept } = JSON.parse(raw) as T & { _base?: string };
+            void _;
+            return kept as T;
         } catch {
             // Stored by an older version of the form, or truncated.
             return null;
@@ -152,6 +210,7 @@ export function useLocalDraft<T>(
 
     const clear = () => {
         if (pending.current) clearTimeout(pending.current);
+        unsaved.current = null;
         try {
             window.localStorage.removeItem(key);
         } catch {
@@ -160,5 +219,10 @@ export function useLocalDraft<T>(
         invalidate(key);
     };
 
-    return { found, read, clear };
+    const saved = () => {
+        done.current = true;
+        clear();
+    };
+
+    return { found, stale, read, clear, saved };
 }

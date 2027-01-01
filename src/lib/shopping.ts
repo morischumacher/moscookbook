@@ -1,5 +1,5 @@
 import { splitAmount, formatAmount, type AmountParts } from './ingredientParts';
-import { displayName, ingredientKey, itemName } from './ingredientNames';
+import { displayName, ingredientKey, itemName, keptAs } from './ingredientNames';
 import { singular, expandUmlauts } from './searchText';
 import { fromBase, isCountUnit, toBase, unitOf, unitSpelling, type Measured } from './units';
 import { alternativesOf, shapeOf } from './ingredientShape';
@@ -77,6 +77,9 @@ const AISLE_RULES: Array<[Aisle, RegExp]> = [
  * be given its aisle by hand on admin → Zutaten, which beats every rule.
  */
 export function aisleOf(name: string): Aisle {
+    // Ground, dried: with the spices and the tins, whatever it was when fresh.
+    const kept = keptAs(name);
+    if (kept) return /^(tiefgekühlt|frozen)/.test(kept) ? 'frozen' : 'pantry';
     const parts = name.trim().toLowerCase().split(/\s+(?:oder|or)\s+|\s*\/\s*/);
     const bought = parts.find((part) => !NEVER_BOUGHT.test(part.trim())) ?? parts[0];
     for (const [aisle, pattern] of AISLE_RULES) if (pattern.test(bought)) return aisle;
@@ -162,8 +165,11 @@ export function linesFor(ingredients: IngredientForList[], factor: number, sourc
         if (!own || NEVER_BOUGHT.test(own)) return [];
         const instead = alternatives.map((alternative) => alternative.base.trim()).filter(Boolean);
         const word = /\s+or(?:\s|$)/i.test(ingredient.name) && !/\s+oder(?:\s|$)/i.test(ingredient.name) ? 'or' : 'oder';
-        const name = instead.length ? `${own} (${word} ${instead.join(', ')})` : own;
-        const aisle: Aisle = shape.optional ? 'optional' : aisleOf(own);
+        // "Koriander, gemahlen" keeps its "gemahlen": it is not the bunch another recipe needs.
+        const kept = keptAs(`${own}, ${shape.form}`);
+        const bought = kept ? `${own}, ${kept}` : own;
+        const name = instead.length ? `${bought} (${word} ${instead.join(', ')})` : bought;
+        const aisle: Aisle = shape.optional ? 'optional' : aisleOf(bought);
 
         const scaled: AmountParts = {
             quantity: ingredient.quantity === null ? null : ingredient.quantity * factor,
@@ -176,7 +182,7 @@ export function linesFor(ingredients: IngredientForList[], factor: number, sourc
             {
                 name,
                 // "Frühlingszwiebeln" and "green onions" are one line (lib/ingredientNames).
-                key: keyFor(ingredientKey(own), aisle),
+                key: keyFor(ingredientKey(bought), aisle),
                 measure: measured?.key ?? null,
                 amount: measured?.amount ?? null,
                 aisle,
@@ -201,6 +207,7 @@ export function lineFromText(text: string): PlannedLine | null {
     if (!trimmed) return null;
 
     // A mixed number too — "1 1/2 EL Zucker" read "1/2" as the unit.
+    // "1 t salt" by its case: lib/recipeParser.
     const match = /^(\S*\d\S*(?:\s+\d+\/\d+)?(?:\s*(?:-|–|bis)\s*\S*\d\S*)?)\s+(\S+)\s+(.+)$/.exec(trimmed);
     // "500 g Mehl": number, unit, name. "2 Zitronen": number, name.
     let parts: AmountParts = { quantity: null, quantityMax: null, unit: null };

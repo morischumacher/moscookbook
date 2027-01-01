@@ -73,7 +73,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
         const recipe: { id: number; images: { url: string }[] } | null =
             await prisma.recipe.findUnique({
-                where: { id: parsed.data.recipeId },
+                where: { id: parsed.data.recipeId, deletedAt: null },
                 select: { id: true, images: { select: { url: true } } },
             });
 

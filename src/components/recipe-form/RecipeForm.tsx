@@ -264,7 +264,7 @@ export default function RecipeForm({
             setImageUrls((current) => (current.includes(imported) ? current : [...current, imported]));
         }
         // The cookbook's way at once, as every way in (lib/formRows): the rules put right what the reader got wrong.
-        if (draft.ingredients.length > 0) setIngredients(formReadyRows(draft.ingredients, guessLanguage([draft.title, ...draft.ingredients.map((row) => row.item)].join(' '))));
+        if (draft.ingredients.length > 0) setIngredients(formReadyRows(draft.ingredients));
         if (draft.servings != null) setServings(String(draft.servings));
         if (draft.prepMinutes != null) setPrepMinutes(String(draft.prepMinutes));
         if (draft.cookMinutes != null) setCookMinutes(String(draft.cookMinutes));
@@ -704,7 +704,7 @@ export default function RecipeForm({
 
                 {/* Sticks to the bottom while the form is on screen (D2 B9): on a phone the form is some 4600 px
                     long, and "Create recipe" was only at its very end, out of the thumb's reach. */}
-                <div className="sticky bottom-0 z-20 -mx-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-5 pb-[max(var(--m-s3),env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
+                <div data-bottom-bar className="sticky bottom-0 z-20 -mx-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-page px-5 pb-[max(var(--m-s3),env(safe-area-inset-bottom))] pt-3 md:mx-0 md:px-0">
                     <button
                         type="submit"
                         disabled={saving}

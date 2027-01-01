@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { publicClientMessages } from '@/i18n/clientMessages';
 import { getSiteUrl } from '@/lib/siteUrl';
+import TimerDock from '@/components/recipe/TimerDock';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VerifyBanner from "@/components/auth/VerifyBanner";
@@ -144,6 +145,8 @@ export default async function LocaleLayout({
                         {children}
                     </div>
                     <Footer />
+                    {/* Last in the tab order, over every page: a pot on the stove does not care which one is open. */}
+                    <TimerDock />
                 </NextIntlClientProvider>
             </body>
         </html>

@@ -123,7 +123,10 @@ export function convertQuantity(quantity: number, fromUnit: string, toUnit: stri
     if (!from || !to || !fromBase || !toBase) return null;
     const factor = factorBetween(from, to, units);
     if (factor === null) return null;
-    return nice((quantity * fromBase * factor) / toBase, to);
+    const exact = (quantity * fromBase * factor) / toBase;
+    const rounded = nice(exact, to);
+    // Rounded to halves a little can become a lot: a teaspoon of coriander is no half bunch. Then it stays as it is.
+    return Math.abs(rounded - exact) > exact * 0.2 ? null : rounded;
 }
 
 export interface UnitUse {

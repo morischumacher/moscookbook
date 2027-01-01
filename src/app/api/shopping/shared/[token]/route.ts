@@ -27,9 +27,15 @@ type Params = { token: string };
 /** Whether this visitor may change the list through the link. */
 const mayEdit = (list: { shareCanAdd: boolean }, user: unknown) => list.shareCanAdd && Boolean(user);
 
+/** Signed out while shopping is not "may not": a 403 made the phone throw its waiting ticks away. */
+function onlyEditors(list: { shareCanAdd: boolean }, user: unknown) {
+    if (list.shareCanAdd && !user) refuse(401, 'Unauthorized');
+    if (!mayEdit(list, user)) refuse(403, 'This link can only show the list.');
+}
+
 export const GET = route<'public', undefined, Params>({ access: 'public', label: 'Shared shopping list' }, async ({ params, user }) => {
     const list = await sharedList(params.token);
-    return NextResponse.json({ items: await itemsOf(list.id), canAdd: mayEdit(list, user) });
+    return NextResponse.json({ items: await itemsOf(list.id), canAdd: mayEdit(list, user), signedIn: Boolean(user) });
 });
 
 const patchBody = z.object({ itemId: z.number().int().positive().max(2_147_483_647), checked: z.boolean() });
@@ -38,7 +44,7 @@ export const PATCH = route<'public', typeof patchBody, Params>(
     { access: 'public', body: patchBody, label: 'Ticking a shared shopping item' },
     async ({ params, body, user }) => {
         const list = await sharedList(params.token);
-        if (!mayEdit(list, user)) refuse(403, 'This link can only show the list.');
+        onlyEditors(list, user);
         const updated = await prisma.shoppingItem.updateMany({
             where: { id: body.itemId, listId: list.id },
             data: { checked: body.checked },
@@ -59,7 +65,7 @@ export const POST = route<'public', typeof addBody, Params>(
         if (!limit.ok) refuse(429, 'Too many at once. Please wait a moment.');
 
         const list = await sharedList(params.token);
-        if (!mayEdit(list, user)) refuse(403, 'This link can only show the list.');
+        onlyEditors(list, user);
         const line = lineFromText(body.text);
         if (line) await addLines(list.id, [line]);
         return NextResponse.json({ items: await itemsOf(list.id) });

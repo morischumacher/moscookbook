@@ -3,6 +3,7 @@ import { coreName, keysFor, namesIn } from './ingredientMatch';
 import { guessLanguage, storedRows, type RecipeLanguage } from './recipeTranslation';
 import { capitalized, sectionHeading } from './ingredientParts';
 import { alternativesOf } from './ingredientShape';
+import { sameThing } from './ingredientNames';
 
 /**
  * The cookbook's ingredients, once each, in both languages.
@@ -50,6 +51,18 @@ export async function matchItem(name: string, client: Client = prisma): Promise<
         found = item.id;
     }
     return found;
+}
+
+/**
+ * The item a shopping line is — null when the card is another thing to buy
+ * (lib/ingredientNames sameThing): "Hühnerbrühe" is not the card "Brühe",
+ * though it has the name from when they were one. Such a line stands alone.
+ */
+export async function listItem(name: string, client: Client = prisma): Promise<number | null> {
+    const id = await matchItem(name, client);
+    if (id === null) return null;
+    const item = await client.ingredientItem.findUnique({ where: { id }, select: { de: true, en: true } });
+    return item && sameThing(name, item) ? id : null;
 }
 
 /** The item for a recipe's ingredient: the one it already is, or a new one in the recipe's language. */
@@ -144,7 +157,7 @@ export async function linkAllUnlinked(limit = 500): Promise<{ recipes: number; r
     // never made: "Klopapier" is no ingredient.
     const lines = await prisma.shoppingItem.findMany({ where: { itemId: null }, select: { id: true, name: true }, take: limit * 4 });
     for (const line of lines) {
-        const itemId = await matchItem(line.name);
+        const itemId = await listItem(line.name);
         if (itemId !== null) await prisma.shoppingItem.update({ where: { id: line.id }, data: { itemId } });
     }
     return { recipes: recipes.length, rows };
@@ -164,7 +177,7 @@ export async function glossaryFor(rows: { item: string }[], to: RecipeLanguage):
     });
     for (const name of names) {
         if (!name || name.startsWith('#') || glossary[name]) continue;
-        const id = await matchItem(name).catch(() => null);
+        const id = await listItem(name).catch(() => null);
         const item = id ? await prisma.ingredientItem.findUnique({ where: { id }, select: { de: true, en: true } }) : null;
         if (item?.[to]) glossary[name] = item[to];
     }

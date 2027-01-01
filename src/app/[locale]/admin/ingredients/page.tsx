@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import IngredientCatalog from '@/components/admin/IngredientCatalog';
+import { Link } from '@/i18n/routing';
 import PageHeader from '@/components/admin/PageHeader';
 import { linkAllUnlinked } from '@/lib/ingredientCatalog';
 import { pageContainer } from '@/lib/ui';
@@ -14,7 +15,11 @@ export default async function AdminIngredientsPage() {
     await linkAllUnlinked(200).catch(() => undefined);
     return (
         <main className={`${pageContainer} pb-32`}>
-            <PageHeader title={t('ingredients')} />
+            <PageHeader title={t('ingredients')}>
+                <Link href="/admin/ingredients/amounts" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+                    {t('amounts')}
+                </Link>
+            </PageHeader>
             <IngredientCatalog />
         </main>
     );

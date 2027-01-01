@@ -405,6 +405,12 @@ model Recipe {
   /// for every place it is filtered out.
   onlyMe Boolean @default(false)
 
+  /// In the trash since. Such a recipe is also a draft, so everything that
+  /// leaves drafts out leaves it out; see lib/recipeTrash.ts.
+  deletedAt    DateTime?
+  /// Whether it was a draft before it was deleted.
+  deletedDraft Boolean   @default(false)
+
   /// The public link, or null when the recipe is only for people who are
   /// logged in. Unguessable rather than a flag on the normal address: a secret
   /// URL can be handed to one person and withdrawn again without renaming the

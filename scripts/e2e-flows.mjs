@@ -187,12 +187,18 @@ await flow('Rezept löschen (Rückfrage am Ort K7)', admin.page, async () => {
     const row = rows.first();
     await row.getByRole('button', { name: 'Löschen' }).click();
     expect((await rows.count()) === before, 'one press deleted without asking');
-    await row.getByRole('button', { name: 'Löschen' }).click();
-    await page.waitForFunction(
-        ([title, n]) => [...document.querySelectorAll('li')].filter((li) => li.textContent.includes(title)).length < n,
-        [TITLE, before],
-        { timeout: 10000 }
-    );
+    // The answer waits out a double tap (InlineConfirm).
+    await row.getByRole('button', { name: 'Löschen', disabled: false }).click();
+    // Undo stands where the button was (K7); the list is without it from the next visit on.
+    expect(await visible(row.getByRole('button', { name: /^Rückgängig/ })), 'no way back right after deleting');
+    await page.goto(`${BASE}/de/admin`, { waitUntil: 'networkidle' });
+    expect((await rows.count()) === before - 1, 'a deleted recipe is still in the list');
+    // Out of the trash too, so the step can run twice.
+    await page.goto(`${BASE}/de/admin/trash`, { waitUntil: 'networkidle' });
+    const trashed = page.locator('main li', { hasText: TITLE }).first();
+    await trashed.getByRole('button', { name: 'Endgültig löschen' }).click();
+    await trashed.getByRole('button', { name: 'Endgültig löschen', disabled: false }).click();
+    await trashed.waitFor({ state: 'detached', timeout: 10000 });
 });
 
 await flow('Menü teilen (Link für Gäste, zurückziehen)', admin.page, async () => {

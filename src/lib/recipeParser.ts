@@ -109,6 +109,11 @@ export function parseIngredientLine(rawLine: string): Ingredient {
         'i'
     );
 
+    // "1 t salt", "2 T. sugar": American shorthand. Read before anything else, and written out —
+    // the case alone tells a teaspoon from a tablespoon, and names start with a capital here.
+    const short = /^(\d[\d\s.,/–-]*?)\s*([tT])\.?\s+(?:of\s+)?(\p{L}.*)$/u.exec(line);
+    if (short) return { amount: `${short[1].trim()} ${short[2] === 't' ? 'tsp' : 'tbsp'}`, item: short[3].trim() };
+
     const match = quantity.exec(line);
     if (match) {
         const [, number, unit, rest] = match;

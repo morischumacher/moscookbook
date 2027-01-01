@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import DraftOffer from '@/components/ui/DraftOffer';
+import { useLocalDraft } from '@/lib/useLocalDraft';
 import { sayable } from '@/lib/apiMessage';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
@@ -53,6 +55,22 @@ export default function CollectionForm({
     const [imageUrl, setImageUrl] = useState(initial.imageUrl);
     const [chosen, setChosen] = useState<number[]>(initial.recipeIds);
 
+    const values = useMemo(() => ({ title, slug, description, imageUrl, recipeIds: chosen }), [title, slug, description, imageUrl, chosen]);
+    // As it was opened: only what differs from that is worth keeping.
+    const [opened] = useState(() => JSON.stringify(values));
+    const draft = useLocalDraft(`moscookbook:draft:collection:${initial.id ?? 'new'}`, values, JSON.stringify(values) !== opened, initial.id === undefined ? undefined : opened);
+    const restoreDraft = () => {
+        const saved = draft.read();
+        if (saved) {
+            setTitle(saved.title ?? '');
+            setSlug(saved.slug ?? '');
+            setDescription(saved.description ?? '');
+            setImageUrl(saved.imageUrl ?? '');
+            setChosen(Array.isArray(saved.recipeIds) ? saved.recipeIds : []);
+        }
+        draft.clear();
+    };
+
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
 
@@ -88,6 +106,7 @@ export default function CollectionForm({
             // Saved: the button stays disabled while the page changes. Freed in
             // `finally`, a second press in that moment saved a copy ("…-2").
             left = true;
+            draft.saved();
             router.push(`/collections/${data.slug}`);
             router.refresh();
         } catch {
@@ -109,6 +128,7 @@ export default function CollectionForm({
                 setError(t('saveFailed'));
                 return;
             }
+            draft.saved();
             router.push('/admin/collections');
             router.refresh();
         } catch {
@@ -135,6 +155,8 @@ export default function CollectionForm({
                     {error}
                 </p>
             )}
+
+            {draft.found && <DraftOffer stale={draft.stale} onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="collection-title" className={labelClass}>{t('fieldTitle')}</label>

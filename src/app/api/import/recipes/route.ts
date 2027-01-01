@@ -1,8 +1,6 @@
 import { NextResponse, after } from 'next/server';
 import { formReadyRows } from '@/lib/formRows';
-import { guessLanguage } from '@/lib/recipeTranslation';
 import { linkRecipe } from '@/lib/ingredientCatalog';
-import { applyStandardUnits } from '@/lib/ingredientUnitsDb';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
 import { route } from '@/lib/route';
@@ -65,7 +63,7 @@ const body = z.object({
 
 export const POST = route({ access: 'admin', body, label: 'Importing recipes' }, async ({ body: { recipes } }) => {
     const existing = await prisma.recipe.findMany({
-        where: { OR: recipes.map((recipe) => ({ title: { equals: recipe.title, mode: 'insensitive' as const } })) },
+        where: { deletedAt: null, OR: recipes.map((recipe) => ({ title: { equals: recipe.title, mode: 'insensitive' as const } })) },
         select: { title: true },
     });
     const known = new Set(existing.map((row) => row.title.toLowerCase()));
@@ -96,7 +94,7 @@ export const POST = route({ access: 'admin', body, label: 'Importing recipes' },
                     servings: recipe.servings,
                     prepMinutes: recipe.prepMinutes,
                     cookMinutes: recipe.cookMinutes,
-                    ingredients: toStructuredIngredients(formReadyRows(recipe.ingredients, guessLanguage([recipe.title, ...recipe.ingredients.map((row) => row.item)].join(' ')))),
+                    ingredients: toStructuredIngredients(formReadyRows(recipe.ingredients)),
                     tags: normaliseTags(recipe.tags),
                     imageUrls: recipe.imageUrl ? [recipe.imageUrl] : [],
                 }),
@@ -106,8 +104,6 @@ export const POST = route({ access: 'admin', body, label: 'Importing recipes' },
         await linkRecipe(made.id).catch(() => 0);
         // And the names its ingredients still lack in the other language, by the AI after the answer is sent (lib/ingredientDecideDb).
         after(() => fillMissingNames(made.id).catch(() => 0));
-        // And in the cookbook's standard units where that is sure (lib/ingredientUnitsDb).
-        await applyStandardUnits(made.id).catch(() => false);
         created += 1;
     }
 

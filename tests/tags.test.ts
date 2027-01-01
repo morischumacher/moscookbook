@@ -1,21 +1,12 @@
-/** Tags, and the two diet tags suggested from the ingredients */
+/** Tags, and the two diet tags for search engines (what speaks against them: safeAmounts.test) */
 import { suite, equal } from './harness';
-import { dietFrom, normaliseTags } from '../src/lib/tags';
+import { normaliseTags } from '../src/lib/tags';
 import { buildRecipeJsonLd } from '../src/lib/recipeJsonLd';
 
 export default function tagsTests() {
     suite('tags: as they are kept');
     equal('trimmed, lower case, once', normaliseTags(['Grillen ', 'grillen', '  Sommer']), ['grillen', 'sommer']);
     equal('the diet tags in either language', normaliseTags(['Vegetarisch', 'vegan']), ['vegetarian', 'vegan']);
-
-    suite('tags: what the ingredients allow');
-    equal('meat rules both out', dietFrom(['Rinderhack', 'Zwiebeln']), []);
-    equal('fish too', dietFrom(['Lachsfilet', 'Dill']), []);
-    equal('cheese is vegetarian', dietFrom(['Spätzle', 'Bergkäse']), ['vegetarian']);
-    equal('eggs as well', dietFrom(['Mehl', 'Eier']), ['vegetarian']);
-    equal('plants alone are vegan', dietFrom(['Linsen', 'Karotten', 'Olivenöl']), ['vegetarian', 'vegan']);
-    equal('oat milk is not milk', dietFrom(['Haferflocken', 'Hafermilch']), ['vegetarian', 'vegan']);
-    equal('nothing listed, nothing offered', dietFrom([]), []);
 
     suite('tags: for search engines');
     const data = buildRecipeJsonLd({

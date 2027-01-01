@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/routing';
 import { AISLES, amountLabel, listAsText, type Aisle } from '@/lib/shopping';
 import { displayName, itemName } from '@/lib/ingredientNames';
 import type { ShoppingItemRow } from '@/lib/shoppingDb';
+import { keep, outcomeOf, sendAll, type Ticks, type TickStore } from '@/lib/pendingTicks';
 import { partsOf } from '@/lib/shoppingParts';
 import { useConfirm } from '@/components/ui/useConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
@@ -74,21 +75,32 @@ type Mode =
  */
 const pendingKey = (base: string) => `shopping-pending:${base}`;
 
-function readPending(base: string): Record<number, boolean> {
-    try {
-        return JSON.parse(localStorage.getItem(pendingKey(base)) ?? '{}') as Record<number, boolean>;
-    } catch {
-        return {};
-    }
+function tickStore(base: string): TickStore {
+    // A full or blocked store: kept here for as long as the page is open.
+    let memory: Ticks | null = null;
+    return {
+        read: () => {
+            if (memory) return { ...memory };
+            try {
+                return JSON.parse(localStorage.getItem(pendingKey(base)) ?? '{}') as Ticks;
+            } catch {
+                return {};
+            }
+        },
+        write: (ticks) => {
+            try {
+                localStorage.setItem(pendingKey(base), JSON.stringify(ticks));
+                memory = null;
+            } catch {
+                memory = ticks;
+            }
+        },
+    };
 }
 
-function writePending(base: string, pending: Record<number, boolean>) {
-    try {
-        localStorage.setItem(pendingKey(base), JSON.stringify(pending));
-    } catch {
-        // A full or blocked store: the tick is still on screen and in memory.
-    }
-}
+/** A shop's wifi that answers nothing is no signal, not a wait without end. */
+const TICK_TIMEOUT = 12_000;
+const TRY_AGAIN = 20_000;
 
 export default function ShoppingListView({ initial, mode }: { initial: ShoppingItemRow[]; mode: Mode }) {
     const t = useTranslations('Shopping');
@@ -103,6 +115,8 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const [note, setNote] = useState('');
     // Whether the link may change the list. It can change while somebody has it open.
     const [linkCanAdd, setLinkCanAdd] = useState(mode.kind === 'shared' ? mode.canAdd : true);
+    // The session can run out while the page is open: then the way back in is shown, not "may not".
+    const [signedIn, setSignedIn] = useState(mode.kind === 'shared' && mode.signedIn);
     const canEdit = mode.kind !== 'shared' || linkCanAdd;
 
     // Which list, on every call about it.
@@ -119,26 +133,22 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
     const personOf = useCallback((id: number | null) => people.find((person) => person.id === id) ?? null, [people]);
     const [who, setWho] = useState<'all' | 'nobody' | number>('all');
 
-    /** Sends one tick: 'sent', 'refused' (a link that may not tick, D3 #8) or 'offline' (to be sent later). */
+    const ticks = useMemo(() => tickStore(base), [base]);
+    // Why ticks are still only on this phone, or null: said until every one of them has arrived.
+    const [waiting, setWaiting] = useState<null | 'login' | 'offline'>(null);
+    // How often something was ticked: an answer asked for before the latest tap is older than what is on screen.
+    const taps = useRef(0);
+
     const sendTick = useCallback(
         async (id: number, checked: boolean) => {
             try {
-                const res =
-                    mode.kind !== 'shared'
-                        ? await fetch(`/api/shopping/${id}`, {
-                              method: 'PATCH',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({ checked }),
-                          })
-                        : await fetch(base, {
-                              method: 'PATCH',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({ itemId: id, checked }),
-                          });
-                // A 404 is an item somebody else removed: nothing left to send. A 403 is a link that may no
-                // longer tick – nothing to send either, but the tick did not count, and that is said (D3 #8).
-                if (res.status === 403) return 'refused' as const;
-                return res.ok || res.status === 404 ? ('sent' as const) : ('offline' as const);
+                const res = await fetch(mode.kind === 'shared' ? base : `/api/shopping/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(mode.kind === 'shared' ? { itemId: id, checked } : { checked }),
+                    signal: AbortSignal.timeout(TICK_TIMEOUT),
+                });
+                return outcomeOf(res.status);
             } catch {
                 return 'offline' as const;
             }
@@ -146,17 +156,54 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
         [base, mode.kind],
     );
 
-    /** Whatever was ticked without signal, sent now. */
-    const flush = useCallback(async () => {
-        const pending = readPending(base);
-        for (const [id, checked] of Object.entries(pending)) {
-            if ((await sendTick(Number(id), checked)) !== 'offline') delete pending[Number(id)];
+    /** Whatever is ticked and not sent yet, sent now. One at a time; a tick made meanwhile is taken along. */
+    const sending = useRef<{ again: boolean; done: Promise<void> } | null>(null);
+    const flush = useCallback((): Promise<void> => {
+        if (sending.current) {
+            sending.current.again = true;
+            return sending.current.done;
         }
-        writePending(base, pending);
-    }, [base, sendTick]);
+        const turn = { again: false, done: Promise.resolve() };
+        const run = async () => {
+            do {
+                turn.again = false;
+                const { stopped, refused } = await sendAll(ticks, sendTick);
+                setWaiting(stopped);
+                if (refused.length > 0) {
+                    const back = new Map(refused.map((tick) => [tick.id, !tick.checked]));
+                    setItems((current) => current.map((item) => (back.has(item.id) ? { ...item, checked: back.get(item.id)! } : item)));
+                    setNote(t('linkViewOnly'));
+                }
+                // No signal is no signal: tapping on does not start one attempt after the other.
+                if (stopped) break;
+            } while (turn.again);
+        };
+        sending.current = turn;
+        turn.done = run().finally(() => {
+            sending.current = null;
+        });
+        return turn.done;
+    }, [sendTick, t, ticks]);
+
+    /** A list as the server has it, with the ticks that are still on their way: they are what is true here. */
+    const show = useCallback(
+        (list: ShoppingItemRow[]) => {
+            const pending = ticks.read();
+            setItems(list.map((item) => (item.id in pending ? { ...item, checked: pending[item.id] } : item)));
+        },
+        [ticks],
+    );
+
+    // Still something on the phone: tried again by itself, not only when the browser says it is online.
+    useEffect(() => {
+        if (waiting !== 'offline') return;
+        const timer = window.setInterval(() => void flush(), TRY_AGAIN);
+        return () => window.clearInterval(timer);
+    }, [flush, waiting]);
 
     const refresh = useCallback(async () => {
         await flush();
+        const before = taps.current;
         try {
             const res = await fetch(base);
             // Taken off this list, or it was deleted, while the page was open.
@@ -166,20 +213,22 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                 return;
             }
             if (!res.ok) return;
-            const data: { items: ShoppingItemRow[]; canAdd?: boolean } = await res.json();
+            const data: { items: ShoppingItemRow[]; canAdd?: boolean; signedIn?: boolean } = await res.json();
             if (typeof data.canAdd === 'boolean') setLinkCanAdd(data.canAdd);
-            const pending = readPending(base);
-            setItems(data.items.map((item) => (item.id in pending ? { ...item, checked: pending[item.id] } : item)));
+            if (typeof data.signedIn === 'boolean') setSignedIn(data.signedIn);
+            // Ticked while this was on its way: the next refresh brings the rest.
+            if (taps.current !== before) return;
+            show(data.items);
         } catch {
             // Offline: what is on screen is the best there is.
         }
-    }, [base, flush, mode.kind, router]);
+    }, [base, flush, mode.kind, router, show]);
 
     // Ticks made offline on an earlier visit, and anything the other person
     // ticked meanwhile: on arrival, when the phone comes back online, and when
     // the page is looked at again.
     useEffect(() => {
-        const pending = readPending(base);
+        const pending = ticks.read();
         if (Object.keys(pending).length > 0) {
             setItems((current) => current.map((item) => (item.id in pending ? { ...item, checked: pending[item.id] } : item)));
         }
@@ -191,7 +240,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             window.removeEventListener('online', refresh);
             document.removeEventListener('visibilitychange', onFocus);
         };
-    }, [base, refresh]);
+    }, [refresh, ticks]);
 
     /*
      * A removed line goes, and the button that had the focus goes with it:
@@ -210,24 +259,12 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
         });
     };
 
-    const toggle = async (id: number, checked: boolean) => {
+    const toggle = (id: number, checked: boolean) => {
+        taps.current += 1;
+        // Written down before anything is sent (lib/pendingTicks).
+        keep(ticks, id, checked);
         setItems((current) => current.map((item) => (item.id === id ? { ...item, checked } : item)));
-        const pending = readPending(base);
-        const sent = await sendTick(id, checked);
-        if (sent === 'refused') {
-            setItems((current) => current.map((item) => (item.id === id ? { ...item, checked: !checked } : item)));
-            setNote(t('linkViewOnly'));
-        } else if (sent === 'sent') {
-            // A newer tick that got through replaces one still queued from
-            // offline, which would otherwise be sent later and undo it.
-            if (id in pending) {
-                delete pending[id];
-                writePending(base, pending);
-            }
-        } else {
-            writePending(base, { ...pending, [id]: checked });
-            setNote(t('offlineNote'));
-        }
+        void flush();
     };
 
     const assign = async (item: ShoppingItemRow, buyerId: number | null) => {
@@ -255,11 +292,13 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             });
             if (res.ok) {
                 const data: { items: ShoppingItemRow[] } = await res.json();
-                setItems(data.items);
+                show(data.items);
                 setText('');
             } else if (res.status === 403 && mode.kind === 'shared') {
                 setLinkCanAdd(false);
                 setNote(t('linkViewOnly'));
+            } else if (res.status === 401) {
+                setNote(t('loginAdd'));
             } else {
                 setNote(t('failed'));
             }
@@ -294,8 +333,14 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             }))
         )
             return;
+        // Which lines are ticked is the server's to say, so it has to know all of them first: a tick just taken back,
+        // and still on its way, would take its line along. What keeps it waiting is said above the list.
+        if (which === 'checked') {
+            await flush();
+            if (Object.keys(ticks.read()).length > 0) return;
+        }
         const res = await fetch(`/api/shopping?which=${which}&${listQuery}`, { method: 'DELETE' }).catch(() => null);
-        if (res?.ok) setItems(((await res.json()) as { items: ShoppingItemRow[] }).items);
+        if (res?.ok) show(((await res.json()) as { items: ShoppingItemRow[] }).items);
         else setNote(t('failed'));
     };
 
@@ -314,7 +359,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ source }),
         }).catch(() => null);
-        if (res?.ok) setItems(((await res.json()) as { items: ShoppingItemRow[] }).items);
+        if (res?.ok) show(((await res.json()) as { items: ShoppingItemRow[] }).items);
         else setNote(t('failed'));
     };
 
@@ -331,7 +376,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
         setSimplifying(false);
         if (!res?.ok) return setNote(t('failed'));
         const answer = (await res.json()) as { items: ShoppingItemRow[]; merged: number; unresolved: string[] };
-        setItems(answer.items);
+        show(answer.items);
         setNote(answer.unresolved.length > 0 ? t('simplifyOpen', { names: answer.unresolved.join(', ') }) : t('simplified', { count: answer.merged }));
     };
 
@@ -433,7 +478,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                         role="checkbox"
                         data-line={item.id}
                         aria-checked={item.checked}
-                        onClick={() => void toggle(item.id, !item.checked)}
+                        onClick={() => toggle(item.id, !item.checked)}
                         aria-label={t(item.checked ? 'untick' : 'tick', { name: item.name })}
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-lg transition-colors ${
                             item.checked ? 'border-transparent bg-ink text-page' : 'border-control'
@@ -569,7 +614,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
 
             {mode.kind === 'shared' && !canEdit && (
                 <p className="mb-4 rounded-xl bg-surface px-4 py-3 text-sm text-muted">
-                    {mode.signedIn ? (
+                    {signedIn ? (
                         t('linkViewOnly')
                     ) : (
                         <>
@@ -584,8 +629,8 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
 
             {/* Always there, empty until something is said: a status region
                 that appears together with its text is often not read out. */}
-            <p role="status" className={note ? 'mb-3 text-sm text-muted' : 'sr-only'}>
-                {note}
+            <p role="status" className={waiting || note ? 'mb-3 text-sm text-muted' : 'sr-only'}>
+                {[waiting && t(waiting === 'login' ? 'loginNote' : 'offlineNote'), note].filter(Boolean).join(' ')}
             </p>
 
             {/* With nothing on the list there is nothing to search, and a lone "…"
@@ -812,7 +857,7 @@ export default function ShoppingListView({ initial, mode }: { initial: ShoppingI
                     <AddRecipeSearch
                         listId={mode.listId}
                         onAdded={(next, title) => {
-                            setItems(next);
+                            show(next);
                             setNote(t('recipeAdded', { recipe: title }));
                         }}
                     />

@@ -31,13 +31,13 @@ export async function POST(_: Request, context: { params: Promise<{ id: string }
 
     try {
         const finished: { count: number } = await prisma.recipe.updateMany({
-            where: { id: recipeId, isDraft: true },
+            where: { id: recipeId, isDraft: true, deletedAt: null },
             data: { isDraft: false },
         });
 
         if (finished.count === 0) {
             const exists: { id: number } | null = await prisma.recipe.findUnique({
-                where: { id: recipeId },
+                where: { id: recipeId, deletedAt: null },
                 select: { id: true },
             });
 

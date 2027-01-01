@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { clock, ingredientsInStep, timersIn } from '@/lib/cookSteps';
-import type { RunningTimer } from './useCookTimers';
+import { inOrder, type RunningTimer } from '@/lib/cookTimers';
 import { buttonPrimaryLarge } from '@/lib/ui';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import { useSwipePager } from '@/components/ui/useSwipePager';
@@ -37,6 +37,7 @@ export default function CookMode({
     now,
     onStartTimer,
     onDismissTimer,
+    recipeId,
     wakeLockActive,
     onClose,
     onFinish,
@@ -54,7 +55,8 @@ export default function CookMode({
     timers: RunningTimer[];
     now: number;
     onStartTimer: (label: string, seconds: number, step: number) => void;
-    onDismissTimer: (id: number) => void;
+    onDismissTimer: (id: string) => void;
+    recipeId: number;
     wakeLockActive: boolean;
     onClose: () => void;
     /** Cooked: the ticks are cleared and cook mode closes. */
@@ -182,7 +184,7 @@ export default function CookMode({
             <p role="status" className="sr-only">
                 {timers
                     .filter((timer) => timer.done)
-                    .map((timer) => t('timerDoneSaid', { label: timer.label }))
+                    .map((timer) => `${timer.recipeId === recipeId ? '' : `${timer.title}: `}${t('timerDoneSaid', { label: timer.label })}`)
                     .join(' ')}
             </p>
 
@@ -190,7 +192,7 @@ export default function CookMode({
             {timers.length > 0 && (
                 <div className="border-b border-line bg-surface px-4 py-2">
                     <ul className="mx-auto flex max-w-3xl flex-wrap gap-2">
-                        {timers.map((timer) => (
+                        {inOrder(timers).map((timer) => (
                             <li key={timer.id}>
                                 <button
                                     type="button"
@@ -203,7 +205,9 @@ export default function CookMode({
                                 >
                                     <span aria-hidden="true">⏱</span>
                                     {timer.done ? t('timerDone') : clock((timer.endsAt - now) / 1000)}
-                                    <span className="font-sans text-xs opacity-80">{t('stepShort', { number: timer.step + 1 })}</span>
+                                    <span className="max-w-40 truncate font-sans text-xs opacity-80">
+                                        {timer.recipeId === recipeId ? t('stepShort', { number: timer.step + 1 }) : timer.title}
+                                    </span>
                                 </button>
                             </li>
                         ))}

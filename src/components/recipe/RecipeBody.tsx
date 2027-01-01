@@ -6,10 +6,9 @@ import { Link } from '@/i18n/routing';
 import { formatAmount, type StructuredIngredient } from '@/lib/ingredientParts';
 import ShareButton from '@/components/share/ShareButton';
 import AddToShopping from '@/components/shopping/AddToShopping';
-import { buttonFloating, buttonPrimarySmall } from '@/lib/ui';
+import { buttonPrimarySmall } from '@/lib/ui';
 import CookMode from './CookMode';
-import { useCookTimers } from './useCookTimers';
-import { clock } from '@/lib/cookSteps';
+import { setCookModeOpen, useCookTimers } from './useCookTimers';
 import { formatMeasured, hasMeasures, tidy, toMetric, toUS, unitOf, unitSpelling, type UnitSystem, countUnitLabel } from '@/lib/units';
 import { cookProgressKey, parseCookProgress, worthSaving } from '@/lib/cookProgress';
 import PrintSheet, { type PrintInfo } from './PrintSheet';
@@ -123,7 +122,17 @@ export default function RecipeBody({
 
     const factor = baseServings && servings ? servings / baseServings : 1;
 
-    const { timers, now, start: startTimer, dismiss: dismissTimer } = useCookTimers(`moscookbook:timers:${recipeId}`);
+    // The app's timers, this recipe's and any other's: TimerDock shows them on every page.
+    const { timers, now, start: startTimer, dismiss: dismissTimer } = useCookTimers();
+    useEffect(() => {
+        setCookModeOpen(cookMode);
+        return () => setCookModeOpen(false);
+    }, [cookMode]);
+    useEffect(() => {
+        const open = () => setCookMode(true);
+        window.addEventListener('moscookbook:cook', open);
+        return () => window.removeEventListener('moscookbook:cook', open);
+    }, []);
     const uiLocale = (locale === 'en' ? 'en' : 'de') as 'en' | 'de';
 
     /*
@@ -464,7 +473,8 @@ export default function RecipeBody({
                     onToggleIngredient={(index) => setCheckedIngredients((set) => toggle(set, index))}
                     timers={timers}
                     now={now}
-                    onStartTimer={startTimer}
+                    onStartTimer={(label, seconds, step) => startTimer(label, seconds, step, { id: recipeId, title })}
+                    recipeId={recipeId}
                     onDismissTimer={dismissTimer}
                     wakeLockActive={wakeLockActive}
                     onClose={() => setCookMode(false)}
@@ -474,20 +484,6 @@ export default function RecipeBody({
                     }}
                     onStartOver={reset}
                 />
-            )}
-
-            {/* Timers keep running when cook mode is left, and say so. */}
-            {!cookMode && timers.length > 0 && (
-                <button
-                    type="button"
-                    onClick={() => setCookMode(true)}
-                    className={`${buttonFloating} print:hidden font-mono tabular-nums`}
-                >
-                    <span aria-hidden="true">⏱</span>
-                    {timers.some((timer) => timer.done)
-                        ? t('timerDone')
-                        : clock(Math.min(...timers.map((timer) => timer.endsAt - now)) / 1000)}
-                </button>
             )}
 
             {/*

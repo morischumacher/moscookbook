@@ -10,6 +10,8 @@ import { recipeInputSchema, formatZodError, resolveImageUrls } from '@/lib/recip
 import { ingredientRows as positioned, keptTranslation, liveLinks, recipeColumns, translationRow } from '@/lib/recipeRepo';
 import { changedFields, snapshotOf } from '@/lib/revisions';
 import { keepRevisionOf } from '@/lib/revisionsDb';
+import { idFrom, refuse, route } from '@/lib/route';
+import { purgeRecipe, trashRecipe } from '@/lib/recipeTrashDb';
 import { positiveIntId } from '@/lib/routeParams';
 import { failed } from '@/lib/reportServerError';
 import { versionOf } from '@/lib/recipeVersion';
@@ -85,7 +87,7 @@ export async function PUT(
                 ? prisma.image.findMany({ where: { recipeId }, orderBy: { position: 'asc' }, select: { url: true } })
                 : [],
             prisma.recipe.findUnique({
-                where: { id: recipeId },
+                where: { id: recipeId, deletedAt: null },
                 select: {
                     title: true, slug: true, description: true, category: true, nationality: true,
                     instructions: true, tips: true, servings: true, prepMinutes: true, cookMinutes: true, tags: true,
@@ -94,6 +96,9 @@ export async function PUT(
             }),
             sentTranslation === undefined ? keptTranslation(recipeId) : null,
         ]);
+
+        // Never there, or in the trash since the form was opened: nothing is written into what is about to go.
+        if (!before) return NextResponse.json({ message: 'Recipe not found' }, { status: 404 });
 
         // Which files this edit is about to stop pointing at. Read before the
         // write, because after it there is nothing left to ask. Deleting a
@@ -216,61 +221,10 @@ export async function PUT(
     }
 }
 
-export async function DELETE(
-    req: NextRequest,
-    context: { params: Promise<{ id: string }> }
-) {
-    const auth = await requireAdmin();
-    if ('response' in auth) return auth.response;
-
-    try {
-        const { id } = await context.params;
-        const recipeId = parseRecipeId(id);
-
-        if (recipeId === null) {
-            return NextResponse.json({ message: 'Invalid recipe ID' }, { status: 400 });
-        }
-
-        // The URLs are read before the row goes, because afterwards there is
-        // nothing left to read them from. Rows first, files second: a delete
-        // that removed the files and then failed on the row would leave a
-        // recipe pointing at pictures that no longer exist, which is worse
-        // than a file nobody is pointing at.
-        const doomed: {
-            images: { url: string }[];
-            cookEntries: { photos: { url: string }[] }[];
-        } | null = await prisma.recipe.findUnique({
-            where: { id: recipeId },
-            select: {
-                images: { select: { url: true } },
-                cookEntries: { select: { photos: { select: { url: true } } } },
-            },
-        });
-
-        // Images, cooking entries with their photographs, ratings and
-        // favourites all cascade on delete in the schema, so removing the
-        // recipe is enough for the rows.
-        await prisma.recipe.delete({ where: { id: recipeId } });
-
-        if (doomed) {
-            await deleteBlobs([
-                ...doomed.images.map((image) => image.url),
-                ...doomed.cookEntries.flatMap((entry) =>
-                    entry.photos.map((photo) => photo.url)
-                ),
-            ]);
-        }
-
-        // One fewer recipe, and possibly one fewer category.
-        forgetCollectionFacets();
-
-        return NextResponse.json({ success: true }, { status: 200 });
-    } catch (error) {
-        if (isPrismaError(error, 'P2025')) {
-            return NextResponse.json({ message: 'Recipe not found' }, { status: 404 });
-        }
-
-        failed('Delete recipe error:', error);
-        return NextResponse.json({ message: 'Internal server error' }, { status: 500 });
-    }
-}
+/** Into the trash; `?forever=1` from the trash for good (lib/recipeTrash). */
+export const DELETE = route<'admin', undefined, { id: string }>({ access: 'admin', label: 'Deleting a recipe' }, async ({ req, params }) => {
+    const id = idFrom(params.id, 'recipe ID');
+    const forever = new URL(req.url).searchParams.get('forever') === '1';
+    if (!(await (forever ? purgeRecipe(id) : trashRecipe(id)))) refuse(404, 'Recipe not found');
+    return NextResponse.json({ success: true });
+});

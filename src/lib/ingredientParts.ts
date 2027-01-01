@@ -38,6 +38,8 @@ export interface StructuredIngredient extends AmountParts {
 export function capitalized(name: string): string {
     // Spaces as they are left between fields: "Knoblauch ,  gehackt" → "Knoblauch, gehackt".
     const trimmed = name.replace(/\s+/g, ' ').replace(/\s+([,)])/g, '$1').replace(/\(\s+/g, '(').trim();
+    // A lone "t" left in a name is a teaspoon; as "T" it would be a tablespoon.
+    if (/^t\.?\s/.test(trimmed)) return trimmed;
     return trimmed ? trimmed.charAt(0).toLocaleUpperCase('de') + trimmed.slice(1) : trimmed;
 }
 

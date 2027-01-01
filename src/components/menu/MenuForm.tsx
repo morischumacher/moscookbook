@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import DraftOffer from '@/components/ui/DraftOffer';
+import { useLocalDraft } from '@/lib/useLocalDraft';
 import { moved, useDragReorder } from '@/components/ui/useDragReorder';
 import { sayable } from '@/lib/apiMessage';
 import { useLocale, useTranslations } from 'next-intl';
@@ -8,7 +10,7 @@ import { useRouter } from '@/i18n/routing';
 import InlineConfirm from '@/components/ui/InlineConfirm';
 import { BusyLabel } from '@/components/ui/Busy';
 import { buttonPrimary, buttonSecondary } from '@/lib/ui';
-import { COURSE_PRESETS, MENU_STYLES, type MenuStyle } from '@/lib/menu';
+import { COURSE_PRESETS, MENU_STYLES, namedCourses, type MenuStyle } from '@/lib/menu';
 import { useFieldCheck } from '@/components/ui/useFieldCheck';
 
 interface Dish {
@@ -58,6 +60,15 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             ? initial
             : { ...initial, courses: COURSE_PRESETS[initial.style][locale].map((name) => ({ name, dishes: [emptyDish()] })) }
     );
+    // As it was opened: only what differs from that is worth keeping (a new menu starts with its courses already there).
+    const [opened] = useState(() => JSON.stringify(menu));
+    const draft = useLocalDraft(`moscookbook:draft:menu:${initial.id ?? 'new'}`, menu, JSON.stringify(menu) !== opened, initial.id === undefined ? undefined : opened);
+    const restoreDraft = () => {
+        const saved = draft.read();
+        // Unreadable, or from an older form: the offer goes either way.
+        if (saved && Array.isArray(saved.courses)) setMenu({ ...menu, ...saved, id: initial.id });
+        draft.clear();
+    };
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
 
@@ -95,7 +106,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                     guests: menu.guests,
                     style: menu.style,
                     intro: menu.intro,
-                    courses: menu.courses.filter((course) => course.name.trim()),
+                    courses: namedCourses(menu.courses, (number) => t('courseNumber', { number })),
                 }),
             });
             const data = await res.json().catch(() => null);
@@ -106,6 +117,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             // Saved: the button stays disabled while the page changes. Freed in
             // `finally`, a second press in that moment saved a copy ("…-2").
             left = true;
+            draft.saved();
             router.push(`/menus/${data.slug}`);
             router.refresh();
         } catch {
@@ -127,6 +139,7 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             setBusy(false);
             return;
         }
+        draft.saved();
         router.push('/menus');
         router.refresh();
     };
@@ -140,6 +153,8 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
             className="flex flex-col gap-8"
         >
             {error && <p role="alert" className="border-t-2 border-danger py-3 text-sm text-danger">{error}</p>}
+
+            {draft.found && <DraftOffer stale={draft.stale} onRestore={restoreDraft} onDiscard={draft.clear} />}
 
             <div>
                 <label htmlFor="menu-title" className={label}>{t('fieldTitle')}</label>
@@ -210,6 +225,8 @@ export default function MenuForm({ initial, recipes }: { initial: MenuDraft; rec
                                     <input
                                         value={course.name}
                                         maxLength={60}
+                                        // What it is called when nothing is written here — said before saving, not found out after.
+                                        placeholder={t('courseNumber', { number: courseIndex + 1 })}
                                         onChange={(event) => setCourse(courseIndex, { ...course, name: event.target.value })}
                                         className={`${field} font-bold`}
                                     />

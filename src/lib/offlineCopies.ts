@@ -59,6 +59,8 @@ export function forgetLocalData(): void {
             // Blocked storage: nothing was kept there either.
         }
     }
+    // What holds a copy in memory — the running timers — lets go of it too (components/recipe/useCookTimers).
+    window.dispatchEvent(new Event('moscookbook:forgotten'));
 }
 
 function safeStorage(kind: 'local' | 'session'): Storage | null {

@@ -132,7 +132,7 @@ export async function giveName(itemId: number, language: 'de' | 'en', wanted: st
         if (complementary(item, other)) {
             // The one more recipes use stays; it ends with both names.
             const [into, from] = (await prisma.ingredient.count({ where: { itemId } })) >= (await prisma.ingredient.count({ where: { itemId: other.id } })) ? [itemId, other.id] : [other.id, itemId];
-            await merge(into, [from], editedBy);
+            await merge(into, [from], editedBy, editedBy !== null);
             return 'merged';
         }
         await addAiDoubles([[itemId, other.id]]);
@@ -205,7 +205,7 @@ export async function ingredientTodo(): Promise<number> {
  * rows are renamed to it (not the method); the aisle and units only the
  * others knew come along.
  */
-export async function merge(into: number, from: number[], editedBy: string | null): Promise<{ merged: number; recipes: number }> {
+export async function merge(into: number, from: number[], editedBy: string | null, renameRows = true): Promise<{ merged: number; recipes: number }> {
     const select = { de: true, en: true, aliases: true, enAliases: true, buyMeasure: true, factors: true, aisle: true, unit: true, moreUnits: true } as const;
     const kept = await prisma.ingredientItem.findUnique({ where: { id: into }, select });
     const gone = await prisma.ingredientItem.findMany({ where: { id: { in: from } }, select });
@@ -214,7 +214,8 @@ export async function merge(into: number, from: number[], editedBy: string | nul
     const en = capitalized(kept.en || gone.find((item) => item.en)?.en || '');
 
     // Renamed before the rows move, while they can still be told apart.
-    const recipes = await rewriteRows(
+    // Not when the app made the two cards one by itself: the recipes keep their words, the card knows both names.
+    const recipes = !renameRows ? 0 : await rewriteRows(
         from,
         (row, language) => {
             if (row.itemId === null || !from.includes(row.itemId)) return null;

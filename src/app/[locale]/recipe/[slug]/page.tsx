@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
 import { after } from 'next/server';
-import { ensureConvention } from '@/lib/ingredientConventionDb';
-import { ensureVoice } from '@/lib/recipeVoiceDb';
-import { ensureUnitsInLine } from '@/lib/ingredientUnitsDb';
 import { ensureCatalogTidy, ensureTranslationPairs } from '@/lib/ingredientDecideDb';
-import { ensureDescriptionsTidy } from '@/lib/descriptionTidyDb';
-import { ensureLoneUnitsCleared } from '@/lib/loneUnitsDb';
 import { failed } from '@/lib/reportServerError';
 import { cache } from 'react';
 import { notFound, redirect } from 'next/navigation';
@@ -30,7 +25,7 @@ import { APP_NAME } from '@/lib/brand';
 // wait: an aggregate cannot ride inside the include (see RecipeRow.rating).
 const loadRecipe = cache(async (slug: string): Promise<RecipeRow | null> => {
     const [row, rating] = await Promise.all([
-        prisma.recipe.findUnique({ where: { slug }, include: recipeInclude }),
+        prisma.recipe.findUnique({ where: { slug, deletedAt: null }, include: recipeInclude }),
         loadRatingSummary({ slug }),
     ]);
     return row && { ...row, rating };
@@ -106,28 +101,13 @@ export default async function RecipePage({
 }: {
     params: Promise<{ slug: string; locale: string }>;
 }) {
-    // Once after a deploy: every recipe written the cookbook's way (lib/ingredientConventionDb).
+    // The ingredient list only: unused leftovers out once a day, and the cards of a recipe's two languages
+    // made one (lib/ingredientDecideDb). No recipe is ever rewritten by itself.
     after(() =>
-        ensureConvention()
-            .catch((error) => failed('ingredient convention', error))
-            // And the German method and tips in the du voice (lib/recipeVoiceDb).
-            .then(() => ensureVoice())
-            .catch((error) => failed('recipe voice', error))
-            // And every recipe in its ingredients' standard units where that is sure (lib/ingredientUnitsDb).
-            .then(() => ensureUnitsInLine())
-            .catch((error) => failed('standard units', error))
-            // And, once a day, unused leftovers out of the ingredient list (lib/ingredientDecideDb).
-            .then(() => ensureCatalogTidy())
+        ensureCatalogTidy()
             .catch((error) => failed('ingredient tidy-up', error))
-            // And imported descriptions that were a whole social caption, tidied (lib/descriptionTidyDb).
-            .then(() => ensureDescriptionsTidy())
-            .catch((error) => failed('description tidy-up', error))
-            // And the cards of a recipe's two languages made one (lib/ingredientDecideDb).
             .then(() => ensureTranslationPairs())
             .catch((error) => failed('translation pairs', error))
-            // And a translation's lone units ("tbsp") beside an amount migration 0067 emptied (lib/loneUnitsDb).
-            .then(() => ensureLoneUnitsCleared())
-            .catch((error) => failed('lone units', error))
     );
     const { slug, locale } = await params;
 

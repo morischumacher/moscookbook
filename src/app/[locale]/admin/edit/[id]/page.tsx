@@ -46,7 +46,7 @@ export default async function EditRecipePage({
     if (recipeId === null) notFound();
 
     const recipe: EditableRecipe | null = await prisma.recipe.findUnique({
-        where: { id: recipeId },
+        where: { id: recipeId, deletedAt: null },
         include: {
             images: { orderBy: { position: 'asc' } },
             ingredients: { orderBy: { position: 'asc' } },

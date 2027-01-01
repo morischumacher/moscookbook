@@ -51,6 +51,8 @@ async function main() {
     await mkdir(path.join(directory, 'images'), { recursive: true });
 
     const recipes = await prisma.recipe.findMany({
+        // Not what is in the trash: a restored backup is the cookbook, not what was thrown out of it.
+        where: { deletedAt: null },
         orderBy: { createdAt: 'asc' },
         select: {
             title: true, slug: true, description: true, instructions: true, tips: true,
@@ -89,7 +91,7 @@ async function main() {
         select: {
             title: true, slug: true, body: true, imageUrl: true,
             publishedAt: true, isPublic: true, createdAt: true,
-            recipes: { orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
+            recipes: { where: { recipe: { deletedAt: null } }, orderBy: { position: 'asc' }, select: { recipe: { select: { slug: true } } } },
             collections: { orderBy: { position: 'asc' }, select: { collection: { select: { slug: true } } } },
             author: { select: { name: true } },
         },
@@ -99,6 +101,7 @@ async function main() {
     // kind of line that is written once and missed by the person who wrote it.
     // The pictures come with it, in the order they were arranged.
     const cookEntries = await prisma.cookEntry.findMany({
+        where: { recipe: { deletedAt: null } },
         orderBy: { cookedAt: 'asc' },
         select: {
             cookedAt: true, note: true,
@@ -115,6 +118,7 @@ async function main() {
         select: {
             title: true, slug: true, description: true, imageUrl: true, isPublic: true, createdAt: true,
             recipes: {
+                where: { recipe: { deletedAt: null } },
                 orderBy: { position: 'asc' },
                 select: { recipe: { select: { slug: true } } },
             },
