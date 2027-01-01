@@ -1,5 +1,6 @@
 'use client';
 
+import { useScrollLock } from '@/components/ui/useScrollLock';
 import { useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -80,6 +81,9 @@ export default function Lightbox({
         },
     });
 
+    // On a phone a full-screen picture that scrolls the article underneath is a picture that jumps.
+    useScrollLock(isOpen);
+
     // Once per opening, not per picture: this ran again on every "next",
     // which put the focus back on the close button each time and remembered
     // a button inside the dialog as what had opened it.
@@ -90,13 +94,7 @@ export default function Lightbox({
         const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         closeButton.current?.focus();
 
-        // The page behind must not scroll: on a phone a full-screen picture
-        // that scrolls the article underneath is a picture that jumps.
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-
         return () => {
-            document.body.style.overflow = previousOverflow;
             if (opener?.isConnected && !opener.closest('[role="dialog"]')) opener.focus();
         };
     }, [isOpen]);

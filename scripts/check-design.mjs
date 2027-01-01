@@ -110,6 +110,10 @@ for (const file of walk('src')) {
         if (/(?:max-h|h|min-h)-\[\d+vh\]/.test(line)) {
             problems.push(`${where}  a height in vh\n    Use dvh ([85dvh]): on a phone vh reaches under the browser's toolbar.`);
         }
+        // The page behind a dialog: `overflow` on <body> holds nothing, because <html> has one of its own (globals.css).
+        if (/\.style\.overflow\s*=/.test(line) && !file.endsWith('useScrollLock.ts')) {
+            problems.push(`${where}  a scroll lock of its own\n    Use useScrollLock from src/components/ui/useScrollLock.ts: on <body> it does nothing.`);
+        }
         // A date or time written by the browser's own clock: the server writes it in UTC, the browser in
         // German time, and the page fails to hydrate (React #418, work #56). lib/formatDate writes both alike.
         if (/\.toLocale(?:String|DateString|TimeString)\(/.test(line) && !/^\s*(?:\/\/|\*)/.test(line) && !/timeZone:/.test(line) && !file.endsWith(join('lib', 'formatDate.ts'))) {

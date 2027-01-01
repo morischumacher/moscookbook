@@ -141,7 +141,7 @@
     "screenMayDim": "The screen may turn off – tap now and then, or set a longer auto-lock.",
     "stepOf": "Step {number} of {total}",
     "stepDone": "done",
-    "startTimer": "{label}",
+    "startTimer": "Start timer",
     "timersRunning": "Running timers",
     "timerOpen": "{title}: timer for {label} – to the recipe",
     "timerDone": "Done!",
@@ -168,7 +168,9 @@
     "cookView": "View",
     "edit": "Edit",
     "translationStillCurrent": "Still current",
-    "backToList": "Recipes"
+    "backToList": "Recipes",
+    "timerStopShort": "Stop",
+    "timerOk": "OK"
   },
   "Rating": {
     "summary": "{count, plural, =0 {Not rated yet} one {# person rated this {average}} other {# people rated this {average}}}",

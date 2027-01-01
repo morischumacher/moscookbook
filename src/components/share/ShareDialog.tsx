@@ -1,5 +1,6 @@
 'use client';
 
+import { useScrollLock } from '@/components/ui/useScrollLock';
 import { useRef, useState } from 'react';
 import { useDialogFocus } from '@/components/ui/useDialogFocus';
 import { useTranslations } from 'next-intl';
@@ -95,6 +96,7 @@ export default function ShareDialog({
 
     // In, trapped, Escape out, and back to the Share button afterwards.
     useDialogFocus(card, onClose, firstRow);
+    useScrollLock();
 
     /** The endpoints, per kind. Spelled out so each is greppable. */
     const endpoints = {

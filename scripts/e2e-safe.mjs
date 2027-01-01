@@ -137,6 +137,68 @@ await flow('Timer klingelt auf jeder Seite', async (page, context) => {
     }
 });
 
+await flow('Kochmodus: die Seite dahinter steht still, der Timer sagt, was er ist', async (page, context) => {
+    const steps = Array.from({ length: 14 }, (_, n) => `${n + 1}. Schritt ${n + 1}: noch einmal gut umrühren.`);
+    const text = ['1. Zugedeckt 30 Minuten schmoren.', ...steps.slice(1)].join('\n');
+    const stew = await made(context, 'Prüfschmortopf', 'pruefschmortopf', text);
+    try {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto(`${BASE}/de/recipe/pruefschmortopf`);
+        const y = () => page.evaluate(() => scrollY);
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+        // A finger, event by event: the lock has to hold against a touch and not only against a wheel.
+        const drag = async (distance) => {
+            const touch = (type, at) =>
+                cdp.send('Input.dispatchTouchEvent', {
+                    type,
+                    touchPoints: type === 'touchEnd' ? [] : [{ x: 190, y: at }],
+                });
+            await touch('touchStart', 600);
+            for (let n = 1; n <= 10; n += 1) await touch('touchMove', 600 + (distance * n) / 10);
+            await touch('touchEnd');
+            await page.waitForTimeout(400);
+        };
+        await page.waitForLoadState('networkidle');
+        await drag(-300);
+        expect((await y()) > 100, 'the page does not scroll at all: this would prove nothing');
+        await page.getByRole('button', { name: 'Kochmodus starten' }).click();
+        await page.getByRole('button', { name: 'Schritt für Schritt' }).click();
+        const before = await y();
+        await drag(-400);
+        await page.mouse.move(190, 500);
+        await page.mouse.wheel(0, 500);
+        await page.waitForTimeout(300);
+        expect((await y()) === before, `the recipe scrolls behind cook mode: ${before} → ${await y()}`);
+
+        const start = page.getByRole('button', { name: /Timer starten.*30 Minuten/ });
+        const at = await start.boundingBox();
+        await start.click();
+        const stop = page.getByRole('button', { name: 'Timer für 30 Minuten stoppen' });
+        const box = await stop.boundingBox();
+        expect(Math.abs(box.y - at.y) <= 2, `starting a timer moves the page (${at.y} → ${box.y})`);
+        // A second tap where the first one was: it must not throw the timer away.
+        await page.mouse.click(at.x + 20, at.y + at.height / 2);
+        expect(await visible(stop), 'a second tap stops the timer');
+        await page.getByRole('button', { name: /Erledigt, weiter/ }).click();
+        expect(await visible(stop), 'on the next step the timer is out of sight');
+        await stop.click();
+
+        await page.getByRole('button', { name: 'Abhaken' }).click();
+        const list = page.getByRole('dialog').locator('main');
+        await drag(-400);
+        expect((await list.evaluate((node) => node.scrollTop)) > 100, 'the list in cook mode does not scroll any more');
+        expect((await y()) === before, 'the recipe scrolls behind the list');
+        await page.getByRole('button', { name: 'Kochmodus beenden' }).first().click();
+        await page.waitForTimeout(300);
+        const back = await y();
+        await drag(-200);
+        expect((await y()) > back, 'the page stays locked after cook mode');
+    } finally {
+        await gone(context, stew.id);
+    }
+});
+
 await flow('Timer: im Schlaf abgelaufen, klingelt beim Aufwachen einmal', async (page) => {
     await page.addInitScript(() => {
         window.__notes = 0;
