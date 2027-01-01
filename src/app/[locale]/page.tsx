@@ -13,11 +13,11 @@ import prisma from '@/lib/prisma';
 import { collectionFacets } from '@/lib/collectionFacets';
 import { getCurrentUser } from '@/lib/auth';
 import { buildTsQuery } from '@/lib/searchText';
-import { parseIngredientQuery, variantsOf } from '@/lib/ingredientSearch';
+import { parseIngredientQuery } from '@/lib/ingredientSearch';
 import { buttonSecondary } from '@/lib/ui';
 import { asChapter, byChapter } from '@/lib/chapters';
 import { NEWEST, NEWEST_FROM, listOrder } from '@/lib/recipeList';
-import { rankedSearch } from '@/lib/recipeSearchDb';
+import { rankedSearch, recipesWithAll } from '@/lib/recipeSearchDb';
 import { askedWords, searchReason, type Reason } from '@/lib/searchReason';
 import { formatMinutes } from '@/lib/amount';
 import { formatDate } from '@/lib/formatDate';
@@ -173,10 +173,12 @@ export default async function HomePage({
     // admin's "only me" recipes are theirs alone (lib/recipeVisibility).
     const user = await getCurrentUser();
     const admin = Boolean(user?.admin);
-    const [ranked, matchingPosts, quickIds] = await Promise.all([
+    const wanted = parseIngredientQuery(have);
+    const [ranked, matchingPosts, quickIds, havingAll] = await Promise.all([
         tsquery !== null ? rankedSearch(asked, admin) : null,
         tsquery !== null ? postsMatching(tsquery) : 0,
         quick ? quickRecipeIds(admin) : null,
+        wanted.length > 0 ? recipesWithAll(wanted, admin) : null,
     ]);
     const isLoggedIn = user !== null;
 
@@ -198,49 +200,25 @@ export default async function HomePage({
         where.id = { in: earlyFavorites.map((favorite) => favorite.recipeId) };
     }
 
-    /**
-     * "What can I make with what is in the house."
-     *
-     * Every named ingredient has to be present, not any of them: the question
-     * is whether a recipe can be cooked tonight, and "you have half of it" is
-     * not an answer. That makes it one `AND` per word rather than a ranked
-     * query — and it runs against the structured Ingredient rows, whose `name`
-     * column is indexed and already has the quantity stripped off.
+    /*
+     * "What can I make with what is in the house": every named ingredient has to be present, because the question is
+     * whether a recipe can be cooked tonight, and "you have half of it" is not an answer.
      */
-    const wanted = parseIngredientQuery(have);
-
-    if (wanted.length > 0) {
-        where.AND = wanted.map((word) => ({
-            ingredients: {
-                some: {
-                    // One word, several spellings: what was typed, its singular,
-                    // and the ae/oe/ue form. `contains` does the rest, so
-                    // "zwiebel" finds "rote Zwiebeln".
-                    OR: variantsOf(word).map((form) => ({
-                        name: { contains: form, mode: 'insensitive' as const },
-                    })),
-                },
-            },
-        }));
-    }
+    const only = (ids: number[]) => {
+        const allowed = new Set(ids);
+        where.id = { in: where.id ? where.id.in.filter((id) => allowed.has(id)) : ids };
+    };
+    if (havingAll) only(havingAll);
 
     let rankById: Map<number, number> | null = null;
 
     // Half an hour or less, all in: a sum of two columns, which the query
     // builder cannot say, so it narrows by id like the search does.
-    if (quickIds) {
-        const allowed = new Set(quickIds);
-        where.id = where.id ? { in: where.id.in.filter((id) => allowed.has(id)) } : { in: quickIds };
-    }
+    if (quickIds) only(quickIds);
 
     if (ranked) {
         rankById = new Map(ranked.map((id, index) => [id, index]));
-
-        // Favourites may already have narrowed this; a search on top of it
-        // narrows further rather than replacing it.
-        where.id = where.id
-            ? { in: where.id.in.filter((id) => rankById?.has(id)) }
-            : { in: ranked };
+        only(ranked);
     }
 
     /*
@@ -330,7 +308,9 @@ export default async function HomePage({
      */
     const sections: IndexSection[] = [];
     const count = t('resultCount', { count: rows.length });
-    if (rankById && order === null) {
+    if (rows.length === 0) {
+        // None: the page says so, and how to get out.
+    } else if (rankById && order === null) {
         const rank = rankById;
         sections.push({ key: 'results', title: count, recipes: [...ids].sort((a, b) => (rank.get(a) ?? 0) - (rank.get(b) ?? 0)) });
     } else if (order === 'rating') {
@@ -338,7 +318,7 @@ export default async function HomePage({
         sections.push({ key: 'rating', title: t('sortRating'), recipes: [...ids].sort((a, b) => (average.get(b) ?? 0) - (average.get(a) ?? 0)) });
     } else if (order === 'recent') {
         sections.push({ key: 'recent', title: t('sortRecent'), recipes: ids });
-    } else if (rows.length > 0) {
+    } else {
         if (!filtered && rows.length >= NEWEST_FROM) {
             sections.push({ key: 'newest', title: t('newest'), recipes: ids.slice(0, NEWEST) });
         }

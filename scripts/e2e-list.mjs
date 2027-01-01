@@ -51,6 +51,7 @@ const RECIPES = [
     ['Liste Kokossuppe', ['Main', 'Soup'], 25, ['Kokosmilch', 'Hähnchenkeulen'], { cuisines: ['Thai'] }],
     ['Liste Eiernudeln', ['Main'], 20, ['Eiernudeln'], {}],
     ['Liste Topfgericht', ['Main'], 90, ['Linsen'], { instructions: '1. Alles in einen Topf geben.' }],
+    ['Liste Kirschtomaten mit Reis', ['Side'], 15, ['Kirschtomaten', 'Olivenöl', 'Eiernudeln'], {}],
     ['Liste Avocadobrot', ['Breakfast'], 10, ['Avocado'], {}],
     ['Liste Ohne Kategorie', [], null, ['Wasser'], {}],
     ['Liste Nur Ann', ['Soup'], 10, ['Geheimzutat'], { onlyMe: true }],
@@ -169,11 +170,25 @@ await step('a search says why', async () => {
     await only('aprikose', 'Liste Marillenknödel', '');
     // "Topfen" and "Topf" are one word to the German stemmer.
     await only('quark', 'Liste Marillenknödel', 'darin: Topfen');
+    // And asked for by that name, the pot stays out of it.
+    await only('topfen', 'Liste Marillenknödel', 'darin: Topfen');
+    await only('knödel', 'Liste Marillenknödel', '');
+    await only('tomaten', 'Liste Kirschtomaten', '');
+    // "mit" is in no index: a title typed as it stands has to find its recipe.
+    await only('kirschtomaten mit reis', 'Liste Kirschtomaten mit Reis', '');
     await only('huhn', 'Liste Kokossuppe', 'darin: Hähnchenkeulen');
     await only('ei', 'Liste Marillenknödel', 'darin: Eier');
     await only('thailändisch', 'Liste Kokossuppe', 'Thailändisch');
     await only('vegetarisch', 'Liste Marillenknödel', 'Vegetarisch');
     await only('linsen', 'Liste Topfgericht', 'darin: Linsen');
+    const both = (await rowsFor(page, 'have=' + encodeURIComponent('Ei, Topfen'))).filter((row) =>
+        row.startsWith('Liste')
+    );
+    expect(both.length === 1 && /Marillen/.test(both[0]), `"Ei, Topfen": ${both.join(' / ')}`);
+    expect(
+        (await rowsFor(page, 'have=geheimzutat,')).length === 0,
+        'the list of ingredients shows a member what is not theirs'
+    );
     expect((await rowsFor(page, 'search=geheimzutat')).length === 0, 'a member finds what is not theirs');
 });
 
@@ -191,6 +206,26 @@ await step('typing keeps the field, and the answer is in sight', async () => {
     await field.fill('kokosmilchxx');
     await page.getByText('Keine Rezepte gefunden.').last().waitFor();
     expect(await field.evaluate((node) => node === document.activeElement), 'the field lost the keyboard');
+});
+
+await step('nothing found says so, and every way out is one', async () => {
+    const { page } = member;
+    const field = page.getByRole('searchbox');
+    const empty = async () => {
+        await page.waitForURL(/\/de$/);
+        await page.waitForTimeout(600); // longer than the field waits before it writes
+        expect(/\/de$/.test(page.url()) && (await field.inputValue()) === '', `the search is back: ${page.url()}`);
+    };
+    for (const query of ['search=qqqq', 'search=qqqq&sort=recent', 'search=qqqq&sort=rating', 'have=qqqq,rrrr']) {
+        await open(page, `/de?${query}`);
+        expect(!/0 Rezepte/.test(await page.locator('main').innerText()), `${query}: a heading over nothing`);
+        await page.getByRole('link', { name: /zurücksetzen/ }).click();
+        await empty();
+    }
+    await field.pressSequentially('huhn', { delay: 30 });
+    await page.waitForURL(/search=huhn/);
+    await page.locator('nav a[href="/de"]').first().click();
+    await empty();
 });
 
 await step('three filters in sight, the others one tap away', async () => {
@@ -232,6 +267,15 @@ await step('three filters in sight, the others one tap away', async () => {
     expect(
         !(await page.locator('main button:text-is("›")').first().isVisible()),
         'an arrow is still shown over the rows'
+    );
+    await page.getByRole('button', { name: /^Hauptgericht/ }).click();
+    await page.waitForURL(/category=/);
+    await page.getByRole('button', { name: /^Hauptgericht/ }).click();
+    await page.waitForURL((url) => !url.searchParams.has('category'));
+    await page.waitForTimeout(300);
+    expect(
+        await page.getByRole('button', { name: /^Hauptgericht/ }).isVisible(),
+        'the last filter off shuts the filters'
     );
     const sorts = await page.getByLabel('Sortieren').locator('option').allTextContents();
     expect(!sorts.some((one) => /Meistgelesen|Lange nicht/.test(one)), sorts.join());
@@ -276,6 +320,22 @@ await step('"← Rezepte" goes back to the row', async () => {
     await row.waitFor();
     await page.waitForTimeout(300);
     expect((await page.evaluate(() => scrollY)) === 0, 'the start opens in the middle');
+});
+
+await step('on a tablet held upright the menu leaves the name alone', async () => {
+    const { page } = admin;
+    for (const width of [768, 1024]) {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, '/de');
+        const clash = await page.evaluate(() => {
+            const boxes = [...document.querySelectorAll('nav a, nav button')]
+                .map((node) => node.getBoundingClientRect())
+                .filter((box) => box.width > 0 && box.top < 64);
+            return boxes.some((a, n) => boxes.slice(n + 1).some((b) => a.left < b.right - 1 && b.left < a.right - 1));
+        });
+        expect(!clash, `the header overlaps at ${width}`);
+    }
+    await page.setViewportSize(PHONE);
 });
 
 await step('on a laptop the recipe under the pointer, or the keyboard, stands beside the list', async () => {

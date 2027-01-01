@@ -132,13 +132,13 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         sections. Hidden once they are visible, since a marked
                         link says the same thing better. */}
                     {currentLabel && (
-                        <span className="truncate font-mono font-normal text-xs uppercase tracking-widest text-faint md:hidden">
+                        <span className="truncate font-mono font-normal text-xs uppercase tracking-widest text-faint lg:hidden">
                             {currentLabel}
                         </span>
                     )}
                 </div>
 
-                <div className="hidden items-center gap-7 md:flex">
+                <div className="hidden items-center gap-7 lg:flex">
                     {!user ? (
                         <Link href="/login" className="text-sm text-ink hover:opacity-60">
                             {t('login')}
@@ -185,7 +185,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                 <button
                     ref={toggleRef}
                     type="button"
-                    className="relative -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded md:hidden"
+                    className="relative -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded lg:hidden"
                     onClick={() => setIsOpen(!isOpen)}
                     aria-label={isOpen ? t('closeMenu') : t('toggleMenu')}
                     aria-expanded={isOpen}
@@ -221,7 +221,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         onClick={close}
                         data-state={menu.state}
                         tabIndex={isOpen ? undefined : -1}
-                        className={`fade-layer fixed inset-0 top-[calc(var(--m-target)+var(--m-s4)+var(--m-hair))] z-40 bg-page/80 backdrop-blur-sm md:hidden ${isOpen ? '' : 'pointer-events-none'}`}
+                        className={`fade-layer fixed inset-0 top-[calc(var(--m-target)+var(--m-s4)+var(--m-hair))] z-40 bg-page/80 backdrop-blur-sm lg:hidden ${isOpen ? '' : 'pointer-events-none'}`}
                     />
 
                     {/* Drops from under the bar and goes back up into it. While
@@ -230,7 +230,7 @@ export default function MobileNavbar({ user, profile, otherLocale, invitations =
                         id="mobile-menu"
                         data-state={menu.state}
                         inert={!isOpen}
-                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-5 py-4 md:hidden"
+                        className="drop-panel absolute left-0 top-full z-50 flex w-full flex-col items-start border-b border-line bg-page px-5 py-4 lg:hidden"
                     >
                         {/* The greeting was a dead line of text at the top of
                             the menu. It is the obvious place to look for your

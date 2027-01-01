@@ -24,7 +24,7 @@
  * done to the query on the way out.
  */
 
-import { otherNames } from './foodWords';
+import { foodNames, type Name, type Place } from './foodWords';
 
 /** ä → ae, ö → oe, ü → ue, ß → ss. Lower case only; call after lowercasing. */
 export function expandUmlauts(word: string): string {
@@ -139,52 +139,82 @@ export function postSearchFields(post: { title: string; body?: string | null }):
     };
 }
 
-/** One spelling to look for: words beginning with it, or – `whole` – only the word itself. */
-export interface SearchForm {
-    form: string;
-    whole: boolean;
-}
+/** One spelling to look for, and where in a word it may stand. */
+export type SearchForm = Name;
 
 /**
- * What one typed word is searched as: itself, its umlaut-expanded and de-pluralised forms, and the other names of the
- * same food (lib/foodWords). In lower case, letters and digits only.
+ * Words that say nothing about a dish. Each word of a search has to be met, and the database keeps none of these:
+ * "Huhn mit Reis" found nothing for its "mit".
+ */
+const FILLER = new Set(
+    (
+        'und oder mit ohne für fuer im in am an auf aus bei zu zum zur vom von nach wie als ' +
+        'der die das den dem des ein eine einen einem einer eines etwas ' +
+        'and or with without for from the a an of on to some'
+    ).split(' ')
+);
+
+/**
+ * What one typed word is searched as. A food with several names: those (lib/foodWords), and nothing made up from the
+ * word itself. Any other word: itself and without its plural ending, each also in its ae spelling.
  */
 export function searchForms(word: string): SearchForm[] {
-    const forms = new Map<string, boolean>();
-    const add = (form: string, whole: boolean) => {
-        // Found as a beginning includes found as a word.
-        for (const one of [form, expandUmlauts(form)]) forms.set(one, (forms.get(one) ?? true) && whole);
+    const forms = new Map<string, Place>();
+    const add = (form: string, place: Place) => {
+        for (const one of [form, expandUmlauts(form)]) if (!forms.has(one)) forms.set(one, place);
     };
 
-    // Two letters are a word ("Ei", "Öl") or the start of one still being typed: as a beginning they find everything.
-    add(word, word.length < 3);
-
-    // The stem is taken from the original spelling, never from the expanded
-    // one. Expanding first adds a letter per umlaut, which would sneak
-    // words past MIN_STEM that the rule means to protect: "käse" → "käs" is
-    // correctly refused, while "kaese" → "kaes" would not be.
-    const stem = singular(word);
-    if (stem) add(stem, false);
-
-    for (const name of otherNames(word)) {
-        if (name.endsWith('.')) add(name.slice(0, -1), true);
-        else add(name, false);
+    const names = foodNames(word);
+    if (names) {
+        for (const { form, place } of names) add(form, place);
+    } else {
+        // Two letters are a word or the start of one still being typed: as a beginning they find everything. Four
+        // also end a word ("Milchreis") but are not looked for in the middle of one ("Preiselbeere").
+        const place = (form: string): Place => (form.length < 3 ? 'whole' : form.length < 4 ? 'start' : form.length < 5 ? 'edge' : 'inside');
+        add(word, place(word));
+        // The stem is taken from the original spelling, never from the expanded one: "käse" → "käs" is refused by
+        // MIN_STEM, "kaese" → "kaes" would not be.
+        const stem = singular(word);
+        if (stem) add(stem, place(stem));
     }
-    return [...forms].map(([form, whole]) => ({ form, whole }));
+    return [...forms].map(([form, place]) => ({ form, place }));
 }
 
-/** The words of a search, each with everything it is searched as. */
+/** The words of a search that mean something, each with everything it is searched as. */
 export function searchWords(input: string): { word: string; forms: SearchForm[] }[] {
     return words(input)
-        .filter((word) => word.length >= 2)
+        .filter((word) => word.length >= 2 && !FILLER.has(word))
         .slice(0, 12)
         .map((word) => ({ word, forms: searchForms(word) }));
 }
 
 /** One word of a search as a tsquery. Only letters and digits reach this point, so nothing can carry its syntax. */
 export function tsGroup(forms: readonly SearchForm[]): string {
-    const group = forms.map(({ form, whole }) => (whole ? form : `${form}:*`)).join(' | ');
-    return forms.length === 1 ? group : `(${group})`;
+    const group = forms
+        .filter(({ form }) => !form.includes(' '))
+        .map(({ form, place }) => (place === 'whole' || place === 'end' ? form : `${form}:*`));
+    return group.length === 1 ? group[0] : `(${group.join(' | ')})`;
+}
+
+/** What may follow a word's end and still be that word: its plural. */
+const ENDING = '(e|n|en|s)?';
+
+/**
+ * The same as a regular expression, for Postgres or – `script` – for here. `inText` is for running text, where only
+ * the beginnings of words count: "backen" is no ingredient of "Hefegebäck".
+ */
+export function wordPattern(forms: readonly SearchForm[], { inText = false, script = false } = {}): string {
+    const from = script ? '(?<![\\p{L}\\p{N}])' : '\\m';
+    const to = script ? '(?![\\p{L}\\p{N}])' : '\\M';
+    return forms
+        .map(({ form, place }) => {
+            if (place === 'whole') return from + form + to;
+            if (place === 'end') return form + to;
+            if (place === 'start' || inText) return from + form;
+            if (place === 'edge') return `${from}${form}|${form}${ENDING}${to}`;
+            return form;
+        })
+        .join('|');
 }
 
 /**
@@ -203,10 +233,14 @@ export function buildTsQuery(input: string): string | null {
     return groups.length === 0 ? null : groups.join(' & ');
 }
 
-/** Whether a text has a word this search word means, as the database would find it. */
+/** "Käse" → "kase", as the database's stemmer folds it. */
+const withoutMarks = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Whether a title or the name of an ingredient has a word this search word means, as the database would find it. */
 export function hasWord(text: string, forms: readonly SearchForm[]): boolean {
-    const own = words(text);
-    return own.some((word) =>
-        [word, expandUmlauts(word)].some((one) => forms.some(({ form, whole }) => (whole ? one === form : one.startsWith(form))))
-    );
+    const own = text.toLowerCase();
+    const pattern = new RegExp(wordPattern(forms, { script: true }), 'u');
+    if (pattern.test(own) || pattern.test(expandUmlauts(own))) return true;
+    const starts = forms.filter(({ place }) => place !== 'whole' && place !== 'end').map(({ form }) => withoutMarks(form));
+    return words(withoutMarks(own)).some((word) => starts.some((form) => word.startsWith(form)));
 }

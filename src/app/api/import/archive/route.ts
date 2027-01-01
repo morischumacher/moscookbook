@@ -176,6 +176,8 @@ export async function POST(req: NextRequest) {
                             // Finishing a draft is one-way: an older archive
                             // must not turn a finished recipe back into one.
                             ...(current && !current.isDraft ? { isDraft: false } : {}),
+                            // An archive from before the chapters must not take back what somebody confirmed.
+                            ...(data.chapter ? {} : { chapter: undefined }),
                             images: { deleteMany: {}, ...data.images },
                             ingredients: { deleteMany: {}, ...data.ingredients },
                             translations: { deleteMany: {}, ...('translations' in data ? data.translations : {}) },

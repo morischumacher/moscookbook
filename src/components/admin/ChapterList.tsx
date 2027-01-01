@@ -30,6 +30,8 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
     const [chosen, setChosen] = useState<Record<number, Chapter | null>>({});
     const [busy, setBusy] = useState(false);
     const [said, setSaid] = useState<'saved' | 'failed' | null>(null);
+    /** The row that could not be saved: it says so itself, the top of the page is far away. */
+    const [failedId, setFailedId] = useState<number | null>(null);
 
     const now = (row: Row) => (row.id in chosen ? chosen[row.id] : row.chapter);
     const open = recipes.filter((row) => row.chapter === null);
@@ -40,6 +42,7 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
     const save = async (chapters: { id: number; chapter: Chapter | null }[], onlyOpen: boolean) => {
         setBusy(true);
         setSaid(null);
+        setFailedId(null);
         try {
             const res = await fetch('/api/recipes/chapters', {
                 method: 'PATCH',
@@ -62,6 +65,7 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
             setBusy(false);
         }
         setSaid('failed');
+        if (!onlyOpen) setFailedId(chapters[0].id);
     };
 
     const list = (rows: Row[]) => (
@@ -78,8 +82,9 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
                             <select
                                 aria-label={t('chapterOf', { title: row.title })}
                                 value={value ?? ''}
-                                disabled={busy}
-                                onChange={(event) => void save([{ id: row.id, chapter: asChapter(event.target.value) }], false)}
+                                // Not disabled: that takes the keyboard away from the row.
+                                aria-disabled={busy}
+                                onChange={(event) => !busy && void save([{ id: row.id, chapter: asChapter(event.target.value) }], false)}
                                 className="min-h-11 max-w-full cursor-pointer rounded border border-control bg-surface px-3 text-ink"
                             >
                                 {/* The suggestion is named here and not selected: a select that already shows it cannot be "chosen". */}
@@ -91,6 +96,11 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
                                 ))}
                             </select>
                         </span>
+                        {failedId === row.id && (
+                            <p role="alert" className="text-sm text-danger sm:col-span-2">
+                                {t('chaptersFailed')}
+                            </p>
+                        )}
                     </li>
                 );
             })}
@@ -99,8 +109,8 @@ export default function ChapterList({ recipes }: { recipes: Row[] }) {
 
     return (
         <>
-            <p role="status" className={said === 'failed' ? 'mb-4 border-l-2 border-danger pl-3 text-sm text-danger' : 'text-sm text-muted'}>
-                {said === 'failed' ? t('chaptersFailed') : said === 'saved' ? t('chaptersSaved') : ''}
+            <p role="status" className={said === 'failed' && failedId === null ? 'mb-4 border-l-2 border-danger pl-3 text-sm text-danger' : 'text-sm text-muted'}>
+                {said === 'failed' && failedId === null ? t('chaptersFailed') : said === 'saved' ? t('chaptersSaved') : ''}
             </p>
             {open.length > 0 && (
                 <section aria-labelledby="open-chapters" className="pb-10">

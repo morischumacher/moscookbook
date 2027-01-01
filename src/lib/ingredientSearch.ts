@@ -1,6 +1,3 @@
-import { otherNames } from './foodWords';
-import { singular, expandUmlauts } from './searchText';
-
 /**
  * Cooking from what is in the house.
  *
@@ -39,41 +36,9 @@ export function parseIngredientQuery(input: string, max = 6): string[] {
         .toLowerCase()
         .split(/[,;\n/-]+|\s+/)
         .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
-        .filter((word) => word.length >= 3 && !NOISE.has(word));
+        .filter((word) => word.length >= 2 && !NOISE.has(word));
 
     // Deduplicated, because "Zucchini Zucchini" should not be harder to satisfy
     // than "Zucchini", and capped so one paste cannot turn into forty joins.
     return [...new Set(words)].slice(0, max);
-}
-
-/**
- * The spellings one typed word should match.
- *
- * Three, for the reasons the search box already knows about: what was typed,
- * the same word without its plural ending, and the ae/oe/ue spelling for a
- * keyboard or a habit that does not do umlauts. `contains` then does the rest —
- * "zwiebel" finds "rote Zwiebeln" without either side having to be exact.
- */
-export function variantsOf(word: string): string[] {
-    const base = word.toLowerCase();
-    const forms = new Set([base]);
-
-    const stem = singular(base);
-    if (stem) forms.add(stem);
-
-    const folded = expandUmlauts(base);
-    if (folded !== base) {
-        forms.add(folded);
-        const foldedStem = singular(folded);
-        if (foldedStem) forms.add(foldedStem);
-    }
-
-    // The same food by its other names. Not those that only count as a whole word: this looks inside words.
-    for (const name of otherNames(base)) {
-        if (name.endsWith('.')) continue;
-        forms.add(name);
-        forms.add(expandUmlauts(name));
-    }
-
-    return [...forms];
 }

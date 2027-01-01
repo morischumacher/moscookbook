@@ -71,6 +71,19 @@ export default function FilterChips({
     // recipes with all of them (`have`). An old link with either parameter fills it.
     const [searchTerm, setSearchTerm] = useState(searchParams.get('search') ?? searchParams.get('have') ?? '');
     const listMode = searchTerm.includes(',');
+    // What this field wrote into the address and has not seen arrive there yet.
+    const [sent, setSent] = useState<string[]>([]);
+    const inAddress = searchParams.get('search') ?? searchParams.get('have') ?? '';
+    const [seen, setSeen] = useState(inAddress);
+
+    // The address changed by another hand – the logo, "Rezepte" in the menu, back: the field follows. It used to keep
+    // its word and write it straight back.
+    if (inAddress !== seen) {
+        setSeen(inAddress);
+        const mine = sent.indexOf(inAddress);
+        setSent(mine >= 0 ? sent.slice(mine + 1) : []);
+        if (mine < 0) setSearchTerm(inAddress);
+    }
 
     // By their keys, as the list filters: an old "?category=Appetizer" lights up "Vorspeise".
     const activeCategory = canonicalCategory(searchParams.get('category') ?? '');
@@ -85,6 +98,8 @@ export default function FilterChips({
 
     // Behind "All filters", and how many of them are on.
     const hidden = [activeCategory, activeCuisine, activeTag, spicyOnly, activeSort].filter(Boolean).length;
+    // Open from the start when one is on; after that it is the reader's, and switching the last one off closes nothing.
+    const [open, setOpen] = useState(hidden > 0);
     const hasFilters = Boolean(
         hidden || activeChapter || favoritesOnly || quickOnly || searchParams.get('search') || searchParams.get('have')
     );
@@ -108,6 +123,7 @@ export default function FilterChips({
             if (searchTerm) params.set(key, searchTerm);
             else params.delete(key);
             params.delete(other);
+            setSent((before) => [...before, searchTerm]);
             params.delete('page');
             startTransition(() => router.replace(`${pathname}?${params.toString()}`));
         }, 200);
@@ -127,6 +143,7 @@ export default function FilterChips({
 
     const clearAll = () => {
         setSearchTerm('');
+        if (inAddress) setSent((before) => [...before, '']);
         startTransition(() => router.replace(pathname));
     };
 
@@ -173,7 +190,7 @@ export default function FilterChips({
             {listMode && <p className="-mt-1 text-xs text-muted">{t('haveMode')}</p>}
 
             <div className="flex flex-wrap gap-2">
-                <label className="relative min-w-0 flex-[1_1_7rem] sm:flex-none">
+                <label className="relative min-w-0 flex-[1_1_6rem] sm:flex-none">
                     <select
                         aria-label={t('chapter')}
                         value={activeChapter ?? ''}
@@ -211,7 +228,7 @@ export default function FilterChips({
                         {t('clearFilters')}
                     </button>
                 )}
-            <details open={hidden > 0 || undefined}>
+            <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
                 <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-muted underline underline-offset-4 hover:text-ink">
                     {hidden > 0 ? t('allFiltersOn', { count: hidden }) : t('allFilters')}
                 </summary>

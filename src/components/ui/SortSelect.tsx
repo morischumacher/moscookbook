@@ -36,12 +36,12 @@ export default function SortSelect({ label, value, options, onChange, param = 's
     };
 
     return (
-        <label className="flex shrink-0 items-center gap-2 text-sm">
+        <label className="flex min-w-0 items-center gap-2 text-sm">
             <span className="text-muted">{label}</span>
             <select
                 value={value}
                 onChange={(event) => choose(event.target.value)}
-                className="min-h-11 cursor-pointer rounded-full border border-control bg-transparent px-3 text-ink outline-none focus-visible:border-ink"
+                className="min-h-11 min-w-0 cursor-pointer rounded-full border border-control bg-transparent px-3 text-ink outline-none focus-visible:border-ink"
             >
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>
