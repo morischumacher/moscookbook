@@ -228,6 +228,32 @@ await step('nothing found says so, and every way out is one', async () => {
     await empty();
 });
 
+await step('on a slow line no filter gets lost, and clearing clears', async () => {
+    const page = await member.context.newPage();
+    await page.route(/_rsc=/, async (route) => {
+        await new Promise((done) => setTimeout(done, 500));
+        await route.continue().catch(() => {});
+    });
+    const quick = page.getByRole('button', { name: 'Bis 30 Min.' });
+    const field = page.getByRole('searchbox');
+    const settled = async (wanted) => {
+        await page.waitForTimeout(1800);
+        const query = new URL(page.url()).searchParams;
+        query.sort();
+        expect(query.toString() === wanted, `"${query}" instead of "${wanted}"`);
+    };
+    await open(page, '/de');
+    await field.fill('huhn');
+    await quick.click();
+    await settled('quick=true&search=huhn');
+    await page.getByRole('button', { name: 'Zurücksetzen' }).click();
+    await settled('');
+    await quick.click();
+    await field.fill('reis');
+    await settled('quick=true&search=reis');
+    await page.close();
+});
+
 await step('three filters in sight, the others one tap away', async () => {
     const { page } = member;
     await open(page, '/de');

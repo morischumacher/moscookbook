@@ -175,7 +175,8 @@ export function searchForms(word: string): SearchForm[] {
         // The stem is taken from the original spelling, never from the expanded one: "käse" → "käs" is refused by
         // MIN_STEM, "kaese" → "kaes" would not be.
         const stem = singular(word);
-        if (stem) add(stem, place(stem));
+        // A short one only as a beginning: "Beeren" → "beer" is the end of "Lorbeer".
+        if (stem) add(stem, stem.length < 5 ? 'start' : 'inside');
     }
     return [...forms].map(([form, place]) => ({ form, place }));
 }

@@ -14,6 +14,8 @@ export default function searchReasonTests() {
         ['Knödel', 'Topfenknödel'], ['Nudeln', 'Bandnudeln'], ['Curry', 'Hähnchencurry'], ['Tomaten', 'Kirschtomaten'], ['Topfen', 'Magertopfen'],
         ['Fisolen', 'grüne Bohnen'], ['Sauerrahm', 'saure Sahne'], ['Karotten', 'Möhren'], ['Lauch', 'Porree'], ['Palatschinken', 'Pfannkuchen'],
         ['Pilze', 'Champignons'], ['Hack', 'Faschiertes'], ['Erdaepfel', 'Kartoffeln'], ['Haehnchen', 'Huhn'], ['Weisskohl', 'Weißkraut'],
+        ['Pilze', 'Steinpilze'], ['Hackfleisch', 'Rinderhack'], ['Hefe', 'Frischhefe'], ['Huhn', 'Suppenhuhn'], ['Wein', 'Reiswein'], ['Apfel', '2 Äpfel'],
+        ['Rind', 'Rinderbrust'], ['Beeren', 'Himbeeren'],
         ['Kase', 'Käsespätzle'], ['Mais', 'Maiskolben'], ['Obers', 'Schlagobers'],
     ]) check(`"${typed}" finds "${text}"`, finds(typed, text));
     for (const [typed, text] of [
@@ -21,6 +23,7 @@ export default function searchReasonTests() {
         ['Hefe', 'German potato salad'], ['Brötchen', 'Semmelbrösel'], ['Mais', 'Cornflakes'],
         ['Topfen', 'in einem großen Topf'], ['Topf', '250 g Topfen'], ['Eier', 'Eiernudeln'], ['Eier', 'Eierschwammerl'], ['egg', 'eggplant'],
         ['Obers', 'Oberschenkel'], ['Germ', 'German'], ['Semmel', 'Semmelbrösel'], ['corn', 'cornstarch'], ['Mais', 'Maisstärke'],
+        ['Äpfel', 'Erdäpfelsalat'], ['Apfel', 'Erdapfel'], ['Rind', 'Tamarinde'], ['Rind', 'Zitronenrinde'], ['Beeren', 'Lorbeer'],
         ['Lauch', 'Knoblauch'], ['Champignons', 'Steinpilze'],
     ]) check(`"${typed}" does not find "${text}"`, !finds(typed, text));
     check('nothing carries the syntax of the query', /^[\p{L}\p{N}:*|&() ]+$/u.test(buildTsQuery('Aprikose Ei Huhn Öl')!));

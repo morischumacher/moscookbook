@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
 import { canonicalCategory, canonicalCuisine } from '@/lib/recipeLabels';
 import { useTranslations } from 'next-intl';
 import PendingPill from '@/components/ui/PendingPill';
@@ -113,9 +113,37 @@ export default function FilterChips({
         }
     }, [searchParams]);
 
+    /*
+     * What was asked for last, which on a slow line is ahead of the address. Every change builds on this one: built on
+     * the address, a word typed while a filter was still loading took the filter away again.
+     */
+    const asked = useRef(searchParams.toString());
+    const underway = useRef<string[]>([]);
+    useEffect(() => {
+        const arrived = searchParams.toString();
+        const mine = underway.current.indexOf(arrived);
+        if (mine >= 0) underway.current = underway.current.slice(mine + 1);
+        else {
+            underway.current = [];
+            asked.current = arrived;
+        }
+    }, [searchParams]);
+
+    const go = (params: URLSearchParams) => {
+        // Another filter is another list: page five of the old one was often
+        // past the end of the new one, which then said "nothing found".
+        params.delete('page');
+        const query = params.toString();
+        if (query === asked.current) return;
+        asked.current = query;
+        underway.current.push(query);
+        startTransition(() => router.replace(query ? `${pathname}?${query}` : pathname));
+    };
+    const goLatest = useEffectEvent(go);
+
     useEffect(() => {
         const timer = setTimeout(() => {
-            const params = new URLSearchParams(searchParams.toString());
+            const params = new URLSearchParams(asked.current);
             const key = listMode ? 'have' : 'search';
             const other = listMode ? 'search' : 'have';
             if (searchTerm === (params.get(key) ?? '') && !params.get(other)) return;
@@ -124,27 +152,23 @@ export default function FilterChips({
             else params.delete(key);
             params.delete(other);
             setSent((before) => [...before, searchTerm]);
-            params.delete('page');
-            startTransition(() => router.replace(`${pathname}?${params.toString()}`));
+            goLatest(params);
         }, 200);
 
         return () => clearTimeout(timer);
-    }, [searchTerm, listMode, pathname, router, searchParams]);
+    }, [searchTerm, listMode, searchParams]);
 
     const setParam = (key: string, value: string) => {
-        const params = new URLSearchParams(searchParams.toString());
+        const params = new URLSearchParams(asked.current);
         if (value) params.set(key, value);
         else params.delete(key);
-        // Another filter is another list: page five of the old one was often
-        // past the end of the new one, which then said "nothing found".
-        params.delete('page');
-        startTransition(() => router.replace(`${pathname}?${params.toString()}`));
+        go(params);
     };
 
     const clearAll = () => {
         setSearchTerm('');
         if (inAddress) setSent((before) => [...before, '']);
-        startTransition(() => router.replace(pathname));
+        go(new URLSearchParams());
     };
 
     /**
