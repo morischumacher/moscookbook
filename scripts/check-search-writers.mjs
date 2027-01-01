@@ -78,6 +78,20 @@ const ALLOWED = new Map([
         },
     ],
     [
+        'recipe scripts/e2e-list.mjs',
+        {
+            why: 'writes E2E fixtures, with their search columns, into the local e2e database and removes them again',
+            marker: /await cleanup\(\);\s*\nawait browser\.close/,
+        },
+    ],
+    [
+        'recipe src/app/api/recipes/chapters/route.ts',
+        {
+            why: 'only ever sets the chapter a recipe stands in, never its text',
+            marker: /data:\s*\{\s*chapter\s*\}/,
+        },
+    ],
+    [
         'recipe src/app/api/recipes/[id]/visibility/route.ts',
         {
             why: 'only ever sets the one boolean that decides who may read it',
@@ -152,6 +166,7 @@ function walk(dir) {
 const FACET_NEUTRAL = new Set([
     // E2E fixtures in the local e2e database, removed again in the same run.
     'scripts/e2e-gifts.mjs',
+    'scripts/e2e-list.mjs',
     'src/app/api/recipes/[id]/view/route.ts',
     'src/app/api/recipes/[id]/share/route.ts',
     // Publishing changes who may read a recipe, never which category it is

@@ -62,3 +62,4 @@ src/app/api/auth/mos/route.ts
 src/app/api/auth/mos-callback/route.ts
 scripts/e2e-mos.mjs
 tests/mosLogin.test.ts
+scripts/e2e-list.mjs

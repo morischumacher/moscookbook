@@ -102,9 +102,10 @@ export default function searchTextTests() {
         '(käse:* | kaese:*) & (spätzle:* | spaetzle:* | spätzl:* | spaetzl:*)'
     );
     equal(
-        'drops single characters but keeps short words',
+        // "ei:*" found every "einlegen", "Eiernudel" and "Eis": two letters are the whole word, and its plural with it.
+        'drops single characters, and looks for a two-letter word as a whole word',
         buildTsQuery('3 Minuten Ei'),
-        '(minuten:* | minut:*) & ei:*'
+        '(minuten:* | minut:*) & (ei | eier | egg | eggs)'
     );
     // The expansion must not lengthen a word past the stemming guard.
     equal('does not let the ae spelling sneak past MIN_STEM', buildTsQuery('Käse'), '(käse:* | kaese:*)');

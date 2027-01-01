@@ -34,13 +34,8 @@ export default function draftsTests() {
         ],
         [
             'and so does its search query, which bypasses that object',
-            'src/app/[locale]/page.tsx',
+            'src/lib/recipeSearchDb.ts',
             /WHERE "isDraft" = false/,
-        ],
-        [
-            'and the last query before the tiles are drawn',
-            'src/app/[locale]/page.tsx',
-            /where: \{ id: \{ in: pageIds \}, isDraft: false[,}\s]/,
         ],
         [
             '"recipes like this one" does not suggest a draft',

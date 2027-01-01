@@ -34,6 +34,7 @@ const PAGES = {
         '/de/recipe/laab-gai',
         '/de/shopping',
         '/de/admin',
+        '/de/admin/chapters',
         '/de/admin/create',
         '/de/admin/drafts',
         '/de/admin/inbox',

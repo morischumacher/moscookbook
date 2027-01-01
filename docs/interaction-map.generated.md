@@ -3,7 +3,7 @@
 Read from the source by `scripts/interaction-map.ts`. Do not edit; run `npm run map`.
 The analysis lives in [interaction-map.md](./interaction-map.md).
 
-53 screens · 100 endpoints · 117 link edges · 100 call edges
+54 screens · 100 endpoints · 121 link edges · 100 call edges
 
 ## Screens
 
@@ -12,6 +12,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/account` | account | requires session | `* /api/account`<br>`* /api/account/email`<br>`* /api/account/name`<br>`* /api/account/password`<br>`* /api/auth/logout`<br>`DELETE /api/account/avatar`<br>`DELETE /api/account/passkeys/[id]`<br>`GET /api/account/passkeys`<br>`PATCH /api/account/password-sign-in`<br>`POST /api/account/avatar`<br>`POST /api/account/passkeys`<br>`POST /api/account/passkeys/options` | `/[locale]/login` |
 | `/[locale]/admin/ai` | admin | requires admin | `* /api/work`<br>`DELETE /api/ai-keys/[id]`<br>`DELETE /api/site-profiles/[id]`<br>`GET /api/ai-keys`<br>`GET /api/site-profiles`<br>`GET /api/work`<br>`GET /api/work-items/prompt`<br>`GET /api/work-items/token`<br>`PATCH /api/ai-keys`<br>`POST /api/ai-keys`<br>`POST /api/ai-keys/[id]/test`<br>`POST /api/site-profiles`<br>`POST /api/work-items/token` | `/[locale]/admin/ai/usage` |
 | `/[locale]/admin/ai/usage` | admin | requires admin | — | `/[locale]/admin/inbox` |
+| `/[locale]/admin/chapters` | admin | requires admin | `PATCH /api/recipes/chapters` | `/[locale]/recipe/[id]` |
 | `/[locale]/admin/collections/[id]` | admin | requires admin | `* /api/collections`<br>`* /api/collections/[id]`<br>`DELETE /api/collections/[id]` | `/[locale]/admin/collections`<br>`/[locale]/collections/[id]` |
 | `/[locale]/admin/collections/new` | admin | requires admin | `* /api/collections`<br>`* /api/collections/[id]`<br>`DELETE /api/collections/[id]` | `/[locale]/admin/collections`<br>`/[locale]/collections/[id]` |
 | `/[locale]/admin/collections` | admin | requires admin | `POST /api/examples` | `/[locale]/admin/collections/[id]`<br>`/[locale]/admin/collections/new`<br>`/[locale]/collections/[id]` |
@@ -27,7 +28,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/admin/menus/[id]` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/admin/menus/new` | admin | requires admin | `* /api/menus`<br>`* /api/menus/[id]`<br>`DELETE /api/menus/[id]` | `/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/admin/packages` | admin | requires admin | `POST /api/packages` | `/[locale]/collections/[id]` |
-| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/recipes/[x][x]`<br>`* /api/upload`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/packages`<br>`/[locale]/admin/trash`<br>`/[locale]/recipe/[id]` |
+| `/[locale]/admin` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`* /api/recipes/[x][x]`<br>`* /api/upload`<br>`GET /api/export`<br>`POST /api/import/archive`<br>`POST /api/import/recipes` | `/[locale]/admin`<br>`/[locale]/admin/chapters`<br>`/[locale]/admin/create`<br>`/[locale]/admin/drafts`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/packages`<br>`/[locale]/admin/trash`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/admin/posts/[id]` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts/new` | admin | requires admin | `* /api/posts`<br>`* /api/posts/[id]` | `/[locale]/admin/posts` |
 | `/[locale]/admin/posts` | admin | requires admin | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/posts/[id]`<br>`POST /api/examples` | `/[locale]/admin/posts/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog`<br>`/[locale]/blog/[id]`<br>`/[locale]/collections/[id]`<br>`/[locale]/recipe/[id]` |
@@ -49,7 +50,7 @@ The analysis lives in [interaction-map.md](./interaction-map.md).
 | `/[locale]/menus/[slug]` | account | requires session | `* /api/menus/[id]/share`<br>`DELETE /api/menus/[id]`<br>`GET /api/shopping/lists`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]/admin/menus/[id]`<br>`/[locale]/menus`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
 | `/[locale]/menus` | account | requires session | `DELETE /api/menus/[id]` | `/[locale]/admin/menus/[id]`<br>`/[locale]/admin/menus/new`<br>`/[locale]/menus`<br>`/[locale]/menus/[id]` |
 | `/[locale]/p/[token]` | open | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility` | `/[locale]/blog`<br>`/[locale]/collections/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]` |
-| `/[locale]` | account | requires session | `* /api/recipes/[id]/favorite`<br>`GET /api/favorites` | `/[locale]`<br>`/[locale]/blog`<br>`/[locale]/recipe/[id]` |
+| `/[locale]` | account | requires session | `GET /api/favorites` | `/[locale]`<br>`/[locale]/admin/chapters`<br>`/[locale]/admin/create`<br>`/[locale]/blog`<br>`/[locale]/recipe/[id]` |
 | `/[locale]/privacy` | open | steps aside | — | — |
 | `/[locale]/q/[code]` | open | steps aside | — | `/[locale]/[id]`<br>`/[locale]/login` |
 | `/[locale]/r/[token]` | open | steps aside | `* /api/collections/[id]/share`<br>`* /api/collections/[id]/visibility`<br>`* /api/posts/[id]/share`<br>`* /api/posts/[id]/visibility`<br>`* /api/recipes/[id]/favorite`<br>`* /api/recipes/[id]/share`<br>`* /api/recipes/[id]/visibility`<br>`DELETE /api/recipes/[id]/cooked`<br>`DELETE /api/recipes/[id]/cooked/photos`<br>`GET /api/shopping/lists`<br>`PATCH /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked`<br>`POST /api/recipes/[id]/cooked/photos`<br>`POST /api/recipes/[id]/rate`<br>`POST /api/recipes/[id]/translation`<br>`POST /api/recipes/[id]/view`<br>`POST /api/shopping`<br>`POST /api/shopping/remove` | `/[locale]`<br>`/[locale]/admin/edit/[id]`<br>`/[locale]/admin/posts/new`<br>`/[locale]/blog/[id]`<br>`/[locale]/login`<br>`/[locale]/recipe/[id]`<br>`/[locale]/shopping` |
@@ -202,6 +203,7 @@ Calls the map could not match to an endpoint (a URL built elsewhere, or a path t
 - `GET /api/work-items/token  (from admin/ConnectAi)`
 - `PATCH /api/ingredients  (from admin/IngredientCatalog)`
 - `PATCH /api/recipes/[id]/cooked  (from recipe/Cooked)`
+- `PATCH /api/recipes/chapters  (from admin/ChapterList)`
 - `PATCH /api/shopping/[id]  (from shopping/ShoppingListView)`
 - `PATCH /api/shopping/lists  (from shopping/ListSettings)`
 - `PATCH /api/shopping/share  (from shopping/ShoppingSharing)`
@@ -259,6 +261,7 @@ flowchart LR
   subgraph admin
     n__locale__admin_ai["/[locale]/admin/ai"]
     n__locale__admin_ai_usage["/[locale]/admin/ai/usage"]
+    n__locale__admin_chapters["/[locale]/admin/chapters"]
     n__locale__admin_collections__id_["/[locale]/admin/collections/[id]"]
     n__locale__admin_collections_new["/[locale]/admin/collections/new"]
     n__locale__admin_collections["/[locale]/admin/collections"]
@@ -307,6 +310,7 @@ flowchart LR
   n__locale__account --> n__locale__login
   n__locale__admin_ai --> n__locale__admin_ai_usage
   n__locale__admin_ai_usage --> n__locale__admin_inbox
+  n__locale__admin_chapters --> n__locale__recipe__slug_
   n__locale__admin_collections__id_ --> n__locale__admin_collections
   n__locale__admin_collections__id_ --> n__locale__collections__slug_
   n__locale__admin_collections_new --> n__locale__admin_collections
@@ -336,6 +340,7 @@ flowchart LR
   n__locale__admin_menus_new --> n__locale__menus
   n__locale__admin_menus_new --> n__locale__menus__slug_
   n__locale__admin_packages --> n__locale__collections__slug_
+  n__locale__admin --> n__locale__admin_chapters
   n__locale__admin --> n__locale__admin_create
   n__locale__admin --> n__locale__admin_drafts
   n__locale__admin --> n__locale__admin_edit__id_
@@ -389,6 +394,8 @@ flowchart LR
   n__locale__p__token_ --> n__locale__collections__slug_
   n__locale__p__token_ --> n__locale__login
   n__locale__p__token_ --> n__locale__recipe__slug_
+  n__locale_ --> n__locale__admin_chapters
+  n__locale_ --> n__locale__admin_create
   n__locale_ --> n__locale__blog
   n__locale_ --> n__locale__recipe__slug_
   n__locale__q__code_ --> n__locale__login

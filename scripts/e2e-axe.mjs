@@ -20,6 +20,7 @@ const PAGES = {
     member: [
         '/de',
         '/en',
+        '/de?search=fischsauce',
         '/de/recipe/laab-gai',
         '/de/collections',
         '/de/collections/thai-abend',

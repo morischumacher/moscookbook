@@ -15,21 +15,6 @@ export function Skeleton({ className = '' }: { className?: string }) {
     );
 }
 
-/** The recipe grid, as it will be laid out. */
-export function TileGridSkeleton({ count = 6 }: { count?: number }) {
-    return (
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4" aria-hidden="true">
-            {Array.from({ length: count }, (_, index) => (
-                <div key={index}>
-                    <Skeleton className="aspect-square w-full rounded-xl" />
-                    <Skeleton className="mt-2 h-4 w-3/4" />
-                    <Skeleton className="mt-1.5 h-3 w-1/3" />
-                </div>
-            ))}
-        </div>
-    );
-}
-
 /** Rows of a list: blog entries, collections, drafts, the admin tables. */
 export function ListSkeleton({ rows = 5 }: { rows?: number }) {
     return (

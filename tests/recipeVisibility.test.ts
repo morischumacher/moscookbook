@@ -18,7 +18,7 @@ export default function recipeVisibilityTests() {
     suite('only me: every place filters it');
     const musts: [string, string, RegExp][] = [
         ['the front page list', 'src/app/[locale]/page.tsx', /isDraft: false, \.\.\.visibleTo\(user\)/],
-        ['its search', 'src/app/[locale]/page.tsx', /"onlyMe" = false OR \$\{admin\}/],
+        ['its search', 'src/lib/recipeSearchDb.ts', /"onlyMe" = false OR \$\{admin\}/],
         ['the recipe page', 'src/app/[locale]/recipe/[slug]/page.tsx', /!maysee\(recipe, user\)\) notFound\(\)/],
         ['a share link', 'src/app/[locale]/r/[token]/page.tsx', /onlyMe: false/],
         ['a collection', 'src/lib/collectionQuery.ts', /isDraft: false, onlyMe: false/],

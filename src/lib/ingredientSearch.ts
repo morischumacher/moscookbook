@@ -1,3 +1,4 @@
+import { otherNames } from './foodWords';
 import { singular, expandUmlauts } from './searchText';
 
 /**
@@ -65,6 +66,13 @@ export function variantsOf(word: string): string[] {
         forms.add(folded);
         const foldedStem = singular(folded);
         if (foldedStem) forms.add(foldedStem);
+    }
+
+    // The same food by its other names. Not those that only count as a whole word: this looks inside words.
+    for (const name of otherNames(base)) {
+        if (name.endsWith('.')) continue;
+        forms.add(name);
+        forms.add(expandUmlauts(name));
     }
 
     return [...forms];

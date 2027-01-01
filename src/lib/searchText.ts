@@ -24,6 +24,8 @@
  * done to the query on the way out.
  */
 
+import { otherNames } from './foodWords';
+
 /** ä → ae, ö → oe, ü → ue, ß → ss. Lower case only; call after lowercasing. */
 export function expandUmlauts(word: string): string {
     return word
@@ -137,44 +139,74 @@ export function postSearchFields(post: { title: string; body?: string | null }):
     };
 }
 
+/** One spelling to look for: words beginning with it, or – `whole` – only the word itself. */
+export interface SearchForm {
+    form: string;
+    whole: boolean;
+}
+
+/**
+ * What one typed word is searched as: itself, its umlaut-expanded and de-pluralised forms, and the other names of the
+ * same food (lib/foodWords). In lower case, letters and digits only.
+ */
+export function searchForms(word: string): SearchForm[] {
+    const forms = new Map<string, boolean>();
+    const add = (form: string, whole: boolean) => {
+        // Found as a beginning includes found as a word.
+        for (const one of [form, expandUmlauts(form)]) forms.set(one, (forms.get(one) ?? true) && whole);
+    };
+
+    // Two letters are a word ("Ei", "Öl") or the start of one still being typed: as a beginning they find everything.
+    add(word, word.length < 3);
+
+    // The stem is taken from the original spelling, never from the expanded
+    // one. Expanding first adds a letter per umlaut, which would sneak
+    // words past MIN_STEM that the rule means to protect: "käse" → "käs" is
+    // correctly refused, while "kaese" → "kaes" would not be.
+    const stem = singular(word);
+    if (stem) add(stem, false);
+
+    for (const name of otherNames(word)) {
+        if (name.endsWith('.')) add(name.slice(0, -1), true);
+        else add(name, false);
+    }
+    return [...forms].map(([form, whole]) => ({ form, whole }));
+}
+
+/** The words of a search, each with everything it is searched as. */
+export function searchWords(input: string): { word: string; forms: SearchForm[] }[] {
+    return words(input)
+        .filter((word) => word.length >= 2)
+        .slice(0, 12)
+        .map((word) => ({ word, forms: searchForms(word) }));
+}
+
+/** One word of a search as a tsquery. Only letters and digits reach this point, so nothing can carry its syntax. */
+export function tsGroup(forms: readonly SearchForm[]): string {
+    const group = forms.map(({ form, whole }) => (whole ? form : `${form}:*`)).join(' | ');
+    return forms.length === 1 ? group : `(${group})`;
+}
+
 /**
  * Turns what someone typed into a tsquery string.
  *
  * Every word becomes a prefix search, because "zwiebel" should find
- * "Zwiebelsuppe", and is OR-ed with its umlaut-expanded and de-pluralised
- * forms. The words themselves are AND-ed: typing more words narrows the
- * result, which is what people expect from a search box.
+ * "Zwiebelsuppe", and is OR-ed with its other forms (`searchForms`). The words
+ * themselves are AND-ed: typing more words narrows the result, which is what
+ * people expect from a search box.
  *
  * Returns null when nothing usable is left, so the caller can decide what an
  * empty search means rather than being handed a query that matches nothing.
  */
 export function buildTsQuery(input: string): string | null {
-    const groups: string[] = [];
-
-    for (const word of words(input)) {
-        if (word.length < 2) continue;
-
-        const alternatives = new Set<string>([word]);
-
-        const expanded = expandUmlauts(word);
-        if (expanded !== word) alternatives.add(expanded);
-
-        // The stem is taken from the original spelling, never from the expanded
-        // one. Expanding first adds a letter per umlaut, which would sneak
-        // words past MIN_STEM that the rule means to protect: "käse" → "käs" is
-        // correctly refused, while "kaese" → "kaes" would not be.
-        const stem = singular(word);
-        if (stem) {
-            alternatives.add(stem);
-            const expandedStem = expandUmlauts(stem);
-            if (expandedStem !== stem) alternatives.add(expandedStem);
-        }
-
-        // Only letters and digits reach this point, so nothing here can carry
-        // tsquery syntax. The result is still passed as a bound parameter.
-        const group = [...alternatives].map((alternative) => `${alternative}:*`).join(' | ');
-        groups.push(alternatives.size === 1 ? group : `(${group})`);
-    }
-
+    const groups = searchWords(input).map(({ forms }) => tsGroup(forms));
     return groups.length === 0 ? null : groups.join(' & ');
+}
+
+/** Whether a text has a word this search word means, as the database would find it. */
+export function hasWord(text: string, forms: readonly SearchForm[]): boolean {
+    const own = words(text);
+    return own.some((word) =>
+        [word, expandUmlauts(word)].some((one) => forms.some(({ form, whole }) => (whole ? one === form : one.startsWith(form))))
+    );
 }

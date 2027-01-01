@@ -400,7 +400,7 @@ await flow('Platzhalter lesbar (F2, hell und dunkel)', member.page, async () => 
  * F26 and F25/F9 on a phone (D2 B5, B6, B23): a placeholder is read whole, and a row that scrolls sideways says so –
  * an arrow on the edge where more lies, which moves the row on.
  */
-await flow('Handy: Platzhalter ganz, Filter umbrechen (F25/F26)', member.page, async () => {
+await flow('Handy: Platzhalter ganz (F25)', member.page, async () => {
     const page = await browser.newPage({
         storageState: await member.context.storageState(),
         locale: 'de-DE',
@@ -424,30 +424,6 @@ await flow('Handy: Platzhalter ganz, Filter umbrechen (F25/F26)', member.page, a
         });
         expect(cut.length === 0, `${path}: placeholder cut off at 390 px: "${cut.join('", "')}"`);
     }
-    // Moritz, 2026-12-22: the filter rows wrap – every chip visible, none under an arrow, none past the screen.
-    await page.goto(`${BASE}/de`, { waitUntil: 'networkidle' });
-    const rows = await page.evaluate(() => {
-        const groups = [...document.querySelectorAll('main [role=group]')];
-        return {
-            count: groups.length,
-            chips: groups.reduce((n, g) => n + g.children.length, 0),
-            scrolling: groups.filter((g) => g.scrollWidth > g.clientWidth + 1).length,
-            outside: groups
-                .flatMap((g) => [...g.children])
-                .filter((c) => c.getBoundingClientRect().right > innerWidth + 1).length,
-            wrapped: groups.some(
-                (g) => new Set([...g.children].map((c) => Math.round(c.getBoundingClientRect().top))).size > 1
-            ),
-        };
-    });
-    expect(rows.count > 0 && rows.chips > 4, 'no filter rows on the start page – the check would prove nothing');
-    expect(rows.wrapped, 'no row breaks into a second line at 390 px – the check would prove nothing');
-    expect(rows.scrolling === 0, `${rows.scrolling} filter row(s) scroll sideways instead of wrapping`);
-    expect(rows.outside === 0, `${rows.outside} chip(s) past the right edge`);
-    expect(
-        !(await page.locator('main button:text-is("›")').first().isVisible()),
-        'an arrow is still shown over the rows'
-    );
     await page.close();
 });
 

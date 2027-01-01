@@ -94,10 +94,11 @@ export default async function AdminDashboard({
             }
             : {}),
     };
-    const [total, all, trashed] = await Promise.all([
+    const [total, all, trashed, noChapter] = await Promise.all([
         prisma.recipe.count({ where }),
         prisma.recipe.count({ where: { isDraft: false } }),
         prisma.recipe.count({ where: { deletedAt: { not: null } } }),
+        prisma.recipe.count({ where: { isDraft: false, chapter: null } }),
     ]);
     const pages = Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE));
     const page = Math.min(query.page, pages);
@@ -173,6 +174,7 @@ export default async function AdminDashboard({
                                 : t('listCount', { count: total })}
                         </span>
                         <span className="flex flex-wrap gap-x-4">
+                        <Link href="/admin/chapters" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('chaptersCount', { count: noChapter })}</Link>
                         <Link href="/admin/trash" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('trashCount', { count: trashed })}</Link>
                         <a href="#backup" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('toBackup')}</a>
                         </span>
